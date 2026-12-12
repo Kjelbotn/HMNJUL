@@ -53,6 +53,27 @@ public final class MysteryService {
         return 1;
     }
 
+    /** Admin-only reset of one online player's investigation. World clues and the global finale are preserved. */
+    public static int adminResetPlayer(CommandSourceStack source, ServerPlayer target) {
+        if (target == null) {
+            source.sendFailure(Component.literal("§cFant ikke spilleren som skal nullstilles."));
+            return 0;
+        }
+
+        VirtualEvidenceService.clear(target);
+        JulModeService.leave(target);
+        MysterySavedData.get(target.serverLevel()).resetPlayerProgress(target);
+
+        String playerName = target.getGameProfile().getName();
+        target.displayClientMessage(Component.literal(
+            "§cEtterforskningen din er nullstilt av en administrator. Skriv §f/jul §cfor å starte på nytt."), false);
+        source.sendSuccess(() -> Component.literal(
+            "§aNullstilte etterforskningen til §f" + playerName
+                + "§a. Bevisplasseringene i verden og den globale fasiten er beholdt."),
+            false);
+        return 1;
+    }
+
     public static int status(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
