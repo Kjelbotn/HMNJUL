@@ -8,7 +8,7 @@ Mysteriet bruker **Easy NPC Core** til NPC-er, spiller-skins og dialoger. Easy N
 
 ### Koble NPC-er til mysteriet
 
-1. Opprett NPC-ene med Easy NPC og sett riktig spiller-skin på hver figur.
+1. Opprett NPC-ene med Easy NPC, sett riktig spiller-skin og gi dem navnene Proximozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Navnene brukes til å velge riktig startreplikk.
 2. Plasser dem på de aktuelle stedene i byen.
 3. Som administrator: velg NPC-ene med en entity selector og kjør:
    `/jul admin npc bind @e[distance=..6,limit=1,sort=nearest]`
