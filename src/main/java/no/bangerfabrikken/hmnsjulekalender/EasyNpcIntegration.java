@@ -430,6 +430,7 @@ public final class EasyNpcIntegration {
             };
         }
 
+        DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, greeting);
         DialogDataEntry evidenceMenu = createDialogEntry(
             "jul_evidence", displayName, "Hvilke dokumenter vil du legge fram?");
