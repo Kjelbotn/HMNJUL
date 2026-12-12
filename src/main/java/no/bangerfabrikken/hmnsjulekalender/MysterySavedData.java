@@ -180,6 +180,13 @@ public final class MysterySavedData extends SavedData {
         };
     }
 
+    /** Clears only this player's investigation; clue placements and the global finale remain intact. */
+    public void resetPlayerProgress(ServerPlayer player) {
+        if (player != null && players.remove(player.getUUID()) != null) {
+            setDirty();
+        }
+    }
+
     public void setTheory(ServerPlayer player, String theory) {
         file(player.getUUID()).theory = theory;
         setDirty();
