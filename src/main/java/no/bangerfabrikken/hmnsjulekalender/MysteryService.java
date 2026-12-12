@@ -28,7 +28,7 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
-                    + "§fEtterforskningen er åpnet for deg. Start ved HMS HQ og snakk med Proximozz.\n"
+                    + "§fEtterforskningen er åpnet for deg. Gå til politistasjonen og snakk med Proxmiozz. Følg instruksjonene hans videre.\n"
                     + "§7Mysteriets spor vises bare for deg mens historien er aktiv. "
                     + "Skriv §f/jul bevis§7 for å åpne mappen. Fasiten er låst til julaften."),
                 false);
@@ -93,7 +93,7 @@ public final class MysteryService {
         if (found.isEmpty()) {
             source.sendSuccess(() -> Component.literal(
                 "§6§lETTERFORSKNINGSMAPPEN\n§7Du har ikke registrert noen bevis ennå. "
-                    + "Start ved HMS HQ og undersøk de midlertidige sporene som vises for deg."),
+                    + "Start hos Proxmiozz på politistasjonen. Han sender deg videre til HMS HQ for å lete etter den første vedlikeholdsloggen."),
                 false);
             return 1;
         }
@@ -240,7 +240,7 @@ public final class MysteryService {
         String canonical = canonicalSuspect(suspect);
         if (canonical == null) {
             source.sendFailure(Component.literal(
-                "§cUkjent navn. Velg Proximozz, NerdOmega, LFPSAS, Xapham eller RockThatClock."));
+                "§cUkjent navn. Velg Proxmiozz, NerdOmega, LFPSAS, Xapham eller RockThatClock."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
@@ -263,7 +263,7 @@ public final class MysteryService {
     }
 
     private static String canonicalSuspect(String suspect) {
-        if (suspect.equalsIgnoreCase("Proximozz")) return "Proximozz";
+        if (suspect.equalsIgnoreCase("Proxmiozz")) return "Proxmiozz";
         if (suspect.equalsIgnoreCase("NerdOmega")) return "NerdOmega";
         if (suspect.equalsIgnoreCase("LFPSAS")) return "LFPSAS";
         if (suspect.equalsIgnoreCase("Xapham")) return "Xapham";
