@@ -25,14 +25,17 @@ public final class MysteryService {
         }
         boolean newlyOpened = JulModeService.enter(player);
         if (newlyOpened) {
+            VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fEtterforskningen er åpnet for deg. Start ved HMS HQ og snakk med Proximozz.\n"
-                    + "§7Undersøk markerte spor, les bevismappen og bruk bevisene i avhørene. "
-                    + "Fasiten er låst til julaften."), false);
+                    + "§7Mysteriets spor vises bare for deg mens historien er aktiv. "
+                    + "Skriv §f/jul bevis§7 for å åpne mappen. Fasiten er låst til julaften."),
+                false);
         } else {
             source.sendSuccess(() -> Component.literal(
-                "§7Etterforskningen er allerede aktiv. Skriv §f/jul bevis §7for å åpne mappen din."), false);
+                "§7Etterforskningen er allerede aktiv. Skriv §f/jul bevis §7for å åpne mappen din."),
+                false);
         }
         return 1;
     }
@@ -42,9 +45,11 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
             return 0;
         }
+        VirtualEvidenceService.clear(player);
         JulModeService.leave(player);
         source.sendSuccess(() -> Component.literal(
-            "§7Du har avsluttet mysterimodusen. Etterforskningsmappen din er lagret."), false);
+            "§7Du har avsluttet mysterimodusen. Midlertidige spor er fjernet fra din visning, og mappen er lagret."),
+            false);
         return 1;
     }
 
@@ -61,7 +66,8 @@ public final class MysteryService {
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
                 + "\n§7Bevis registrert: §f" + found + "§7/§f" + total
                 + "\n§7Avhør/temaer undersøkt: §f" + interviews
-                + "\n§7Fasiten: §eLåst til 24. desember."), false);
+                + "\n§7Fasiten: §eLåst til 24. desember."),
+            false);
         return 1;
     }
 
@@ -72,7 +78,8 @@ public final class MysteryService {
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
                 + "\n§f/jul teori <navn> §7leverer din mistenkte (svaret holdes hemmelig til finalen)"
                 + "\n§f/jul status §7viser fremdrift"
-                + "\n§f/jul leave §7avslutter modusen (mappen beholdes)"), false);
+                + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
+            false);
         return 1;
     }
 
@@ -85,7 +92,8 @@ public final class MysteryService {
         if (found.isEmpty()) {
             source.sendSuccess(() -> Component.literal(
                 "§6§lETTERFORSKNINGSMAPPEN\n§7Du har ikke registrert noen bevis ennå. "
-                    + "Start ved HMS HQ og undersøk omgivelsene."), false);
+                    + "Start ved HMS HQ og undersøk de midlertidige sporene som vises for deg."),
+                false);
             return 1;
         }
         source.sendSuccess(() -> Component.literal("§6§lETTERFORSKNINGSMAPPEN §8(" + found.size() + ")"), false);
@@ -94,7 +102,8 @@ public final class MysteryService {
                 Component.literal("§e• §f" + evidence.title() + " §8— §7/jul bevis " + id), false));
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Les hvert bevis med §f/jul bevis <id>§7. Snakk deretter med NPC-ene om det du har funnet."), false);
+            "§7Les hvert bevis med §f/jul bevis <id>§7. Snakk deretter med NPC-ene om det du har funnet."),
+            false);
         return 1;
     }
 
@@ -112,7 +121,8 @@ public final class MysteryService {
                 "§6§lBEVIS: " + evidence.title()
                     + "\n§8Funnet ved: §7" + evidence.location()
                     + "\n§f" + evidence.description()
-                    + "\n§aNeste steg: §f" + evidence.nextStep()), false);
+                    + "\n§aNeste steg: §f" + evidence.nextStep()),
+                false);
             return 1;
         }).orElseGet(() -> {
             source.sendFailure(Component.literal("Ukjent bevis-ID."));
@@ -127,11 +137,14 @@ public final class MysteryService {
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
             boolean placed = data.placedEvidenceIds().contains(evidence.id());
             source.sendSuccess(() -> Component.literal(
-                (placed ? "§a[PLASSERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
-                    + " §8— §7" + evidence.title()), false);
+                (placed ? "§a[REGISTRERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
+                    + " §8— §7" + evidence.title()),
+                false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Se på en blokk og bruk §f/jul admin evidence place <id>§7 for å plassere et spor der."), false);
+            "§7Se på en solid blokk og bruk §f/jul admin evidence place <id>§7. "
+                + "En virtuell bok-lectern vises én blokk over den valgte blokken."),
+            false);
         return 1;
     }
 
@@ -149,20 +162,34 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Se direkte på en blokk innen 8 blokker."));
             return 0;
         }
-        BlockPos pos = blockHit.getBlockPos();
+        BlockPos anchor = blockHit.getBlockPos();
+        BlockPos marker = anchor.above();
+        if (!player.serverLevel().hasChunkAt(marker)
+            || !player.serverLevel().getBlockState(marker).isAir()) {
+            source.sendFailure(Component.literal(
+                "§cDet må være en ledig luftblokk rett over den valgte blokken. Ingen verdensblokk ble endret."));
+            return 0;
+        }
         boolean changed = MysterySavedData.get(player.serverLevel()).placeEvidence(
-            id, player.serverLevel().dimension().location().toString(), pos);
+            id, player.serverLevel().dimension().location().toString(), anchor);
+        VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         source.sendSuccess(() -> Component.literal(
-            "§aBeviset §f" + id + " §able plassert på §f" + pos.getX() + " " + pos.getY() + " " + pos.getZ()
-                + "§a. Spillere med aktiv etterforskning kan høyreklikke blokken for å samle det."
-                + (changed ? "" : " §7(Plasseringen var allerede registrert.)")), false);
+            "§aBeviset §f" + id + " §able registrert ved §f" + anchor.getX() + " "
+                + anchor.getY() + " " + anchor.getZ()
+                + "§a. En bok-lectern vises kun for spillere med aktiv etterforskning innen 48 blokker."
+                + (changed ? "" : " §7(Plasseringen var allerede registrert.)")),
+            false);
         return 1;
     }
 
     public static int adminRemoveEvidence(CommandSourceStack source, String id) {
         boolean removed = MysterySavedData.get(source.getLevel()).removeEvidencePlacement(id);
         if (removed) {
-            source.sendSuccess(() -> Component.literal("§aFjernet plasseringen for §f" + id + "§a."), false);
+            VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
+            source.sendSuccess(() -> Component.literal(
+                "§aFjernet bevisplasseringen for §f" + id
+                    + "§a. Eventuelle virtuelle markører er ryddet opp hos aktive spillere."),
+                false);
             return 1;
         }
         source.sendFailure(Component.literal("Ingen plassering funnet for §f" + id + "§c."));
@@ -178,20 +205,23 @@ public final class MysteryService {
         String theory = data.theoryFor(player);
         if (theory.isBlank()) {
             source.sendSuccess(() -> Component.literal(
-                "§6Du har ikke levert noen teori ennå. Bruk §f/jul teori <navn>§6 når du vil peke ut en mistenkt."), false);
+                "§6Du har ikke levert noen teori ennå. Bruk §f/jul teori <navn>§6 når du vil peke ut en mistenkt."),
+                false);
             return 1;
         }
         if (!data.isFinaleRevealed()) {
             source.sendSuccess(() -> Component.literal(
                 "§6Din innleverte teori: §f" + theory
-                    + "\n§7Du får ingen bekreftelse eller avkreftelse før fasiten åpnes på julaften."), false);
+                    + "\n§7Du får ingen bekreftelse eller avkreftelse før fasiten åpnes på julaften."),
+                false);
             return 1;
         }
         boolean correct = isCorrectTheory(theory, data);
         source.sendSuccess(() -> Component.literal(
             "§6Din teori: §f" + theory + "\n"
                 + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
-                + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
+                + " §7Fasiten var §f" + data.solutionName() + "§7."),
+            false);
         return 1;
     }
 
@@ -213,12 +243,14 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§6Teorien din er registrert: §f" + canonical + ". "
                     + (correct ? "§aDet var riktig!" : "§cDet var ikke riktig.")
-                    + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
+                    + " §7Fasiten var §f" + data.solutionName() + "§7."),
+                false);
         } else {
             source.sendSuccess(() -> Component.literal(
                 "§aTeorien din er registrert: §f" + canonical
                     + "\n§7Ingen får vite om de har rett før fasiten avsløres på julaften. "
-                    + "Du kan endre teorien din frem til avsløringen."), false);
+                    + "Du kan endre teorien din frem til avsløringen."),
+                false);
         }
         return 1;
     }
@@ -254,7 +286,8 @@ public final class MysteryService {
         data.configureFinale(canonical, explanation.trim());
         source.sendSuccess(() -> Component.literal(
             "§aFasiten er lagret i serverens verdensdata. Den er ikke sendt til spillerne. "
-                + "Avsløring er fortsatt låst til 24. desember."), false);
+                + "Avsløring er fortsatt låst til 24. desember."),
+            false);
         return 1;
     }
 
@@ -282,7 +315,8 @@ public final class MysteryService {
                 + "§fEtterforskningen er over. Her er forklaringen:\n"
                 + "§c§lMorderen: " + data.solutionName() + "\n"
                 + "§f" + data.finaleText()
-                + "\n§aSaken er avsluttet. God jul!"), false);
+                + "\n§aSaken er avsluttet. God jul!"),
+            false);
 
         for (ServerPlayer online : source.getServer().getPlayerList().getPlayers()) {
             String theory = data.theoryFor(online);
@@ -290,7 +324,8 @@ public final class MysteryService {
                 online.displayClientMessage(Component.literal(
                     "§6Din teori var §f" + theory + "§6: "
                         + (isCorrectTheory(theory, data) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
-                        + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
+                        + " §7Fasiten var §f" + data.solutionName() + "§7."),
+                    false);
             }
         }
         source.sendSuccess(() -> Component.literal("§aFasiten er avslørt for alle spillere."), false);
