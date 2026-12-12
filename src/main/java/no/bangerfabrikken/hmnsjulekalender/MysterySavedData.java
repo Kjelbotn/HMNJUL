@@ -33,6 +33,8 @@ public final class MysterySavedData extends SavedData {
     private final Map<String, Placement> placements = new HashMap<>();
     private final Map<UUID, PlayerFile> players = new HashMap<>();
     private boolean finaleRevealed;
+    private String solutionName = "";
+    private String finaleText = "";
 
     public static MysterySavedData get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
@@ -108,6 +110,20 @@ public final class MysterySavedData extends SavedData {
         return file(player.getUUID()).theory;
     }
 
+    public void configureFinale(String solutionName, String finaleText) {
+        this.solutionName = solutionName;
+        this.finaleText = finaleText;
+        setDirty();
+    }
+
+    public boolean isFinaleReady() {
+        return !solutionName.isBlank() && !finaleText.isBlank();
+    }
+
+    public String solutionName() { return solutionName; }
+
+    public String finaleText() { return finaleText; }
+
     public boolean isFinaleRevealed() {
         return finaleRevealed;
     }
@@ -132,6 +148,8 @@ public final class MysterySavedData extends SavedData {
         }
 
         data.finaleRevealed = tag.getBoolean("FinaleRevealed");
+        data.solutionName = tag.getString("SolutionName");
+        data.finaleText = tag.getString("FinaleText");
         ListTag playerFiles = tag.getList("PlayerFiles", Tag.TAG_COMPOUND);
         for (int i = 0; i < playerFiles.size(); i++) {
             CompoundTag entry = playerFiles.getCompound(i);
@@ -182,6 +200,8 @@ public final class MysterySavedData extends SavedData {
         });
         tag.put("PlayerFiles", playerList);
         tag.putBoolean("FinaleRevealed", finaleRevealed);
+        if (!solutionName.isBlank()) tag.putString("SolutionName", solutionName);
+        if (!finaleText.isBlank()) tag.putString("FinaleText", finaleText);
         return tag;
     }
 }
