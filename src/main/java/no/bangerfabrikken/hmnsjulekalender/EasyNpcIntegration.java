@@ -257,7 +257,7 @@ public final class EasyNpcIntegration {
                 {"Hva er teorien din?", "Jeg vil ikke dele en uferdig analyse. Men jeg kan si at tidslinjen er viktigere enn folk tror. Har du funnet det håndskrevne notatet, bør du ta det med til LFPSAS. Hun står utenfor huset sitt."},
                 {"Hva vet du om HMS?", "HMS hadde en tendens til å ville ha kontroll på alt. Det er relevant, men ikke nødvendigvis på den måten du tror."},
                 {"Har du et alibi?", "Jeg kan dokumentere hva jeg gjorde. Spørsmålet er om du har tenkt å kontrollere det ordentlig."},
-                {"Hva synes du om Proximozz?", "Han er etterforskningsleder. Det betyr ikke automatisk at han har forstått alle detaljene."}
+                {"Hva synes du om Proxmiozz?", "Han er etterforskningsleder. Det betyr ikke automatisk at han har forstått alle detaljene."}
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
