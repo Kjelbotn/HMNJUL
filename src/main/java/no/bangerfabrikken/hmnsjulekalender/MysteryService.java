@@ -64,6 +64,7 @@ public final class MysteryService {
         int total = EvidenceCatalog.all().size();
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
+                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
                 + "\n§7Bevis registrert: §f" + found + "§7/§f" + total
                 + "\n§7Avhør/temaer undersøkt: §f" + interviews
                 + "\n§7Fasiten: §eLåst til 24. desember."),
