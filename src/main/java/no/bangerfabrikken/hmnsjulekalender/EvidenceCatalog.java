@@ -29,7 +29,7 @@ public final class EvidenceCatalog {
             "Oppsøk NerdOmega utenfor fjøset sitt. Be ham forklare hvilke opplysninger i tidslinjene som ikke passer sammen.")),
         Map.entry("melding", new Evidence("melding", "Den avbrutte meldingen", "Politistasjonen",
             "En delvis bevart melding: «Ikke stol på det første klokkeslettet du får oppgitt. Sjekk hva klokken faktisk viser.» Avsenderen mangler.",
-            "Ta meldingen med til RockThatClock i 4. etasje i HMS HQ. Spør ham hvorfor klokkeslettene må kontrolleres, og sammenlign dem med vedlikeholdsloggen og vaktlisten.")),
+            "Finn også inventarlisten i HMS HQ. Når både meldingen og inventarlisten er registrert, låses siste kapittel opp. Gå da til 4. etasje i HMS HQ og oppsøk RockThatClock. Spør ham hvorfor klokkeslettene må kontrolleres.")),
         Map.entry("inventar", new Evidence("inventar", "Inventarlisten", "HMS HQ",
             "En inventarliste fra HMS HQ. En gjenstand er ført opp to ganger, mens en annen mangler i den siste kopien. Det er uklart om det skyldes en feil eller en bevisst endring.",
             "Vis inventarlisten til LFPSAS utenfor huset hennes og spør om hun kjenner til endringene. Du kan også ta den med til Xapham utenfor basen hans. Ikke anta at en manglende gjenstand betyr at noen har tatt den."))
