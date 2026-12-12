@@ -170,8 +170,14 @@ public final class MysteryService {
                 "§cDet må være en ledig luftblokk rett over den valgte blokken. Ingen verdensblokk ble endret."));
             return 0;
         }
-        boolean changed = MysterySavedData.get(player.serverLevel()).placeEvidence(
-            id, player.serverLevel().dimension().location().toString(), anchor);
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String dimension = player.serverLevel().dimension().location().toString();
+        if (data.hasOtherEvidenceAtMarker(id, dimension, marker)) {
+            source.sendFailure(Component.literal(
+                "§cEt annet bevis er allerede registrert på denne markørplassen. Velg en annen blokk."));
+            return 0;
+        }
+        boolean changed = data.placeEvidence(id, dimension, anchor);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         source.sendSuccess(() -> Component.literal(
             "§aBeviset §f" + id + " §able registrert ved §f" + anchor.getX() + " "
