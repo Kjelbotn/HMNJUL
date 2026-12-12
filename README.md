@@ -31,7 +31,7 @@ Dette er en visuell og interaktiv klient-overlay, ikke en ekte lectern eller fys
 
 ### 1. Start
 
-Spilleren skriver `/jul`. Etterforskningen aktiveres personlig, og mysteriets virtuelle spor blir synlige når spilleren nærmer seg dem. Snakk med Proximozz for å få introduksjonen.
+Spilleren skriver `/jul`. Etterforskningen aktiveres personlig, og mysteriets virtuelle spor blir synlige når spilleren nærmer seg dem. Snakk med Proxmiozz for å få introduksjonen.
 
 ### 2. Finn fysiske bevis
 
@@ -56,8 +56,8 @@ Dette er første dialog- og bevisramme. Det finnes foreløpig ikke en fullstendi
 
 NPC-ene låses opp individuelt per spiller. En spiller kan derfor være kommet lenger enn en annen. En bundet historie-NPC er skjult for spilleren frem til både mysteriet er aktivt og kapittelkravet er oppfylt.
 
-1. **Proximozz** er tilgjengelig fra starten. Spilleren må velge «Hva skal jeg gjøre?» og finne `hms_logg` for å åpne neste kapittel.
-2. **NerdOmega** åpnes når spilleren har snakket med Proximozz om neste steg og funnet `hms_logg`. For å gå videre må spilleren bruke beviset i spørsmålet om vedlikeholdsloggen og finne `vitne_notat`.
+1. **Proxmiozz** er tilgjengelig fra starten. Spilleren må velge «Hva skal jeg gjøre?» og finne `hms_logg` for å åpne neste kapittel.
+2. **NerdOmega** åpnes når spilleren har snakket med Proxmiozz om neste steg og funnet `hms_logg`. For å gå videre må spilleren bruke beviset i spørsmålet om vedlikeholdsloggen og finne `vitne_notat`.
 3. **LFPSAS** åpnes etter NerdOmega-konfrontasjonen og når `vitne_notat` er funnet. Spilleren må spørre henne om observasjonene og finne `skisse`.
 4. **Xapham** åpnes etter LFPSAS-samtalen og når `skisse` er funnet. Spilleren må konfrontere ham med skissen og finne både `melding` og `inventar`.
 5. **RockThatClock** åpnes når Xapham-konfrontasjonen er gjennomført og begge de siste dokumentene er funnet. Her kan spilleren spørre om HMS, nedleggelsen og historien bak organisasjonen.
@@ -71,12 +71,12 @@ NPC-er som har en eksisterende Easy NPC-dialog blir fremdeles ikke overskrevet. 
 | ID | Bevis | Foreslått sted | Oppfølging |
 |---|---|---|---|
 | `hms_logg` | Vedlikeholdsloggen | HMS HQ | NerdOmega / HMS |
-| `vaktliste` | Vaktlisten | Politistasjonen | Proximozz |
+| `vaktliste` | Vaktlisten | Politistasjonen | Proxmiozz |
 | `vitne_notat` | Håndskrevet notat | LFPSAS og NerdOmegas base | LFPSAS |
-| `leveranse` | Leveringskvittering | Proximozz sin base | Proximozz / Xapham |
+| `leveranse` | Leveringskvittering | Proxmiozz sin base | Proxmiozz / Xapham |
 | `skisse` | Skisse av HMS HQ | Xapham sin base | Xapham |
 | `analyse` | Uferdig analyse | NerdOmega sin base | NerdOmega |
-| `melding` | Avbrutt melding | Politistasjonen | HMS / Proximozz |
+| `melding` | Avbrutt melding | Politistasjonen | HMS / Proxmiozz |
 | `inventar` | Inventarliste | HMS HQ | LFPSAS |
 
 Dette er foreløpige sporbeskrivelser som bygger opp en etterforskning. De inneholder ikke den endelige løsningen.
@@ -88,7 +88,7 @@ Easy NPC Core er nødvendig på server og klient. Easy NPC Configuration UI tren
 Bruk en versjon som er kompatibel med Minecraft 1.21.1 / NeoForge. Ta full backup av verden og NPC-data før installasjon eller oppgradering.
 
 Opprett NPC-er med disse navnene:
-- Proximozz
+- Proxmiozz
 - NerdOmega
 - LFPSAS
 - Xapham
