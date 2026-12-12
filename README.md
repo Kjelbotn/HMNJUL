@@ -66,6 +66,19 @@ Kapittelkravene lagres ikke som en egen global teller; de beregnes fra spilleren
 
 NPC-er som har en eksisterende Easy NPC-dialog blir fremdeles ikke overskrevet. For at kapittellås og mysteriedialog skal virke, må de bundne mysterium-NPC-ene ha tom dialog når de bindes, slik at modden kan opprette sin egen samtale.
 
+## Spillerens rute gjennom mysteriet
+
+Spilleren skal få tydelige beskjeder i chatten når et nytt kapittel åpnes. Den tiltenkte ruten er:
+
+1. **Politistasjonen – Proxmiozz:** Start her. Velg «Hva skal jeg gjøre?». Han sender spilleren til HMS HQ for å lete etter vedlikeholdsloggen.
+2. **HMS HQ – første bevis:** Finn `hms_logg`. Gå deretter tilbake til Proxmiozz dersom du vil undersøke vaktlisten eller leveringskvitteringen.
+3. **Utenfor fjøset – NerdOmega:** Når kapittel 2 åpnes, oppsøk NerdOmega utenfor fjøset hans. Spør om vedlikeholdsloggen og ta med `hms_logg). Finn også `vitne_notat`.
+4. **Utenfor huset – LFPSAS:** Når kapittel 3 åpnes, oppsøk LFPSAS utenfor huset hennes. Spør hva hun har observert, og vis henne `vitne_notat`. Finn `skisse`.
+5. **Utenfor basen – Xapham:** Når kapittel 4 åpnes, oppsøk Xapham utenfor basen hans. Konfronter ham med `skisse`. Finn `melding` og `inventar`.
+6. **HMS HQ, 4. etasje – RockThatClock:** Når kapittel 5 åpnes, gå til 4. etasje i HMS HQ og oppsøk RockThatClock. Spør om HMS, nedleggelsen og hendelsene før den. Bruk dokumentene til å sette sammen din egen teori.
+
+Spilleren kan når som helst bruke `/jul status` for å se kapittel og `/jul bevis` for å åpne etterforskningsmappen. Når et bevis er funnet, kan hele teksten og neste anbefalte steg leses med `/jul bevis <id>`.
+
 ## Beviskatalog og planlagte plasseringer
 
 | ID | Bevis | Foreslått sted | Oppfølging |
