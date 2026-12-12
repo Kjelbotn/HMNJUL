@@ -2,12 +2,12 @@ package no.bangerfabrikken.hmnsjulekalender;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -15,7 +15,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.core.BlockPos;
 
 /** Persistent world-level state for clue placements and each player's investigation file. */
 public final class MysterySavedData extends SavedData {
@@ -23,14 +22,19 @@ public final class MysterySavedData extends SavedData {
     private static final Factory<MysterySavedData> FACTORY =
         new Factory<>(MysterySavedData::new, MysterySavedData::load);
 
-    private record Placement(String dimension, long position) {}
+    /** The anchor is the real block the admin looks at; the virtual clue appears one block above it. */
+    public record EvidencePlacement(String dimension, long anchorPosition) {
+        public BlockPos anchor() { return BlockPos.of(anchorPosition); }
+        public BlockPos displayPosition() { return anchor().above(); }
+    }
+
     private static final class PlayerFile {
         private final Set<String> evidence = new LinkedHashSet<>();
         private final Set<String> interviews = new LinkedHashSet<>();
         private String theory = "";
     }
 
-    private final Map<String, Placement> placements = new HashMap<>();
+    private final Map<String, EvidencePlacement> placements = new HashMap<>();
     private final Map<UUID, PlayerFile> players = new HashMap<>();
     private boolean finaleRevealed;
     private String solutionName = "";
@@ -44,9 +48,9 @@ public final class MysterySavedData extends SavedData {
         return players.computeIfAbsent(playerId, ignored -> new PlayerFile());
     }
 
-    public boolean placeEvidence(String id, String dimension, BlockPos position) {
+    public boolean placeEvidence(String id, String dimension, BlockPos anchor) {
         if (EvidenceCatalog.get(id).isEmpty()) return false;
-        Placement next = new Placement(dimension, position.asLong());
+        EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong());
         if (next.equals(placements.put(id, next))) return false;
         setDirty();
         return true;
@@ -62,11 +66,18 @@ public final class MysterySavedData extends SavedData {
         return Set.copyOf(placements.keySet());
     }
 
-    public String findEvidence(String dimension, BlockPos position) {
-        long packed = position.asLong();
-        for (Map.Entry<String, Placement> entry : placements.entrySet()) {
-            Placement p = entry.getValue();
-            if (p.dimension().equals(dimension) && p.position() == packed) return entry.getKey();
+    public Map<String, EvidencePlacement> evidencePlacements() {
+        return Map.copyOf(placements);
+    }
+
+    /** Resolves a click on the player-only lectern marker to its registered clue. */
+    public String findEvidenceAtMarker(String dimension, BlockPos markerPosition) {
+        for (Map.Entry<String, EvidencePlacement> entry : placements.entrySet()) {
+            EvidencePlacement placement = entry.getValue();
+            if (placement.dimension().equals(dimension)
+                && placement.displayPosition().equals(markerPosition)) {
+                return entry.getKey();
+            }
         }
         return null;
     }
@@ -143,7 +154,8 @@ public final class MysterySavedData extends SavedData {
             CompoundTag entry = placements.getCompound(i);
             String id = entry.getString("Id");
             if (EvidenceCatalog.get(id).isPresent()) {
-                data.placements.put(id, new Placement(entry.getString("Dimension"), entry.getLong("Position")));
+                data.placements.put(id, new EvidencePlacement(
+                    entry.getString("Dimension"), entry.getLong("Position")));
             }
         }
 
@@ -184,7 +196,7 @@ public final class MysterySavedData extends SavedData {
             CompoundTag entry = new CompoundTag();
             entry.putString("Id", id);
             entry.putString("Dimension", placement.dimension());
-            entry.putLong("Position", placement.position());
+            entry.putLong("Position", placement.anchorPosition());
             placementList.add(entry);
         });
         tag.put("EvidencePlacements", placementList);
