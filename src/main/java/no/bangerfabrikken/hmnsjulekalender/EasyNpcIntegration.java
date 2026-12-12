@@ -9,6 +9,11 @@ import de.markusbordihn.easynpc.data.attribute.InteractionAttributeType;
 import de.markusbordihn.easynpc.data.condition.ConditionDataEntry;
 import de.markusbordihn.easynpc.data.display.DisplayAttributeEntry;
 import de.markusbordihn.easynpc.data.display.DisplayAttributeType;
+import de.markusbordihn.easynpc.data.action.ActionDataEntry;
+import de.markusbordihn.easynpc.data.action.ActionDataSet;
+import de.markusbordihn.easynpc.data.action.ActionDataType;
+import de.markusbordihn.easynpc.data.dialog.DialogButtonEntry;
+import de.markusbordihn.easynpc.data.dialog.DialogButtonType;
 import de.markusbordihn.easynpc.data.dialog.DialogDataEntry;
 import de.markusbordihn.easynpc.data.dialog.DialogDataSet;
 import de.markusbordihn.easynpc.data.npc.NPCRemovalReason;
@@ -139,9 +144,86 @@ public final class EasyNpcIntegration {
         }
 
         String name = easyNPC.getEntity().getName().getString();
-        DialogDataEntry opening = new DialogDataEntry("intro", name, openingLine(name));
-        dialogs.addDialog(opening);
-        dialogData.setDialogDataSet(dialogs);
+        DialogDataSet conversation = createConversation(name);
+        dialogData.setDialogDataSet(conversation);
+    }
+
+    /**
+     * Creates a small, genuinely clickable conversation tree using Easy NPC's native
+     * named-dialog actions. Existing administrator-authored dialog trees are never replaced.
+     */
+    private static DialogDataSet createConversation(String displayName) {
+        String normalized = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
+        String name = displayName;
+        String greeting;
+        String[][] topics;
+
+        if (normalized.contains("proximozz")) {
+            greeting = "Jeg har full kontroll på situasjonen. Vi har tre mistenkte. Fire? Nettopp. Saken er mer alvorlig enn jeg trodde. Hva vil du vite?";
+            topics = new String[][] {
+                {"Hva vet politiet?", "Vi har sikret HMS HQ og startet en gjennomgang av det vi vet. Ikke trekk konklusjoner før du har undersøkt sporene selv."},
+                {"Hvem er mistenkt?", "Vi snakker med alle som kan bidra. Ingen skal dømmes på grunnlag av rykter eller dårlig magefølelse."},
+                {"Hva skal jeg gjøre?", "Begynn ved HMS HQ. Se etter ting som virker malplassert, og kom tilbake når du har noe konkret."},
+                {"Hvordan går etterforskningen?", "Jeg har full kontroll. Bortsett fra at jeg må telle de mistenkte en gang til."}
+            };
+        } else if (normalized.contains("nerdomega")) {
+            greeting = "Jeg har allerede analysert saken fra alle tenkelige vinkler. Faktisk har jeg en teori som forklarer nesten alt. Jeg mangler bare noen få detaljer.";
+            topics = new String[][] {
+                {"Hva er teorien din?", "Jeg vil ikke dele en uferdig analyse. Men jeg kan si at tidslinjen er viktigere enn folk tror."},
+                {"Hva vet du om HMS?", "HMS hadde en tendens til å ville ha kontroll på alt. Det er relevant, men ikke nødvendigvis på den måten du tror."},
+                {"Har du et alibi?", "Jeg kan dokumentere hva jeg gjorde. Spørsmålet er om du har tenkt å kontrollere det ordentlig."},
+                {"Hva synes du om Proximozz?", "Han er etterforskningsleder. Det betyr ikke automatisk at han har forstått alle detaljene."}
+            };
+        } else if (normalized.contains("lfpsas")) {
+            greeting = "Endelig noen som spør før de bestemmer seg for hvem som er skyldig. Jeg har observert en del, men du må stille de riktige spørsmålene.";
+            topics = new String[][] {
+                {"Hva har du observert?", "Jeg vil helst skille det jeg faktisk så, fra det andre har fortalt meg. Spør meg heller om konkrete tidspunkter og personer."},
+                {"Hva tenker du om de andre?", "Alle virker litt for opptatt av å forklare seg. Det betyr ikke at alle skjuler det samme."},
+                {"Har du snakket med HMS?", "Jeg har noen minner fra den siste tiden før hendelsen. Jeg vil ikke blande dem med rykter."},
+                {"Kan du hjelpe meg videre?", "Sammenlign forklaringene. Hvis to personer beskriver samme hendelse forskjellig, undersøk hvorfor."}
+            };
+        } else if (normalized.contains("xapham")) {
+            greeting = "Hvorfor ser alle på meg? Jeg har allerede forklart meg. Jeg fulgte med på det som skjedde, og jeg husker detaljene.";
+            topics = new String[][] {
+                {"Hvor var du den kvelden?", "Jeg har forklart hvor jeg var. Hvis du mener noe ikke stemmer, får du vise meg hvilket bevis du bygger det på."},
+                {"Hvorfor er du så nervøs?", "Jeg er ikke nervøs. Jeg er lei av at folk bestemmer seg før de har undersøkt noe."},
+                {"Hva vet du om HMS HQ?", "Jeg kjenner området. Det betyr ikke at jeg hadde noe med det som skjedde å gjøre."},
+                {"Har du noe å skjule?", "Alle har ting de ikke ønsker å dele med hele serveren. Det gjør dem ikke automatisk skyldige."}
+            };
+        } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
+            greeting = "Dette er en bevart melding knyttet til HMS. Den inneholder ingen ferdig forklaring. Undersøk sporene rundt HMS HQ før du trekker konklusjoner.";
+            topics = new String[][] {
+                {"Spill av den siste meldingen", "Hvis du har kommet så langt, vet du at små detaljer kan bety mer enn de først ser ut til."},
+                {"Hva bør jeg undersøke?", "Begynn med det som ikke passer inn. Et spor er bare nyttig når du forstår sammenhengen."},
+                {"Avslutt", "Meldingen avsluttes." ,}
+            };
+        } else {
+            greeting = "Jeg vet kanskje noe om det som har skjedd. Hva vil du spørre om?";
+            topics = new String[][] {
+                {"Hva vet du?", "Jeg vil ikke gjette. Du bør snakke med de andre og undersøke åstedet."},
+                {"Kan du hjelpe meg?", "Se etter detaljer som kan bekrefte eller motsi det folk forteller deg."}
+            };
+        }
+
+        DialogDataSet dialogs = new DialogDataSet();
+        DialogDataEntry main = new DialogDataEntry("default", name, greeting);
+        for (int i = 0; i < topics.length; i++) {
+            String label = "topic_" + i;
+            main.setDialogButton(openDialogButton(topics[i][0], label));
+            DialogDataEntry answer = new DialogDataEntry(label, name, topics[i][1]);
+            answer.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default"));
+            answer.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+            dialogs.addDialog(answer);
+        }
+        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        dialogs.addDialog(main);
+        return dialogs;
+    }
+
+    private static DialogButtonEntry openDialogButton(String buttonText, String targetLabel) {
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
+        return new DialogButtonEntry(buttonText, targetLabel + "_button", actions);
     }
 
     private static String openingLine(String displayName) {
