@@ -23,6 +23,16 @@ public final class EvidenceEvents {
             level.dimension().location().toString(), event.getPos());
         if (id == null) return;
 
+        // A stale client-side marker must never bypass the player's current story stage.
+        if (!VirtualEvidenceService.isAvailableFor(player, id)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            VirtualEvidenceService.sync(player, true);
+            player.displayClientMessage(Component.literal(
+                "§7Dette sporet er ikke tilgjengelig ennå. Følg neste steg i etterforskningen."), true);
+            return;
+        }
+
         // The lectern exists only in this player's client. Never let vanilla interact with
         // the real air block or the block underneath the marker.
         event.setCanceled(true);
