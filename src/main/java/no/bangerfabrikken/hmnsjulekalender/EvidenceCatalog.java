@@ -18,7 +18,7 @@ public final class EvidenceCatalog {
         Map.entry("vitne_notat", new Evidence("vitne_notat", "Det håndskrevne notatet", "LFPSAS og NerdOmegas base",
             "Et kort notat beskriver en samtale om HMS HQ. Notatet inneholder en detalj som ikke finnes i den første offentlige forklaringen.",
             "Oppsøk LFPSAS utenfor huset hennes. Vis henne notatet og spør hva hun selv husker, ikke hva hun har hørt fra andre.")),
-        Map.entry("leveranse", new Evidence("leveranse", "Leveringskvitteringen", "Proximozz sin base",
+        Map.entry("leveranse", new Evidence("leveranse", "Leveringskvitteringen", "Proxmiozz sin base",
             "En leveringskvittering viser at en umerket pakke ble levert i nærheten av HMS HQ. Mottakerfeltet er delvis uleselig.",
             "Gå til politistasjonen og spør Proxmiozz om leveransen og hvem som kunne ha mottatt pakken.")),
         Map.entry("skisse", new Evidence("skisse", "Skissen av HMS HQ", "Xapham sin base",
