@@ -70,6 +70,7 @@ public final class MysteryService {
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
+                + "\n§f/jul teori <navn> §7leverer din mistenkte (svaret holdes hemmelig til finalen)"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen (mappen beholdes)"), false);
         return 1;
@@ -168,14 +169,110 @@ public final class MysteryService {
         return 0;
     }
 
+    public static int showTheory(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Teorien kan bare vises for en spiller."));
+            return 0;
+        }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String theory = data.theoryFor(player);
+        if (theory.isBlank()) {
+            source.sendSuccess(() -> Component.literal(
+                "§6Du har ikke levert noen teori ennå. Bruk §f/jul teori <navn>§6 når du vil peke ut en mistenkt."), false);
+            return 1;
+        }
+        if (!data.isFinaleRevealed()) {
+            source.sendSuccess(() -> Component.literal(
+                "§6Din innleverte teori: §f" + theory
+                    + "\n§7Du får ingen bekreftelse eller avkreftelse før fasiten åpnes på julaften."), false);
+            return 1;
+        }
+        boolean correct = isCorrectTheory(theory);
+        source.sendSuccess(() -> Component.literal(
+            "§6Din teori: §f" + theory + "\n"
+                + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
+                + " §7Fasiten var RockThatClock (HMS)."), false);
+        return 1;
+    }
+
+    public static int submitTheory(CommandSourceStack source, String suspect) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Teorien kan bare leveres av en spiller."));
+            return 0;
+        }
+        String canonical = canonicalSuspect(suspect);
+        if (canonical == null) {
+            source.sendFailure(Component.literal(
+                "§cUkjent navn. Velg Proximozz, NerdOmega, LFPSAS, Xapham eller RockThatClock."));
+            return 0;
+        }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        data.setTheory(player, canonical);
+        if (data.isFinaleRevealed()) {
+            boolean correct = isCorrectTheory(canonical);
+            source.sendSuccess(() -> Component.literal(
+                "§6Teorien din er registrert: §f" + canonical + ". "
+                    + (correct ? "§aDet var riktig!" : "§cDet var ikke riktig.")
+                    + " §7Fasiten var RockThatClock (HMS)."), false);
+        } else {
+            source.sendSuccess(() -> Component.literal(
+                "§aTeorien din er registrert: §f" + canonical
+                    + "\n§7Ingen får vite om de har rett før fasiten avsløres på julaften. "
+                    + "Du kan endre teorien din frem til avsløringen."), false);
+        }
+        return 1;
+    }
+
+    private static String canonicalSuspect(String suspect) {
+        if (suspect.equalsIgnoreCase("Proximozz")) return "Proximozz";
+        if (suspect.equalsIgnoreCase("NerdOmega")) return "NerdOmega";
+        if (suspect.equalsIgnoreCase("LFPSAS")) return "LFPSAS";
+        if (suspect.equalsIgnoreCase("Xapham")) return "Xapham";
+        if (suspect.equalsIgnoreCase("RockThatClock") || suspect.equalsIgnoreCase("HMS")) return "RockThatClock";
+        return null;
+    }
+
+    private static boolean isCorrectTheory(String theory) {
+        return theory.equalsIgnoreCase("RockThatClock") || theory.equalsIgnoreCase("HMS");
+    }
+
     public static int adminRevealStatus(CommandSourceStack source) {
         if (!isRevealDate()) {
             source.sendFailure(Component.literal(
                 "§cDen endelige fasiten er låst. Den kan først åpnes 24. desember 2026 (Europe/Oslo)."));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(
-            "§aJulaften er her. Datolåsen er åpnet. Den fullstendige avsløringen er ennå ikke konfigurert."), false);
+
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        if (data.isFinaleRevealed()) {
+            source.sendFailure(Component.literal("§eFasiten er allerede avslørt."));
+            return 0;
+        }
+
+        data.revealFinale();
+        source.getServer().getPlayerList().broadcastSystemMessage(Component.literal(
+            "§6§l✦ JULEMYSTERIET – DEN ENDELIGE FASITEN ✦\n"
+                + "§fDere har lett etter en morder blant Proximozz, NerdOmega, LFPSAS og Xapham. "
+                + "Men dere overså den femte personen i historien: offeret selv.\n"
+                + "§c§lRockThatClock (HMS) var sin egen morder.\n"
+                + "§fHMS hadde selv planlagt hendelsesforløpet og satt i gang mekanismen som tok livet av karakteren hans. "
+                + "Han brukte sin egen tilgang til HMS HQ til å iscenesette sporene, flytte på opplysninger og skape "
+                + "motstridende tidslinjer. De andre var mistenkte fordi sporene var lagt opp til å få dere til å "
+                + "mistenke hverandre.\n"
+                + "§eMotivet? En siste, absurd HMN-test: å se om dere klarte å etterforske saken skikkelig "
+                + "i stedet for å skylde på admin med én gang.\n"
+                + "§aSaken er avsluttet. God jul!"), false);
+
+        for (ServerPlayer online : source.getServer().getPlayerList().getPlayers()) {
+            String theory = data.theoryFor(online);
+            if (!theory.isBlank()) {
+                online.displayClientMessage(Component.literal(
+                    "§6Din teori var §f" + theory + "§6: "
+                        + (isCorrectTheory(theory) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
+                        + " §7HMS var sin egen morder."), false);
+            }
+        }
+        source.sendSuccess(() -> Component.literal("§aFasiten er avslørt for alle spillere."), false);
         return 1;
     }
 
