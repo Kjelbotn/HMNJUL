@@ -27,6 +27,7 @@ public final class HMNsJulekalender {
         public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
                 JulModeService.leave(player);
+                VirtualEvidenceService.forget(player);
             }
         }
     }
