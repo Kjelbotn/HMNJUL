@@ -97,7 +97,7 @@ Plasseringen lagres med dimensjon og blokkposisjon. Flere bevis kan ligge på ul
 
 ## Viktig om fasiten
 
-Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Den nåværende admin-kommandoen kontrollerer datolåsen; den komplette finale-presentasjonen må ferdigstilles før serverarrangementet.
+Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. På selve dagen åpner `/jul admin fasit` avsløringen én gang. Spillerteorier blir da sammenlignet med fasiten.
 
 ## Bygg
 
