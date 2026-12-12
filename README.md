@@ -106,16 +106,16 @@ Spilleren kan når som helst bruke `/jul status` for å se kapittel og `/jul bev
 
 | ID | Bevis | Foreslått sted | Oppfølging |
 |---|---|---|---|
-| `hms_logg` | Vedlikeholdsloggen | HMS HQ | NerdOmega / HMS |
+| `hms_logg` | Vedlikeholdsloggen | HMS HQ | NerdOmega og RockThatClock |
 | `vaktliste` | Vaktlisten | Politistasjonen | Proxmiozz |
-| `vitne_notat` | Håndskrevet notat | LFPSAS og NerdOmegas base | LFPSAS |
-| `leveranse` | Leveringskvittering | Proxmiozz sin base | Proxmiozz / Xapham |
-| `skisse` | Skisse av HMS HQ | Xapham sin base | Xapham |
-| `analyse` | Uferdig analyse | NerdOmega sin base | NerdOmega |
-| `melding` | Avbrutt melding | Politistasjonen | HMS / Proxmiozz |
+| `vitne_notat` | Håndskrevet vitnenotat | Mellom LFPSAS og NerdOmegas bygg | LFPSAS |
+| `leveranse` | Leveringskvittering | Varemottaket ved HMS HQ | Xapham |
+| `skisse` | Skisse av HMS HQ | Xaphams base | Xapham |
+| `analyse` | Uferdig analyse | NerdOmegas fjøs/base | NerdOmega |
+| `melding` | Avbrutt melding | Politistasjonen | RockThatClock |
 | `inventar` | Inventarliste | HMS HQ | LFPSAS |
 
-Dette er foreløpige sporbeskrivelser som bygger opp en etterforskning. De inneholder ikke den endelige løsningen.
+Dette er de åtte sporene i etterforskningen. De er plassert manuelt av administrator med /jul admin evidence place <id>. De inneholder motstridende opplysninger som må sammenlignes, men ingen av dem avslører alene den endelige løsningen.
 
 ## Easy NPC-oppsett
 

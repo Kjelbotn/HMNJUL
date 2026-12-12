@@ -116,7 +116,7 @@ public final class MysteryService {
                     .map(EasyNpcIntegration::displayNameForCommand)
                     .sorted().reduce((a, b) -> a + ", " + b).orElse("Ingen ennå");
                 source.sendSuccess(() -> Component.literal(
-                    "§8  Framlagt for: §7" + seenBy), false);
+                    "§8  " + evidence.title() + " – framlagt for: §7" + seenBy), false);
             }
         }
         return 1;
@@ -131,11 +131,18 @@ public final class MysteryService {
             source.sendFailure(Component.literal("§cDu har ikke funnet dette beviset."));
             return 0;
         }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
         return EvidenceCatalog.get(id).map(evidence -> {
+            String presentedTo = data.evidenceDeliveriesFor(player).stream()
+                .filter(key -> key.endsWith(":" + evidence.id()))
+                .map(key -> key.substring(0, key.indexOf(':')))
+                .map(EasyNpcIntegration::displayNameForCommand)
+                .sorted().reduce((a, b) -> a + ", " + b).orElse("Ikke vist ennå");
             source.sendSuccess(() -> Component.literal(
                 "§6§lBEVIS: " + evidence.title()
                     + "\n§8Funnet ved: §7" + evidence.location()
                     + "\n§8Legges fram for: §7" + evidence.recipients()
+                    + "\n§8Allerede framlagt for: §7" + presentedTo
                     + "\n§f" + evidence.description()
                     + "\n§aNeste steg: §f" + evidence.nextStep()),
                 false);

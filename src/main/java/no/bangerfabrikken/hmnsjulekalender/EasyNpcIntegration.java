@@ -435,10 +435,10 @@ public final class EasyNpcIntegration {
         switch (npcId) {
             case "proximozz" -> {
                 addEvidenceTopic(dialogs, main, displayName, npcId, "vaktliste",
-                    "Jeg fant vaktlisten.", "Vaktlisten skal gi oss oversikt, men denne kopien er endret. Jeg vil vite hvem som ba om endringen før jeg trekker noen konklusjon.",
+                    "Jeg fant vaktlisten.", "Denne kopien er endret etter utskrift, men den mangler initialer. Jeg kan kontrollere den mot originalen. Inntil videre beviser den at oversikten er endret – ikke hvem som gjorde det.",
                     "konfronter_vaktliste");
                 addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
-                    "Jeg fant leveringskvitteringen.", "En levering til HMS HQ er ikke automatisk mistenkelig. Men vi må finne ut hvem som tok imot den og om tidspunktet passer med resten av loggen.",
+                    "Jeg fant leveringskvitteringen.", "Kvitteringen bekrefter at pakken kom til varemottaket, men mottakerfeltet er uleselig. Et stempel viser at den ble levert til bygget, ikke hvem som tok den videre. Spør Xapham – han kan ha sett selve pakken.",
                     "konfronter_leveranse");
             }
             case "nerdomega" -> {
@@ -493,7 +493,7 @@ public final class EasyNpcIntegration {
 
         DialogDataEntry repeat = new DialogDataEntry(
             repeatLabel, npcName,
-            "Vi har allerede gått gjennom dette dokumentet. Det viktige nå er å sammenligne forklaringen min med det de andre har fortalt deg. Ikke la én persons versjon bli hele sannheten.");
+            "Vi har allerede lagt fram dette dokumentet. " + answerText + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon.");
         repeat.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
         repeat.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(repeat);
