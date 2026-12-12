@@ -206,10 +206,10 @@ public final class EasyNpcIntegration {
         int currentChapter = chapterFor(player);
         if (currentChapter <= previousChapter) return;
         String message = switch (currentChapter) {
-            case 2 -> "§aNytt kapittel: §fNerdOmega er klar til å snakke med deg. Finn ham på basen hans.";
-            case 3 -> "§aNytt kapittel: §fDu kan nå oppsøke LFPSAS. Hun kan hjelpe deg å kontrollere vitneopplysningene.";
-            case 4 -> "§aNytt kapittel: §fXapham er nå tilgjengelig. Ta med skissen når du snakker med ham.";
-            case 5 -> "§aNytt kapittel: §fDu har låst opp RockThatClock. Nå kan du spørre om HMS og nedleggelsen.";
+            case 2 -> "§aNytt kapittel: §fOppsøk NerdOmega. Han står utenfor fjøset sitt. Spør ham om vedlikeholdsloggen, og vis ham hms_logg-beviset.";
+            case 3 -> "§aNytt kapittel: §fOppsøk LFPSAS utenfor huset hennes. Spør hva hun har observert, og vis henne vitne-notatet.";
+            case 4 -> "§aNytt kapittel: §fOppsøk Xapham utenfor basen hans. Konfronter ham med skissen av HMS HQ.";
+            case 5 -> "§aNytt kapittel: §fOppsøk RockThatClock i 4. etasje i HMS HQ. Spør ham om HMS, nedleggelsen og hva som skjedde før den.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
@@ -247,14 +247,14 @@ public final class EasyNpcIntegration {
             topics = new String[][] {
                 {"Hva vet politiet?", "Vi har sikret HMS HQ og startet en gjennomgang av det vi vet. Ikke trekk konklusjoner før du har undersøkt sporene selv."},
                 {"Hvem er mistenkt?", "Vi snakker med alle som kan bidra. Ingen skal dømmes på grunnlag av rykter eller dårlig magefølelse."},
-                {"Hva skal jeg gjøre?", "Begynn ved HMS HQ. Se etter ting som virker malplassert, og kom tilbake når du har noe konkret."},
+                {"Hva skal jeg gjøre?", "Start med å undersøke HMS HQ. Se etter vedlikeholdsloggen. Når du har funnet den, kom tilbake til meg på politistasjonen. Da kan du ta loggen med til NerdOmega, som står utenfor fjøset sitt."},
                 {"Hvordan går etterforskningen?", "Jeg har full kontroll. Bortsett fra at jeg må telle de mistenkte en gang til."}
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
             greeting = "Jeg har allerede analysert saken fra alle tenkelige vinkler. Faktisk har jeg en teori som forklarer nesten alt. Jeg mangler bare noen få detaljer.";
             topics = new String[][] {
-                {"Hva er teorien din?", "Jeg vil ikke dele en uferdig analyse. Men jeg kan si at tidslinjen er viktigere enn folk tror."},
+                {"Hva er teorien din?", "Jeg vil ikke dele en uferdig analyse. Men jeg kan si at tidslinjen er viktigere enn folk tror. Har du funnet det håndskrevne notatet, bør du ta det med til LFPSAS. Hun står utenfor huset sitt."},
                 {"Hva vet du om HMS?", "HMS hadde en tendens til å ville ha kontroll på alt. Det er relevant, men ikke nødvendigvis på den måten du tror."},
                 {"Har du et alibi?", "Jeg kan dokumentere hva jeg gjorde. Spørsmålet er om du har tenkt å kontrollere det ordentlig."},
                 {"Hva synes du om Proximozz?", "Han er etterforskningsleder. Det betyr ikke automatisk at han har forstått alle detaljene."}
@@ -263,7 +263,7 @@ public final class EasyNpcIntegration {
             npcId = "lfpsas";
             greeting = "Endelig noen som spør før de bestemmer seg for hvem som er skyldig. Jeg har observert en del, men du må stille de riktige spørsmålene.";
             topics = new String[][] {
-                {"Hva har du observert?", "Jeg vil helst skille det jeg faktisk så, fra det andre har fortalt meg. Spør meg heller om konkrete tidspunkter og personer."},
+                {"Hva har du observert?", "Jeg vil helst skille det jeg faktisk så, fra det andre har fortalt meg. Har du undersøkt notatet? Neste steg er å finne skissen av HMS HQ og ta den med til Xapham. Han står utenfor basen sin."},
                 {"Hva tenker du om de andre?", "Alle virker litt for opptatt av å forklare seg. Det betyr ikke at alle skjuler det samme."},
                 {"Har du snakket med HMS?", "Jeg har noen minner fra den siste tiden før hendelsen. Jeg vil ikke blande dem med rykter."},
                 {"Kan du hjelpe meg videre?", "Sammenlign forklaringene. Hvis to personer beskriver samme hendelse forskjellig, undersøk hvorfor."}
@@ -272,7 +272,7 @@ public final class EasyNpcIntegration {
             npcId = "xapham";
             greeting = "Hvorfor ser alle på meg? Jeg har allerede forklart meg. Jeg fulgte med på det som skjedde, og jeg husker detaljene.";
             topics = new String[][] {
-                {"Hvor var du den kvelden?", "Jeg har forklart hvor jeg var. Hvis du mener noe ikke stemmer, får du vise meg hvilket bevis du bygger det på."},
+                {"Hvor var du den kvelden?", "Jeg har forklart hvor jeg var. Hvis du mener noe ikke stemmer, får du vise meg hvilket bevis du bygger det på. Se nøye på skissen av HMS HQ. Når du har funnet den, kan vi snakke om markeringen."},
                 {"Hvorfor er du så nervøs?", "Jeg er ikke nervøs. Jeg er lei av at folk bestemmer seg før de har undersøkt noe."},
                 {"Hva vet du om HMS HQ?", "Jeg kjenner området. Det betyr ikke at jeg hadde noe med det som skjedde å gjøre."},
                 {"Har du noe å skjule?", "Alle har ting de ikke ønsker å dele med hele serveren. Det gjør dem ikke automatisk skyldige."}
