@@ -47,6 +47,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_evidence");
     private static final ResourceLocation INTERVIEW_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_interview");
+    private static final ResourceLocation CHAPTER_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
     private static final ResourceLocation RECORD_INTERVIEW_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
 
@@ -61,9 +63,14 @@ public final class EasyNpcIntegration {
         ConditionRegistry.register(INTERVIEW_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && MysterySavedData.get(player.serverLevel()).hasInterview(player, condition.customData()));
+        ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
+            player != null && condition.hasCustomData()
+                && isNpcUnlocked(player, condition.customData()));
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
+                int previousChapter = chapterFor(player);
                 MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(0));
+                notifyChapterAdvance(player, previousChapter);
             }
         });
 
@@ -144,11 +151,68 @@ public final class EasyNpcIntegration {
                 .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
             if (!alreadyAdded) {
                 conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
-                displayData.setVisibilityConditionSet(new VisibilityConditionSet(conditions));
             }
+            String npcKey = npcKey(easyNPC.getEntity().getName().getString());
+            if (npcKey != null && conditions.stream().noneMatch(entry ->
+                CHAPTER_CONDITION.equals(entry.customConditionId())
+                    && entry.hasCustomData() && npcKey.equals(entry.customData()))) {
+                conditions.add(new ConditionDataEntry(CHAPTER_CONDITION).withCustomData(npcKey));
+            }
+            displayData.setVisibilityConditionSet(new VisibilityConditionSet(conditions));
         }
 
         ensureOpeningDialog(easyNPC);
+    }
+
+    /** Returns the highest chapter currently unlocked by this player's own evidence and interviews. */
+    public static int chapterFor(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return 0;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasInterview(player, "proximozz_topic_2")
+            || !data.hasEvidence(player, "hms_logg")) return 1;
+        if (!data.hasInterview(player, "nerdomega_konfronter_logg")
+            || !data.hasEvidence(player, "vitne_notat")) return 2;
+        if (!data.hasInterview(player, "lfpsas_topic_0")
+            || !data.hasEvidence(player, "skisse")) return 3;
+        if (!data.hasInterview(player, "xapham_konfronter_skisse")
+            || !data.hasEvidence(player, "melding")
+            || !data.hasEvidence(player, "inventar")) return 4;
+        return 5;
+    }
+
+    private static String npcKey(String name) {
+        String normalized = name.replaceAll("§.", "").toLowerCase(Locale.ROOT);
+        if (normalized.contains("proximozz")) return "proximozz";
+        if (normalized.contains("nerdomega")) return "nerdomega";
+        if (normalized.contains("lfpsas")) return "lfpsas";
+        if (normalized.contains("xapham")) return "xapham";
+        if (normalized.contains("rockthatclock") || normalized.equals("hms")) return "hms";
+        return null;
+    }
+
+    private static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
+        int chapter = chapterFor(player);
+        return switch (npcId) {
+            case "proximozz" -> chapter >= 1;
+            case "nerdomega" -> chapter >= 2;
+            case "lfpsas" -> chapter >= 3;
+            case "xapham" -> chapter >= 4;
+            case "hms" -> chapter >= 5;
+            default -> true;
+        };
+    }
+
+    public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
+        int currentChapter = chapterFor(player);
+        if (currentChapter <= previousChapter) return;
+        String message = switch (currentChapter) {
+            case 2 -> "§aNytt kapittel: §fNerdOmega er klar til å snakke med deg. Finn ham på basen hans.";
+            case 3 -> "§aNytt kapittel: §fDu kan nå oppsøke LFPSAS. Hun kan hjelpe deg å kontrollere vitneopplysningene.";
+            case 4 -> "§aNytt kapittel: §fXapham er nå tilgjengelig. Ta med skissen når du snakker med ham.";
+            case 5 -> "§aNytt kapittel: §fDu har låst opp RockThatClock. Nå kan du spørre om HMS og nedleggelsen.";
+            default -> "§aDu har kommet videre i etterforskningen.";
+        };
+        player.displayClientMessage(Component.literal(message), false);
     }
 
     private static void ensureOpeningDialog(EasyNPC<?> easyNPC) {
@@ -215,11 +279,14 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Dette er en bevart melding knyttet til HMS. Den inneholder ingen ferdig forklaring. Undersøk sporene rundt HMS HQ før du trekker konklusjoner.";
+            greeting = "RockThatClock: «Du vil vite hva som skjedde med HMS? Det er et lengre svar enn folk tror. Jeg kan fortelle deg om historien og nedleggelsen, men du må skille mellom det vi vet og det folk antar.»";
             topics = new String[][] {
-                {"Spill av den siste meldingen", "Hvis du har kommet så langt, vet du at små detaljer kan bety mer enn de først ser ut til."},
-                {"Hva bør jeg undersøke?", "Begynn med det som ikke passer inn. Et spor er bare nyttig når du forstår sammenhengen."},
-                {"Avslutt", "Meldingen avsluttes."}
+                {"Hvor ble det av HMS?", "HMS forsvant ikke over natten, selv om det kunne se sånn ut utenfra. Aktiviteten ble gradvis mindre, og til slutt var det ikke lenger grunnlag for å drive videre slik vi hadde gjort. Det finnes flere versjoner av hvorfor det skjedde, så jeg vil at du undersøker dokumentene før du bestemmer deg for hvilken forklaring du tror på."},
+                {"Hvorfor ble HMS plutselig nedlagt?", "Det som virket plutselig for medlemmene, hadde bygget seg opp over tid. Det handlet om drift, ansvar og beslutninger som ikke ble kommunisert godt nok. Men tidspunktet for den endelige beslutningen er fortsatt viktig. Se etter hvem som visste hva – og når."},
+                {"Hvem bestemte at HMS skulle legges ned?", "Det var ikke én enkel beskjed som forklarer alt. Flere samtaler og vurderinger lå bak. Jeg vil ikke peke ut noen uten dokumentasjon. Finn ut hvem som hadde tilgang til informasjonen, og sammenlign forklaringene deres."},
+                {"Var det noe som skjedde rett før nedleggelsen?", "Ja, det var aktivitet i kulissene som ikke alle kjente til. Noen ting ble skrevet ned, andre ble bare sagt muntlig. Hvis du finner en melding eller en logg, bør du kontrollere klokkeslettene mot hverandre."},
+                {"Hva betydde HMS for dere?", "HMS var mer enn et navn eller en server. Det var folk, prosjekter og et fellesskap. Derfor reagerte noen sterkt da det tok slutt. Men følelser er ikke bevis – bruk dem som grunn til å stille spørsmål, ikke som svar."},
+                {"Hva skjuler du om HMS?", "Jeg skjuler ikke en ferdig løsning for deg. Jeg vet at det finnes hull i historien, og jeg vet at enkelte detaljer er blitt tolket litt for raskt. Hvis du vil forstå hva som skjedde, må du sette sammen bevisene selv."}
             };
         } else {
             npcId = "vitne";
