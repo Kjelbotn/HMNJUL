@@ -70,6 +70,13 @@ public final class MysterySavedData extends SavedData {
         return Map.copyOf(placements);
     }
 
+    public boolean hasOtherEvidenceAtMarker(String exceptId, String dimension, BlockPos markerPosition) {
+        return placements.entrySet().stream().anyMatch(entry ->
+            !entry.getKey().equals(exceptId)
+                && entry.getValue().dimension().equals(dimension)
+                && entry.getValue().displayPosition().equals(markerPosition));
+    }
+
     /** Resolves a click on the player-only lectern marker to its registered clue. */
     public String findEvidenceAtMarker(String dimension, BlockPos markerPosition) {
         for (Map.Entry<String, EvidencePlacement> entry : placements.entrySet()) {
