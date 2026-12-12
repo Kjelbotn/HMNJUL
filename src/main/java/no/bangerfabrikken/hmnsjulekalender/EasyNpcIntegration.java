@@ -182,7 +182,7 @@ public final class EasyNpcIntegration {
 
     private static String npcKey(String name) {
         String normalized = name.replaceAll("§.", "").toLowerCase(Locale.ROOT);
-        if (normalized.contains("proximozz")) return "proximozz";
+        if (normalized.contains("proxmiozz")) return "proximozz";
         if (normalized.contains("nerdomega")) return "nerdomega";
         if (normalized.contains("lfpsas")) return "lfpsas";
         if (normalized.contains("xapham")) return "xapham";
@@ -241,7 +241,7 @@ public final class EasyNpcIntegration {
         String greeting;
         String[][] topics;
 
-        if (normalized.contains("proximozz")) {
+        if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
             greeting = "Jeg har full kontroll på situasjonen. Vi har tre mistenkte. Fire? Nettopp. Saken er mer alvorlig enn jeg trodde. Hva vil du vite?";
             topics = new String[][] {
