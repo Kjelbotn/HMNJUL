@@ -4,35 +4,48 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Public-facing evidence catalogue. It deliberately contains no final solution. */
+/**
+ * Public-facing evidence catalogue. Clues are deliberately ambiguous before the finale:
+ * each one adds a verifiable fact, but none identifies the culprit on its own.
+ */
 public final class EvidenceCatalog {
-    public record Evidence(String id, String title, String location, String description, String nextStep) {}
+    public record Evidence(
+        String id, String title, String location, String recipients,
+        String description, String nextStep) {}
 
     private static final Map<String, Evidence> EVIDENCE = Map.ofEntries(
-        Map.entry("hms_logg", new Evidence("hms_logg", "Vedlikeholdsloggen", "HMS HQ",
-            "En vedlikeholdslogg fra HMS HQ. Flere notater er skrevet med samme håndskrift, men tidspunkt og rekkefølge stemmer ikke helt overens. Ett av notatene er signert HMS.",
-            "Ta vedlikeholdsloggen med til NerdOmega, som står utenfor fjøset sitt. Spør ham om tidslinjen. Du kan også undersøke vaktlisten på politistasjonen og spørre Proxmiozz om den.")),
-        Map.entry("vaktliste", new Evidence("vaktliste", "Vaktlisten", "Politistasjonen",
-            "En kopi av vaktlisten. En endring er ført inn etter at den opprinnelige listen ble skrevet ut. Det er ikke oppgitt hvem som ba om endringen.",
-            "Gå til politistasjonen og spør Proxmiozz hvem som hadde tilgang til å endre vaktlisten.")),
-        Map.entry("vitne_notat", new Evidence("vitne_notat", "Det håndskrevne notatet", "LFPSAS og NerdOmegas base",
-            "Et kort notat beskriver en samtale om HMS HQ. Notatet inneholder en detalj som ikke finnes i den første offentlige forklaringen.",
-            "Oppsøk LFPSAS utenfor huset hennes. Vis henne notatet og spør hva hun selv husker, ikke hva hun har hørt fra andre.")),
-        Map.entry("leveranse", new Evidence("leveranse", "Leveringskvitteringen", "Proxmiozz sin base",
-            "En leveringskvittering viser at en umerket pakke ble levert i nærheten av HMS HQ. Mottakerfeltet er delvis uleselig.",
-            "Gå til politistasjonen og spør Proxmiozz om leveransen og hvem som kunne ha mottatt pakken.")),
-        Map.entry("skisse", new Evidence("skisse", "Skissen av HMS HQ", "Xapham sin base",
-            "En detaljert skisse av HMS HQ. Ett rom er markert, men det finnes ingen forklaring på hvorfor.",
-            "Oppsøk Xapham utenfor basen hans. Vis ham skissen og spør hvorfor akkurat dette rommet er markert.")),
-        Map.entry("analyse", new Evidence("analyse", "Den uferdige analysen", "NerdOmega sin base",
-            "Et ark med to konkurrerende tidslinjer. Begge kan forklare deler av hendelsesforløpet, men ingen av dem passer med alle opplysningene.",
-            "Oppsøk NerdOmega utenfor fjøset sitt. Be ham forklare hvilke opplysninger i tidslinjene som ikke passer sammen.")),
-        Map.entry("melding", new Evidence("melding", "Den avbrutte meldingen", "Politistasjonen",
-            "En delvis bevart melding: «Ikke stol på det første klokkeslettet du får oppgitt. Sjekk hva klokken faktisk viser.» Avsenderen mangler.",
-            "Finn også inventarlisten i HMS HQ. Når både meldingen og inventarlisten er registrert, låses siste kapittel opp. Gå da til 4. etasje i HMS HQ og oppsøk RockThatClock. Spør ham hvorfor klokkeslettene må kontrolleres.")),
-        Map.entry("inventar", new Evidence("inventar", "Inventarlisten", "HMS HQ",
-            "En inventarliste fra HMS HQ. En gjenstand er ført opp to ganger, mens en annen mangler i den siste kopien. Det er uklart om det skyldes en feil eller en bevisst endring.",
-            "Vis inventarlisten til LFPSAS utenfor huset hennes og spør om hun kjenner til endringene. Du kan også ta den med til Xapham utenfor basen hans. Ikke anta at en manglende gjenstand betyr at noen har tatt den."))
+        Map.entry("hms_logg", new Evidence(
+            "hms_logg", "Vedlikeholdsloggen", "HMS HQ", "NerdOmega og RockThatClock",
+            "En vedlikeholdslogg fra HMS HQ. En oppføring plasserer HMS i bygget etter at vaktlisten sier at området skulle være tomt. To notater bruker nesten identisk formulering, men ble skrevet med forskjellig blekk. Nederst står signaturen HMS. Loggen viser hva som ble registrert – ikke nødvendigvis når det faktisk skjedde.",
+            "Legg loggen fram for NerdOmega utenfor fjøset. Når du har kommet langt nok, bør også RockThatClock i 4. etasje få se den.")),
+        Map.entry("vaktliste", new Evidence(
+            "vaktliste", "Vaktlisten", "Politistasjonen", "Proxmiozz",
+            "Dette er en kopi av vaktlisten fra den aktuelle kvelden. En adgangsperiode er endret etter at listen ble skrevet ut. Endringen mangler initialer, og kopien viser ikke hvem som ba om den. Det dokumenterer at oversikten ble endret – ikke hvem som endret den.",
+            "Legg vaktlisten fram for Proxmiozz på politistasjonen. Be ham kontrollere originalen mot kopien.")),
+        Map.entry("vitne_notat", new Evidence(
+            "vitne_notat", "Det håndskrevne vitnenotatet", "Området ved LFPSAS og NerdOmegas bygg", "LFPSAS",
+            "Et håndskrevet notat beskriver lys i fjerde etasje etter at HMS HQ skulle ha vært tomt. Forfatteren noterte også at klokken i gangen ikke var til å stole på etter et strømblink. Det står ikke noe navn på personen som ble sett ved trappen.",
+            "Oppsøk LFPSAS utenfor huset hennes. Hun kan forklare hva hun faktisk observerte – og hvorfor hun lot være å identifisere personen.")),
+        Map.entry("leveranse", new Evidence(
+            "leveranse", "Leveringskvitteringen", "Varemottaket ved HMS HQ", "Xapham",
+            "Kvitteringen gjelder en umerket pakke levert ved HMS HQ. Mottakerfeltet er smurt utover. Vekten er ført inn, men beskrivelsen av innholdet mangler. En signatur ser ut til å være avbrutt før den ble fullført.",
+            "Oppsøk Xapham utenfor basen hans. Han har tidligere nevnt at han hjalp til med å flytte en pakke. Be ham forklare hva han faktisk gjorde.")),
+        Map.entry("skisse", new Evidence(
+            "skisse", "Skissen av HMS HQ", "Xaphams base", "Xapham",
+            "En skisse av HMS HQ viser rom, korridorer og adkomst. En rød rute er tegnet over den opprinnelige blyantskissen. Linjene har ulik tykkelse, som om markeringen ble lagt til senere. Det er ikke forklart hvem som la den til.",
+            "Vis skissen til Xapham utenfor basen hans. Spør hvem som la til den røde ruten, og sammenlign svaret med leveringskvitteringen.")),
+        Map.entry("analyse", new Evidence(
+            "analyse", "Den uferdige analysen", "NerdOmegas fjøs/base", "NerdOmega",
+            "Et ark med to konkurrerende tidslinjer. Den første bygger på vedlikeholdsloggen, den andre på vitneobservasjonene. NerdOmega har ringet rundt klokkeslettene, men skrevet «ikke uavhengig bekreftet» i margen. Ingen av tidslinjene er konkludert.",
+            "Legg analysen fram for NerdOmega utenfor fjøset. Be ham forklare hva som må bekreftes av en uavhengig kilde.")),
+        Map.entry("melding", new Evidence(
+            "melding", "Den avbrutte meldingen", "Politistasjonen", "RockThatClock",
+            "En delvis bevart melding lyder: «Ikke stol på det første klokkeslettet du får oppgitt. Sjekk hva klokken faktisk viser.» Avsenderen mangler, og meldingen stopper midt i en setning. Den forklarer ikke hvorfor klokkeslettene avviker.",
+            "Gå til 4. etasje i HMS HQ og vis meldingen til RockThatClock. Spør hva han vet om klokkesystemet, men krev også at forklaringen kan kontrolleres mot andre spor.")),
+        Map.entry("inventar", new Evidence(
+            "inventar", "Inventarlisten", "HMS HQ", "LFPSAS",
+            "Inventarlisten har en adgangsbrikke ført tilbake uten signatur. I en senere kopi er en annen brikke ført opp to ganger. Det kan skyldes en gammel utskrift, men det betyr at listen ikke alene kan bevise hvem som hadde tilgang.",
+            "Oppsøk LFPSAS utenfor huset hennes. Spør hva hun husker om inventarendringene, og sammenlign svaret med vaktlisten."))
     );
 
     private EvidenceCatalog() {}
@@ -42,6 +55,7 @@ public final class EvidenceCatalog {
     }
 
     public static List<Evidence> all() {
-        return EVIDENCE.values().stream().sorted(java.util.Comparator.comparing(Evidence::id)).toList();
+        return EVIDENCE.values().stream()
+            .sorted(java.util.Comparator.comparing(Evidence::id)).toList();
     }
 }

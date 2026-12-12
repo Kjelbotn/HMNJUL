@@ -67,6 +67,7 @@ public final class MysteryService {
                 + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
                 + "\n§7Bevis registrert: §f" + found + "§7/§f" + total
                 + "\n§7Avhør/temaer undersøkt: §f" + interviews
+                + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                 + "\n§7Fasiten: §eLåst til 24. desember."),
             false);
         return 1;
@@ -102,9 +103,22 @@ public final class MysteryService {
             EvidenceCatalog.get(id).ifPresent(evidence -> source.sendSuccess(() ->
                 Component.literal("§e• §f" + evidence.title() + " §8— §7/jul bevis " + id), false));
         }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
         source.sendSuccess(() -> Component.literal(
-            "§7Les hvert bevis med §f/jul bevis <id>§7. Snakk deretter med NPC-ene om det du har funnet."),
+            "§7Les hvert bevis med §f/jul bevis <id>§7. Bevis som er lagt fram for en NPC, blir værende i mappen."),
             false);
+        for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
+            if (data.hasEvidence(player, evidence.id())) {
+                Set<String> deliveries = data.evidenceDeliveriesFor(player);
+                String seenBy = deliveries.stream()
+                    .filter(key -> key.endsWith(":" + evidence.id()))
+                    .map(key -> key.substring(0, key.indexOf(':')))
+                    .map(EasyNpcIntegration::displayNameForCommand)
+                    .sorted().reduce((a, b) -> a + ", " + b).orElse("Ingen ennå");
+                source.sendSuccess(() -> Component.literal(
+                    "§8  Framlagt for: §7" + seenBy), false);
+            }
+        }
         return 1;
     }
 
@@ -121,6 +135,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§6§lBEVIS: " + evidence.title()
                     + "\n§8Funnet ved: §7" + evidence.location()
+                    + "\n§8Legges fram for: §7" + evidence.recipients()
                     + "\n§f" + evidence.description()
                     + "\n§aNeste steg: §f" + evidence.nextStep()),
                 false);

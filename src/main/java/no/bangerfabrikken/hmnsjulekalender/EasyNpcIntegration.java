@@ -49,8 +49,14 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_interview");
     private static final ResourceLocation CHAPTER_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
+    private static final ResourceLocation PRESENTABLE_EVIDENCE_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_can_be_presented");
+    private static final ResourceLocation PRESENTED_EVIDENCE_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_already_presented");
     private static final ResourceLocation RECORD_INTERVIEW_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
+    private static final ResourceLocation RECORD_EVIDENCE_DELIVERY_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_evidence_delivery");
 
     private EasyNpcIntegration() {}
 
@@ -66,6 +72,38 @@ public final class EasyNpcIntegration {
         ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && isNpcUnlocked(player, condition.customData()));
+        ConditionRegistry.register(PRESENTABLE_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] pair = condition.customData().split(":", 2);
+            if (pair.length != 2) return false;
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            return data.hasEvidence(player, pair[1])
+                && !data.hasEvidenceDelivery(player, pair[0], pair[1]);
+        });
+        ConditionRegistry.register(PRESENTED_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] pair = condition.customData().split(":", 2);
+            return pair.length == 2
+                && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
+        });
+        ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player == null || arguments.size() < 3) return;
+            String npcId = arguments.get(0);
+            String evidenceId = arguments.get(1);
+            String interviewId = arguments.get(2);
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            if (!data.hasEvidence(player, evidenceId)) return;
+            int previousChapter = chapterFor(player);
+            boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
+            data.recordInterview(player, interviewId);
+            if (firstPresentation) {
+                player.displayClientMessage(Component.literal(
+                    "§aBeviset er lagt fram for §f" + npcDisplayName(npcId)
+                        + "§a. Reaksjonen er lagret i etterforskningsmappen."),
+                    false);
+            }
+            notifyChapterAdvance(player, previousChapter);
+        });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
                 int previousChapter = chapterFor(player);
@@ -169,15 +207,100 @@ public final class EasyNpcIntegration {
         if (player == null || !JulModeService.isActive(player)) return 0;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.hasInterview(player, "proximozz_topic_2")
+            || !data.hasEvidence(player, "vaktliste")
+            || !data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
             || !data.hasEvidence(player, "hms_logg")) return 1;
-        if (!data.hasInterview(player, "nerdomega_konfronter_logg")
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
+            || !data.hasEvidence(player, "analyse")
+            || !data.hasEvidenceDelivery(player, "nerdomega", "analyse")
             || !data.hasEvidence(player, "vitne_notat")) return 2;
-        if (!data.hasInterview(player, "lfpsas_topic_0")
+        if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
+            || !data.hasEvidence(player, "inventar")
+            || !data.hasEvidenceDelivery(player, "lfpsas", "inventar")
             || !data.hasEvidence(player, "skisse")) return 3;
-        if (!data.hasInterview(player, "xapham_konfronter_skisse")
-            || !data.hasEvidence(player, "melding")
-            || !data.hasEvidence(player, "inventar")) return 4;
+        if (!data.hasEvidenceDelivery(player, "xapham", "skisse")
+            || !data.hasEvidence(player, "leveranse")
+            || !data.hasEvidenceDelivery(player, "xapham", "leveranse")
+            || !data.hasEvidence(player, "melding")) return 4;
         return 5;
+    }
+
+    /** A single concrete next step for the player's own investigation. */
+    public static String objectiveFor(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) {
+            return "Start etterforskningen med /jul, og oppsøk Proxmiozz på politistasjonen.";
+        }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasInterview(player, "proximozz_topic_2")) {
+            return "Oppsøk Proxmiozz på politistasjonen og spør hva du skal gjøre først.";
+        }
+        if (!data.hasEvidence(player, "vaktliste")) {
+            return "Undersøk politistasjonen og finn vaktlisten.";
+        }
+        if (!data.hasEvidenceDelivery(player, "proximozz", "vaktliste")) {
+            return "Gå til Proxmiozz på politistasjonen og legg fram vaktlisten.";
+        }
+        if (!data.hasEvidence(player, "hms_logg")) {
+            return "Gå til HMS HQ og finn vedlikeholdsloggen.";
+        }
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) {
+            return "Oppsøk NerdOmega utenfor fjøset og legg fram vedlikeholdsloggen.";
+        }
+        if (!data.hasEvidence(player, "analyse")) {
+            return "Finn NerdOmegas uferdige analyse. Den inneholder to mulige tidslinjer.";
+        }
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "analyse")) {
+            return "Ta den uferdige analysen med til NerdOmega utenfor fjøset.";
+        }
+        if (!data.hasEvidence(player, "vitne_notat")) {
+            return "Finn det håndskrevne vitnenotatet. Det kan kontrollere NerdOmegas tidslinjer.";
+        }
+        if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) {
+            return "Oppsøk LFPSAS utenfor huset hennes og legg fram vitnenotatet.";
+        }
+        if (!data.hasEvidence(player, "inventar")) {
+            return "Finn inventarlisten i HMS HQ.";
+        }
+        if (!data.hasEvidenceDelivery(player, "lfpsas", "inventar")) {
+            return "Vis inventarlisten til LFPSAS utenfor huset hennes.";
+        }
+        if (!data.hasEvidence(player, "skisse")) {
+            return "Finn skissen av HMS HQ. Den har en markering som må forklares.";
+        }
+        if (!data.hasEvidenceDelivery(player, "xapham", "skisse")) {
+            return "Oppsøk Xapham utenfor basen hans og legg fram skissen.";
+        }
+        if (!data.hasEvidence(player, "leveranse")) {
+            return "Finn leveringskvitteringen ved området rundt HMS HQ.";
+        }
+        if (!data.hasEvidenceDelivery(player, "xapham", "leveranse")) {
+            return "Vis leveringskvitteringen til Xapham utenfor basen hans.";
+        }
+        if (!data.hasEvidence(player, "melding")) {
+            return "Finn den avbrutte meldingen på politistasjonen.";
+        }
+        if (!data.hasEvidenceDelivery(player, "hms", "melding")) {
+            return "Gå til 4. etasje i HMS HQ og vis meldingen til RockThatClock.";
+        }
+        if (!data.hasEvidenceDelivery(player, "hms", "hms_logg")) {
+            return "Vis også vedlikeholdsloggen til RockThatClock i 4. etasje.";
+        }
+        return "Sammenlign forklaringene og lever teorien din med /jul teori <navn>. Ingen får vite fasiten før julaften.";
+    }
+
+    public static String displayNameForCommand(String npcId) {
+        return npcDisplayName(npcId);
+    }
+
+    private static String npcDisplayName(String npcId) {
+        return switch (npcId) {
+            case "proximozz" -> "Proxmiozz";
+            case "nerdomega" -> "NerdOmega";
+            case "lfpsas" -> "LFPSAS";
+            case "xapham" -> "Xapham";
+            case "hms" -> "RockThatClock";
+            default -> "etterforskeren";
+        };
     }
 
     private static String npcKey(String name) {
@@ -206,10 +329,10 @@ public final class EasyNpcIntegration {
         int currentChapter = chapterFor(player);
         if (currentChapter <= previousChapter) return;
         String message = switch (currentChapter) {
-            case 2 -> "§aNytt kapittel: §fOppsøk NerdOmega. Han står utenfor fjøset sitt. Spør ham om vedlikeholdsloggen, og vis ham hms_logg-beviset.";
-            case 3 -> "§aNytt kapittel: §fOppsøk LFPSAS utenfor huset hennes. Spør hva hun har observert, og vis henne vitne-notatet.";
-            case 4 -> "§aNytt kapittel: §fOppsøk Xapham utenfor basen hans. Konfronter ham med skissen av HMS HQ.";
-            case 5 -> "§aNytt kapittel: §fOppsøk RockThatClock i 4. etasje i HMS HQ. Spør ham om HMS, nedleggelsen og hva som skjedde før den.";
+            case 2 -> "§aNytt kapittel: §fNerdOmega er tilgjengelig utenfor fjøset sitt. Legg fram vedlikeholdsloggen og den uferdige analysen for ham. Finn også det håndskrevne vitnenotatet.";
+            case 3 -> "§aNytt kapittel: §fLFPSAS venter utenfor huset sitt. Legg fram vitnenotatet og inventarlisten. Finn deretter skissen av HMS HQ.";
+            case 4 -> "§aNytt kapittel: §fXapham står utenfor basen sin. Legg fram skissen og leveringskvitteringen. Finn den avbrutte meldingen.";
+            case 5 -> "§aNytt kapittel: §fRockThatClock er tilgjengelig i 4. etasje i HMS HQ. Legg fram meldingen og vedlikeholdsloggen for ham.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
@@ -243,50 +366,50 @@ public final class EasyNpcIntegration {
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            greeting = "Jeg har full kontroll på situasjonen. Vi har tre mistenkte. Fire? Nettopp. Saken er mer alvorlig enn jeg trodde. Hva vil du vite?";
+            greeting = "Jeg har full kontroll på situasjonen. Vi har tre mistenkte. Fire? Nettopp. Saken er mer alvorlig enn jeg trodde. Og før du spør: Jeg har telt dem to ganger. Hva vil du vite?";
             topics = new String[][] {
-                {"Hva vet politiet?", "Vi har sikret HMS HQ og startet en gjennomgang av det vi vet. Ikke trekk konklusjoner før du har undersøkt sporene selv."},
-                {"Hvem er mistenkt?", "Vi snakker med alle som kan bidra. Ingen skal dømmes på grunnlag av rykter eller dårlig magefølelse."},
-                {"Hva skal jeg gjøre?", "Start med å undersøke HMS HQ. Se etter vedlikeholdsloggen. Når du har funnet den, kom tilbake til meg på politistasjonen. Da kan du ta loggen med til NerdOmega, som står utenfor fjøset sitt."},
-                {"Hvordan går etterforskningen?", "Jeg har full kontroll. Bortsett fra at jeg må telle de mistenkte en gang til."}
+                {"Hva vet politiet?", "HMS er funnet død, men tidspunktet for hendelsen er uklart. Vi har dokumenter som motsier hverandre. Jeg vil ikke at vi arresterer noen fordi de virker mistenkelige. Vi trenger bevis som kan kontrolleres."},
+                {"Hvorfor er vaktlisten viktig?", "Den viser hvem som skulle ha tilgang til HMS HQ. Men en kopi er endret etter at den ble skrevet ut. Finn den og legg den fram for meg. En endring er et spor – ikke et bevis på hvem som gjorde den."},
+                {"Hva skal jeg gjøre først?", "Undersøk politistasjonen og finn vaktlisten. Deretter går du til HMS HQ og leter etter vedlikeholdsloggen. Når du har begge deler, kom tilbake hit og legg fram vaktlisten. Da kan vi sammenligne hvem som skulle være hvor."},
+                {"Hvordan går etterforskningen?", "Jeg har full kontroll. Bortsett fra at noen har lagt fire mistenkte i saken, mens rapportskjemaet mitt bare har plass til tre."}
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            greeting = "Jeg har allerede analysert saken fra alle tenkelige vinkler. Faktisk har jeg en teori som forklarer nesten alt. Jeg mangler bare noen få detaljer.";
+            greeting = "Endelig. En person som kommer med dokumentasjon i stedet for magefølelse. Jeg har laget to tidslinjer. Begge ser riktige ut – og det er nettopp problemet.";
             topics = new String[][] {
-                {"Hva er teorien din?", "Jeg vil ikke dele en uferdig analyse. Men jeg kan si at tidslinjen er viktigere enn folk tror. Har du funnet det håndskrevne notatet, bør du ta det med til LFPSAS. Hun står utenfor huset sitt."},
-                {"Hva vet du om HMS?", "HMS hadde en tendens til å ville ha kontroll på alt. Det er relevant, men ikke nødvendigvis på den måten du tror."},
-                {"Har du et alibi?", "Jeg kan dokumentere hva jeg gjorde. Spørsmålet er om du har tenkt å kontrollere det ordentlig."},
-                {"Hva synes du om Proxmiozz?", "Han er etterforskningsleder. Det betyr ikke automatisk at han har forstått alle detaljene."}
+                {"Hva er problemet med tidslinjen?", "Jeg trenger vedlikeholdsloggen før jeg kan vise deg hvor avviket ligger. Se etter notatene, signaturen og rekkefølgen på oppføringene. Ikke anta at et klokkeslett er riktig bare fordi det står på papir."},
+                {"Hvorfor laget du to tidslinjer?", "Fordi loggen og det folk husker ikke passer sammen. I den ene tidslinjen stoler vi på loggen. I den andre stoler vi på observasjonene. Vi trenger en uavhengig opplysning for å velge mellom dem."},
+                {"Hva vet du om HMS?", "HMS var nøye med rutiner, men rutinene ble ikke alltid fulgt likt av alle. Jeg vil helst bevise hva som skjedde, ikke fylle hullene med personlighet."},
+                {"Hva synes du om Proxmiozz?", "Han er god til å sikre et åsted. Tall er en annen sak. Jeg har sett ham telle de samme tre papirene fire ganger."}
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
-            greeting = "Endelig noen som spør før de bestemmer seg for hvem som er skyldig. Jeg har observert en del, men du må stille de riktige spørsmålene.";
+            greeting = "Jeg vil gjerne hjelpe, men jeg vil ikke at det jeg husker skal bli gjort om til et sikkert klokkeslett. Jeg kan fortelle hva jeg så – og hva jeg ikke så.";
             topics = new String[][] {
-                {"Hva har du observert?", "Jeg vil helst skille det jeg faktisk så, fra det andre har fortalt meg. Har du undersøkt notatet? Neste steg er å finne skissen av HMS HQ og ta den med til Xapham. Han står utenfor basen sin."},
-                {"Hva tenker du om de andre?", "Alle virker litt for opptatt av å forklare seg. Det betyr ikke at alle skjuler det samme."},
-                {"Har du snakket med HMS?", "Jeg har noen minner fra den siste tiden før hendelsen. Jeg vil ikke blande dem med rykter."},
-                {"Kan du hjelpe meg videre?", "Sammenlign forklaringene. Hvis to personer beskriver samme hendelse forskjellig, undersøk hvorfor."}
+                {"Hva husker du fra den kvelden?", "Jeg husker at lyset i fjerde etasje fortsatt var på etter at bygget skulle være tomt. Jeg så en skikkelse ved trappen, men avstanden var for stor til at jeg kunne kjenne personen igjen. Jeg skrev ned observasjonen fordi tidspunktet var usikkert."},
+                {"Hvorfor skrev du notatet?", "Jeg ville at noen skulle sjekke observasjonen mot andre kilder. Jeg skrev ikke ned et navn, og jeg vil ikke at noen skal late som om jeg gjorde det."},
+                {"Hva tenker du om de andre?", "Alle har fortalt litt forskjellige versjoner. Jeg kan ikke fortelle deg hvem som lyver. Jeg kan bare si hva jeg selv opplevde."},
+                {"Kan du hjelpe meg videre?", "Se på inventarlisten. Hvis noe er ført ut eller inn uten signatur, kan det si noe om hvem som hadde tilgang. Etterpå bør du ta skissen med til Xapham."}
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            greeting = "Hvorfor ser alle på meg? Jeg har allerede forklart meg. Jeg fulgte med på det som skjedde, og jeg husker detaljene.";
+            greeting = "Jeg visste at denne saken kom til å ende med at noen sto utenfor basen min og stilte spørsmål. Jeg har ingenting å skjule, men jeg gidder ikke svare på løse anklager.";
             topics = new String[][] {
-                {"Hvor var du den kvelden?", "Jeg har forklart hvor jeg var. Hvis du mener noe ikke stemmer, får du vise meg hvilket bevis du bygger det på. Se nøye på skissen av HMS HQ. Når du har funnet den, kan vi snakke om markeringen."},
-                {"Hvorfor er du så nervøs?", "Jeg er ikke nervøs. Jeg er lei av at folk bestemmer seg før de har undersøkt noe."},
-                {"Hva vet du om HMS HQ?", "Jeg kjenner området. Det betyr ikke at jeg hadde noe med det som skjedde å gjøre."},
-                {"Har du noe å skjule?", "Alle har ting de ikke ønsker å dele med hele serveren. Det gjør dem ikke automatisk skyldige."}
+                {"Hvorfor laget du skissen?", "Jeg tegnet en oversikt over HMS HQ for å vise hvor noen av rommene lå. Men jeg tegnet ikke den røde markeringen. Den er lagt til etterpå."},
+                {"Hva vet du om leveransen?", "Jeg hjalp til med å flytte en pakke ved varemottaket. Jeg fikk beskjed om at den skulle videre inn i bygget. Jeg åpnet den ikke, og jeg skrev ikke under som mottaker."},
+                {"Hvor var du den kvelden?", "Jeg var innom HMS HQ, men det betyr ikke at jeg var der da hendelsen skjedde. Bruk vaktlisten og tidslinjen hvis du vil kontrollere det."},
+                {"Har du noe å skjule?", "Jeg har ikke tenkt å gjette på hva som lå i en pakke jeg ikke åpnet. Finn kvitteringen, så kan vi snakke om det som faktisk står der."}
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "RockThatClock: «Du vil vite hva som skjedde med HMS? Det er et lengre svar enn folk tror. Jeg kan fortelle deg om historien og nedleggelsen, men du må skille mellom det vi vet og det folk antar.»";
+            greeting = "Du har kommet langt. Nå vil du vite hva som faktisk skjedde med HMS. Jeg kan fortelle deg hva jeg vet om historien og rutinene, men du må skille mellom en forklaring og et bevis.";
             topics = new String[][] {
-                {"Hvor ble det av HMS?", "HMS forsvant ikke over natten, selv om det kunne se sånn ut utenfra. Aktiviteten ble gradvis mindre, og til slutt var det ikke lenger grunnlag for å drive videre slik vi hadde gjort. Det finnes flere versjoner av hvorfor det skjedde, så jeg vil at du undersøker dokumentene før du bestemmer deg for hvilken forklaring du tror på."},
-                {"Hvorfor ble HMS plutselig nedlagt?", "Det som virket plutselig for medlemmene, hadde bygget seg opp over tid. Det handlet om drift, ansvar og beslutninger som ikke ble kommunisert godt nok. Men tidspunktet for den endelige beslutningen er fortsatt viktig. Se etter hvem som visste hva – og når."},
-                {"Hvem bestemte at HMS skulle legges ned?", "Det var ikke én enkel beskjed som forklarer alt. Flere samtaler og vurderinger lå bak. Jeg vil ikke peke ut noen uten dokumentasjon. Finn ut hvem som hadde tilgang til informasjonen, og sammenlign forklaringene deres."},
-                {"Var det noe som skjedde rett før nedleggelsen?", "Ja, det var aktivitet i kulissene som ikke alle kjente til. Noen ting ble skrevet ned, andre ble bare sagt muntlig. Hvis du finner en melding eller en logg, bør du kontrollere klokkeslettene mot hverandre."},
-                {"Hva betydde HMS for dere?", "HMS var mer enn et navn eller en server. Det var folk, prosjekter og et fellesskap. Derfor reagerte noen sterkt da det tok slutt. Men følelser er ikke bevis – bruk dem som grunn til å stille spørsmål, ikke som svar."},
-                {"Hva skjuler du om HMS?", "Jeg skjuler ikke en ferdig løsning for deg. Jeg vet at det finnes hull i historien, og jeg vet at enkelte detaljer er blitt tolket litt for raskt. Hvis du vil forstå hva som skjedde, må du sette sammen bevisene selv."}
+                {"Hvorfor ble HMS lagt ned?", "Nedleggelsen hadde bygget seg opp over tid. Det handlet om drift, ansvar og beslutninger som ikke ble kommunisert godt nok. Men saken du etterforsker gjelder den siste kvelden – og tidspunktet for hendelsene er fortsatt uklart."},
+                {"Hvorfor er klokkeslettene viktige?", "Fordi ikke alle klokker viste det samme. En logg kan registrere når en handling ble skrevet inn, ikke nødvendigvis når den skjedde. Du må sammenligne dokumentene og se etter uavhengige bekreftelser."},
+                {"Hvem hadde tilgang til HMS HQ?", "Det var flere med legitim tilgang. Vaktlisten viser hvem som skulle ha vært der, men den viser ikke nødvendigvis hvem som faktisk var der. Inventarlisten og skissen kan hjelpe deg å forstå hvilke områder som var tilgjengelige."},
+                {"Hva vet du om den avbrutte meldingen?", "Den minner meg om en intern advarsel: ikke bruk det første klokkeslettet du finner som fasit. Jeg kan ikke bekrefte hvem som skrev meldingen. Men rådet er fornuftig – kontroller tidslinjen mot vitneopplysningene."},
+                {"Hva betydde HMS for dere?", "HMS var mer enn et navn eller en server. Det var folk, prosjekter og et fellesskap. Derfor reagerte noen sterkt da det tok slutt. Følelser kan forklare motiv, men de beviser ikke handling."},
+                {"Hva skjuler du om HMS?", "Jeg kommer ikke til å gi deg en ferdig løsning. Du har dokumentene, vitneforklaringene og forklaringene fra de andre. Sammenlign dem. Når du mener du kan forklare både tidslinjen og de fysiske sporene, leverer du teorien din."}
             };
         } else {
             npcId = "vitne";
@@ -320,34 +443,34 @@ public final class EasyNpcIntegration {
             }
             case "nerdomega" -> {
                 addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.", "Det interessante er ikke bare hvem som signerte. Vi må kontrollere om klokkeslettet kan stemme med de andre kildene.",
+                    "Jeg fant vedlikeholdsloggen.", "Denne oppføringen plasserer HMS i bygget etter at det ifølge vaktlisten skulle være tomt. Det beviser ikke at loggen er falsk – oppføringen kan være skrevet senere, eller klokken kan ha vist feil. Derfor trenger vi analysen og et uavhengig vitne.",
                     "konfronter_logg");
                 addEvidenceTopic(dialogs, main, displayName, npcId, "analyse",
-                    "Jeg fant den uferdige analysen.", "Endelig noe konkret! Men to tidslinjer betyr ikke at den ene automatisk er løgn. Vi må finne den uavhengige kilden som skiller dem.",
+                    "Jeg fant den uferdige analysen.", "Her er problemet: Den ene tidslinjen bygger på vedlikeholdsloggen, den andre på det folk husker. Begge kan være feil. Notatet fra LFPSAS er den uavhengige kilden vi mangler. Finn det og be henne forklare hva hun faktisk observerte.",
                     "konfronter_analyse");
             }
             case "lfpsas" -> {
                 addEvidenceTopic(dialogs, main, displayName, npcId, "vitne_notat",
-                    "Jeg fant et håndskrevet notat.", "Jeg kjenner igjen måten det er formulert på, men jeg vil ikke påstå mer enn jeg faktisk husker. Spør meg om detaljene, ikke om ryktene.",
+                    "Jeg fant et håndskrevet notat.", "Dette er notatet mitt. Jeg skrev det fordi jeg så lys i fjerde etasje etter at bygget skulle være tomt. Jeg så en skikkelse ved trappen, men jeg kan ikke identifisere personen. Jeg skrev med vilje ikke et navn.",
                     "konfronter_notat");
                 addEvidenceTopic(dialogs, main, displayName, npcId, "inventar",
-                    "Jeg fant inventarlisten.", "Jeg husker at det var snakk om at noe ikke stemte med oversikten. Men vi må finne ut om det var en gammel kopi eller en faktisk endring.",
+                    "Jeg fant inventarlisten.", "Jeg husker at en adgangsbrikke ble ført tilbake i oversikten uten at noen signerte for returen. I en senere kopi er en annen brikke ført opp to ganger. Det kan være rot, men det betyr at inventarlisten ikke kan brukes som et sikkert alibi alene.",
                     "konfronter_inventar");
             }
             case "xapham" -> {
                 addEvidenceTopic(dialogs, main, displayName, npcId, "skisse",
-                    "Jeg fant skissen av HMS HQ.", "Ja, jeg kjenner igjen skissen. Det er ikke ulovlig å tegne et kart. Spørsmålet er hvem som laget markeringen og hvorfor.",
+                    "Jeg fant skissen av HMS HQ.", "Jeg tegnet grunnskissen for å vise rommene og adkomsten. Den røde ruten er ikke min. Den ser ut til å være lagt på etter at jeg tegnet originalen. Jeg kan ikke si hvem som gjorde det.",
                     "konfronter_skisse");
                 addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
-                    "Jeg fant leveringskvitteringen.", "Jeg vet ikke hvem som tok imot pakken. Hvis du tror jeg vet mer, må du vise meg noe som faktisk knytter meg til leveransen.",
+                    "Jeg fant leveringskvitteringen.", "Kvitteringen viser pakken jeg hjalp med å flytte, men mottakerfeltet er uleselig. Jeg kjenner igjen tidspunktet omtrent, ikke den nøyaktige tiden. Det passer med at klokkene kan ha vist forskjellig.",
                     "konfronter_leveranse");
             }
             case "hms" -> {
                 addEvidenceTopic(dialogs, main, displayName, npcId, "melding",
-                    "Jeg fant den avbrutte meldingen.", "Meldingen ber deg kontrollere klokkeslettene. Ikke stol blindt på en klokke bare fordi den står i en logg.",
+                    "Jeg fant den avbrutte meldingen.", "Jeg kjenner igjen formuleringen, men ikke hvem som skrev den. Den peker på noe viktig: klokkeslettet i en logg kan være tidspunktet systemet registrerte, ikke nødvendigvis tidspunktet handlingen skjedde. Sammenlign med LFPSAS' observasjon og vaktlisten.",
                     "konfronter_melding");
                 addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.", "En logg kan være nyttig, men den forteller ikke hele historien alene. Sjekk om noen andre kilder støtter tidspunktet.",
+                    "Jeg fant vedlikeholdsloggen.", "Jeg kjenner igjen signaturen, men det beviser ikke når oppføringen ble skrevet. En logg er bare én kilde. Sammenlign den med vitnenotatet, leveringskvitteringen og opplysningene om klokkene.",
                     "konfronter_logg");
             }
             default -> { }
@@ -361,14 +484,39 @@ public final class EasyNpcIntegration {
         DialogDataSet dialogs, DialogDataEntry main, String npcName, String npcId,
         String evidenceId, String question, String answerText, String interviewSuffix) {
         String label = "evidence_" + evidenceId;
+        String repeatLabel = "evidence_repeat_" + evidenceId;
+
         DialogDataEntry answer = new DialogDataEntry(label, npcName, answerText);
         answer.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
         answer.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(answer);
 
-        DialogButtonEntry button = openDialogButton(
-            question, label, npcId + "_" + interviewSuffix, evidenceId);
-        main.setDialogButton(button);
+        DialogDataEntry repeat = new DialogDataEntry(
+            repeatLabel, npcName,
+            "Vi har allerede gått gjennom dette dokumentet. Det viktige nå er å sammenligne forklaringen min med det de andre har fortalt deg. Ikke la én persons versjon bli hele sannheten.");
+        repeat.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
+        repeat.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        dialogs.addDialog(repeat);
+
+        String pair = npcId + ":" + evidenceId;
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(
+            ActionDataType.CUSTOM,
+            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId + " "
+                + npcId + "_" + interviewSuffix));
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
+        DialogButtonEntry deliver = new DialogButtonEntry(
+            "Legg fram: " + question.replace("Jeg fant ", ""),
+            label + "_deliver_button", actions);
+        deliver = deliver.withConditions(Set.of(
+            new ConditionDataEntry(PRESENTABLE_EVIDENCE_CONDITION).withCustomData(pair)));
+        main.setDialogButton(deliver);
+
+        DialogButtonEntry revisit = openDialogButton(
+            "Ta opp igjen: " + question.replace("Jeg fant ", ""), repeatLabel, null, null)
+            .withConditions(Set.of(
+                new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
+        main.setDialogButton(revisit);
     }
 
     private static DialogButtonEntry openDialogButton(

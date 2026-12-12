@@ -31,6 +31,7 @@ public final class MysterySavedData extends SavedData {
     private static final class PlayerFile {
         private final Set<String> evidence = new LinkedHashSet<>();
         private final Set<String> interviews = new LinkedHashSet<>();
+        private final Set<String> evidenceDeliveries = new LinkedHashSet<>();
         private String theory = "";
     }
 
@@ -119,6 +120,66 @@ public final class MysterySavedData extends SavedData {
         return Set.copyOf(file(player.getUUID()).interviews);
     }
 
+    /**
+     * Records that a player has explicitly presented a collected clue to a particular
+     * story NPC. A clue remains in the player's investigation file after presentation.
+     */
+    public boolean recordEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
+        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        boolean added = file(player.getUUID()).evidenceDeliveries.add(deliveryKey(npcId, evidenceId));
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean hasEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
+        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.evidenceDeliveries.contains(deliveryKey(npcId, evidenceId))) return true;
+
+        // Older builds only saved the conversation/interview ID. Recognize those IDs
+        // so existing player files do not lose already completed chapter progress.
+        String legacyInterview = legacyDeliveryInterview(npcId, evidenceId);
+        return legacyInterview != null && playerFile.interviews.contains(legacyInterview);
+    }
+
+    public Set<String> evidenceDeliveriesFor(ServerPlayer player) {
+        PlayerFile playerFile = file(player.getUUID());
+        Set<String> result = new LinkedHashSet<>(playerFile.evidenceDeliveries);
+        for (String npcId : List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms")) {
+            for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
+                String legacyInterview = legacyDeliveryInterview(npcId, evidence.id());
+                if (legacyInterview != null && playerFile.interviews.contains(legacyInterview)) {
+                    result.add(deliveryKey(npcId, evidence.id()));
+                }
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+    private static boolean isKnownNpc(String npcId) {
+        return List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms").contains(npcId);
+    }
+
+    private static String deliveryKey(String npcId, String evidenceId) {
+        return npcId + ":" + evidenceId;
+    }
+
+    private static String legacyDeliveryInterview(String npcId, String evidenceId) {
+        return switch (deliveryKey(npcId, evidenceId)) {
+            case "proximozz:vaktliste" -> "proximozz_konfronter_vaktliste";
+            case "proximozz:leveranse" -> "proximozz_konfronter_leveranse";
+            case "nerdomega:hms_logg" -> "nerdomega_konfronter_logg";
+            case "nerdomega:analyse" -> "nerdomega_konfronter_analyse";
+            case "lfpsas:vitne_notat" -> "lfpsas_konfronter_notat";
+            case "lfpsas:inventar" -> "lfpsas_konfronter_inventar";
+            case "xapham:skisse" -> "xapham_konfronter_skisse";
+            case "xapham:leveranse" -> "xapham_konfronter_leveranse";
+            case "hms:melding" -> "hms_konfronter_melding";
+            case "hms:hms_logg" -> "hms_konfronter_logg";
+            default -> null;
+        };
+    }
+
     public void setTheory(ServerPlayer player, String theory) {
         file(player.getUUID()).theory = theory;
         setDirty();
@@ -177,6 +238,7 @@ public final class MysterySavedData extends SavedData {
                 PlayerFile file = new PlayerFile();
                 readStringSet(entry.getList("Evidence", Tag.TAG_STRING), file.evidence);
                 readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
+                readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
                 file.theory = entry.getString("Theory");
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
@@ -214,6 +276,7 @@ public final class MysterySavedData extends SavedData {
             entry.putString("Player", id.toString());
             entry.put("Evidence", stringList(file.evidence));
             entry.put("Interviews", stringList(file.interviews));
+            entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             playerList.add(entry);
         });

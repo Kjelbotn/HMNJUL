@@ -27,6 +27,29 @@ Markørene synkroniseres periodisk mens historien er aktiv, slik at de kan vises
 
 Dette er en visuell og interaktiv klient-overlay, ikke en ekte lectern eller fysisk bok i verden.
 
+## Slik fungerer bevis og overlevering
+
+Et bevis blir først registrert når spilleren høyreklikker den virtuelle bokmarkøren. Deretter kan spilleren åpne en samtale med riktig NPC. Når et bevis er funnet, vises en egen dialogknapp, for eksempel **«Legg fram: Vedlikeholdsloggen»**. Knappen finnes ikke før beviset er funnet.
+
+Når spilleren legger fram beviset:
+- NPC-en gir sin egen, skrevne reaksjon på akkurat dette dokumentet.
+- Modden lagrer at denne spilleren har vist akkurat dette beviset til akkurat denne NPC-en.
+- Beviset blir liggende i spillerens etterforskningsmappe.
+- Et nytt dialogvalg vises for å ta opp igjen beviset senere.
+- Riktig overlevering kan åpne neste kapittel.
+
+Det er altså ikke nok å samle alle dokumentene. Spilleren må også oppsøke de rette personene og legge fram de relevante bevisene. To spillere kan derfor få ulik dialog og ulik progresjon.
+
+## Etterforskningsløpet
+
+1. **Proxmiozz – politistasjonen:** Snakk med ham og velg hva du skal gjøre først. Finn vaktlisten på politistasjonen og legg den fram for ham. Finn deretter vedlikeholdsloggen på HMS HQ.
+2. **NerdOmega – utenfor fjøset:** Legg fram vedlikeholdsloggen. Finn den uferdige analysen og legg også den fram. Finn det håndskrevne vitnenotatet. NerdOmega sammenligner dokumentene, men kan ikke avgjøre tidslinjen alene.
+3. **LFPSAS – utenfor huset:** Legg fram vitnenotatet og inventarlisten. Hun forklarer hva hun selv så, og hva inventarlisten ikke kan bevise. Finn skissen av HMS HQ.
+4. **Xapham – utenfor basen:** Legg fram skissen og leveringskvitteringen. Han må forklare markeringen på kartet og hvorfor han hjalp til med pakken. Finn den avbrutte meldingen.
+5. **RockThatClock – 4. etasje i HMS HQ:** Legg fram meldingen og vedlikeholdsloggen. Han kan forklare bakgrunnen for klokkeslettene, men spilleren må kontrollere dette mot vitneforklaringene og de andre dokumentene.
+
+Spilleren kan bruke `/jul status` for å få ett konkret neste steg. `/jul bevis` viser funnene og hvem de allerede er lagt fram for. `/jul bevis <id>` viser hele dokumentet, hvem det bør vises til og neste anbefalte handling.
+
 ## Slik fungerer etterforskningen
 
 ### 1. Start
@@ -56,11 +79,11 @@ Dette er første dialog- og bevisramme. Det finnes foreløpig ikke en fullstendi
 
 NPC-ene låses opp individuelt per spiller. En spiller kan derfor være kommet lenger enn en annen. En bundet historie-NPC er skjult for spilleren frem til både mysteriet er aktivt og kapittelkravet er oppfylt.
 
-1. **Proxmiozz** er tilgjengelig fra starten. Spilleren må velge «Hva skal jeg gjøre?» og finne `hms_logg` for å åpne neste kapittel.
-2. **NerdOmega** åpnes når spilleren har snakket med Proxmiozz om neste steg og funnet `hms_logg`. For å gå videre må spilleren bruke beviset i spørsmålet om vedlikeholdsloggen og finne `vitne_notat`.
-3. **LFPSAS** åpnes etter NerdOmega-konfrontasjonen og når `vitne_notat` er funnet. Spilleren må spørre henne om observasjonene og finne `skisse`.
-4. **Xapham** åpnes etter LFPSAS-samtalen og når `skisse` er funnet. Spilleren må konfrontere ham med skissen og finne både `melding` og `inventar`.
-5. **RockThatClock** åpnes når Xapham-konfrontasjonen er gjennomført og begge de siste dokumentene er funnet. Her kan spilleren spørre om HMS, nedleggelsen og historien bak organisasjonen.
+1. **Proxmiozz** er tilgjengelig fra starten. Spilleren må snakke med ham, finne vaktlisten, legge den fram for ham og finne vedlikeholdsloggen.
+2. **NerdOmega** åpnes etter Proxmiozz-oppgaven. Spilleren må legge fram vedlikeholdsloggen og den uferdige analysen, og finne vitnenotatet.
+3. **LFPSAS** åpnes etter NerdOmega-oppgaven. Spilleren må legge fram vitnenotatet og inventarlisten, og finne skissen.
+4. **Xapham** åpnes etter LFPSAS-oppgaven. Spilleren må legge fram skissen og leveringskvitteringen, og finne den avbrutte meldingen.
+5. **RockThatClock** åpnes når Xapham-oppgaven er gjennomført. Spilleren legger fram meldingen og vedlikeholdsloggen i 4. etasje i HMS HQ, sammenligner forklaringene og leverer sin egen teori.
 
 Kapittelkravene lagres ikke som en egen global teller; de beregnes fra spillerens vedvarende bevis og avhør. Dette gjør at progresjonen overlever logout og serverrestart, og at man ikke kan hoppe frem ved å gå fysisk til en senere NPC. Ved opplåsing får spilleren en melding om hvem som nå er tilgjengelig.
 
