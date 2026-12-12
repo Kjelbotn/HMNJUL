@@ -1,6 +1,7 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +26,7 @@ public final class EvidenceEvents {
         // The lectern exists only in this player's client. Never let vanilla interact with
         // the real air block or the block underneath the marker.
         event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
 
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             if (data.collectEvidence(player, id)) {
