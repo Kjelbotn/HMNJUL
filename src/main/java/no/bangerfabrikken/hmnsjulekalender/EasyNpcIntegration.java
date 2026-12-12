@@ -242,31 +242,49 @@ public final class EasyNpcIntegration {
             dialogs.addDialog(answer);
         }
 
-        addEvidenceTopic(dialogs, main, displayName, npcId, "vaktliste",
-            "Jeg fant vaktlisten.", "Du har funnet en konkret endring i vaktlisten. Det er riktig å spørre hvem som ba om den, men ikke trekk en konklusjon før du har kontrollert den mot de andre tidspunktene.",
-            "konfronter_vaktliste");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
-            "Jeg fant vedlikeholdsloggen.", "Loggen er interessant, men en signatur beviser ikke hvem som var til stede da notatet ble skrevet. Finn ut om klokkeslettet kan bekreftes av en uavhengig kilde.",
-            "konfronter_logg");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "vitne_notat",
-            "Jeg fant et håndskrevet notat.", "Det notatet bør behandles som en ledetråd, ikke som en fasit. Du må skille mellom det vitnet selv observerte og det noen fortalte videre.",
-            "konfronter_notat");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
-            "Jeg fant leveringskvitteringen.", "En levering kan vise at noe ble flyttet, men den beviser ikke hvem som tok imot pakken. Se etter en uavhengig bekreftelse.",
-            "konfronter_leveranse");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "skisse",
-            "Jeg fant skissen av HMS HQ.", "Skissen viser at noen kjente området godt. Men kunnskap om et sted er ikke bevis på skyld. Spør hva markeringen betyr.",
-            "konfronter_skisse");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "analyse",
-            "Jeg fant den uferdige analysen.", "To tidslinjer kan ikke begge være riktige hvis de bygger på samme klokke. Finn ut hvilken kilde som faktisk er pålitelig.",
-            "konfronter_analyse");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "melding",
-            "Jeg fant den avbrutte meldingen.", "Da bør du kontrollere klokkeslettene i stedet for å stole på hva folk husker. Spørsmålene må stilles på nytt med den nye opplysningen.",
-            "konfronter_melding");
-        addEvidenceTopic(dialogs, main, displayName, npcId, "inventar",
-            "Jeg fant inventarlisten.", "En liste kan være feil, eller den kan være endret. Finn ut hvem som laget kopiene og om det finnes en eldre versjon.",
-            "konfronter_inventar");
-
+        switch (npcId) {
+            case "proximozz" -> {
+                addEvidenceTopic(dialogs, main, displayName, npcId, "vaktliste",
+                    "Jeg fant vaktlisten.", "Vaktlisten skal gi oss oversikt, men denne kopien er endret. Jeg vil vite hvem som ba om endringen før jeg trekker noen konklusjon.",
+                    "konfronter_vaktliste");
+                addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
+                    "Jeg fant leveringskvitteringen.", "En levering til HMS HQ er ikke automatisk mistenkelig. Men vi må finne ut hvem som tok imot den og om tidspunktet passer med resten av loggen.",
+                    "konfronter_leveranse");
+            }
+            case "nerdomega" -> {
+                addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
+                    "Jeg fant vedlikeholdsloggen.", "Det interessante er ikke bare hvem som signerte. Vi må kontrollere om klokkeslettet kan stemme med de andre kildene.",
+                    "konfronter_logg");
+                addEvidenceTopic(dialogs, main, displayName, npcId, "analyse",
+                    "Jeg fant den uferdige analysen.", "Endelig noe konkret! Men to tidslinjer betyr ikke at den ene automatisk er løgn. Vi må finne den uavhengige kilden som skiller dem.",
+                    "konfronter_analyse");
+            }
+            case "lfpsas" -> {
+                addEvidenceTopic(dialogs, main, displayName, npcId, "vitne_notat",
+                    "Jeg fant et håndskrevet notat.", "Jeg kjenner igjen måten det er formulert på, men jeg vil ikke påstå mer enn jeg faktisk husker. Spør meg om detaljene, ikke om ryktene.",
+                    "konfronter_notat");
+                addEvidenceTopic(dialogs, main, displayName, npcId, "inventar",
+                    "Jeg fant inventarlisten.", "Jeg husker at det var snakk om at noe ikke stemte med oversikten. Men vi må finne ut om det var en gammel kopi eller en faktisk endring.",
+                    "konfronter_inventar");
+            }
+            case "xapham" -> {
+                addEvidenceTopic(dialogs, main, displayName, npcId, "skisse",
+                    "Jeg fant skissen av HMS HQ.", "Ja, jeg kjenner igjen skissen. Det er ikke ulovlig å tegne et kart. Spørsmålet er hvem som laget markeringen og hvorfor.",
+                    "konfronter_skisse");
+                addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
+                    "Jeg fant leveringskvitteringen.", "Jeg vet ikke hvem som tok imot pakken. Hvis du tror jeg vet mer, må du vise meg noe som faktisk knytter meg til leveransen.",
+                    "konfronter_leveranse");
+            }
+            case "hms" -> {
+                addEvidenceTopic(dialogs, main, displayName, npcId, "melding",
+                    "Jeg fant den avbrutte meldingen.", "Meldingen ber deg kontrollere klokkeslettene. Ikke stol blindt på en klokke bare fordi den står i en logg.",
+                    "konfronter_melding");
+                addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
+                    "Jeg fant vedlikeholdsloggen.", "En logg kan være nyttig, men den forteller ikke hele historien alene. Sjekk om noen andre kilder støtter tidspunktet.",
+                    "konfronter_logg");
+            }
+            default -> { }
+        }
         main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(main);
         return dialogs;
@@ -302,23 +320,4 @@ public final class EasyNpcIntegration {
         return button;
     }
 
-    private static String openingLine(String displayName) {
-        String name = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
-        if (name.contains("proximozz")) {
-            return "Jeg har full kontroll på situasjonen. Vi har tre mistenkte. Fire? Nettopp. Saken er mer alvorlig enn jeg trodde. Så – hva vil du vite?";
-        }
-        if (name.contains("nerdomega")) {
-            return "Jeg har allerede analysert saken fra alle tenkelige vinkler. Faktisk har jeg en teori som forklarer nesten alt. Jeg skal bare finne de siste 47 detaljene.";
-        }
-        if (name.contains("lfpsas")) {
-            return "Folk har det travelt med å bestemme seg for hvem som er skyldig. Kanskje de burde høre på hva folk faktisk sier først. Hva lurer du på?";
-        }
-        if (name.contains("xapham")) {
-            return "Hvorfor ser alle på meg? Jeg har bare fulgt med på saken. Veldig nøye. Kanskje litt mer nøye enn nødvendig.";
-        }
-        if (name.contains("rockthatclock") || name.equals("hms")) {
-            return "Du er her for å undersøke saken? Da bør du vite at ikke alt ved dette mysteriet er slik det ser ut. Se nøye på bevisene.";
-        }
-        return "Du kom for å snakke med meg? Jeg vet kanskje noe om det som har skjedd. Hva vil du spørre om?";
-    }
 }
