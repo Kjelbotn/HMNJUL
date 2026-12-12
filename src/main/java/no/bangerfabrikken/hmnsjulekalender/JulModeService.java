@@ -5,12 +5,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerPlayer;
 
-/**
- * Tracks the temporary, per-player Christmas mystery session.
- *
- * <p>Sessions deliberately live only in memory: reconnecting or restarting the server returns a
- * player to normal gameplay. Their actual mystery progress is stored separately and is not reset.
- */
+/** Tracks which players have opted into the mystery NPC experience for this session. */
 public final class JulModeService {
     private static final Set<UUID> ACTIVE_PLAYERS = ConcurrentHashMap.newKeySet();
 
