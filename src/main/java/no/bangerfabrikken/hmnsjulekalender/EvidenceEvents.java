@@ -18,8 +18,13 @@ public final class EvidenceEvents {
         if (!JulModeService.isActive(player)) return;
 
         MysterySavedData data = MysterySavedData.get(level);
-        String id = data.findEvidence(level.dimension().location().toString(), event.getPos());
+        String id = data.findEvidenceAtMarker(
+            level.dimension().location().toString(), event.getPos());
         if (id == null) return;
+
+        // The lectern exists only in this player's client. Never let vanilla interact with
+        // the real air block or the block underneath the marker.
+        event.setCanceled(true);
 
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             if (data.collectEvidence(player, id)) {
@@ -27,10 +32,12 @@ public final class EvidenceEvents {
                     "§6§lBEVIS FUNNET: §f" + evidence.title()
                         + "\n§7Lagt til i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese det."),
                     false);
+                VirtualEvidenceService.sync(player, true);
             } else {
                 player.displayClientMessage(Component.literal(
                     "§7Du har allerede registrert dette beviset i etterforskningsmappen."),
                     true);
+                VirtualEvidenceService.sync(player, true);
             }
         });
     }
