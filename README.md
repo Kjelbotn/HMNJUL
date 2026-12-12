@@ -1,42 +1,53 @@
-# HMNs Julekalender
+# Julemysteriet: Hvem drepte HMS?
 
-Spillerbasert julekrim-mysterium for Minecraft 1.21.1 / NeoForge og FTB: HMN.
+Spillerbasert julekrim for Minecraft 1.21.1 / NeoForge og FTB: HMN.
+
+Dette prosjektet er et interaktivt mysterium med NPC-avhør, bevis, alibier, motstridende forklaringer og en avsløring på julaften. Den tidligere skattejakten og kalender-/gavefunksjonene er droppet fullstendig.
+
+## Den viktigste spillregelen
+
+**Den endelige fasiten skal ikke være tilgjengelig før 24. desember (Europe/Oslo).**
+
+Før denne datoen skal ingen spillerrettet NPC-dialog, status, kommando eller hint avsløre morderen eller den egentlige løsningen. Spillere kan samle spor og danne teorier, men den endelige forklaringen holdes tilbake til finalen.
+
+Administratorens fasitverktøy skal også håndheve datogrensen. Det skal ikke finnes noen vanlig spillerkommando som omgår den.
 
 ## NPC-integrasjon
 
-Mysteriet bruker **Easy NPC Core** til NPC-er, spiller-skins og dialoger. Easy NPC 7.22.2 eller nyere for Minecraft 1.21.1 / NeoForge må være installert på serveren. Easy NPCs Configuration UI er nyttig for å redigere dialoger i spillet.
+Mysteriet bruker Easy NPC Core til NPC-er, skins og dialoger. Bruk Easy NPC 7.22.2 eller nyere som er kompatibel med Minecraft 1.21.1 / NeoForge. Easy NPC Configuration UI trengs på klienten som skal opprette og redigere NPC-er.
 
-### Koble NPC-er til mysteriet
+### Oppsett
 
-1. Opprett NPC-ene med Easy NPC, sett riktig spiller-skin og gi dem navnene Proximozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Navnene brukes til å velge riktig startreplikk.
-2. Plasser dem på de aktuelle stedene i byen.
-3. Som administrator: velg NPC-ene med en entity selector og kjør:
+1. Ta full backup av verden og NPC-data.
+2. Installer Easy NPC Core på serveren og klientene.
+3. Installer Easy NPC Configuration UI på klienten som skal redigere NPC-er.
+4. Opprett NPC-ene med Easy NPC, gi dem riktige skins og navn: Proximozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
+5. Plasser dem i FTB: HMN-byen.
+6. Som administrator, velg NPC-er med en entity selector og kjør:
    `/jul admin npc bind @e[distance=..6,limit=1,sort=nearest]`
-4. Gjenta for hver av mysteriets NPC-er.
 
-Kommandoen hopper over vanlige mobs og spillere. Den legger en egen persistent tag på Easy NPC-ene, aktiverer spillerbasert synlighet og oppretter en kort startdialog dersom NPC-en ikke allerede har en dialog. Eksisterende dialoger blir ikke overskrevet.
+Kommandoen hopper over vanlige mobs og spillere. Den legger en egen tag på Easy NPC-ene og konfigurerer dem som del av mysteriet. Eksisterende dialoger blir ikke overskrevet.
 
-### Spilleropplevelse
+### Dialoger
 
-- `/jul` aktiverer julemodus for spilleren som skrev kommandoen.
-- Bare spillere med aktiv julemodus ser de registrerte mysteriets NPC-er.
-- Usynlige mysteriets NPC-er kan heller ikke interageres med.
-- Når spilleren snakker med en NPC, åpnes Easy NPC-dialogen.
-- `/jul leave` avslutter modusen og skjuler NPC-ene igjen.
-- Frakobling avslutter den midlertidige modusen. Ved neste innlogging starter vanlig gameplay som normalt.
-- Mysteriets NPC-er er usårbare og verken skyver på spillere eller dytter andre entiteter. De andre Easy NPC-ene på serveren påvirkes ikke.
+Easy NPC har et innebygd dialogsystem med dialogknapper, forgreninger, betingelser og handlinger. Spilleren snakker med NPC-en ved å interagere med den og velger blant forhåndsskrevne svaralternativer. Dialoger kan åpne nye dialoger og låse opp spørsmål basert på spillerens fremdrift.
 
-## Kommandoer
+Dialoginnholdet må bygges som en sammenhengende etterforskning. En enkel åpningsreplikk er ikke det samme som et ferdig avhørssystem. Ikke betrakt historien eller NPC-dialogene som ferdig før alle dialoggrener, betingelser og spillerindividuell progresjon er implementert og testet i spillet.
 
-- `/jul` – aktiver mysteriet
-- `/jul leave` – avslutt mysteriet
-- `/jul hint` – få neste ledetråd
-- `/jul status` – se kalenderstatus
-- `/jul hjelp` – hjelp
+## Spillerkommandoer
+
+- `/jul` – aktiver mysteriet for deg selv
+- `/jul leave` – avslutt mysterimodusen
+- `/jul status` – se status for etterforskningen
+- `/jul hjelp` – vis kommandohjelp
+
+## Admin-kommandoer
+
 - `/jul admin npc bind <targets>` – koble valgte Easy NPC-er til mysteriet
+- `/jul admin fasit` – kontroller om den endelige fasiten er tilgjengelig; avsløring er sperret før 24. desember i Europe/Oslo
 
 ## Bygg
 
 Java 21 og Gradle 8.10.2. Kjør `gradle build --no-daemon`.
 
-Prosjektet bruker NeoForge ModDev 2.0.148 og NeoForge 21.1.265. Easy NPC er en ekstern runtime-avhengighet og pakkes ikke inn i HMNs Julekalender-jar.
+Prosjektet bruker NeoForge ModDev 2.0.148 og NeoForge 21.1.265. Easy NPC er en separat runtime-avhengighet og pakkes ikke inn i HMNs Julekalender-jar.
