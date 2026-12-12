@@ -29,6 +29,7 @@ Bevis er knyttet til bestemte blokker i verden. Når en spiller med aktiv myster
 - `/jul bevis` viser alle bevis spilleren har funnet.
 - `/jul bevis <id>` viser hele teksten, funnstedet og et forslag til neste etterforskningssteg.
 - `/jul status` viser hvor mange bevis og avhørstemaer spilleren har registrert.
+- `/jul teori <navn>` lagrer spillerens egen anklage. Ingen får vite om teorien er riktig før administrator åpner fasiten på julaften.
 
 Spillerne trenger ikke bære fysiske papirer eller gjenstander i inventaret. Etterforskningsmappen er den autoritative loggen.
 
@@ -82,7 +83,8 @@ Eksempel:
 Andre admin-kommandoer:
 - `/jul admin evidence list` – viser alle bevis og om de er plassert.
 - `/jul admin evidence remove <id>` – fjerner den aktive plasseringen for et bevis.
-- `/jul admin fasit` – kontrollerer datolåsen for finalen.
+- `/jul admin fasit set <morder> <forklaring>` – lagrer den hemmelige løsningen i serverens verdensdata.
+- `/jul admin fasit` – åpner og kringkaster den konfigurerte løsningen 24. desember 2026 eller senere. Den kan bare avsløres én gang.
 
 Plasseringen lagres med dimensjon og blokkposisjon. Flere bevis kan ligge på ulike blokker, og samme bevis kan bare registreres én gang per spiller. Når en plassering fjernes, slettes ikke beviset fra spillernes mapper.
 
@@ -93,11 +95,13 @@ Plasseringen lagres med dimensjon og blokkposisjon. Flere bevis kan ligge på ul
 - `/jul status` – vis fremdrift
 - `/jul bevis` – åpne etterforskningsmappen
 - `/jul bevis <id>` – les et bevis
+- `/jul teori` – se egen innleverte teori
+- `/jul teori <navn>` – lever eller endre anklagen din uten å få svar før finalen
 - `/jul hjelp` – vis kommandohjelp
 
 ## Viktig om fasiten
 
-Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. På selve dagen åpner `/jul admin fasit` avsløringen én gang. Spillerteorier blir da sammenlignet med fasiten.
+Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. Dette lagrer både navnet og forklaringen i serverens verdensdata, ikke i klientens mod-kode. På selve dagen åpner `/jul admin fasit` avsløringen én gang. Spillerteorier blir da sammenlignet med fasiten.
 
 ## Bygg
 
