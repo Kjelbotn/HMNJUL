@@ -187,7 +187,7 @@ public final class MysteryService {
                     + "\n§7Du får ingen bekreftelse eller avkreftelse før fasiten åpnes på julaften."), false);
             return 1;
         }
-        boolean correct = isCorrectTheory(theory);
+        boolean correct = isCorrectTheory(theory, data);
         source.sendSuccess(() -> Component.literal(
             "§6Din teori: §f" + theory + "\n"
                 + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
@@ -209,7 +209,7 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         data.setTheory(player, canonical);
         if (data.isFinaleRevealed()) {
-            boolean correct = isCorrectTheory(canonical);
+            boolean correct = isCorrectTheory(canonical, data);
             source.sendSuccess(() -> Component.literal(
                 "§6Teorien din er registrert: §f" + canonical + ". "
                     + (correct ? "§aDet var riktig!" : "§cDet var ikke riktig.")
@@ -232,8 +232,30 @@ public final class MysteryService {
         return null;
     }
 
-    private static boolean isCorrectTheory(String theory) {
-        return theory.equalsIgnoreCase("RockThatClock") || theory.equalsIgnoreCase("HMS");
+    private static boolean isCorrectTheory(String theory, MysterySavedData data) {
+        String solution = data.solutionName();
+        return !solution.isBlank() && (
+            theory.equalsIgnoreCase(solution)
+                || (theory.equalsIgnoreCase("HMS") && solution.equalsIgnoreCase("RockThatClock"))
+                || (theory.equalsIgnoreCase("RockThatClock") && solution.equalsIgnoreCase("HMS")));
+    }
+
+    public static int configureFinale(CommandSourceStack source, String suspect, String explanation) {
+        String canonical = canonicalSuspect(suspect);
+        if (canonical == null || explanation == null || explanation.isBlank()) {
+            source.sendFailure(Component.literal("§cOppgi en gyldig morder og en forklaring."));
+            return 0;
+        }
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        if (data.isFinaleRevealed()) {
+            source.sendFailure(Component.literal("§cFasiten er allerede avslørt og kan ikke endres."));
+            return 0;
+        }
+        data.configureFinale(canonical, explanation.trim());
+        source.sendSuccess(() -> Component.literal(
+            "§aFasiten er lagret i serverens verdensdata. Den er ikke sendt til spillerne. "
+                + "Avsløring er fortsatt låst til 24. desember."), false);
+        return 1;
     }
 
     public static int adminRevealStatus(CommandSourceStack source) {
@@ -248,28 +270,27 @@ public final class MysteryService {
             source.sendFailure(Component.literal("§eFasiten er allerede avslørt."));
             return 0;
         }
+        if (!data.isFinaleReady()) {
+            source.sendFailure(Component.literal(
+                "§cFasiten er ikke konfigurert. Bruk §f/jul admin fasit set <morder> <forklaring> §cfør avsløringen."));
+            return 0;
+        }
 
         data.revealFinale();
         source.getServer().getPlayerList().broadcastSystemMessage(Component.literal(
             "§6§l✦ JULEMYSTERIET – DEN ENDELIGE FASITEN ✦\n"
-                + "§fDere har lett etter en morder blant Proximozz, NerdOmega, LFPSAS og Xapham. "
-                + "Men dere overså den femte personen i historien: offeret selv.\n"
-                + "§c§lRockThatClock (HMS) var sin egen morder.\n"
-                + "§fHMS hadde selv planlagt hendelsesforløpet og satt i gang mekanismen som tok livet av karakteren hans. "
-                + "Han brukte sin egen tilgang til HMS HQ til å iscenesette sporene, flytte på opplysninger og skape "
-                + "motstridende tidslinjer. De andre var mistenkte fordi sporene var lagt opp til å få dere til å "
-                + "mistenke hverandre.\n"
-                + "§eMotivet? En siste, absurd HMN-test: å se om dere klarte å etterforske saken skikkelig "
-                + "i stedet for å skylde på admin med én gang.\n"
-                + "§aSaken er avsluttet. God jul!"), false);
+                + "§fEtterforskningen er over. Her er forklaringen:\n"
+                + "§c§lMorderen: " + data.solutionName() + "\n"
+                + "§f" + data.finaleText()
+                + "\n§aSaken er avsluttet. God jul!"), false);
 
         for (ServerPlayer online : source.getServer().getPlayerList().getPlayers()) {
             String theory = data.theoryFor(online);
             if (!theory.isBlank()) {
                 online.displayClientMessage(Component.literal(
                     "§6Din teori var §f" + theory + "§6: "
-                        + (isCorrectTheory(theory) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
-                        + " §7HMS var sin egen morder."), false);
+                        + (isCorrectTheory(theory, data) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
+                        + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
             }
         }
         source.sendSuccess(() -> Component.literal("§aFasiten er avslørt for alle spillere."), false);
