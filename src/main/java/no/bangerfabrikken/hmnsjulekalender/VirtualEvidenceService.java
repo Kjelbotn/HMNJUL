@@ -1,0 +1,119 @@
+package no.bangerfabrikken.hmnsjulekalender;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Sends player-only block-state overlays for mystery clues.
+ *
+ * <p>No real world block is placed, replaced, or removed. The server remains authoritative:
+ * the marker is only a client-side lectern state sent to opted-in players near the clue.
+ */
+@EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
+public final class VirtualEvidenceService {
+    private static final double SHOW_DISTANCE_SQR = 48.0D * 48.0D;
+    private static final BlockState MARKER_STATE =
+        Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.HAS_BOOK, true);
+
+    private record Overlay(String dimension, BlockPos position) {}
+
+    private static final Map<UUID, Set<Overlay>> SHOWN = new HashMap<>();
+
+    private VirtualEvidenceService() {}
+
+    public static void sync(ServerPlayer player, boolean force) {
+        if (player == null) return;
+        if (!JulModeService.isActive(player)) {
+            clear(player);
+            return;
+        }
+
+        ServerLevel level = player.serverLevel();
+        String dimension = level.dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(level);
+        Set<Overlay> desired = new HashSet<>();
+
+        for (Map.Entry<String, MysterySavedData.EvidencePlacement> entry
+            : data.evidencePlacements().entrySet()) {
+            if (data.hasEvidence(player, entry.getKey())) continue;
+
+            MysterySavedData.EvidencePlacement placement = entry.getValue();
+            if (!dimension.equals(placement.dimension())) continue;
+
+            BlockPos marker = placement.displayPosition();
+            if (player.blockPosition().distSqr(marker) > SHOW_DISTANCE_SQR) continue;
+            if (!level.hasChunkAt(marker) || !level.getBlockState(marker).isAir()) continue;
+
+            desired.add(new Overlay(dimension, marker.immutable()));
+        }
+
+        Set<Overlay> shown = SHOWN.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>());
+
+        for (Overlay overlay : Set.copyOf(shown)) {
+            if (!desired.contains(overlay)) {
+                restore(player, overlay);
+                shown.remove(overlay);
+            }
+        }
+
+        // Re-send overlays periodically so a newly sent/reloaded chunk cannot leave a clue invisible.
+        boolean refresh = force || player.tickCount % 20 == 0;
+        for (Overlay overlay : desired) {
+            if (refresh || shown.add(overlay)) {
+                player.connection.send(new ClientboundBlockUpdatePacket(
+                    overlay.position(), MARKER_STATE));
+                shown.add(overlay);
+            }
+        }
+
+        if (shown.isEmpty()) SHOWN.remove(player.getUUID());
+    }
+
+    public static void clear(ServerPlayer player) {
+        if (player == null) return;
+        Set<Overlay> shown = SHOWN.remove(player.getUUID());
+        if (shown == null) return;
+        for (Overlay overlay : shown) restore(player, overlay);
+    }
+
+    /** Called after an admin removes or moves a clue placement. */
+    public static void refreshAll(Iterable<ServerPlayer> players) {
+        for (ServerPlayer player : players) {
+            if (JulModeService.isActive(player)) sync(player, true);
+            else clear(player);
+        }
+    }
+
+    /** A disconnect resets session mode; the client is leaving, so no restoration packet is needed. */
+    public static void forget(ServerPlayer player) {
+        if (player != null) SHOWN.remove(player.getUUID());
+    }
+
+    private static void restore(ServerPlayer player, Overlay overlay) {
+        if (!player.serverLevel().dimension().location().toString().equals(overlay.dimension())) return;
+        ServerLevel level = player.serverLevel();
+        if (!level.hasChunkAt(overlay.position())) return;
+        BlockState actualState = level.getBlockState(overlay.position());
+        player.connection.send(new ClientboundBlockUpdatePacket(overlay.position(), actualState));
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.tickCount % 10 != 0) return;
+        if (JulModeService.isActive(player)) sync(player, false);
+    }
+}
