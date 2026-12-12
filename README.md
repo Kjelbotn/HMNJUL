@@ -1,53 +1,106 @@
 # Julemysteriet: Hvem drepte HMS?
 
-Spillerbasert julekrim for Minecraft 1.21.1 / NeoForge og FTB: HMN.
+Et spillerbasert julekrim-mysterium for Minecraft 1.21.1 / NeoForge og FTB: HMN.
 
-Dette prosjektet er et interaktivt mysterium med NPC-avhør, bevis, alibier, motstridende forklaringer og en avsløring på julaften. Den tidligere skattejakten og kalender-/gavefunksjonene er droppet fullstendig.
+Skattejakt, skattekister, tilfeldige koordinater, kalenderdager og gaver er droppet. Dette prosjektet handler om en etterforskning med fysiske spor, vitneforklaringer, dokumentasjon og en avsløring på julaften.
 
-## Den viktigste spillregelen
+## Grunnreglene
 
-**Den endelige fasiten skal ikke være tilgjengelig før 24. desember (Europe/Oslo).**
+- Hver spiller har sin egen etterforskningsmappe.
+- Bevis og avhør lagres i verdenens SavedData og overlever logout, død og omstart.
+- Spillere kan bare samle bevis når de har aktivert mysteriet med `/jul`.
+- Bevis samles ved å høyreklikke blokken administratoren har registrert som bevissted.
+- NPC-dialoger har vanlige spørsmål og egne oppfølgingsspørsmål som først blir tilgjengelige når spilleren har funnet riktig bevis.
+- Spillere må sammenligne opplysninger. Et bevis er ikke automatisk en skylddom.
+- Den endelige fasiten er sperret til 24. desember 2026 i tidssonen Europe/Oslo. Ingen spillerkommando eller NPC-dialog skal bekrefte løsningen før dette.
 
-Før denne datoen skal ingen spillerrettet NPC-dialog, status, kommando eller hint avsløre morderen eller den egentlige løsningen. Spillere kan samle spor og danne teorier, men den endelige forklaringen holdes tilbake til finalen.
+## Slik fungerer etterforskningen
 
-Administratorens fasitverktøy skal også håndheve datogrensen. Det skal ikke finnes noen vanlig spillerkommando som omgår den.
+### 1. Start
 
-## NPC-integrasjon
+Spilleren skriver `/jul` og går til HMS HQ for å starte. Modusen gjør mysteriets Easy NPC-er synlige og interaktive for spilleren. `/jul leave` slår av mysterimodusen, men sletter ikke etterforskningsmappen.
 
-Mysteriet bruker Easy NPC Core til NPC-er, skins og dialoger. Bruk Easy NPC 7.22.2 eller nyere som er kompatibel med Minecraft 1.21.1 / NeoForge. Easy NPC Configuration UI trengs på klienten som skal opprette og redigere NPC-er.
+### 2. Finn fysiske bevis
 
-### Oppsett
+Bevis er knyttet til bestemte blokker i verden. Når en spiller med aktiv mysterimodus høyreklikker riktig blokk, registreres beviset automatisk i spillerens mappe. Det kan bare samles én gang per spiller.
 
-1. Ta full backup av verden og NPC-data.
-2. Installer Easy NPC Core på serveren og klientene.
-3. Installer Easy NPC Configuration UI på klienten som skal redigere NPC-er.
-4. Opprett NPC-ene med Easy NPC, gi dem riktige skins og navn: Proximozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
-5. Plasser dem i FTB: HMN-byen.
-6. Som administrator, velg NPC-er med en entity selector og kjør:
-   `/jul admin npc bind @e[distance=..6,limit=1,sort=nearest]`
+### 3. Les bevismappen
 
-Kommandoen hopper over vanlige mobs og spillere. Den legger en egen tag på Easy NPC-ene og konfigurerer dem som del av mysteriet. Eksisterende dialoger blir ikke overskrevet.
+- `/jul bevis` viser alle bevis spilleren har funnet.
+- `/jul bevis <id>` viser hele teksten, funnstedet og et forslag til neste etterforskningssteg.
+- `/jul status` viser hvor mange bevis og avhørstemaer spilleren har registrert.
 
-### Dialoger
+Spillerne trenger ikke bære fysiske papirer eller gjenstander i inventaret. Etterforskningsmappen er den autoritative loggen.
 
-Easy NPC har et innebygd dialogsystem med dialogknapper, forgreninger, betingelser og handlinger. Spilleren snakker med NPC-en ved å interagere med den og velger blant forhåndsskrevne svaralternativer. Dialoger kan åpne nye dialoger og låse opp spørsmål basert på spillerens fremdrift.
+### 4. Bruk bevisene i avhør
 
-Når en bundet NPC ikke har en dialog fra før, oppretter modden en enkel, klikkbar samtale med flere spørsmål og svar. Hvert svar åpnes som en egen Easy NPC-dialog, med en knapp for å gå tilbake til spørsmålene. NPC-dialoger som allerede er laget av administrator, blir ikke overskrevet. Dette er første dialogfundament – bevisavhengige svar, fullstendige avhørsforløp, bevisregister og persistent spillerprogresjon er fortsatt under utvikling. En enkel åpningsreplikk er ikke det samme som et ferdig avhørssystem. Ikke betrakt historien eller NPC-dialogene som ferdig før alle dialoggrener, betingelser og spillerindividuell progresjon er implementert og testet i spillet.
+NPC-ene har vanlige samtaletemaer. Når et relevant bevis er funnet, dukker et ekstra spørsmål opp i dialogen, for eksempel «Jeg fant vaktlisten». Valget registreres som et avhørstema i spillerens mappe. NPC-en gir en oppfølgende forklaring. Spilleren må selv vurdere om forklaringen støttes av andre spor.
+
+Dette er første fungerende dialog- og bevisramme. Det finnes foreløpig ikke en fullstendig automatisk deduksjonsmotor, et fritt kombinasjonsbrett eller en poengbasert skyldberegning. Spilleren bruker mappen, samtalene og egne vurderinger til å sette sammen tidslinjen.
+
+## Beviskatalog og planlagte plasseringer
+
+| ID | Bevis | Foreslått sted | Oppfølging |
+|---|---|---|---|
+| `hms_logg` | Vedlikeholdsloggen | HMS HQ | NerdOmega / HMS |
+| `vaktliste` | Vaktlisten | Politistasjonen | Proximozz |
+| `vitne_notat` | Håndskrevet notat | LFPSAS og NerdOmegas base | LFPSAS |
+| `leveranse` | Leveringskvittering | Proximozz sin base | Proximozz / Xapham |
+| `skisse` | Skisse av HMS HQ | Xapham sin base | Xapham |
+| `analyse` | Uferdig analyse | NerdOmega sin base | NerdOmega |
+| `melding` | Avbrutt melding | Politistasjonen | HMS / Proximozz |
+| `inventar` | Inventarliste | HMS HQ | LFPSAS |
+
+Dette er foreløpige sporbeskrivelser som bygger opp en etterforskning. De inneholder ikke den endelige løsningen.
+
+## Easy NPC-oppsett
+
+Easy NPC Core er nødvendig på server og klient. Easy NPC Configuration UI trengs på klienten som oppretter/redigerer NPC-er.
+
+Bruk en versjon som er kompatibel med Minecraft 1.21.1 / NeoForge. Ta full backup av verden og NPC-data før installasjon eller oppgradering.
+
+Opprett NPC-er med disse navnene:
+- Proximozz
+- NerdOmega
+- LFPSAS
+- Xapham
+- RockThatClock
+
+Bind NPC-ene én og én ved å se på dem og kjøre:
+`/jul admin npc bind @e[type=!player,distance=..6,limit=1,sort=nearest]`
+
+NPC-er som allerede har dialog, blir ikke overskrevet. Hvis en NPC mangler dialog, oppretter modden en grunnsamtale med klikkbare spørsmål, svar og tilbakeknapp. Oppfølgingsspørsmål er betinget av bevis spilleren har samlet.
+
+## Admin: plassering av bevis
+
+Stå i nærheten av en blokk, se direkte på den og kjør:
+`/jul admin evidence place <id>`
+
+Eksempel:
+`/jul admin evidence place hms_logg`
+
+Andre admin-kommandoer:
+- `/jul admin evidence list` – viser alle bevis og om de er plassert.
+- `/jul admin evidence remove <id>` – fjerner den aktive plasseringen for et bevis.
+- `/jul admin fasit` – kontrollerer datolåsen for finalen.
+
+Plasseringen lagres med dimensjon og blokkposisjon. Flere bevis kan ligge på ulike blokker, og samme bevis kan bare registreres én gang per spiller. Når en plassering fjernes, slettes ikke beviset fra spillernes mapper.
 
 ## Spillerkommandoer
 
-- `/jul` – aktiver mysteriet for deg selv
-- `/jul leave` – avslutt mysterimodusen
-- `/jul status` – se status for etterforskningen
+- `/jul` – aktiver mysteriet
+- `/jul leave` – avslutt mysterimodusen uten å slette fremdrift
+- `/jul status` – vis fremdrift
+- `/jul bevis` – åpne etterforskningsmappen
+- `/jul bevis <id>` – les et bevis
 - `/jul hjelp` – vis kommandohjelp
 
-## Admin-kommandoer
+## Viktig om fasiten
 
-- `/jul admin npc bind <targets>` – koble valgte Easy NPC-er til mysteriet
-- `/jul admin fasit` – kontroller om den endelige fasiten er tilgjengelig; avsløring er sperret før 24. desember i Europe/Oslo
+Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Den nåværende admin-kommandoen kontrollerer datolåsen; den komplette finale-presentasjonen må ferdigstilles før serverarrangementet.
 
 ## Bygg
 
-Java 21 og Gradle 8.10.2. Kjør `gradle build --no-daemon`.
+Java 21, Gradle 8.10.2, NeoForge 21.1.265. Kjør `gradle build --no-daemon`.
 
-Prosjektet bruker NeoForge ModDev 2.0.148 og NeoForge 21.1.265. Easy NPC er en separat runtime-avhengighet og pakkes ikke inn i HMNs Julekalender-jar.
+Easy NPC er en separat runtime-avhengighet og pakkes ikke inn i HMNs Julekalender-jar.
