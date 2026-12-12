@@ -48,7 +48,8 @@ public final class VirtualEvidenceService {
 
         for (Map.Entry<String, MysterySavedData.EvidencePlacement> entry
             : data.evidencePlacements().entrySet()) {
-            if (data.hasEvidence(player, entry.getKey())) continue;
+            String evidenceId = entry.getKey();
+            if (data.hasEvidence(player, evidenceId) || !isAvailableFor(player, evidenceId)) continue;
 
             MysterySavedData.EvidencePlacement placement = entry.getValue();
             if (!dimension.equals(placement.dimension())) continue;
@@ -87,6 +88,34 @@ public final class VirtualEvidenceService {
         Set<Overlay> shown = SHOWN.remove(player.getUUID());
         if (shown == null) return;
         for (Overlay overlay : shown) restore(player, overlay);
+    }
+
+    /**
+     * A clue marker is revealed only after the player completes the preceding story action.
+     * Placements are global, but clue discovery is deliberately player-scoped and sequential.
+     */
+    public static boolean isAvailableFor(ServerPlayer player, String evidenceId) {
+        if (player == null || !JulModeService.isActive(player)) return false;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        return switch (evidenceId) {
+            case "vaktliste" ->
+                data.hasInterview(player, "proximozz_topic_2");
+            case "hms_logg" ->
+                data.hasEvidenceDelivery(player, "proximozz", "vaktliste");
+            case "analyse" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "hms_logg");
+            case "vitne_notat" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "analyse");
+            case "inventar" ->
+                data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat");
+            case "skisse" ->
+                data.hasEvidenceDelivery(player, "lfpsas", "inventar");
+            case "leveranse" ->
+                data.hasEvidenceDelivery(player, "xapham", "skisse");
+            case "melding" ->
+                data.hasEvidenceDelivery(player, "xapham", "leveranse");
+            default -> false;
+        };
     }
 
     /** Called after an admin removes or moves a clue placement. */
