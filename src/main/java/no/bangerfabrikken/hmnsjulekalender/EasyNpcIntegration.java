@@ -3,6 +3,9 @@ package no.bangerfabrikken.hmnsjulekalender;
 import de.markusbordihn.easynpc.api.condition.ConditionRegistry;
 import de.markusbordihn.easynpc.api.event.EasyNPCEventRegistry;
 import de.markusbordihn.easynpc.api.event.EntityLifecycleListener;
+import de.markusbordihn.easynpc.api.handler.EasyNPCAttributeHandler;
+import de.markusbordihn.easynpc.data.attribute.CombatAttributeType;
+import de.markusbordihn.easynpc.data.attribute.InteractionAttributeType;
 import de.markusbordihn.easynpc.data.condition.ConditionDataEntry;
 import de.markusbordihn.easynpc.data.display.DisplayAttributeEntry;
 import de.markusbordihn.easynpc.data.display.DisplayAttributeType;
@@ -88,6 +91,22 @@ public final class EasyNpcIntegration {
     }
 
     private static void configure(EasyNPC<?> easyNPC) {
+        // These characters must never damage, attack, or physically shove normal players.
+        EasyNPCAttributeHandler.setCombatAttribute(
+            easyNPC, CombatAttributeType.IS_INVULNERABLE, true);
+        EasyNPCAttributeHandler.setCombatAttribute(
+            easyNPC, CombatAttributeType.IS_ATTACKABLE_BY_PLAYERS, false);
+        EasyNPCAttributeHandler.setCombatAttribute(
+            easyNPC, CombatAttributeType.IS_ATTACKABLE_BY_MONSTERS, false);
+        EasyNPCAttributeHandler.setCombatAttribute(
+            easyNPC, CombatAttributeType.IS_ATTACKABLE_BY_FACTIONS, false);
+        EasyNPCAttributeHandler.setInteractionAttribute(
+            easyNPC, InteractionAttributeType.IS_PUSHABLE, false);
+        EasyNPCAttributeHandler.setInteractionAttribute(
+            easyNPC, InteractionAttributeType.PUSH_ENTITIES, false);
+        EasyNPCAttributeHandler.setInteractionAttribute(
+            easyNPC, InteractionAttributeType.CAN_BE_HIT_BY_PROJECTILE, false);
+
         DisplayAttributeDataCapable<?> displayData = easyNPC.getEasyNPCDisplayAttributeData();
         if (displayData != null) {
             displayData.setDisplayAttributeData(
