@@ -27,10 +27,12 @@ public final class MysterySavedData extends SavedData {
     private static final class PlayerFile {
         private final Set<String> evidence = new LinkedHashSet<>();
         private final Set<String> interviews = new LinkedHashSet<>();
+        private String theory = "";
     }
 
     private final Map<String, Placement> placements = new HashMap<>();
     private final Map<UUID, PlayerFile> players = new HashMap<>();
+    private boolean finaleRevealed;
 
     public static MysterySavedData get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
@@ -97,6 +99,26 @@ public final class MysterySavedData extends SavedData {
         return Set.copyOf(file(player.getUUID()).interviews);
     }
 
+    public void setTheory(ServerPlayer player, String theory) {
+        file(player.getUUID()).theory = theory;
+        setDirty();
+    }
+
+    public String theoryFor(ServerPlayer player) {
+        return file(player.getUUID()).theory;
+    }
+
+    public boolean isFinaleRevealed() {
+        return finaleRevealed;
+    }
+
+    public void revealFinale() {
+        if (!finaleRevealed) {
+            finaleRevealed = true;
+            setDirty();
+        }
+    }
+
     public static MysterySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         MysterySavedData data = new MysterySavedData();
 
@@ -109,6 +131,7 @@ public final class MysterySavedData extends SavedData {
             }
         }
 
+        data.finaleRevealed = tag.getBoolean("FinaleRevealed");
         ListTag playerFiles = tag.getList("PlayerFiles", Tag.TAG_COMPOUND);
         for (int i = 0; i < playerFiles.size(); i++) {
             CompoundTag entry = playerFiles.getCompound(i);
@@ -117,6 +140,7 @@ public final class MysterySavedData extends SavedData {
                 PlayerFile file = new PlayerFile();
                 readStringSet(entry.getList("Evidence", Tag.TAG_STRING), file.evidence);
                 readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
+                file.theory = entry.getString("Theory");
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
@@ -153,9 +177,11 @@ public final class MysterySavedData extends SavedData {
             entry.putString("Player", id.toString());
             entry.put("Evidence", stringList(file.evidence));
             entry.put("Interviews", stringList(file.interviews));
+            if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);
+        tag.putBoolean("FinaleRevealed", finaleRevealed);
         return tag;
     }
 }
