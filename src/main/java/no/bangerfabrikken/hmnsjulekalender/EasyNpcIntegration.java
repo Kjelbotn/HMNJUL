@@ -15,6 +15,8 @@ import de.markusbordihn.easynpc.data.action.ActionDataSet;
 import de.markusbordihn.easynpc.data.action.ActionDataType;
 import de.markusbordihn.easynpc.data.dialog.DialogButtonEntry;
 import de.markusbordihn.easynpc.data.dialog.DialogButtonType;
+import de.markusbordihn.easynpc.data.dialog.DialogButtonConditionMode;
+import de.markusbordihn.easynpc.data.dialog.DialogOptionsData;
 import de.markusbordihn.easynpc.data.dialog.DialogDataEntry;
 import de.markusbordihn.easynpc.data.dialog.DialogDataSet;
 import de.markusbordihn.easynpc.data.npc.NPCRemovalReason;
@@ -345,13 +347,21 @@ public final class EasyNpcIntegration {
         }
 
         DialogDataSet dialogs = dialogData.getDialogDataSet();
-        if (dialogs == null || dialogs.hasDialog()) {
+        if (dialogs == null) {
             return;
         }
 
         String name = easyNPC.getEntity().getName().getString();
-        DialogDataSet conversation = createConversation(name);
-        dialogData.setDialogDataSet(conversation);
+        DialogDataEntry openingDialog = dialogs.getDialog("default");
+        boolean generatedByMystery = openingDialog != null
+            && (openingDialog.hasDialogButton("topic_0_button")
+                || openingDialog.hasDialogButton("jul_questions_1_button"));
+
+        // Refresh dialogs created by earlier HMN Julekalender versions, but never overwrite
+        // an administrator-authored Easy NPC conversation.
+        if (!dialogs.hasDialog() || generatedByMystery) {
+            dialogData.setDialogDataSet(createConversation(name));
+        }
     }
 
     /**
@@ -420,82 +430,140 @@ public final class EasyNpcIntegration {
             };
         }
 
-        DialogDataSet dialogs = new DialogDataSet();
-        DialogDataEntry main = new DialogDataEntry("default", displayName, greeting);
-        for (int i = 0; i < topics.length; i++) {
-            String label = "topic_" + i;
-            String interviewId = npcId + "_topic_" + i;
-            main.setDialogButton(openDialogButton(topics[i][0], label, interviewId, null));
-            DialogDataEntry answer = new DialogDataEntry(label, displayName, topics[i][1]);
-            answer.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
-            answer.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-            dialogs.addDialog(answer);
+        DialogDataEntry main = createDialogEntry("default", displayName, greeting);
+        DialogDataEntry evidenceMenu = createDialogEntry(
+            "jul_evidence", displayName, "Hvilke dokumenter vil du legge fram?");
+
+        main.setDialogButton(openDialogButton(
+            "Still spørsmål", "jul_questions_1", null, null));
+        main.setDialogButton(openDialogButton(
+            "Legg fram bevis", "jul_evidence", null, null));
+        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+
+        // Easy NPC's dialog screen supports at most six buttons per page. Keep the
+        // main menu, questions and evidence in separate screens so choices never overlap.
+        final int questionsPerPage = 4;
+        int pageCount = (topics.length + questionsPerPage - 1) / questionsPerPage;
+        for (int page = 0; page < pageCount; page++) {
+            String pageLabel = "jul_questions_" + (page + 1);
+            DialogDataEntry questionMenu = createDialogEntry(
+                pageLabel, displayName, page == 0
+                    ? "Hva vil du spørre meg om?"
+                    : "Her er flere spørsmål du kan stille.");
+
+            int firstTopic = page * questionsPerPage;
+            int lastTopic = Math.min(topics.length, firstTopic + questionsPerPage);
+            for (int i = firstTopic; i < lastTopic; i++) {
+                String answerLabel = "jul_topic_" + i;
+                String interviewId = npcId + "_topic_" + i;
+
+                questionMenu.setDialogButton(openDialogButton(
+                    topics[i][0], answerLabel, interviewId, null));
+
+                DialogDataEntry answer = createDialogEntry(
+                    answerLabel, displayName, topics[i][1]);
+                answer.setDialogButton(openDialogButton(
+                    "Tilbake til spørsmålene", pageLabel, null, null));
+                answer.setDialogButton(new DialogButtonEntry(
+                    "Avslutt samtalen", DialogButtonType.CLOSE));
+                dialogs.addDialog(answer);
+            }
+
+            if (page + 1 < pageCount) {
+                questionMenu.setDialogButton(openDialogButton(
+                    "Flere spørsmål", "jul_questions_" + (page + 2), null, null));
+            }
+            if (page > 0) {
+                questionMenu.setDialogButton(openDialogButton(
+                    "Forrige spørsmål", "jul_questions_" + page, null, null));
+            }
+            questionMenu.setDialogButton(openDialogButton(
+                "Tilbake til hovedmenyen", "default", null, null));
+            dialogs.addDialog(questionMenu);
         }
+
+        evidenceMenu.setDialogButton(openDialogButton(
+            "Tilbake til hovedmenyen", "default", null, null));
+        evidenceMenu.setDialogButton(new DialogButtonEntry(
+            "Avslutt samtalen", DialogButtonType.CLOSE));
 
         switch (npcId) {
             case "proximozz" -> {
-                addEvidenceTopic(dialogs, main, displayName, npcId, "vaktliste",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vaktliste",
                     "Jeg fant vaktlisten.", "Denne kopien er endret etter utskrift, men den mangler initialer. Jeg kan kontrollere den mot originalen. Inntil videre beviser den at oversikten er endret – ikke hvem som gjorde det.",
                     "konfronter_vaktliste");
-                addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "leveranse",
                     "Jeg fant leveringskvitteringen.", "Kvitteringen bekrefter at pakken kom til varemottaket, men mottakerfeltet er uleselig. Et stempel viser at den ble levert til bygget, ikke hvem som tok den videre. Spør Xapham – han kan ha sett selve pakken.",
                     "konfronter_leveranse");
             }
             case "nerdomega" -> {
-                addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "Denne oppføringen plasserer HMS i bygget etter at det ifølge vaktlisten skulle være tomt. Det beviser ikke at loggen er falsk – oppføringen kan være skrevet senere, eller klokken kan ha vist feil. Derfor trenger vi analysen og et uavhengig vitne.",
                     "konfronter_logg");
-                addEvidenceTopic(dialogs, main, displayName, npcId, "analyse",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "analyse",
                     "Jeg fant den uferdige analysen.", "Her er problemet: Den ene tidslinjen bygger på vedlikeholdsloggen, den andre på det folk husker. Begge kan være feil. Notatet fra LFPSAS er den uavhengige kilden vi mangler. Finn det og be henne forklare hva hun faktisk observerte.",
                     "konfronter_analyse");
             }
             case "lfpsas" -> {
-                addEvidenceTopic(dialogs, main, displayName, npcId, "vitne_notat",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
                     "Jeg fant et håndskrevet notat.", "Dette er notatet mitt. Jeg skrev det fordi jeg så lys i fjerde etasje etter at bygget skulle være tomt. Jeg så en skikkelse ved trappen, men jeg kan ikke identifisere personen. Jeg skrev med vilje ikke et navn.",
                     "konfronter_notat");
-                addEvidenceTopic(dialogs, main, displayName, npcId, "inventar",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "inventar",
                     "Jeg fant inventarlisten.", "Jeg husker at en adgangsbrikke ble ført tilbake i oversikten uten at noen signerte for returen. I en senere kopi er en annen brikke ført opp to ganger. Det kan være rot, men det betyr at inventarlisten ikke kan brukes som et sikkert alibi alene.",
                     "konfronter_inventar");
             }
             case "xapham" -> {
-                addEvidenceTopic(dialogs, main, displayName, npcId, "skisse",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
                     "Jeg fant skissen av HMS HQ.", "Jeg tegnet grunnskissen for å vise rommene og adkomsten. Den røde ruten er ikke min. Den ser ut til å være lagt på etter at jeg tegnet originalen. Jeg kan ikke si hvem som gjorde det.",
                     "konfronter_skisse");
-                addEvidenceTopic(dialogs, main, displayName, npcId, "leveranse",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "leveranse",
                     "Jeg fant leveringskvitteringen.", "Kvitteringen viser pakken jeg hjalp med å flytte, men mottakerfeltet er uleselig. Jeg kjenner igjen tidspunktet omtrent, ikke den nøyaktige tiden. Det passer med at klokkene kan ha vist forskjellig.",
                     "konfronter_leveranse");
             }
             case "hms" -> {
-                addEvidenceTopic(dialogs, main, displayName, npcId, "melding",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
                     "Jeg fant den avbrutte meldingen.", "Jeg kjenner igjen formuleringen, men ikke hvem som skrev den. Den peker på noe viktig: klokkeslettet i en logg kan være tidspunktet systemet registrerte, ikke nødvendigvis tidspunktet handlingen skjedde. Sammenlign med LFPSAS' observasjon og vaktlisten.",
                     "konfronter_melding");
-                addEvidenceTopic(dialogs, main, displayName, npcId, "hms_logg",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "Jeg kjenner igjen signaturen, men det beviser ikke når oppføringen ble skrevet. En logg er bare én kilde. Sammenlign den med vitnenotatet, leveringskvitteringen og opplysningene om klokkene.",
                     "konfronter_logg");
             }
             default -> { }
         }
-        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+
+        dialogs.addDialog(evidenceMenu);
         dialogs.addDialog(main);
         return dialogs;
     }
 
-    private static void addEvidenceTopic(
-        DialogDataSet dialogs, DialogDataEntry main, String npcName, String npcId,
-        String evidenceId, String question, String answerText, String interviewSuffix) {
-        String label = "evidence_" + evidenceId;
-        String repeatLabel = "evidence_repeat_" + evidenceId;
+    private static DialogDataEntry createDialogEntry(String label, String displayName, String text) {
+        DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<white>" + text);
+        dialog.setDialogOptions(new DialogOptionsData(
+            true, true, true, null, null, null, DialogButtonConditionMode.HIDE));
+        return dialog;
+    }
 
-        DialogDataEntry answer = new DialogDataEntry(label, npcName, answerText);
-        answer.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
-        answer.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+    private static void addEvidenceTopic(
+        DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
+        String evidenceId, String question, String answerText, String interviewSuffix) {
+        String label = "jul_evidence_" + evidenceId;
+        String repeatLabel = "jul_evidence_repeat_" + evidenceId;
+
+        DialogDataEntry answer = createDialogEntry(label, npcName, answerText);
+        answer.setDialogButton(openDialogButton(
+            "Tilbake til bevislisten", "jul_evidence", null, null));
+        answer.setDialogButton(new DialogButtonEntry(
+            "Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(answer);
 
-        DialogDataEntry repeat = new DialogDataEntry(
+        DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
-            "Vi har allerede lagt fram dette dokumentet. " + answerText + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon.");
-        repeat.setDialogButton(openDialogButton("Tilbake til spørsmålene", "default", null, null));
-        repeat.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+            "Vi har allerede lagt fram dette dokumentet. " + answerText
+                + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon.");
+        repeat.setDialogButton(openDialogButton(
+            "Tilbake til bevislisten", "jul_evidence", null, null));
+        repeat.setDialogButton(new DialogButtonEntry(
+            "Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(repeat);
 
         String pair = npcId + ":" + evidenceId;
@@ -507,16 +575,20 @@ public final class EasyNpcIntegration {
         actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
         DialogButtonEntry deliver = new DialogButtonEntry(
             "Legg fram: " + question.replace("Jeg fant ", ""),
-            label + "_deliver_button", actions);
+            "jul_present_" + evidenceId, actions);
         deliver = deliver.withConditions(Set.of(
             new ConditionDataEntry(PRESENTABLE_EVIDENCE_CONDITION).withCustomData(pair)));
-        main.setDialogButton(deliver);
+        evidenceMenu.setDialogButton(deliver);
 
-        DialogButtonEntry revisit = openDialogButton(
-            "Ta opp igjen: " + question.replace("Jeg fant ", ""), repeatLabel, null, null)
-            .withConditions(Set.of(
-                new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
-        main.setDialogButton(revisit);
+        ActionDataSet repeatActions = new ActionDataSet();
+        repeatActions.add(new ActionDataEntry(
+            ActionDataType.OPEN_NAMED_DIALOG, repeatLabel));
+        DialogButtonEntry revisit = new DialogButtonEntry(
+            "Ta opp igjen: " + question.replace("Jeg fant ", ""),
+            "jul_repeat_" + evidenceId, repeatActions);
+        revisit = revisit.withConditions(Set.of(
+            new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
+        evidenceMenu.setDialogButton(revisit);
     }
 
     private static DialogButtonEntry openDialogButton(
