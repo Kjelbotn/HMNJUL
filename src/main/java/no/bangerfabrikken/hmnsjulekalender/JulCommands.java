@@ -42,6 +42,12 @@ public final class JulCommands {
                             .executes(c -> MysteryService.adminRemoveEvidence(c.getSource(),
                                 StringArgumentType.getString(c, "id"))))))
                 .then(Commands.literal("fasit")
-                    .executes(c -> MysteryService.adminRevealStatus(c.getSource())))));
+                    .executes(c -> MysteryService.adminRevealStatus(c.getSource()))
+                    .then(Commands.literal("set")
+                        .then(Commands.argument("morder", StringArgumentType.word())
+                            .then(Commands.argument("forklaring", StringArgumentType.greedyString())
+                                .executes(c -> MysteryService.configureFinale(c.getSource(),
+                                    StringArgumentType.getString(c, "morder"),
+                                    StringArgumentType.getString(c, "forklaring"))))))));
     }
 }
