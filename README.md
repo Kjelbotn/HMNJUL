@@ -6,38 +6,51 @@ Skattejakt, skattekister, tilfeldige koordinater, kalenderdager og gaver er drop
 
 ## Grunnreglene
 
-- Hver spiller har sin egen etterforskningsmappe.
-- Bevis og avhør lagres i verdenens SavedData og overlever logout, død og omstart.
-- Spillere kan bare samle bevis når de har aktivert mysteriet med `/jul`.
-- Bevis samles ved å høyreklikke blokken administratoren har registrert som bevissted.
-- NPC-dialoger har vanlige spørsmål og egne oppfølgingsspørsmål som først blir tilgjengelige når spilleren har funnet riktig bevis.
-- Spillere må sammenligne opplysninger. Et bevis er ikke automatisk en skylddom.
-- Den endelige fasiten er sperret til 24. desember 2026 i tidssonen Europe/Oslo. Ingen spillerkommando eller NPC-dialog skal bekrefte løsningen før dette.
+- Hver spiller har sin egen etterforskningsmappe og personlige progresjon.
+- Bevis, avhør og teorier lagres i verdenens SavedData og overlever logout, død og omstart.
+- Spillere kan bare se og samle mysteriets innhold når de har aktivert mysteriet med `/jul`.
+- Mysteriets bevismarkører er virtuelle klient-overlay. De sendes bare til den aktuelle spilleren, og ingen ekte verdensblokk blir plassert, erstattet eller fjernet.
+- Virtuelle bevis vises bare innen 48 blokker av spilleren, i riktig dimensjon, og bare hvis spilleren ikke allerede har funnet beviset.
+- Når et bevis er samlet, fjernes markøren umiddelbart fra spillerens visning.
+- `/jul leave` fjerner spillerens aktive markører, men beholder etterforskningsmappen.
+- Ved logout avsluttes den midlertidige sesjonen. Pålogging starter ikke automatisk mysteriet igjen.
+- NPC-er som er bundet til mysteriet, bruker Easy NPC sin spillerbaserte synlighetsbetingelse og skal være skjult for spillere uten aktiv mysterimodus.
+- Fasiten er sperret til 24. desember 2026 i tidssonen Europe/Oslo. Ingen spillerkommando eller NPC-dialog skal bekrefte løsningen før dette.
+
+## Hvordan de virtuelle bevisene fungerer
+
+Administrator ser på en solid blokk og bruker `/jul admin evidence place <id>`. Den valgte blokken er ankeret; en virtuell lectern med bok vises én blokk over ankeret for aktive spillere som kommer innenfor 48 blokker.
+
+Markøren sendes som en blokkoppdateringspakke til den enkelte klienten. Serverens faktiske blokktilstand endres ikke. Når spilleren høyreklikker markøren, kansellerer modden vanlig blokkinteraksjon, registrerer beviset i spillerens mappe og sender den faktiske blokktilstanden tilbake til klienten. Det betyr at ingen kiste, maskin, dekorasjon eller spillerbygning blir overskrevet.
+
+Markørene synkroniseres periodisk mens historien er aktiv, slik at de kan vises igjen etter at en chunk er sendt på nytt. Når spilleren går ut av rekkevidde, finner beviset, avslutter historien eller logger ut, blir markøren fjernet fra den aktive visningen. Hvis en administrator flytter eller fjerner en plassering, oppdateres aktive spillere.
+
+Dette er en visuell og interaktiv klient-overlay, ikke en ekte lectern eller fysisk bok i verden.
 
 ## Slik fungerer etterforskningen
 
 ### 1. Start
 
-Spilleren skriver `/jul` og går til HMS HQ for å starte. Modusen gjør mysteriets Easy NPC-er synlige og interaktive for spilleren. `/jul leave` slår av mysterimodusen, men sletter ikke etterforskningsmappen.
+Spilleren skriver `/jul`. Etterforskningen aktiveres personlig, og mysteriets virtuelle spor blir synlige når spilleren nærmer seg dem. Snakk med Proximozz for å få introduksjonen.
 
 ### 2. Finn fysiske bevis
 
-Bevis er knyttet til bestemte blokker i verden. Når en spiller med aktiv mysterimodus høyreklikker riktig blokk, registreres beviset automatisk i spillerens mappe. Det kan bare samles én gang per spiller.
+Bevis er knyttet til bestemte ankerblokker i verden. Når en spiller med aktiv mysterimodus høyreklikker den virtuelle bok-lecternen, registreres beviset automatisk i spillerens mappe. Det kan bare samles én gang per spiller.
 
 ### 3. Les bevismappen
 
 - `/jul bevis` viser alle bevis spilleren har funnet.
 - `/jul bevis <id>` viser hele teksten, funnstedet og et forslag til neste etterforskningssteg.
 - `/jul status` viser hvor mange bevis og avhørstemaer spilleren har registrert.
-- `/jul teori <navn>` lagrer spillerens egen anklage. Ingen får vite om teorien er riktig før administrator åpner fasiten på julaften.
+- `/jul teori <navn>` lagrer spillerens egen anklage. Ingen får vite om teorien er riktig før finalen.
 
 Spillerne trenger ikke bære fysiske papirer eller gjenstander i inventaret. Etterforskningsmappen er den autoritative loggen.
 
 ### 4. Bruk bevisene i avhør
 
-NPC-ene har vanlige samtaletemaer. Når et relevant bevis er funnet, dukker et ekstra spørsmål opp i dialogen, for eksempel «Jeg fant vaktlisten». Valget registreres som et avhørstema i spillerens mappe. NPC-en gir en oppfølgende forklaring. Spilleren må selv vurdere om forklaringen støttes av andre spor.
+NPC-ene har vanlige samtaletemaer. Når et relevant bevis er funnet, dukker et ekstra spørsmål opp i dialogen. Valget registreres som et avhørstema i spillerens mappe. NPC-en gir en oppfølgende forklaring. Spilleren må selv vurdere om forklaringen støttes av andre spor.
 
-Dette er første fungerende dialog- og bevisramme. Det finnes foreløpig ikke en fullstendig automatisk deduksjonsmotor, et fritt kombinasjonsbrett eller en poengbasert skyldberegning. Spilleren bruker mappen, samtalene og egne vurderinger til å sette sammen tidslinjen.
+Dette er første dialog- og bevisramme. Det finnes foreløpig ikke en fullstendig automatisk deduksjonsmotor, et fritt kombinasjonsbrett eller en poengbasert skyldberegning.
 
 ## Beviskatalog og planlagte plasseringer
 
@@ -74,34 +87,38 @@ NPC-er som allerede har dialog, blir ikke overskrevet. Hvis en NPC mangler dialo
 
 ## Admin: plassering av bevis
 
-Stå i nærheten av en blokk, se direkte på den og kjør:
-`/jul admin evidence place <id>`
+1. Stå ved ønsket sted.
+2. Se på en solid blokk som skal være ankeret.
+3. Kontroller at blokken rett over ankeret er luft.
+4. Kjør `/jul admin evidence place <id>`.
 
 Eksempel:
 `/jul admin evidence place hms_logg`
 
+Den virtuelle bok-lecternen vises én blokk over ankeret, kun for aktive spillere innenfor 48 blokker. Den faktiske verdenen blir ikke endret.
+
 Andre admin-kommandoer:
-- `/jul admin evidence list` – viser alle bevis og om de er plassert.
-- `/jul admin evidence remove <id>` – fjerner den aktive plasseringen for et bevis.
+- `/jul admin evidence list` – viser alle bevis og om de er registrert.
+- `/jul admin evidence remove <id>` – fjerner plasseringen og rydder opp virtuelle markører hos aktive spillere.
 - `/jul admin fasit set <morder> <forklaring>` – lagrer den hemmelige løsningen i serverens verdensdata.
 - `/jul admin fasit` – åpner og kringkaster den konfigurerte løsningen 24. desember 2026 eller senere. Den kan bare avsløres én gang.
 
-Plasseringen lagres med dimensjon og blokkposisjon. Flere bevis kan ligge på ulike blokker, og samme bevis kan bare registreres én gang per spiller. Når en plassering fjernes, slettes ikke beviset fra spillernes mapper.
+Plasseringen lagres med dimensjon og ankerposisjon. Flere bevis kan ligge på ulike blokker, og samme bevis kan bare registreres én gang per spiller. Når en plassering fjernes, slettes ikke allerede innsamlede bevis fra spillernes mapper.
 
 ## Spillerkommandoer
 
 - `/jul` – aktiver mysteriet
-- `/jul leave` – avslutt mysterimodusen uten å slette fremdrift
+- `/jul leave` – avslutt mysterimodusen og fjern dine virtuelle spor
 - `/jul status` – vis fremdrift
 - `/jul bevis` – åpne etterforskningsmappen
-- `/jul bevis <id>` – les et bevis
+- `/jul bevis <id>` – les et funnet bevis
 - `/jul teori` – se egen innleverte teori
 - `/jul teori <navn>` – lever eller endre anklagen din uten å få svar før finalen
 - `/jul hjelp` – vis kommandohjelp
 
 ## Viktig om fasiten
 
-Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. Dette lagrer både navnet og forklaringen i serverens verdensdata, ikke i klientens mod-kode. På selve dagen åpner `/jul admin fasit` avsløringen én gang. Spillerteorier blir da sammenlignet med fasiten.
+Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. På selve dagen åpner `/jul admin fasit` avsløringen én gang.
 
 ## Bygg
 
