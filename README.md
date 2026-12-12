@@ -32,7 +32,7 @@ Kommandoen hopper over vanlige mobs og spillere. Den legger en egen tag på Easy
 
 Easy NPC har et innebygd dialogsystem med dialogknapper, forgreninger, betingelser og handlinger. Spilleren snakker med NPC-en ved å interagere med den og velger blant forhåndsskrevne svaralternativer. Dialoger kan åpne nye dialoger og låse opp spørsmål basert på spillerens fremdrift.
 
-Dialoginnholdet må bygges som en sammenhengende etterforskning. Den nåværende koden er foreløpig et integrasjonsfundament: den kobler NPC-er til mysterimodusen og oppretter bare en enkel startdialog dersom NPC-en mangler dialog. Fullstendige avhørsgrener, bevisregister og persistent spillerprogresjon er ikke ferdig implementert ennå. En enkel åpningsreplikk er ikke det samme som et ferdig avhørssystem. Ikke betrakt historien eller NPC-dialogene som ferdig før alle dialoggrener, betingelser og spillerindividuell progresjon er implementert og testet i spillet.
+Når en bundet NPC ikke har en dialog fra før, oppretter modden en enkel, klikkbar samtale med flere spørsmål og svar. Hvert svar åpnes som en egen Easy NPC-dialog, med en knapp for å gå tilbake til spørsmålene. NPC-dialoger som allerede er laget av administrator, blir ikke overskrevet. Dette er første dialogfundament – bevisavhengige svar, fullstendige avhørsforløp, bevisregister og persistent spillerprogresjon er fortsatt under utvikling. En enkel åpningsreplikk er ikke det samme som et ferdig avhørssystem. Ikke betrakt historien eller NPC-dialogene som ferdig før alle dialoggrener, betingelser og spillerindividuell progresjon er implementert og testet i spillet.
 
 ## Spillerkommandoer
 
