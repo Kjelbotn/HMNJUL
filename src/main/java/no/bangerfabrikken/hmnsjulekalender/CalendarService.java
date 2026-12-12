@@ -38,11 +38,21 @@ public final class CalendarService {
     private CalendarService() {}
 
     public static int open(CommandSourceStack s) {
-        s.sendSuccess(() -> Component.literal("§c§l✦ HMNs Julekalender ✦\n§6Ho ho ho! §f13 små juleoverraskelser venter fra 12. til 24. desember.\n§aSkriv §f/jul status §aeller §f/jul hint§a. Ta det i ditt eget tempo!"), false);
+        if (!(s.getEntity() instanceof ServerPlayer player)) return 0;
+        JulModeService.enter(player);
+        s.sendSuccess(() -> Component.literal("§c§l✦ JULEMYSTERIET ✦\n§6Julemodus er aktivert. §fNPC-ene og mysteriet er nå synlige for deg.\n§7Skriv §f/jul leave §7når du vil tilbake til vanlig gameplay."), false);
         return status(s);
     }
+
+    public static int leave(CommandSourceStack s) {
+        if (!(s.getEntity() instanceof ServerPlayer player)) return 0;
+        JulModeService.leave(player);
+        s.sendSuccess(() -> Component.literal("§7Julemodus er avsluttet. NPC-ene er skjult for deg. Vanlig gameplay er tilbake."), false);
+        return 1;
+    }
+
     public static int help(CommandSourceStack s) {
-        s.sendSuccess(() -> Component.literal("§c§lHMNs Julekalender §8| §f/jul §7| §f/jul hint §7| §f/jul status"), false); return 1;
+        s.sendSuccess(() -> Component.literal("§c§lJulemysteriet §8| §f/jul §7| §f/jul leave §7| §f/jul hint §7| §f/jul status"), false); return 1;
     }
     public static int status(CommandSourceStack s) {
         if (!(s.getEntity() instanceof ServerPlayer p)) return 0;
