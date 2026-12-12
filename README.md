@@ -52,6 +52,20 @@ NPC-ene har vanlige samtaletemaer. Når et relevant bevis er funnet, dukker et e
 
 Dette er første dialog- og bevisramme. Det finnes foreløpig ikke en fullstendig automatisk deduksjonsmotor, et fritt kombinasjonsbrett eller en poengbasert skyldberegning.
 
+## Kapittelstyrt NPC-progresjon
+
+NPC-ene låses opp individuelt per spiller. En spiller kan derfor være kommet lenger enn en annen. En bundet historie-NPC er skjult for spilleren frem til både mysteriet er aktivt og kapittelkravet er oppfylt.
+
+1. **Proximozz** er tilgjengelig fra starten. Spilleren må velge «Hva skal jeg gjøre?» og finne `hms_logg` for å åpne neste kapittel.
+2. **NerdOmega** åpnes når spilleren har snakket med Proximozz om neste steg og funnet `hms_logg`. For å gå videre må spilleren bruke beviset i spørsmålet om vedlikeholdsloggen og finne `vitne_notat`.
+3. **LFPSAS** åpnes etter NerdOmega-konfrontasjonen og når `vitne_notat` er funnet. Spilleren må spørre henne om observasjonene og finne `skisse`.
+4. **Xapham** åpnes etter LFPSAS-samtalen og når `skisse` er funnet. Spilleren må konfrontere ham med skissen og finne både `melding` og `inventar`.
+5. **RockThatClock** åpnes når Xapham-konfrontasjonen er gjennomført og begge de siste dokumentene er funnet. Her kan spilleren spørre om HMS, nedleggelsen og historien bak organisasjonen.
+
+Kapittelkravene lagres ikke som en egen global teller; de beregnes fra spillerens vedvarende bevis og avhør. Dette gjør at progresjonen overlever logout og serverrestart, og at man ikke kan hoppe frem ved å gå fysisk til en senere NPC. Ved opplåsing får spilleren en melding om hvem som nå er tilgjengelig.
+
+NPC-er som har en eksisterende Easy NPC-dialog blir fremdeles ikke overskrevet. For at kapittellås og mysteriedialog skal virke, må de bundne mysterium-NPC-ene ha tom dialog når de bindes, slik at modden kan opprette sin egen samtale.
+
 ## Beviskatalog og planlagte plasseringer
 
 | ID | Bevis | Foreslått sted | Oppfølging |
