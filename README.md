@@ -19,12 +19,12 @@ Kommandoen hopper over vanlige mobs og spillere. Den legger en egen persistent t
 ### Spilleropplevelse
 
 - `/jul` aktiverer julemodus for spilleren som skrev kommandoen.
-- Bare spillere med aktiv julemodus ser de registrerte mysterienPC-ene.
-- Usynlige mysterienPC-er kan heller ikke interageres med.
+- Bare spillere med aktiv julemodus ser de registrerte mysteriets NPC-er.
+- Usynlige mysteriets NPC-er kan heller ikke interageres med.
 - Når spilleren snakker med en NPC, åpnes Easy NPC-dialogen.
 - `/jul leave` avslutter modusen og skjuler NPC-ene igjen.
 - Frakobling avslutter den midlertidige modusen. Ved neste innlogging starter vanlig gameplay som normalt.
-- Andre Easy NPC-er på serveren påvirkes ikke.
+- Mysteriets NPC-er er usårbare og verken skyver på spillere eller dytter andre entiteter. De andre Easy NPC-ene på serveren påvirkes ikke.
 
 ## Kommandoer
 
