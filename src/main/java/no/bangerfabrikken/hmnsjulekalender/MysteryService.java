@@ -191,7 +191,7 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal(
             "§6Din teori: §f" + theory + "\n"
                 + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
-                + " §7Fasiten var RockThatClock (HMS)."), false);
+                + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
         return 1;
     }
 
@@ -213,7 +213,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§6Teorien din er registrert: §f" + canonical + ". "
                     + (correct ? "§aDet var riktig!" : "§cDet var ikke riktig.")
-                    + " §7Fasiten var RockThatClock (HMS)."), false);
+                    + " §7Fasiten var §f" + data.solutionName() + "§7."), false);
         } else {
             source.sendSuccess(() -> Component.literal(
                 "§aTeorien din er registrert: §f" + canonical
