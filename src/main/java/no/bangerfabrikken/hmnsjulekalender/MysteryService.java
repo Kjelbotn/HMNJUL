@@ -48,7 +48,7 @@ public final class MysteryService {
         }
         JulModeService.leave(player);
         source.sendSuccess(() -> Component.literal(
-            "§7Du har avsluttet mysterimodusen. Fremdriften din skal ikke nullstilles."),
+            "§7Du har avsluttet mysterimodusen. Du kan starte den igjen med §f/jul§7."),
             false);
         return 1;
     }
