@@ -29,7 +29,9 @@ public final class EvidenceEvents {
         event.setCancellationResult(InteractionResult.SUCCESS);
 
         EvidenceCatalog.get(id).ifPresent(evidence -> {
+            int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
+                EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 player.displayClientMessage(Component.literal(
                     "§6§lBEVIS FUNNET: §f" + evidence.title()
                         + "\n§7Lagt til i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese det."),
