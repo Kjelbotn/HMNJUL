@@ -105,12 +105,14 @@ public final class EasyNpcIntegration {
                     false);
             }
             notifyChapterAdvance(player, previousChapter);
+            VirtualEvidenceService.sync(player, true);
         });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
                 int previousChapter = chapterFor(player);
                 MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(0));
                 notifyChapterAdvance(player, previousChapter);
+                VirtualEvidenceService.sync(player, true);
             }
         });
 
