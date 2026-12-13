@@ -500,9 +500,30 @@ public final class MysteryService {
         final int placedCount = placed;
         source.sendSuccess(() -> Component.literal("§6Hovedbevis plassert: §f" + placedCount + "§7/§f" + mainEvidence.size()
             + (placedCount == mainEvidence.size() ? " §a– alle hovedbevis har en plassering." : " §c– plasser de manglende bevisene før spilltest.")), false);
+        String[] routeScenes = {
+            "proxmiozz_office", "nerdomega_bunker", "lfpsas_garden",
+            "xapham_serverroom", "rockthatclock_fourth_floor"
+        };
+        source.sendSuccess(() -> Component.literal("§6§lNPC-RUTER"), false);
+        for (String sceneId : routeScenes) {
+            int points = data.scenePath(sceneId).size();
+            if (points == 0 && "proxmiozz_office".equals(sceneId)) {
+                points = data.scenePath("proximozz_office").size(); // legacy spelling
+            }
+            MysterySavedData.SceneWaypoint legacy = data.sceneWaypoint(sceneId);
+            if (legacy == null && "proxmiozz_office".equals(sceneId)) {
+                legacy = data.sceneWaypoint("proximozz_office");
+            }
+            final int routePointCount = points;
+            final boolean hasLegacy = legacy != null;
+            source.sendSuccess(() -> Component.literal("§7" + sceneId + ": "
+                + (routePointCount > 0 ? "§a" + routePointCount + " path-punkt(er)"
+                    : hasLegacy ? "§eeldre enkelt-veipunkt" : "§8ikke satt opp")), false);
+        }
         int cityPathPoints = data.scenePath("proximozz_city").size();
-        source.sendSuccess(() -> Component.literal("§6Proxmiozz sin sentrumspath: §f" + cityPathPoints + "§7/§f10 punkter"
-            + (cityPathPoints >= 4 ? " §a– ruten har plass til begge stoppene." : " §e– ruten trenger fire punkter for stopp ved skip og casino; spillerne kan gå selv.")), false);
+        source.sendSuccess(() -> Component.literal("§7proximozz_city: "
+            + (cityPathPoints >= 4 ? "§a" + cityPathPoints + "/10 punkter – begge stoppene kan brukes."
+                : "§e" + cityPathPoints + "/10 punkter – trenger minst fire for stopp ved skip og casino; gå selv er fortsatt mulig.")), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
