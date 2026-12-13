@@ -687,6 +687,17 @@ public final class MysteryService {
                 "§cSkriv en kort begrunnelse. Forklar minst hva du mener sporene om tilgang, tid eller bevegelse viser."));
             return 0;
         }
+        if (!JulModeService.isActive(player)) {
+            source.sendFailure(Component.literal("§cStart etterforskningen med /jul før du leverer teorien."));
+            return 0;
+        }
+        if (EasyNpcIntegration.chapterFor(player) < 5) {
+            String nextDate = MysterySavedData.get(player.serverLevel()).nextEpisodeDateFor(player);
+            source.sendFailure(Component.literal(
+                "§cDen siste luken er ikke åpen ennå. Fullfør episodene i rekkefølge. "
+                    + (nextDate.isBlank() ? "Fortsett etterforskningen først." : "Neste episode åpner " + nextDate + ".")));
+            return 0;
+        }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
