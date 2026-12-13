@@ -130,6 +130,20 @@ Se på en ny ankerblokk og kjør samme plassering med ønsket modus. For å fjer
 
 Dette fjerner bare bevismarkøren/cache-plasseringen. Et bevis som en spiller allerede har samlet, forblir i spillerens etterforskningsmappe. Bruk spiller-reset hvis du vil teste det funnet på nytt.
 
+## NPC-dialog, banter og koordinathint
+
+NPC-samtalene har flere personlige spørsmål og små kommentarer om de andre karakterene. Proxmiozz er tørr, nøyaktig og litt oppgitt over NerdOmegas teorier. NerdOmega er mer spontan og skråsikker, og de to har en vennskapelig, småfrekk tone når spilleren spør om dem.
+
+Noen dialogvalg kan også sende et konkret søkepunkt direkte i spillerens chat. Koordinatene hentes fra administratorens eksisterende bevisplassering – det finnes ikke et separat eller tilfeldig koordinatsystem.
+
+- Koordinatvalget vises først når det aktuelle beviset er tilgjengelig for spilleren og administratoren har plassert det.
+- Synlige spor sender koordinatene til den virtuelle bokmarkøren.
+- Nedgravde cacher sender koordinatene til søkesenteret, sammen med instruksjoner om spadesøket.
+- Hintet er personlig. Andre spillere får ikke koordinatene automatisk.
+- Når beviset er samlet inn, forsvinner det tilhørende koordinatvalget fra samtalen.
+
+Dette lar spilleren be en NPC om hjelp uten at alle spor avsløres med én gang, og gjør at administratoren fortsatt bestemmer nøyaktig hvor alle bevisene skal ligge.
+
 ## De åtte bevisene
 
 | ID | Bevis | Foreslått område | Hvem skal få se det? |
