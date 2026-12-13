@@ -5,47 +5,111 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Public-facing evidence catalogue. Clues are deliberately ambiguous before the finale:
- * each one adds a verifiable fact, but none identifies the culprit on its own.
+ * Player-facing evidence catalogue. Each clue establishes one concrete fact,
+ * states its limitation, and points to another source that can corroborate it.
  */
 public final class EvidenceCatalog {
     public record Evidence(
-        String id, String title, String location, String recipients,
-        String description, String nextStep) {}
+        String id,
+        String title,
+        String location,
+        String recipients,
+        String description,
+        String finding,
+        String limitation,
+        String crossCheck,
+        String nextStep
+    ) {}
 
     private static final Map<String, Evidence> EVIDENCE = Map.ofEntries(
-        Map.entry("hms_logg", new Evidence(
-            "hms_logg", "Vedlikeholdsloggen", "HMS HQ", "NerdOmega og RockThatClock",
-            "En vedlikeholdslogg fra HMS HQ. En oppføring plasserer HMS i bygget etter at vaktlisten sier at området skulle være tomt. To notater bruker nesten identisk formulering, men ble skrevet med forskjellig blekk. Nederst står signaturen HMS. Loggen viser hva som ble registrert – ikke nødvendigvis når det faktisk skjedde.",
-            "Legg loggen fram for NerdOmega utenfor fjøset. Når du har kommet langt nok, bør også RockThatClock i 4. etasje få se den.")),
         Map.entry("vaktliste", new Evidence(
-            "vaktliste", "Vaktlisten", "Politistasjonen", "Proxmiozz",
-            "Dette er en kopi av vaktlisten fra den aktuelle kvelden. En adgangsperiode er endret etter at listen ble skrevet ut. Endringen mangler initialer, og kopien viser ikke hvem som ba om den. Det dokumenterer at oversikten ble endret – ikke hvem som endret den.",
-            "Legg vaktlisten fram for Proxmiozz på politistasjonen. Be ham kontrollere originalen mot kopien.")),
-        Map.entry("vitne_notat", new Evidence(
-            "vitne_notat", "Det håndskrevne vitnenotatet", "Området ved LFPSAS og NerdOmegas bygg", "LFPSAS",
-            "Et håndskrevet notat beskriver lys i fjerde etasje etter at HMS HQ skulle ha vært tomt. Forfatteren noterte også at klokken i gangen ikke var til å stole på etter et strømblink. Det står ikke noe navn på personen som ble sett ved trappen.",
-            "Oppsøk LFPSAS utenfor huset hennes. Hun kan forklare hva hun faktisk observerte – og hvorfor hun lot være å identifisere personen.")),
-        Map.entry("leveranse", new Evidence(
-            "leveranse", "Leveringskvitteringen", "Varemottaket ved HMS HQ", "Xapham",
-            "Kvitteringen gjelder en umerket pakke levert ved HMS HQ. Mottakerfeltet er smurt utover. Vekten er ført inn, men beskrivelsen av innholdet mangler. En signatur ser ut til å være avbrutt før den ble fullført.",
-            "Oppsøk Xapham utenfor basen hans. Han har tidligere nevnt at han hjalp til med å flytte en pakke. Be ham forklare hva han faktisk gjorde.")),
-        Map.entry("skisse", new Evidence(
-            "skisse", "Skissen av HMS HQ", "Xaphams base", "Xapham",
-            "En skisse av HMS HQ viser rom, korridorer og adkomst. En rød rute er tegnet over den opprinnelige blyantskissen. Linjene har ulik tykkelse, som om markeringen ble lagt til senere. Det er ikke forklart hvem som la den til.",
-            "Vis skissen til Xapham utenfor basen hans. Spør hvem som la til den røde ruten, og sammenlign svaret med leveringskvitteringen.")),
+            "vaktliste",
+            "Vaktlisten",
+            "Politistasjonen",
+            "Proxmiozz",
+            "Dette er en kopi av vaktlisten for kvelden HMS HQ ble funnet tomt. Én adgangsperiode er skrevet om med penn etter at listen ble skrevet ut. Endringen mangler initialer. I den opprinnelige utskriften skulle fjerde etasje være uten bemanning i den aktuelle perioden.",
+            "Vaktlisten er endret i ettertid. Den kan derfor ikke brukes som et sikkert bevis på hvem som skulle eller ikke skulle være i bygget.",
+            "Kopien viser ikke hvem som gjorde endringen, hvem som ba om den, eller om noen faktisk brukte adgangsperioden.",
+            "Sammenlign med vedlikeholdsloggen og inventarlisten. De kan vise om andre registreringer støtter eller motsier vaktlisten.",
+            "Legg vaktlisten fram for Proxmiozz på politistasjonen. Be ham sammenligne kopien med originalen."
+        )),
+        Map.entry("hms_logg", new Evidence(
+            "hms_logg",
+            "Vedlikeholdsloggen",
+            "HMS HQ",
+            "NerdOmega og RockThatClock",
+            "Dette er en vedlikeholdslogg fra HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk. Nederst står signaturen HMS. Systemtiden er ført inn automatisk.",
+            "Loggen viser at aktivitet ble registrert i bygget etter den planlagte avslutningen. Det er et konkret avvik fra vaktlisten.",
+            "En automatisk tidsstempel viser når systemet registrerte oppføringen, ikke nødvendigvis når arbeidet faktisk skjedde. Signaturen beviser heller ikke hvem som var fysisk til stede.",
+            "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet og den avbrutte meldingen.",
+            "Legg loggen fram for NerdOmega utenfor fjøset. Han kan sammenligne registreringene og vise hvorfor klokkeslettene ikke er entydige."
+        )),
         Map.entry("analyse", new Evidence(
-            "analyse", "Den uferdige analysen", "NerdOmegas fjøs/base", "NerdOmega",
-            "Et ark med to konkurrerende tidslinjer. Den første bygger på vedlikeholdsloggen, den andre på vitneobservasjonene. NerdOmega har ringet rundt klokkeslettene, men skrevet «ikke uavhengig bekreftet» i margen. Ingen av tidslinjene er konkludert.",
-            "Legg analysen fram for NerdOmega utenfor fjøset. Be ham forklare hva som må bekreftes av en uavhengig kilde.")),
-        Map.entry("melding", new Evidence(
-            "melding", "Den avbrutte meldingen", "Politistasjonen", "RockThatClock",
-            "En delvis bevart melding lyder: «Ikke stol på det første klokkeslettet du får oppgitt. Sjekk hva klokken faktisk viser.» Avsenderen mangler, og meldingen stopper midt i en setning. Den forklarer ikke hvorfor klokkeslettene avviker.",
-            "Gå til 4. etasje i HMS HQ og vis meldingen til RockThatClock. Spør hva han vet om klokkesystemet, men krev også at forklaringen kan kontrolleres mot andre spor.")),
+            "analyse",
+            "Den uferdige analysen",
+            "NerdOmegas fjøs/base",
+            "NerdOmega",
+            "Et arbeidsark med to mulige tidslinjer. Den ene følger klokkeslettene i vedlikeholdsloggen. Den andre tar utgangspunkt i observasjonene fra området utenfor HMS HQ. I margen har NerdOmega skrevet: «Begge kan passe. Ingen uavhengig bekreftelse ennå.»",
+            "De samme dokumentene kan tolkes på to forskjellige måter. Tidslinjen er derfor ikke klar nok til å plassere én bestemt person på åstedet.",
+            "Dette er NerdOmegas analyse av andre kilder, ikke et selvstendig bevis. Den kan ikke avgjøre hvilken klokke eller registrering som er riktig.",
+            "Vitnenotatet kan gi en uavhengig observasjon. Meldingen og vedlikeholdsloggen kan forklare hvorfor klokkeslettene spriker.",
+            "Legg analysen fram for NerdOmega. Be ham forklare hvilken uavhengig observasjon som mangler."
+        )),
+        Map.entry("vitne_notat", new Evidence(
+            "vitne_notat",
+            "Det håndskrevne vitnenotatet",
+            "Området mellom LFPSAS og NerdOmegas bygg",
+            "LFPSAS",
+            "Notatet beskriver lys i fjerde etasje etter at HMS HQ skulle ha vært tomt. Forfatteren så også en skikkelse ved trappen, nær servicegangen. Nederst står det at klokken i gangen ikke virket riktig etter et strømblink. Personen er ikke navngitt.",
+            "En person kan ha vært i nærheten av fjerde etasje etter at bygget skulle være tomt. Observasjonen støtter at det var aktivitet der.",
+            "Vitnet kunne ikke identifisere skikkelsen. Tidspunktet er usikkert fordi gangklokken kan ha vist feil.",
+            "Sammenlign med vedlikeholdsloggen og skissen av servicegangen. De kan støtte eller svekke tolkningen av observasjonen.",
+            "Oppsøk LFPSAS utenfor huset hennes. Hun kan bekrefte hva hun faktisk så, og hva hun ikke kunne vite."
+        )),
         Map.entry("inventar", new Evidence(
-            "inventar", "Inventarlisten", "HMS HQ", "LFPSAS",
-            "Inventarlisten har en adgangsbrikke ført tilbake uten signatur. I en senere kopi er en annen brikke ført opp to ganger. Det kan skyldes en gammel utskrift, men det betyr at listen ikke alene kan bevise hvem som hadde tilgang.",
-            "Oppsøk LFPSAS utenfor huset hennes. Spør hva hun husker om inventarendringene, og sammenlign svaret med vaktlisten."))
+            "inventar",
+            "Inventarlisten",
+            "HMS HQ",
+            "LFPSAS",
+            "Inventarlisten viser en adgangsbrikke som er ført tilbake uten signatur. I en senere kopi er samme brikkenummer ført opp to ganger. Det finnes ingen merknad som forklarer om dette er en dobbeltføring eller om en brikke manglet.",
+            "Registreringen av adgangsbrikker er ikke til å stole fullt på. Det er mulig at en brikke ikke ble fulgt opp slik rutinene krevde.",
+            "Listen viser ikke hvem som hadde brikken, om den ble brukt, eller om dobbeltføringen bare skyldes en gammel kopi.",
+            "Sammenlign med vaktlisten for å se hvem som skulle ha tilgang. Skissen kan vise hvilke deler av bygget en brikke kunne gi adgang til.",
+            "Oppsøk LFPSAS utenfor huset hennes. Spør hva hun vet om brikkene og rutinene for å levere dem tilbake."
+        )),
+        Map.entry("skisse", new Evidence(
+            "skisse",
+            "Skissen av HMS HQ",
+            "Xaphams base",
+            "Xapham",
+            "En grunnskisse av HMS HQ viser korridorer, varemottak og trappen opp til fjerde etasje. En rød rute er tegnet over den opprinnelige blyantskissen. Den røde streken går fra varemottaket via servicegangen, utenom hovedinngangen. Blekket ser nyere ut enn blyanten.",
+            "Skissen viser en mulig rute fra varemottaket til servicegangen og videre opp i bygget. Noen har markert denne ruten etter at grunnskissen ble laget.",
+            "En markert rute beviser ikke at noen brukte den. Den røde markeringen identifiserer heller ikke hvem som la den til.",
+            "Sammenlign med leveringskvitteringen og vitnenotatet. De kan vise om pakken og observasjonen passer med denne ruten.",
+            "Vis skissen til Xapham utenfor basen hans. Spør hvem som la til den røde ruten, og hvorfor servicegangen er markert."
+        )),
+        Map.entry("leveranse", new Evidence(
+            "leveranse",
+            "Leveringskvitteringen",
+            "Varemottaket ved HMS HQ",
+            "Xapham",
+            "Kvitteringen gjelder en umerket, forseglet pakke levert ved HMS HQ. Vekten er ført inn, men mottakerfeltet er delvis smurt utover. Signaturen er avbrutt før den kan leses. Det står ingen beskrivelse av innholdet.",
+            "En pakke ble registrert ved varemottaket. Mottaket kan knyttes til en fysisk forflytning inn i bygget, men mottakeren er ukjent.",
+            "Kvitteringen forteller ikke hva pakken inneholdt, hvem som bestilte den, eller hvem som tok imot den videre.",
+            "Sammenlign med skissen av servicegangen. Xapham kan forklare hvorfor han flyttet pakken, men forklaringen må vurderes mot dokumentene.",
+            "Oppsøk Xapham utenfor basen hans. Be ham forklare hva han flyttet, hvor han satte det fra seg, og hvem som ba ham gjøre det."
+        )),
+        Map.entry("melding", new Evidence(
+            "melding",
+            "Den avbrutte meldingen",
+            "Politistasjonen",
+            "RockThatClock",
+            "En delvis bevart melding lyder: «Ikke stol på det første klokkeslettet du får oppgitt. Sjekk hva klokken faktisk viser.» Avsenderfeltet mangler, og meldingen stopper midt i en setning. Papiret ser ut til å ha vært brettet og oppbevart sammen med andre interne notater.",
+            "Noen visste at klokkeslettene i saken kunne være misvisende. Meldingen gjør tidsavviket til et bevisst spor som må undersøkes.",
+            "Avsenderen er ukjent. Meldingen beviser ikke at noen manipulerte en klokke eller at advarselen var sann.",
+            "Sammenlign med gangklokken i vitnenotatet og de automatiske tidsstemplene i vedlikeholdsloggen.",
+            "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock. Be ham forklare klokkesystemet, og sammenlign svaret med de andre sporene."
+        ))
     );
 
     private EvidenceCatalog() {}
