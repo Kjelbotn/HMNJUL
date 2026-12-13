@@ -499,12 +499,7 @@ public final class MysteryService {
             }
             String dimension = player.serverLevel().dimension().location().toString();
             UUID previousFrameId = data.evidenceFrame(id);
-            if (previousFrameId != null) {
-                Entity previousEntity = player.serverLevel().getEntity(previousFrameId);
-                if (previousEntity instanceof ItemFrame previousFrame) {
-                    previousFrame.setItem(ItemStack.EMPTY, false);
-                }
-            }
+            if (previousFrameId != null) clearEvidenceFrame(player, previousFrameId);
 
             ItemStack paper = new ItemStack(Items.PAPER);
             String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
@@ -553,6 +548,10 @@ public final class MysteryService {
             return 0;
         }
 
+        if (mode.equals("buried")) {
+            UUID previousFrameId = data.evidenceFrame(id);
+            if (previousFrameId != null) clearEvidenceFrame(player, previousFrameId);
+        }
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         String placementDescription = mode.equals("buried")
@@ -567,14 +566,22 @@ public final class MysteryService {
         return 1;
     }
 
+    private static void clearEvidenceFrame(ServerPlayer player, UUID frameId) {
+        if (player == null || frameId == null) return;
+        for (ServerLevel level : player.getServer().getAllLevels()) {
+            Entity entity = level.getEntity(frameId);
+            if (entity instanceof ItemFrame frame) {
+                frame.setItem(ItemStack.EMPTY, false);
+                return;
+            }
+        }
+    }
+
     public static int adminRemoveEvidence(CommandSourceStack source, String id) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         UUID frameId = data.evidenceFrame(id);
-        if (frameId != null) {
-            Entity entity = source.getLevel().getEntity(frameId);
-            if (entity instanceof ItemFrame frame) {
-                frame.setItem(ItemStack.EMPTY, false);
-            }
+        if (frameId != null && source.getEntity() instanceof ServerPlayer player) {
+            clearEvidenceFrame(player, frameId);
         }
         boolean removed = data.removeEvidencePlacement(id);
         if (removed) {
