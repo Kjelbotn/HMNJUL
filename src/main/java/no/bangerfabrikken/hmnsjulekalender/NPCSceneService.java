@@ -201,7 +201,7 @@ public final class NPCSceneService {
             Vec3 point = pos.getCenter();
             double progress = lengthSqr < 1.0E-6D ? 0.0D
                 : Math.max(0.0D, Math.min(1.0D, point.subtract(routeStart).dot(route) / lengthSqr));
-            if (point.distanceToSqr(routeStart.add(route.scale(progress))) > 16.0D) continue;
+            if (point.distanceToSqr(routeStart.add(route.scale(progress))) > 36.0D) continue;
             BlockState state = level.getBlockState(pos);
             if (state.getBlock() instanceof DoorBlock door && state.hasProperty(DoorBlock.OPEN)
                 && !state.getValue(DoorBlock.OPEN)) {
@@ -269,6 +269,11 @@ public final class NPCSceneService {
             }
             return;
         }
+
+        // Keep registered doors open while the NPC is travelling. A door can be outside
+        // the initial straight-line corridor when navigation adjusts around walls or corners.
+        openRegisteredDoors(player.serverLevel(), MysterySavedData.get(player.serverLevel()),
+            current.dimension(), npc.position(), current.blockPos().getCenter());
 
         if (npc.blockPosition().distSqr(current.blockPos()) <= ARRIVAL_DISTANCE_SQR) {
             npc.getNavigation().stop();
