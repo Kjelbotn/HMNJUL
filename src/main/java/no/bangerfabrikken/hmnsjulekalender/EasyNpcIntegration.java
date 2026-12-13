@@ -128,8 +128,8 @@ public final class EasyNpcIntegration {
             MysterySavedData.SceneWaypoint waypoint =
                 MysterySavedData.get(player.serverLevel()).sceneWaypoint(condition.customData());
             String dimension = player.serverLevel().dimension().location().toString();
-            boolean hasPath = MysterySavedData.get(player.serverLevel()).scenePath(condition.customData()).stream()
-                .anyMatch(node -> node.dimension().equals(dimension));
+            boolean hasPath = NPCSceneService.hasPathForScene(
+                MysterySavedData.get(player.serverLevel()), condition.customData(), dimension);
             return hasPath || (waypoint != null && waypoint.dimension().equals(dimension));
         });
         ActionRegistry.register(START_SCENE_ACTION, (entry, easyNPC, player, arguments) -> {
@@ -741,7 +741,7 @@ public final class EasyNpcIntegration {
         }
 
         String sceneId = switch (npcId) {
-            case "proximozz" -> "proximozz_office";
+            case "proximozz" -> "proxmiozz_office";
             case "nerdomega" -> "nerdomega_bunker";
             case "lfpsas" -> "lfpsas_garden";
             case "xapham" -> "xapham_serverroom";
