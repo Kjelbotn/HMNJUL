@@ -10,7 +10,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -28,9 +27,6 @@ public final class VirtualEvidenceService {
     public static final int BURIED_SEARCH_RADIUS = 3;
     public static final int BURIED_SEARCH_BLOCKS_REQUIRED = 3;
     private static final int BURIED_SEARCH_VERTICAL_RADIUS = 1;
-    private static final BlockState MARKER_STATE =
-        Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.HAS_BOOK, true);
-
     private record Overlay(String dimension, BlockPos position, BlockState state) {}
 
     private static final Map<UUID, Set<Overlay>> SHOWN = new HashMap<>();
@@ -55,6 +51,9 @@ public final class VirtualEvidenceService {
             if (data.hasEvidence(player, evidenceId) || !isAvailableFor(player, evidenceId)) continue;
 
             MysterySavedData.EvidencePlacement placement = entry.getValue();
+            // Surface clues now use real item frames; only revealed buried caches need
+            // a player-only block overlay.
+            if (!placement.isBuried()) continue;
             if (!dimension.equals(placement.dimension())) continue;
             if (placement.isBuried() && !data.isBuriedCacheRevealed(player, evidenceId)) continue;
 
@@ -62,9 +61,7 @@ public final class VirtualEvidenceService {
             if (player.blockPosition().distSqr(marker) > SHOW_DISTANCE_SQR) continue;
             if (!level.hasChunkAt(marker) || !level.getBlockState(marker).isAir()) continue;
 
-            BlockState markerState = placement.isBuried()
-                ? Blocks.BARREL.defaultBlockState()
-                : MARKER_STATE;
+            BlockState markerState = Blocks.CHEST.defaultBlockState();
             desired.add(new Overlay(dimension, marker.immutable(), markerState));
         }
 
