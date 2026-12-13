@@ -39,9 +39,28 @@ public final class NPCSceneService {
 
     private NPCSceneService() {}
 
+    private static String pathStorageId(MysterySavedData data, String sceneId) {
+        if ("proxmiozz_office".equals(sceneId) && data.scenePath(sceneId).isEmpty()
+            && !data.scenePath("proximozz_office").isEmpty()) {
+            return "proximozz_office";
+        }
+        return sceneId;
+    }
+
+    private static List<MysterySavedData.ScenePathNode> pathFor(
+        MysterySavedData data, String sceneId) {
+        return data.scenePath(pathStorageId(data, sceneId));
+    }
+
+    public static boolean hasPathForScene(MysterySavedData data, String sceneId, String dimension) {
+        return pathFor(data, sceneId).stream().anyMatch(node -> node.dimension().equals(dimension));
+    }
+
     public static int beginPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID. Bruk små bokstaver, tall og understrek.");
-        MysterySavedData.get(source.getLevel()).clearScenePath(sceneId);
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        data.clearScenePath(sceneId);
+        if ("proxmiozz_office".equals(sceneId)) data.clearScenePath("proximozz_office");
         source.sendSuccess(() -> Component.literal("§aNy path opprettet for §f" + sceneId
             + "§a. Stå ved første punkt og bruk /jul admin npc path add " + sceneId + "."), false);
         return 1;
@@ -51,8 +70,9 @@ public final class NPCSceneService {
         if (!(source.getEntity() instanceof ServerPlayer player)) return fail(source, "Kommandoen må brukes av en spiller.");
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        int next = data.scenePath(sceneId).size() + 1;
-        if (!data.addScenePathPoint(sceneId, player.serverLevel().dimension().location().toString(),
+        String storageId = pathStorageId(data, sceneId);
+        int next = data.scenePath(storageId).size() + 1;
+        if (!data.addScenePathPoint(storageId, player.serverLevel().dimension().location().toString(),
             player.blockPosition())) {
             return fail(source, "Pathen har allerede 10 punkter. Fjern et punkt eller start pathen på nytt.");
         }
@@ -64,14 +84,18 @@ public final class NPCSceneService {
 
     public static int setStop(net.minecraft.commands.CommandSourceStack source, String sceneId, int index, String instruction) {
         if (instruction.length() > 180) return fail(source, "Instruksjonen kan maks være 180 tegn.");
-        boolean changed = MysterySavedData.get(source.getLevel()).setScenePathInstruction(sceneId, index, instruction);
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        String storageId = pathStorageId(data, sceneId);
+        boolean changed = data.setScenePathInstruction(storageId, index, instruction);
         if (!changed) return fail(source, "Fant ikke punktet. Bruk /jul admin npc path list " + sceneId + ".");
         source.sendSuccess(() -> Component.literal("§aPunkt " + index + " stopper nå NPC-en. Instruksjon: §f" + instruction), false);
         return 1;
     }
 
     public static int removePathPoint(net.minecraft.commands.CommandSourceStack source, String sceneId, int index) {
-        if (!MysterySavedData.get(source.getLevel()).removeScenePathPoint(sceneId, index))
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        String storageId = pathStorageId(data, sceneId);
+        if (!data.removeScenePathPoint(storageId, index))
             return fail(source, "Fant ikke punktet du vil fjerne.");
         source.sendSuccess(() -> Component.literal("§aFjernet punkt " + index + " fra " + sceneId + "."), false);
         return 1;
@@ -84,7 +108,8 @@ public final class NPCSceneService {
     }
 
     public static int listPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
-        List<MysterySavedData.ScenePathNode> path = MysterySavedData.get(source.getLevel()).scenePath(sceneId);
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        List<MysterySavedData.ScenePathNode> path = pathFor(data, sceneId);
         source.sendSuccess(() -> Component.literal("§6§lPATH " + sceneId + " §8(" + path.size() + "/10)"), false);
         for (int i = 0; i < path.size(); i++) {
             MysterySavedData.ScenePathNode node = path.get(i);
@@ -132,9 +157,9 @@ public final class NPCSceneService {
         }
         cancel(player);
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        List<MysterySavedData.ScenePathNode> path = data.scenePath(sceneId);
+        List<MysterySavedData.ScenePathNode> path = pathFor(data, sceneId);
         if (path.isEmpty()) {
-            MysterySavedData.SceneWaypoint legacy = data.sceneWaypoint(sceneId);
+            MysterySavedData.SceneWaypoint legacy = data.sceneWaypoint(pathStorageId(data, sceneId));
             if (legacy == null) {
                 player.displayClientMessage(Component.literal("§cScenen mangler path. Administrator må sette punkter med "
                     + "/jul admin npc path add " + sceneId + "."), false);
@@ -200,10 +225,11 @@ public final class NPCSceneService {
             return;
         }
         List<MysterySavedData.ScenePathNode> path =
-            MysterySavedData.get(player.serverLevel()).scenePath(scene.sceneId());
+            pathFor(MysterySavedData.get(player.serverLevel()), scene.sceneId());
         if (path.isEmpty()) {
             MysterySavedData.SceneWaypoint legacy =
-                MysterySavedData.get(player.serverLevel()).sceneWaypoint(scene.sceneId());
+                MysterySavedData.get(player.serverLevel()).sceneWaypoint(
+                    pathStorageId(MysterySavedData.get(player.serverLevel()), scene.sceneId()));
             if (legacy != null) path = List.of(new MysterySavedData.ScenePathNode(
                 legacy.dimension(), legacy.position(), ""));
         }
