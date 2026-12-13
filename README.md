@@ -191,7 +191,7 @@ Alle admin-kommandoer krever permission level 2.
 
 ### Test fra begynnelsen
 
-Hvis en spiller har progresjon fra 0.5.x, anbefales reset før første test av 0.6.0. Spørsmåls-ID-er og etterforskningsflyten er endret:
+Etter NPC- og progresjonsendringene i 0.6.0 og 0.6.1 anbefales reset av testspillere som har spilt tidligere versjoner. Spørsmål som allerede er stilt, blir ikke vist på nytt:
 
 ~~~mcfunction
 /jul admin reset @s
