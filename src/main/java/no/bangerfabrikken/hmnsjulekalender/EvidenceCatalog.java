@@ -109,6 +109,39 @@ public final class EvidenceCatalog {
             "Avsenderen er ukjent. Meldingen beviser ikke at noen manipulerte en klokke eller at advarselen var sann.",
             "Sammenlign med gangklokken i vitnenotatet og de automatiske tidsstemplene i vedlikeholdsloggen.",
             "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock. Be ham forklare klokkesystemet, og sammenlign svaret med de andre sporene."
+        )),
+        Map.entry("julebjelle_1", new Evidence(
+            "julebjelle_1",
+            "Den første julebjellen",
+            "LFPSAS sin hage",
+            "LFPSAS",
+            "En liten messingbjelle ligger gjemt i snøen. På hempen sitter en rød tråd og en liten lapp: «Én av tre. Ikke gi opp nå!»",
+            "Bjellen ser ut til å høre til LFPSAS sin gamle julelenke.",
+            "Dette er et juleminne, ikke et spor i drapssaken.",
+            "Se etter de to andre bjellene i hagen.",
+            "Finn neste bjelle ved lyslykten i hagen."
+        )),
+        Map.entry("julebjelle_2", new Evidence(
+            "julebjelle_2",
+            "Den andre julebjellen",
+            "LFPSAS sin hage",
+            "LFPSAS",
+            "Bak en frostet lyslykt finner du en ny messingbjelle. Den er kald, men det sitter litt grønt granbar fast i hempen.",
+            "Bjellen er en del av den samme julelenken. Noen har tydeligvis spredd dem rundt i hagen.",
+            "Dette er fortsatt bare et valgfritt juleoppdrag.",
+            "Den siste bjellen må være i nærheten av det store grantreet.",
+            "Let ved det store grantreet etter den siste bjellen."
+        )),
+        Map.entry("julebjelle_3", new Evidence(
+            "julebjelle_3",
+            "Den tredje julebjellen",
+            "LFPSAS sin hage",
+            "LFPSAS",
+            "Under en lav gren på grantreet ligger den siste bjellen. Rundt den er det surret et lite bånd med teksten «God jul, fra hagen!»",
+            "Du har funnet alle tre bjellene og kan levere dem tilbake til LFPSAS.",
+            "Bjellene endrer ikke bevisbildet i drapssaken.",
+            "Gi beskjed til LFPSAS. Hun har lovet en liten juleoverraskelse.",
+            "Gå tilbake til LFPSAS og fortell at du fant alle tre bjellene."
         ))
     );
 
@@ -121,5 +154,10 @@ public final class EvidenceCatalog {
     public static List<Evidence> all() {
         return EVIDENCE.values().stream()
             .sorted(java.util.Comparator.comparing(Evidence::id)).toList();
+    }
+
+    /** Main investigation evidence excludes optional seasonal collectibles. */
+    public static List<Evidence> storyEvidence() {
+        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")).toList();
     }
 }
