@@ -281,9 +281,11 @@ public final class EasyNpcIntegration {
         String location = EvidenceCatalog.get(evidenceId)
             .map(EvidenceCatalog.Evidence::location)
             .orElse("området");
+        int searched = data.buriedSearchCount(player, evidenceId);
         return surfaceObjective + " §6Beviset er gjemt under bakken ved " + location
             + ". Hold en spade og høyreklikk på toppen av tre forskjellige jord-, sand-, grus- eller snøblokker "
-            + "innen omtrent 7×7 blokker. Du skal undersøke bakken – ikke ødelegge terrenget.";
+            + "innen omtrent 7×7 blokker. Du skal undersøke bakken – ikke ødelegge terrenget. "
+            + "§eSøkefremdrift: " + searched + "/" + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + " blokker.";
     }
 
     /** A single concrete next step for the player's own investigation. */
