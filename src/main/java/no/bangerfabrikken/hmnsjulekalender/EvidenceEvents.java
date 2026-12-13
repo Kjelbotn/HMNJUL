@@ -53,40 +53,7 @@ public final class EvidenceEvents {
             return;
         }
 
-        // Buried clues are not visible until the player actively searches the ground.
-        if (!isShovel(player.getItemInHand(event.getHand()).getItem())) return;
-        // Search is performed on the top face of soil/snow, not against a wall or underside.
-        if (event.getFace() != net.minecraft.core.Direction.UP) return;
-        if (!event.getLevel().getBlockState(event.getPos()).is(BlockTags.MINEABLE_WITH_SHOVEL)) return;
-
-        String buriedId = VirtualEvidenceService.findBuriedEvidenceNear(player, event.getPos());
-        if (buriedId == null) return;
-
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.SUCCESS);
-
-        if (!data.recordBuriedSearch(player, buriedId, event.getPos())) {
-            player.displayClientMessage(Component.literal(
-                "§7Du har allerede undersøkt akkurat dette jordstykket. Prøv et annet sted i nærheten."), true);
-            return;
-        }
-
-        int progress = data.buriedSearchCount(player, buriedId);
-        if (progress < VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED) {
-            String hint = switch (progress) {
-                case 1 -> "Spaden skraper mot hardpakket jord under snøen. Det kan ligge noe begravd her ...";
-                default -> "Du hører en hul lyd under overflaten. Et siste søk kan avsløre noe.";
-            };
-            player.displayClientMessage(Component.literal(
-                "§6§lDU UNDERSØKER BAKKEN §8(" + progress + "/" + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + ") §7" + hint), false);
-            return;
-        }
-
-        data.revealBuriedCache(player, buriedId);
-        VirtualEvidenceService.sync(player, true);
-        player.displayClientMessage(Component.literal(
-            "§6§lNOE GLIMTER I SNØEN! §fDu børster bort det siste laget med snø og finner en liten, værbitt tretønne. "
-                + "Høyreklikk tønnen for å hente fram beviset."), false);
+        // Physical excavation and cache progress are handled by ClaimAccessService.\n
     }
 
     private static void collectEvidence(
