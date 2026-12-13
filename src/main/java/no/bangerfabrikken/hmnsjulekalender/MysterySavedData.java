@@ -1,5 +1,6 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -39,6 +40,10 @@ public final class MysterySavedData extends SavedData {
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
+        private int unlockedEpisode = 1;
+        private String nextEpisodeDate = "";
+        private int lastEpisodeTeaser;
+        private boolean gardenRewardClaimed;
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
@@ -53,6 +58,67 @@ public final class MysterySavedData extends SavedData {
 
     private PlayerFile file(UUID playerId) {
         return players.computeIfAbsent(playerId, ignored -> new PlayerFile());
+    }
+
+    /**
+     * Advances a player's advent episode by at most one chapter per Oslo calendar day.
+     * Completing an episode schedules the next one for the following local date.
+     */
+    public int refreshUnlockedEpisode(ServerPlayer player, int storyEpisode, LocalDate today) {
+        if (player == null) return 1;
+        PlayerFile playerFile = file(player.getUUID());
+        if (storyEpisode > playerFile.unlockedEpisode) {
+            if (playerFile.nextEpisodeDate.isBlank()) {
+                playerFile.nextEpisodeDate = today.plusDays(1).toString();
+                setDirty();
+            } else {
+                LocalDate unlockDate;
+                try {
+                    unlockDate = LocalDate.parse(playerFile.nextEpisodeDate);
+                } catch (RuntimeException invalidDate) {
+                    unlockDate = today.plusDays(1);
+                    playerFile.nextEpisodeDate = unlockDate.toString();
+                    setDirty();
+                }
+                if (!today.isBefore(unlockDate)) {
+                    playerFile.unlockedEpisode = Math.min(playerFile.unlockedEpisode + 1, storyEpisode);
+                    playerFile.nextEpisodeDate = playerFile.unlockedEpisode < storyEpisode
+                        ? today.plusDays(1).toString() : "";
+                    setDirty();
+                }
+            }
+        }
+        return playerFile.unlockedEpisode;
+    }
+
+    public int unlockedEpisodeFor(ServerPlayer player) {
+        return player == null ? 1 : file(player.getUUID()).unlockedEpisode;
+    }
+
+    public String nextEpisodeDateFor(ServerPlayer player) {
+        return player == null ? "" : file(player.getUUID()).nextEpisodeDate;
+    }
+
+    public boolean markEpisodeTeaserShown(ServerPlayer player, int episode) {
+        if (player == null) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (episode <= playerFile.lastEpisodeTeaser) return false;
+        playerFile.lastEpisodeTeaser = episode;
+        setDirty();
+        return true;
+    }
+
+    public boolean hasGardenRewardClaimed(ServerPlayer player) {
+        return player != null && file(player.getUUID()).gardenRewardClaimed;
+    }
+
+    public void markGardenRewardClaimed(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.gardenRewardClaimed) {
+            playerFile.gardenRewardClaimed = true;
+            setDirty();
+        }
     }
 
     public boolean placeEvidence(String id, String dimension, BlockPos anchor) {
@@ -289,8 +355,10 @@ public final class MysterySavedData extends SavedData {
         PlayerFile existing = players.get(player.getUUID());
         if (existing == null) return;
         boolean rewardClaimed = existing.finalRewardClaimed;
+        boolean gardenRewardClaimed = existing.gardenRewardClaimed;
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
+        reset.gardenRewardClaimed = gardenRewardClaimed;
         players.put(player.getUUID(), reset);
         setDirty();
     }
@@ -397,6 +465,11 @@ public final class MysterySavedData extends SavedData {
                 file.theory = entry.getString("Theory");
                 file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
+                int unlockedEpisode = entry.getInt("UnlockedEpisode");
+                file.unlockedEpisode = unlockedEpisode <= 0 ? 1 : Math.min(unlockedEpisode, 5);
+                file.nextEpisodeDate = entry.getString("NextEpisodeDate");
+                file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
+                file.gardenRewardClaimed = entry.getBoolean("GardenRewardClaimed");
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
@@ -451,6 +524,10 @@ public final class MysterySavedData extends SavedData {
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
+            if (file.unlockedEpisode > 1) entry.putInt("UnlockedEpisode", file.unlockedEpisode);
+            if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
+            if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
+            if (file.gardenRewardClaimed) entry.putBoolean("GardenRewardClaimed", true);
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);
