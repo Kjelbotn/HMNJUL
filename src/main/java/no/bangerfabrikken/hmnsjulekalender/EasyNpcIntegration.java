@@ -270,6 +270,23 @@ public final class EasyNpcIntegration {
         return configured;
     }
 
+    /** Binds only the nearest Easy NPC, avoiding accidental selection of a nearby mob or item. */
+    public static int bindNearest(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
+            return 0;
+        }
+        EasyNPC<?> nearest = player.serverLevel().getEntitiesOfClass(
+                EasyNPC.class, player.getBoundingBox().inflate(3.0D)).stream()
+            .min(java.util.Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
+            .orElse(null);
+        if (nearest == null) {
+            source.sendFailure(Component.literal("Fant ingen Easy NPC innen tre blokker. Stå nær NPC-en og prøv igjen."));
+            return 0;
+        }
+        return bind(source, List.of(nearest));
+    }
+
     private static void configure(EasyNPC<?> easyNPC) {
         // These characters must never damage, attack, or physically shove normal players.
         EasyNPCAttributeHandler.setCombatAttribute(
