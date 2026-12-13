@@ -61,6 +61,20 @@ public final class MysteryService {
             "Pakken kan ha blitt flyttet via servicegangen, men innhold og mottaker er fortsatt ukjent.", "c",
             "Dette gir en konkret mulig bevegelse gjennom bygget. Du må fortsatt finne ut hvem som ba om flyttingen, og hva pakken hadde med saken å gjøre.",
             "Kvitteringen sier ikke hva pakken inneholdt. Xapham bekrefter flyttingen, ikke bestilleren eller mottakeren."),
+        new EvidenceLink("cargo_route", "leveranse", "sjopiratskip_manifest", "Gikk pakken fra HMS HQ til sjørøverskipet?",
+            "Kvitteringen viser 17,4 kilo og en mørkeblå tauende. Manifestet viser samme vekt og emballasjespor, men en annen referanse. Hva er den mest forsvarlige konklusjonen?",
+            "Manifestet beviser hvem som fraktet pakken og hva den inneholdt.",
+            "Det er to forskjellige pakker fordi referansen mangler på kvitteringen.",
+            "Vekt og emballasjespor støtter at dokumentene gjelder samme forsendelse, som ble ført videre til sentrum. Mottaker og innhold er fortsatt ukjent.", "c",
+            "Riktig. To uavhengige kjennetegn peker mot samme kasse. Det viser en sannsynlig rute – ikke hvem som bar den eller hva den inneholdt.",
+            "Se etter hva som faktisk kan sammenlignes: vekten og tauet. Et manglende referansefelt beviser ikke at det er en annen pakke."),
+        new EvidenceLink("hidden_payment", "sjopiratskip_manifest", "casino_regnskap", "Hva ble skjult med NORDLYS-17?",
+            "Manifestet ber om at lasten ikke føres i vanlig varemottak. Casinoets bok viser to betalinger med samme referanse og en merknad om å holde lasten ute av protokollen. Hva viser dette?",
+            "R.K. er med sikkerhet personen som drepte HMS.",
+            "Det finnes et pengespor knyttet til å skjule lasten, men «R.K.» er ikke nok til å identifisere mottakeren.",
+            "Casinoet eide pakken og beviste at den inneholdt ulovlige gjenstander.", "b",
+            "Riktig. Du har dokumentert en skjult betaling knyttet til lasten. Men forkortelsen kan være en kontokode eller initialer – den er ikke en identifikasjon eller en drapstilståelse.",
+            "Ikke hopp fra en forkortelse til en person. Hva er det regnskapssiden faktisk dokumenterer?"),
         new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
             "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
             "Meldingen viser at noen visste at tidsopplysningene kunne villede, men avsenderen er ukjent.",
@@ -84,7 +98,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
-                    + "§7Oppgaven din er å rekonstruere den siste delen av kvelden: hvem kunne komme inn, hvilken rute ble brukt, og hvorfor stemmer ikke klokkeslettene? Finn sporene, undersøk dem og velg forklaringen som bevisene støtter. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
+                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg papirsporet fra HMS HQ til sjørøverskipet og casinoet. Ikke forveksle et spor med en identifikasjon. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
                     + "\n\n§6§lFEM EPISODER – ÉN NY LUKE OM DAGEN"
                     + "\n§7Når du har fullført dagens episode, må du vente til neste kalenderdag før neste del åpnes. Følg med i neste episode …"
                     + "\n§7Skriv §f/jul luke §7for å se dagens oppgave og neste cliffhanger."),
@@ -163,6 +177,8 @@ public final class MysteryService {
         {"lfpsas", "inventar"},
         {"xapham", "skisse"},
         {"xapham", "leveranse"},
+        {"proximozz", "sjopiratskip_manifest"},
+        {"nerdomega", "casino_regnskap"},
         {"hms", "melding"},
         {"hms", "hms_logg"}
     };
@@ -455,9 +471,54 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal(
             "§7Se på blokken der beviset skal ligge og bruk §f/jul admin evidence place <id> surface§7 "
                 + "for å binde nærmeste item frame, eller §f/jul admin evidence place <id> buried§7 for en skjult cache. "
-                + "En cache søkes fram med høyreklikk med spade på tre forskjellige jordblokker i et 7×7-område. "
-                + "Ingen ekte verdensblokk blir plassert eller fjernet."),
+                + "For en cache: se på den nøyaktige dekkblokken og grav opp akkurat den blokken med spade. En personlig kiste vises i hullet; ingen permanent kiste plasseres."),
             false);
+        return 1;
+    }
+
+    /** Audits the world setup and reports every missing main clue placement. */
+    public static int adminSetupCheck(CommandSourceStack source) {
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        List<EvidenceCatalog.Evidence> mainEvidence = EvidenceCatalog.storyEvidence();
+        int placed = 0;
+        source.sendSuccess(() -> Component.literal("§6§lJULEMYSTERIET – OPPSETTSKONTROLL §8(" + mainEvidence.size() + " hovedbevis)"), false);
+        for (EvidenceCatalog.Evidence evidence : mainEvidence) {
+            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
+            if (placement == null) {
+                source.sendSuccess(() -> Component.literal("§c[MANGLER] §f" + evidence.id() + " §8— §7" + evidence.title()
+                    + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
+            } else {
+                placed++;
+                BlockPos pos = placement.anchor();
+                source.sendSuccess(() -> Component.literal("§a[OK] §f" + evidence.id() + " §8— §7"
+                    + placement.mode() + " §8| §7" + pos.getX() + " " + pos.getY() + " " + pos.getZ()
+                    + " §8(" + placement.dimension() + ")"), false);
+            }
+        }
+        final int placedCount = placed;
+        source.sendSuccess(() -> Component.literal("§6Hovedbevis plassert: §f" + placedCount + "§7/§f" + mainEvidence.size()
+            + (placedCount == mainEvidence.size() ? " §a– alle hovedbevis har en plassering." : " §c– plasser de manglende bevisene før spilltest.")), false);
+        int cityPathPoints = data.scenePath("proximozz_city").size();
+        source.sendSuccess(() -> Component.literal("§6Proxmiozz sin sentrumspath: §f" + cityPathPoints + "§7/§f10 punkter"
+            + (cityPathPoints >= 2 ? " §a– eskorteruten er registrert." : " §e– valgfri eskorterute mangler; spillerne kan gå til skipet selv.")), false);
+        source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
+            + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
+        source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
+        return placedCount == mainEvidence.size() ? 1 : 0;
+    }
+
+    /** Prints the recommended administrator setup sequence and route IDs. */
+    public static int adminSetupGuide(CommandSourceStack source) {
+        source.sendSuccess(() -> Component.literal("§6§lOPPSETTSGUIDE – HVEM DREPTE HMS?\n"
+            + "§e1. §fBind NPC-ene: §7/jul admin npc bind <mål>\n"
+            + "§e2. §fPlasser hovedbevis: §7/jul admin evidence place <id> surface §8(eller buried)\n"
+            + "§e3. §fKontroller alle plasseringer: §7/jul admin setup\n"
+            + "§e4. §fBygg NPC-ruter ved å stå på hvert punkt: §7/jul admin npc path start <scene> §8→ §7/jul admin npc path add <scene>\n"
+            + "§e5. §fSentrumspath for Proxmiozz: §7proximozz_city §8(først skipet, deretter casinoet)\n"
+            + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
+            + "§e7. §fSett fasit før avsløring: §7/jul admin fasit set <morder> <forklaring>\n"
+            + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
+            + "§8Viktig: surface binder nærmeste item frame. Stå tett på og ha bare riktig frame i nærheten. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
         return 1;
     }
 
@@ -555,7 +616,7 @@ public final class MysteryService {
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         String placementDescription = mode.equals("buried")
-            ? "Spilleren må grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innen tre blokker horisontalt fra stedet. Da avdekkes en spiller-spesifikk kiste. Hullene fylles med gress når spilleren går minst åtte blokker unna."
+            ? "Spilleren må grave opp akkurat denne dekkblokken med en spade. Da avdekkes en spiller-spesifikk kiste i hullet; blokken gjenopprettes når spilleren går unna eller avslutter mysteriet."
             : "Et fysisk papirark i en item frame viser dokumentets tittel; høyreklikk for å få en skrevet bok.";
         source.sendSuccess(() -> Component.literal(
             "§aBeviset §f" + id + " §able registrert som §f" + mode
@@ -689,10 +750,25 @@ public final class MysteryService {
             report.append("§8Ikke undersøkt ennå.\n");
         }
 
+        boolean cityTrailFound = data.hasEvidence(player, "sjopiratskip_manifest")
+            || data.hasEvidence(player, "casino_regnskap");
+        report.append("\n§e§l4. SENTRUM, LAST OG PENGESPOR\n");
+        if (cityTrailFound) {
+            if (data.hasEvidence(player, "sjopiratskip_manifest")) {
+                report.append("§f• Manifestet viser en 17,4 kilos kasse med referansen NORDLYS-17 og et avskåret mottakerfelt.\n");
+            }
+            if (data.hasEvidence(player, "casino_regnskap")) {
+                report.append("§f• Casinoets regnskap viser to delbetalinger med samme referanse og merknaden om å holde lasten ute av protokollen.\n");
+            }
+            report.append("§7Foreløpig betydning: En skjult betaling kan knyttes til transporten. «R.K.» er ikke identifisert og må ikke behandles som en person uten mer bevis.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå.\n");
+        }
+
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle åtte bevis er funnet og lagt fram for riktige personer.\n");
-            report.append("§fDu har nå tre spor å veie mot hverandre: tilgang, tid og bevegelse.\n");
+            report.append("§aAlle ti hovedbevis er funnet og lagt fram for riktige personer.\n");
+            report.append("§fDu har nå fire spor å veie mot hverandre: tilgang, tid, bevegelse og den skjulte lasten/betalingen.\n");
             report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
             report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
@@ -766,7 +842,7 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
-                "§cDu er ikke ferdig med etterforskningen. Alle åtte bevis må finnes og legges fram for riktige personer før du kan levere en endelig teori."));
+                "§cDu er ikke ferdig med etterforskningen. Alle ti hovedbevis må finnes, kobles og legges fram for riktige personer før du kan levere en endelig teori."));
             source.sendSuccess(() -> Component.literal(
                 "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                     + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
