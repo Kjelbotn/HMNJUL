@@ -129,7 +129,9 @@ public final class JulCommands {
             .then(adminEvidence)
             .then(doors)
             .then(reset)
-            .then(finale);
+            .then(finale)
+            .then(Commands.literal("setup").executes(c -> MysteryService.adminSetupCheck(c.getSource())))
+            .then(Commands.literal("guide").executes(c -> MysteryService.adminSetupGuide(c.getSource())));
         root.then(admin);
 
         dispatcher.register(root);
