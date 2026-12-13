@@ -20,8 +20,11 @@ public final class JulCommands {
         var theory = Commands.literal("teori")
             .executes(c -> MysteryService.showTheory(c.getSource()))
             .then(Commands.argument("mistenkt", StringArgumentType.word())
-                .executes(c -> MysteryService.submitTheory(c.getSource(),
-                    StringArgumentType.getString(c, "mistenkt"))));
+                .then(Commands.argument("begrunnelse", StringArgumentType.greedyString())
+                    .executes(c -> MysteryService.submitTheory(
+                        c.getSource(),
+                        StringArgumentType.getString(c, "mistenkt"),
+                        StringArgumentType.getString(c, "begrunnelse")))));
         root.then(theory);
 
         var evidence = Commands.literal("bevis")
