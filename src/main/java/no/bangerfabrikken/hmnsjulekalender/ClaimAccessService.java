@@ -172,7 +172,6 @@ public final class ClaimAccessService {
 
         DUG_BLOCKS.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>())
             .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable()));
-        event.setExpToDrop(0);
         temporarilyEnableFtbBypass(player);
 
         int progress = data.buriedSearchCount(player, evidenceId);
