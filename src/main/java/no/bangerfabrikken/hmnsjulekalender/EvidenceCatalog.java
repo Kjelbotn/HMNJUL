@@ -93,11 +93,33 @@ public final class EvidenceCatalog {
             "Leveringskvitteringen",
             "Varemottaket ved HMS HQ",
             "Xapham",
-            "Kvitteringen gjelder en umerket, forseglet pakke levert ved HMS HQ i forkant av juleavslutningen. En liten grankvist sitter fast i teipen. Vekten er ført inn, men mottakerfeltet er delvis smurt utover. Signaturen er avbrutt før den kan leses. Det står ingen beskrivelse av innholdet.",
+            "Kvitteringen gjelder en umerket, forseglet pakke levert ved HMS HQ i forkant av juleavslutningen. Vekten er 17,4 kilo. Et stykke mørkeblått tau sitter fast i teipen, og mottakerfeltet er delvis smurt utover. Signaturen er avbrutt før den kan leses. Referansefeltet er revet bort; innholdet er ikke oppgitt.",
             "En pakke ble registrert ved varemottaket. Mottaket kan knyttes til en fysisk forflytning inn i bygget, men mottakeren er ukjent.",
             "Kvitteringen forteller ikke hva pakken inneholdt, hvem som bestilte den, eller hvem som tok imot den videre.",
-            "Sammenlign med skissen av servicegangen. Xapham kan forklare hvorfor han flyttet pakken, men forklaringen må vurderes mot dokumentene.",
+            "Sammenlign med skissen av servicegangen og manifestet fra sjørøverskipet. Vekten og den blå tauenden kan knytte dokumentene til samme forsendelse.",
             "Oppsøk Xapham utenfor basen hans. Be ham forklare hva han flyttet, hvor han satte det fra seg, og hvem som ba ham gjøre det."
+        )),
+        Map.entry("sjopiratskip_manifest", new Evidence(
+            "sjopiratskip_manifest",
+            "Det skjulte skipsmanifestet",
+            "Sjørøverskipet i sentrum",
+            "Proxmiozz",
+            "Bak en løs planke i lasterommet ligger et manifest som ikke hører hjemme blant skipets vanlige papirer. Det beskriver en forseglet kasse på 17,4 kilo. Mottakerfeltet er skåret bort. På kanten sitter en kort stump mørkeblått tau – samme type som henger igjen på leveringskvitteringen fra HMS HQ. Referansen er skrevet med hard hånd: NORDLYS-17. Nederst står det: «Ikke før dette i vanlig varemottak.»",
+            "Manifestet knytter en kasse med samme vekt og emballasjespor til en transport videre fra HMS HQ til sentrum. Referansen NORDLYS-17 gir oss et søkbart spor.",
+            "Manifestet viser verken hva kassen inneholdt, hvem som fraktet den, eller hvem som tok imot den. Lik vekt og tau er en sterk kobling, men ikke et navn.",
+            "Sammenlign med leveringskvitteringen. Undersøk deretter casinoets interne regnskap etter referansen NORDLYS-17.",
+            "Legg manifestet fram for Proxmiozz. Han vil at du følger pengesporet videre til casinoet."
+        )),
+        Map.entry("casino_regnskap", new Evidence(
+            "casino_regnskap",
+            "Den doble regnskapsføringen",
+            "Casinoet i sentrum",
+            "NerdOmega",
+            "I en låst skuff under casinoets regnskapsdisk finner du en løs side fra den interne kassaboken. Referansen NORDLYS-17 står ved to mindre utbetalinger som til sammen utgjør én større sum. I mottakerfeltet står bare «R.K.». Ved siden av er det skrevet: «Oppgjør for å holde lasten ute av protokollen.» Summene er ført på to ulike datoer, men med samme håndskrift.",
+            "Noen betalte for at lasten skulle holdes utenfor ordinær registrering. Referansen binder betalingen til manifestet fra sjørøverskipet.",
+            "«R.K.» kan være initialer, en intern kontokode eller en forkortelse. Regnskapssiden identifiserer ingen person og beviser ikke hvem som kjente til dødsfallet.",
+            "Sammenlign NORDLYS-17 med skipsmanifestet og leveringskvitteringen. Ikke gjør «R.K.» om til et navn uten uavhengig bevis.",
+            "Legg regnskapssiden fram for NerdOmega. Be ham kontrollere om de to utbetalingene faktisk hører sammen."
         )),
         Map.entry("melding", new Evidence(
             "melding",
