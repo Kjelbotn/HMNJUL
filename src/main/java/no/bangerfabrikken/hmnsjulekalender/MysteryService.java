@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -302,15 +303,20 @@ public final class MysteryService {
             MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
             boolean placed = placement != null;
             String mode = placed ? placement.mode() : "ikke plassert";
+            String position = placed
+                ? placement.anchor().getX() + " " + placement.anchor().getY() + " " + placement.anchor().getZ()
+                    + " §8(" + placement.dimension() + ")"
+                : "ingen koordinater";
             source.sendSuccess(() -> Component.literal(
                 (placed ? "§a[REGISTRERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
-                    + " §8— §7" + evidence.title() + " §8(" + mode + ")"),
+                    + " §8— §7" + evidence.title() + " §8(" + mode + ") §7" + position),
                 false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Se på en solid jord-/bakke-blokk og bruk §f/jul admin evidence place <id> buried§7 "
-                + "for en skjult cache, eller §f/jul admin evidence place <id> surface§7 "
-                + "for en synlig bokmarkør. Ingen verdensblokk blir plassert eller fjernet."),
+            "§7Se på blokken der beviset skal ligge og bruk §f/jul admin evidence place <id> surface§7 "
+                + "for en synlig bok, eller §f/jul admin evidence place <id> buried§7 for en skjult cache. "
+                + "En cache søkes fram med høyreklikk med spade på tre forskjellige jordblokker i et 7×7-område. "
+                + "Ingen ekte verdensblokk blir plassert eller fjernet."),
             false);
         return 1;
     }
@@ -346,6 +352,13 @@ public final class MysteryService {
                 "§cDet må være en ledig luftblokk rett over den valgte blokken. Ingen verdensblokk ble endret."));
             return 0;
         }
+        if (mode.equals("buried")
+            && !player.serverLevel().getBlockState(anchor).is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+            source.sendFailure(Component.literal(
+                "§cFor en nedgravd cache må ankeret være en jord-, sand-, grus- eller snøblokk som kan undersøkes med spade."));
+            return 0;
+        }
+
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         String dimension = player.serverLevel().dimension().location().toString();
         if (data.hasOtherEvidenceAtMarker(id, dimension, marker)) {
@@ -353,11 +366,18 @@ public final class MysteryService {
                 "§cEt annet bevis er allerede registrert på denne markørplassen. Velg en annen blokk."));
             return 0;
         }
+        if (mode.equals("buried")
+            && data.hasOverlappingBuriedSearchArea(id, dimension, anchor)) {
+            source.sendFailure(Component.literal(
+                "§cDenne cache-sonen overlapper en annen nedgravd cache. Flytt den minst sju blokker unna i X eller Z."));
+            return 0;
+        }
+
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         String placementDescription = mode.equals("buried")
-            ? "En skjult cache må graves fram med spade ved å undersøke tre forskjellige jordblokker innen tre blokker fra stedet."
-            : "En virtuell bokmarkør vises én blokk over stedet for spillere som har låst opp beviset.";
+            ? "Spilleren må høyreklikke med spade på tre forskjellige jordblokker innen tre blokker horisontalt fra stedet. Da avdekkes en virtuell tretønne."
+            : "En virtuell bok-lectern vises én blokk over stedet for spillere som har låst opp beviset.";
         source.sendSuccess(() -> Component.literal(
             "§aBeviset §f" + id + " §able registrert som §f" + mode
                 + " §aved §f" + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
