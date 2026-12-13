@@ -130,7 +130,13 @@ public final class EasyNpcIntegration {
             String dimension = player.serverLevel().dimension().location().toString();
             boolean hasPath = NPCSceneService.hasPathForScene(data, condition.customData(), dimension);
             if ("proximozz_city".equals(condition.customData())) {
-                return hasPath && data.scenePath("proximozz_city").size() >= 4;
+                List<MysterySavedData.ScenePathNode> cityPath = data.scenePath("proximozz_city");
+                if (cityPath.size() < 4) return false;
+                boolean allInOneDimension = cityPath.stream()
+                    .allMatch(node -> node.dimension().equals(cityPath.get(0).dimension()));
+                boolean shipStop = !cityPath.get(0).instruction().isBlank();
+                boolean casinoStop = !cityPath.get(2).instruction().isBlank();
+                return hasPath && allInOneDimension && shipStop && casinoStop;
             }
             return hasPath || (waypoint != null && waypoint.dimension().equals(dimension));
         });
