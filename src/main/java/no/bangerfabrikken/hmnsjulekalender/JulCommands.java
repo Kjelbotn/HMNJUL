@@ -18,12 +18,12 @@ public final class JulCommands {
             .then(Commands.literal("hjelp").executes(c -> MysteryService.help(c.getSource())));
 
         var connect = Commands.literal("koble")
-            .then(Commands.argument("første_bevis", StringArgumentType.word())
-                .then(Commands.argument("andre_bevis", StringArgumentType.word())
+            .then(Commands.argument("bevis1", StringArgumentType.word())
+                .then(Commands.argument("bevis2", StringArgumentType.word())
                     .executes(c -> MysteryService.connectEvidence(
                         c.getSource(),
-                        StringArgumentType.getString(c, "første_bevis"),
-                        StringArgumentType.getString(c, "andre_bevis")))));
+                        StringArgumentType.getString(c, "bevis1"),
+                        StringArgumentType.getString(c, "bevis2")))));
         root.then(connect);
 
         var theory = Commands.literal("teori")
