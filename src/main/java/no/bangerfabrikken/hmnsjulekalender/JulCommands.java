@@ -47,7 +47,13 @@ public final class JulCommands {
             .then(Commands.literal("bind")
                 .then(Commands.argument("targets", EntityArgument.entities())
                     .executes(c -> EasyNpcIntegration.bind(
-                        c.getSource(), EntityArgument.getEntities(c, "targets")))));
+                        c.getSource(), EntityArgument.getEntities(c, "targets")))))
+            .then(Commands.literal("waypoint")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .executes(c -> NPCSceneService.setWaypoint(
+                        c.getSource(), StringArgumentType.getString(c, "scene")))))
+            .then(Commands.literal("waypoints")
+                .executes(c -> NPCSceneService.listWaypoints(c.getSource())));
 
         var adminEvidence = Commands.literal("evidence")
             .then(Commands.literal("list").executes(c -> MysteryService.adminEvidenceList(c.getSource())))
