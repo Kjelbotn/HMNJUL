@@ -266,7 +266,7 @@ Kommandoer:
 - `/jul admin npc path clear <scene>` – slett hele pathen.
 - `/jul admin npc waypoint <scene>` – eldre enkeltveipunkt, fortsatt støttet.
 
-Pathene lagres i verden og overlever serveromstart. Bruk scene-ID-ene `proximozz_office`, `nerdomega_bunker`, `lfpsas_garden`, `xapham_serverroom` og `rockthatclock_fourth_floor` i dialogene.
+Pathene lagres i verden og overlever serveromstart. Bruk scene-ID-ene `proxmiozz_office`, `nerdomega_bunker`, `lfpsas_garden`, `xapham_serverroom` og `rockthatclock_fourth_floor` i dialogene.
 
 ## FTB Claims og mysteriedører
 
