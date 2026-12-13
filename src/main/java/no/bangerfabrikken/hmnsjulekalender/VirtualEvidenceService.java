@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class VirtualEvidenceService {
     private static final double SHOW_DISTANCE_SQR = 48.0D * 48.0D;
     public static final int BURIED_SEARCH_RADIUS = 3;
+    public static final int BURIED_SEARCH_BLOCKS_REQUIRED = 3;
     private static final int BURIED_SEARCH_VERTICAL_RADIUS = 1;
     private static final BlockState MARKER_STATE =
         Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.HAS_BOOK, true);
