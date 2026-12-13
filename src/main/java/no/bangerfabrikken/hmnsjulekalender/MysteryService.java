@@ -124,7 +124,7 @@ public final class MysteryService {
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
-                + "\n§f/jul teori <navn> §7leverer din endelige anklage når saken er komplett"
+                + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
             false);
@@ -346,7 +346,7 @@ public final class MysteryService {
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
             report.append("§aAlle åtte bevis er funnet og lagt fram for riktige personer.\n");
             report.append("§fDu har nå tre spor å veie mot hverandre: tilgang, tid og bevegelse.\n");
-            report.append("§fLever din endelige anklage med §e/jul teori <navn>§f. Du får ikke vite om du har rett før fasiten åpnes.");
+            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
             report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
             report.append("§aNeste steg: §f").append(EasyNpcIntegration.objectiveFor(player));
@@ -363,29 +363,32 @@ public final class MysteryService {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         String theory = data.theoryFor(player);
+        String explanation = data.theoryExplanationFor(player);
         if (theory.isBlank()) {
             source.sendSuccess(() -> Component.literal(
-                "§6Du har ikke levert noen teori ennå. Bruk §f/jul teori <navn>§6 når du vil peke ut en mistenkt."),
+                "§6Du har ikke levert noen endelig teori ennå. Fullfør alle bevisoverleveringene, les §f/jul sak§6, og bruk §f/jul teori <navn> <begrunnelse>§6."),
                 false);
             return 1;
         }
         if (!data.isFinaleRevealed()) {
             source.sendSuccess(() -> Component.literal(
-                "§6Din innleverte teori: §f" + theory
-                    + "\n§7Du får ingen bekreftelse eller avkreftelse før fasiten åpnes på julaften."),
+                "§6§lDIN ENDELIGE TEORI\n§fMistenkt: §e" + theory
+                    + "\n§fBegrunnelse: §7" + explanation
+                    + "\n\n§7Teorien er lagret. Ingen får vite om den er riktig før fasiten åpnes på julaften."),
                 false);
             return 1;
         }
         boolean correct = isCorrectTheory(theory, data);
         source.sendSuccess(() -> Component.literal(
-            "§6Din teori: §f" + theory + "\n"
-                + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
+            "§6§lDIN TEORI: §f" + theory + "\n§7Begrunnelse: §f" + explanation
+                + "\n" + (correct ? "§aDu hadde rett!" : "§cDet var ikke riktig denne gangen.")
                 + " §7Fasiten var §f" + data.solutionName() + "§7."),
             false);
+        grantFinalReward(player);
         return 1;
     }
 
-    public static int submitTheory(CommandSourceStack source, String suspect) {
+    public static int submitTheory(CommandSourceStack source, String suspect, String explanation) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Teorien kan bare leveres av en spiller."));
             return 0;
@@ -394,6 +397,11 @@ public final class MysteryService {
         if (canonical == null) {
             source.sendFailure(Component.literal(
                 "§cUkjent navn. Velg Proxmiozz, NerdOmega, LFPSAS, Xapham eller RockThatClock."));
+            return 0;
+        }
+        if (explanation == null || explanation.trim().length() < 12) {
+            source.sendFailure(Component.literal(
+                "§cSkriv en kort begrunnelse. Forklar minst hva du mener sporene om tilgang, tid eller bevegelse viser."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
@@ -406,7 +414,7 @@ public final class MysteryService {
                 false);
             return 0;
         }
-        data.setTheory(player, canonical);
+        data.setTheory(player, canonical, explanation.trim());
         if (data.isFinaleRevealed()) {
             boolean correct = isCorrectTheory(canonical, data);
             source.sendSuccess(() -> Component.literal(
@@ -418,41 +426,11 @@ public final class MysteryService {
         } else {
             source.sendSuccess(() -> Component.literal(
                 "§aDen endelige teorien din er registrert: §f" + canonical
-                    + "\n§7Du har fullført etterforskningen. Ingen får vite om teorien er riktig før fasiten åpnes på julaften."),
+                    + "\n§7Begrunnelsen er lagret i etterforskningsmappen."
+                    + "\n§7Du får ikke vite om teorien er riktig før fasiten åpnes på julaften. Du kan endre både mistenkt og begrunnelse fram til da."),
                 false);
         }
         return 1;
-    }
-
-    /**
-     * Gives a one-time keepsake to players who completed the investigation and submitted
-     * a theory. It is deliberately awarded only after the finale is officially revealed.
-     */
-    public static void grantFinalReward(ServerPlayer player) {
-        if (player == null) return;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        String theory = data.theoryFor(player);
-        if (!data.isFinaleRevealed()
-            || theory.isBlank()
-            || !EasyNpcIntegration.isInvestigationComplete(player)
-            || data.hasFinalRewardClaimed(player)) {
-            return;
-        }
-
-        boolean correct = isCorrectTheory(theory, data);
-        net.minecraft.world.item.ItemStack medal =
-            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET);
-        medal.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-            Component.literal(correct ? "§6Mesteretterforskermerket – HMS" : "§eEtterforskermerket – HMS"));
-        if (!player.getInventory().add(medal.copy())) {
-            player.drop(medal, false);
-        }
-        data.markFinalRewardClaimed(player);
-        player.displayClientMessage(Component.literal(
-            correct
-                ? "§aDu løste saken. Du har fått Mesteretterforskermerket som bevis på etterforskningen."
-                : "§6Du fullførte etterforskningen. Du har fått Etterforskermerket som minne om saken."),
-            false);
     }
 
     private static String canonicalSuspect(String suspect) {
@@ -524,7 +502,8 @@ public final class MysteryService {
                 online.displayClientMessage(Component.literal(
                     "§6Din teori var §f" + theory + "§6: "
                         + (isCorrectTheory(theory, data) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
-                        + " §7Fasiten var §f" + data.solutionName() + "§7."),
+                        + " §7Fasiten var §f" + data.solutionName() + "§7."
+                        + "\\n§7Din begrunnelse: §f" + data.theoryExplanationFor(online)),
                     false);
             }
             grantFinalReward(online);
