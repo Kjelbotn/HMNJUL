@@ -61,6 +61,7 @@ public final class EvidenceEvents {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
+                EvidenceBookService.give(player, id);
                 if (id.startsWith("julebjelle_")) {
                     player.displayClientMessage(Component.literal(
                         "§6§lJULEBJELLE FUNNET! §f" + evidence.title()
