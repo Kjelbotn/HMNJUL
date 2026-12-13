@@ -585,7 +585,7 @@ public final class MysteryService {
     public static int adminSetupGuide(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
             + "§eOBLIGATORISK – 3 STEG\n"
-            + "§e1. §fOpprett og bind samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Stå ved én NPC om gangen og bruk §7/jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]\n"
+            + "§e1. §fOpprett og bind samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Stå ved én NPC om gangen og bruk §7/jul admin npc bind bind-nearest\n"
             + "§e2. §fPlasser de tolv hovedbevisene. Stå ved en tom item frame for §7surface§f, eller se på en egnet jord-/snøblokk for §7buried§f. Bruk §7/jul admin evidence place <id> surface§f.\n"
             + "§e3. §fKjør §7/jul admin setup§f. Alle tolv hovedbevis skal vise §a[OK]§f. Ferdig – spillerne kan starte med §7/jul§f.\n\n"
             + "§6VALGFRITT – MER LIV I VERDENEN\n"
