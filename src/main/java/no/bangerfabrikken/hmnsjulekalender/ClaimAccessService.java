@@ -35,7 +35,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ClaimAccessService {
-    private static final Map<UUID, Boolean> ORIGINAL_BYPASS = new HashMap<>();
+    private static final Map<UUID, Boolean> EVENT_BYPASS = new HashMap<>();
     private static final Map<UUID, Set<TrackedBlock>> DUG_BLOCKS = new HashMap<>();
     private static final double RESTORE_DISTANCE_SQR = 8.0D * 8.0D;
 
@@ -44,19 +44,13 @@ public final class ClaimAccessService {
     private ClaimAccessService() {}
 
     public static void enter(ServerPlayer player) {
-        if (player == null) return;
-        Boolean original = getFtbBypass(player);
-        if (original != null) {
-            ORIGINAL_BYPASS.putIfAbsent(player.getUUID(), original);
-            setFtbBypass(player, true);
-        }
+        // Claim access is granted only around an explicitly allowed action.
     }
 
     public static void leave(ServerPlayer player) {
         if (player == null) return;
         restoreDugBlocks(player);
-        Boolean original = ORIGINAL_BYPASS.remove(player.getUUID());
-        if (original != null) setFtbBypass(player, original);
+        restoreTemporaryBypass(player);
     }
 
     public static void onDisconnect(ServerPlayer player) {
@@ -83,6 +77,18 @@ public final class ClaimAccessService {
         } catch (ReflectiveOperationException | LinkageError ignored) {
             // FTB Chunks is optional. Vanilla/unclaimed areas still work without it.
         }
+    }
+
+    private static void temporarilyEnableFtbBypass(ServerPlayer player) {
+        Boolean original = getFtbBypass(player);
+        if (original == null) return;
+        EVENT_BYPASS.put(player.getUUID(), original);
+        setFtbBypass(player, true);
+    }
+
+    private static void restoreTemporaryBypass(ServerPlayer player) {
+        Boolean original = EVENT_BYPASS.remove(player.getUUID());
+        if (original != null) setFtbBypass(player, original);
     }
 
     private static Object ftbManager() throws ReflectiveOperationException {
