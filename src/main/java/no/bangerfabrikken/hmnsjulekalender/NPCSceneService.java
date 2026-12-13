@@ -102,7 +102,9 @@ public final class NPCSceneService {
     }
 
     public static int clearPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
-        MysterySavedData.get(source.getLevel()).clearScenePath(sceneId);
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        data.clearScenePath(sceneId);
+        if ("proxmiozz_office".equals(sceneId)) data.clearScenePath("proximozz_office");
         source.sendSuccess(() -> Component.literal("§aSlettet path for " + sceneId + "."), false);
         return 1;
     }
