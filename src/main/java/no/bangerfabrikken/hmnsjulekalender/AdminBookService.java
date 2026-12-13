@@ -347,7 +347,7 @@ public final class AdminBookService {
                     pages.add(page.toString());
                     page.setLength(0);
                 }
-                if (!page.isEmpty()) page.append("\\n\\n");
+                if (!page.isEmpty()) page.append("\n\n");
                 page.append(paragraphPage);
             }
         }
