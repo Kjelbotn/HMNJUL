@@ -453,7 +453,7 @@ public final class MysteryService {
         }
         source.sendSuccess(() -> Component.literal(
             "§7Se på blokken der beviset skal ligge og bruk §f/jul admin evidence place <id> surface§7 "
-                + "for en synlig bok, eller §f/jul admin evidence place <id> buried§7 for en skjult cache. "
+                + "for å binde nærmeste item frame, eller §f/jul admin evidence place <id> buried§7 for en skjult cache. "
                 + "En cache søkes fram med høyreklikk med spade på tre forskjellige jordblokker i et 7×7-område. "
                 + "Ingen ekte verdensblokk blir plassert eller fjernet."),
             false);
@@ -551,8 +551,8 @@ public final class MysteryService {
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         String placementDescription = mode.equals("buried")
-            ? "Spilleren må grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innen tre blokker horisontalt fra stedet. Da avdekkes en virtuell tretønne. Hullene fylles med gress når spilleren går minst åtte blokker unna."
-            : "En virtuell bok-lectern vises én blokk over stedet for spillere som har låst opp beviset.";
+            ? "Spilleren må grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innen tre blokker horisontalt fra stedet. Da avdekkes en spiller-spesifikk kiste. Hullene fylles med gress når spilleren går minst åtte blokker unna."
+            : "Et fysisk papirark i en item frame viser dokumentets tittel; høyreklikk for å få en skrevet bok.";
         source.sendSuccess(() -> Component.literal(
             "§aBeviset §f" + id + " §able registrert som §f" + mode
                 + " §aved §f" + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
