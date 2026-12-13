@@ -32,11 +32,12 @@ Dette er en visuell og interaktiv klient-overlay, ikke en ekte lectern eller fys
 Et bevis blir først registrert når spilleren høyreklikker den virtuelle bokmarkøren. Deretter kan spilleren åpne en samtale med riktig NPC. Når et bevis er funnet, vises en egen dialogknapp, for eksempel **«Legg fram: Vedlikeholdsloggen»**. Knappen finnes ikke før beviset er funnet.
 
 Når spilleren legger fram beviset:
-- NPC-en gir sin egen, skrevne reaksjon på akkurat dette dokumentet.
+- NPC-en gir sin egen, skrevne reaksjon på akkurat dette dokumentet, etterfulgt av en tydelig «Neste steg»-beskjed.
 - Modden lagrer at denne spilleren har vist akkurat dette beviset til akkurat denne NPC-en.
+- Neste konkrete oppgave vises også i chatten, selv når overleveringen ikke åpner et nytt kapittel.
 - Beviset blir liggende i spillerens etterforskningsmappe.
 - Et nytt dialogvalg vises for å ta opp igjen beviset senere.
-- Riktig overlevering kan åpne neste kapittel.
+- `/jul status` viser alltid det samme neste steget hvis spilleren trenger påminnelse.
 
 Det er altså ikke nok å samle alle dokumentene. Spilleren må også oppsøke de rette personene og legge fram de relevante bevisene. To spillere kan derfor få ulik dialog og ulik progresjon.
 
