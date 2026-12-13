@@ -30,7 +30,7 @@ public final class EvidenceBookService {
             book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
                 Filterable.passThrough(evidence.title()), "HMS – Etterforskningsmappen",
                 0, pages, true));
-            book.setHoverName(Component.literal("§6Saksdokument: §f" + evidence.title()));
+            book.set(DataComponents.CUSTOM_NAME, Component.literal("§6Saksdokument: §f" + evidence.title()));
 
             if (!player.getInventory().add(book)) {
                 player.drop(book, false);
