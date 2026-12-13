@@ -275,9 +275,26 @@ public final class EasyNpcIntegration {
         ensureOpeningDialog(easyNPC);
     }
 
-    /** Returns the highest chapter currently unlocked by this player's own evidence and interviews. */
+    /** Returns the highest episode unlocked by this player's evidence and the Oslo advent calendar. */
     public static int chapterFor(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return 0;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        int previousEpisode = data.unlockedEpisodeFor(player);
+        int storyEpisode = storyChapterFor(player);
+        int availableEpisode = data.refreshUnlockedEpisode(
+            player, storyEpisode, java.time.LocalDate.now(java.time.ZoneId.of("Europe/Oslo")));
+        if (availableEpisode > previousEpisode) {
+            player.displayClientMessage(Component.literal(
+                "§6§lNY LUKE ER ÅPEN! §8» §fEpisode " + availableEpisode + " – "
+                    + episodeTitle(availableEpisode)
+                    + "§7. En ny del av mysteriet venter. Skriv §f/jul luke §7for å se oppgaven."),
+                false);
+        }
+        return Math.min(storyEpisode, availableEpisode);
+    }
+
+    /** Story progress before the once-per-day episode gate is applied. */
+    private static int storyChapterFor(ServerPlayer player) {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.hasInterview(player, "proximozz_topic_2")
             || !data.hasEvidence(player, "vaktliste")
@@ -301,6 +318,32 @@ public final class EasyNpcIntegration {
             || !data.hasEvidence(player, "melding")
             || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
+    }
+
+    public static boolean waitingForNextEpisode(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return false;
+        return storyChapterFor(player) > chapterFor(player);
+    }
+
+    public static String episodeTitle(int episode) {
+        return switch (episode) {
+            case 1 -> "Den endrede vaktlisten";
+            case 2 -> "Den fjerde etasjen";
+            case 3 -> "Vitnet i snøen";
+            case 4 -> "Den forseglede pakken";
+            case 5 -> "Natten før julaften";
+            default -> "Et nytt spor";
+        };
+    }
+
+    private static String episodeCliffhanger(int episode) {
+        return switch (episode) {
+            case 2 -> "En registrering dukker opp i en etasje som skulle være tom. Men hvem var der – og hvorfor er NerdOmega så redd for backupen sin?";
+            case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
+            case 4 -> "En forseglet pakke har skiftet plass. Xapham sverger på at han bare fulgte en beskjed. Hvem ga den?";
+            case 5 -> "En siste melding snur tidslinjen på hodet. I morgen får du møte personen som kan forklare systemet – RockThatClock.";
+            default -> "Saken tar en ny vending. Følg med i neste episode.";
+        };
     }
 
     /**
@@ -360,6 +403,12 @@ public final class EasyNpcIntegration {
             return "Start etterforskningen med /jul, og oppsøk Proxmiozz på politistasjonen.";
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (waitingForNextEpisode(player)) {
+            String nextDate = data.nextEpisodeDateFor(player);
+            return "Du har fullført dagens episode! Neste luke åpnes "
+                + (nextDate.isBlank() ? "i morgen" : nextDate)
+                + ". Følg med i neste episode – skriv /jul luke for en liten smakebit.";
+        }
         if (!data.hasInterview(player, "proximozz_topic_2")) {
             return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
         }
@@ -517,7 +566,20 @@ public final class EasyNpcIntegration {
 
     public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
         int currentChapter = chapterFor(player);
-        if (currentChapter <= previousChapter) return;
+        if (currentChapter <= previousChapter) {
+            if (waitingForNextEpisode(player)) {
+                int nextEpisode = currentChapter + 1;
+                MysterySavedData data = MysterySavedData.get(player.serverLevel());
+                if (data.markEpisodeTeaserShown(player, nextEpisode)) {
+                    String date = data.nextEpisodeDateFor(player);
+                    player.displayClientMessage(Component.literal(
+                        "§6§lFORTSETTES I NESTE EPISODE …\n§f" + episodeCliffhanger(nextEpisode)
+                            + "\n§7Neste luke åpnes " + (date.isBlank() ? "i morgen" : date)
+                            + ". Julekrimmen er ikke ferdig for i dag!"), false);
+                }
+            }
+            return;
+        }
         String message = switch (currentChapter) {
             case 2 -> "§aKAPITTEL 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
             case 3 -> "§aKAPITTEL 3 – VITNET §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
