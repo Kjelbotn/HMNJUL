@@ -216,19 +216,24 @@ public final class EasyNpcIntegration {
         if (!data.hasInterview(player, "proximozz_topic_2")
             || !data.hasEvidence(player, "vaktliste")
             || !data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
-            || !data.hasEvidence(player, "hms_logg")) return 1;
+            || !data.hasEvidence(player, "hms_logg")
+            || !data.hasEvidenceConnection(player, "vaktliste", "hms_logg")) return 1;
         if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
             || !data.hasEvidence(player, "analyse")
             || !data.hasEvidenceDelivery(player, "nerdomega", "analyse")
-            || !data.hasEvidence(player, "vitne_notat")) return 2;
+            || !data.hasEvidence(player, "vitne_notat")
+            || !data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) return 2;
         if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
             || !data.hasEvidence(player, "inventar")
             || !data.hasEvidenceDelivery(player, "lfpsas", "inventar")
-            || !data.hasEvidence(player, "skisse")) return 3;
+            || !data.hasEvidence(player, "skisse")
+            || !data.hasEvidenceConnection(player, "inventar", "skisse")) return 3;
         if (!data.hasEvidenceDelivery(player, "xapham", "skisse")
             || !data.hasEvidence(player, "leveranse")
+            || !data.hasEvidenceConnection(player, "skisse", "leveranse")
             || !data.hasEvidenceDelivery(player, "xapham", "leveranse")
-            || !data.hasEvidence(player, "melding")) return 4;
+            || !data.hasEvidence(player, "melding")
+            || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
     }
 
@@ -256,7 +261,12 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "xapham", "leveranse")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
-            && data.hasEvidenceDelivery(player, "hms", "hms_logg");
+            && data.hasEvidenceDelivery(player, "hms", "hms_logg")
+            && data.hasEvidenceConnection(player, "vaktliste", "hms_logg")
+            && data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
+            && data.hasEvidenceConnection(player, "inventar", "skisse")
+            && data.hasEvidenceConnection(player, "skisse", "leveranse")
+            && data.hasEvidenceConnection(player, "hms_logg", "melding");
     }
 
     /** A single concrete next step for the player's own investigation. */
@@ -266,62 +276,77 @@ public final class EasyNpcIntegration {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.hasInterview(player, "proximozz_topic_2")) {
-            return "Oppsøk Proxmiozz på politistasjonen og spør hva du skal gjøre først.";
+            return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
         }
         if (!data.hasEvidence(player, "vaktliste")) {
-            return "Undersøk politistasjonen og finn vaktlisten.";
+            return "Let etter vaktlisten på politistasjonen. Den skal ligge i eller ved vaktkontoret.";
         }
         if (!data.hasEvidenceDelivery(player, "proximozz", "vaktliste")) {
-            return "Gå til Proxmiozz på politistasjonen og legg fram vaktlisten.";
+            return "Gå tilbake til Proxmiozz og legg fram vaktlisten.";
         }
         if (!data.hasEvidence(player, "hms_logg")) {
-            return "Gå til HMS HQ og finn vedlikeholdsloggen.";
+            return "Undersøk HMS HQ og finn vedlikeholdsloggen.";
+        }
+        if (!data.hasEvidenceConnection(player, "vaktliste", "hms_logg")) {
+            return "Sammenlign vaktlisten med vedlikeholdsloggen. Bruk /jul koble vaktliste hms_logg.";
         }
         if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) {
             return "Oppsøk NerdOmega utenfor fjøset og legg fram vedlikeholdsloggen.";
         }
         if (!data.hasEvidence(player, "analyse")) {
-            return "Finn NerdOmegas uferdige analyse. Den inneholder to mulige tidslinjer.";
+            return "Let etter NerdOmegas uferdige analyse på arbeidsbordet i låven.";
         }
         if (!data.hasEvidenceDelivery(player, "nerdomega", "analyse")) {
-            return "Ta den uferdige analysen med til NerdOmega utenfor fjøset.";
+            return "Legg den uferdige analysen fram for NerdOmega.";
         }
         if (!data.hasEvidence(player, "vitne_notat")) {
-            return "Finn det håndskrevne vitnenotatet. Det kan kontrollere NerdOmegas tidslinjer.";
+            return "Søk etter det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg.";
+        }
+        if (!data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) {
+            return "Sammenlign vitnenotatet med vedlikeholdsloggen. Bruk /jul koble hms_logg vitne_notat.";
         }
         if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) {
             return "Oppsøk LFPSAS utenfor huset hennes og legg fram vitnenotatet.";
         }
         if (!data.hasEvidence(player, "inventar")) {
-            return "Finn inventarlisten i HMS HQ.";
+            return "Undersøk lager-/inventarområdet på HMS HQ og finn inventarlisten.";
         }
         if (!data.hasEvidenceDelivery(player, "lfpsas", "inventar")) {
             return "Vis inventarlisten til LFPSAS utenfor huset hennes.";
         }
         if (!data.hasEvidence(player, "skisse")) {
-            return "Finn skissen av HMS HQ. Den har en markering som må forklares.";
+            return "Let etter Xaphams skisse av HMS HQ på planleggingsbordet i basen hans.";
+        }
+        if (!data.hasEvidenceConnection(player, "inventar", "skisse")) {
+            return "Sammenlign inventarlisten med skissen. Bruk /jul koble inventar skisse.";
         }
         if (!data.hasEvidenceDelivery(player, "xapham", "skisse")) {
             return "Oppsøk Xapham utenfor basen hans og legg fram skissen.";
         }
         if (!data.hasEvidence(player, "leveranse")) {
-            return "Finn leveringskvitteringen ved området rundt HMS HQ.";
+            return "Undersøk varemottaket ved HMS HQ og finn leveringskvitteringen.";
+        }
+        if (!data.hasEvidenceConnection(player, "skisse", "leveranse")) {
+            return "Sammenlign leveringskvitteringen med skissen. Bruk /jul koble skisse leveranse.";
         }
         if (!data.hasEvidenceDelivery(player, "xapham", "leveranse")) {
-            return "Vis leveringskvitteringen til Xapham utenfor basen hans.";
+            return "Vis leveringskvitteringen til Xapham og spør hvem som ba ham flytte pakken.";
         }
         if (!data.hasEvidence(player, "melding")) {
-            return "Finn den avbrutte meldingen på politistasjonen.";
+            return "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.";
+        }
+        if (!data.hasEvidenceConnection(player, "hms_logg", "melding")) {
+            return "Sammenlign meldingen med vedlikeholdsloggen. Bruk /jul koble hms_logg melding.";
         }
         if (!data.hasEvidenceDelivery(player, "hms", "melding")) {
-            return "Gå til 4. etasje i HMS HQ og vis meldingen til RockThatClock.";
+            return "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock.";
         }
         if (!data.hasEvidenceDelivery(player, "hms", "hms_logg")) {
-            return "Vis også vedlikeholdsloggen til RockThatClock i 4. etasje.";
+            return "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje.";
         }
         return isInvestigationComplete(player)
-            ? "Etterforskningen er komplett. Les /jul sak, og lever den endelige anklagen med /jul teori <navn> <begrunnelse>. Svaret holdes hemmelig til fasiten åpnes."
-            : "Gå gjennom etterforskningsmappen med /jul bevis og kontroller hva som fortsatt mangler.";
+            ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
+            : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
     }
 
     public static String displayNameForCommand(String npcId) {
