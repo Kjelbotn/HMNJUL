@@ -63,9 +63,18 @@ public final class MysterySavedData extends SavedData {
         if (EvidenceCatalog.get(id).isEmpty()) return false;
         String normalizedMode = "buried".equalsIgnoreCase(mode) ? "buried" : "surface";
         EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong(), normalizedMode);
-        if (next.equals(placements.put(id, next))) return false;
+        if (next.equals(placements.get(id))) return false;
+        placements.put(id, next);
+        clearBuriedProgress(id);
         setDirty();
         return true;
+    }
+
+    private void clearBuriedProgress(String evidenceId) {
+        for (PlayerFile playerFile : players.values()) {
+            playerFile.buriedSearches.remove(evidenceId);
+            playerFile.revealedBuriedCaches.remove(evidenceId);
+        }
     }
 
     public EvidencePlacement evidencePlacement(String id) {
@@ -131,6 +140,7 @@ public final class MysterySavedData extends SavedData {
 
     public boolean removeEvidencePlacement(String id) {
         if (placements.remove(id) == null) return false;
+        clearBuriedProgress(id);
         setDirty();
         return true;
     }
