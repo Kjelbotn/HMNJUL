@@ -5,6 +5,7 @@ import de.markusbordihn.easynpc.api.condition.ConditionRegistry;
 import de.markusbordihn.easynpc.api.event.EasyNPCEventRegistry;
 import de.markusbordihn.easynpc.api.event.EntityLifecycleListener;
 import de.markusbordihn.easynpc.api.handler.EasyNPCAttributeHandler;
+import de.markusbordihn.easynpc.api.pose.ModelPoseAPI;
 import de.markusbordihn.easynpc.data.attribute.CombatAttributeType;
 import de.markusbordihn.easynpc.data.attribute.InteractionAttributeType;
 import de.markusbordihn.easynpc.data.condition.ConditionDataEntry;
@@ -235,6 +236,7 @@ public final class EasyNpcIntegration {
                 if (entity.getName().getString().trim().equalsIgnoreCase("HMS")) {
                     entity.addTag("hmns_jul_dead_hms");
                     if (entity instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
+                    ModelPoseAPI.setVanillaPose(easyNPC, net.minecraft.world.entity.Pose.SLEEPING);
                     entity.setSilent(true);
                     entity.setCustomNameVisible(true);
                 }
