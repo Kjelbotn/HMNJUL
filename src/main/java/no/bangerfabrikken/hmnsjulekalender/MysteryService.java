@@ -502,7 +502,7 @@ public final class MysteryService {
             + (placedCount == mainEvidence.size() ? " §a– alle hovedbevis har en plassering." : " §c– plasser de manglende bevisene før spilltest.")), false);
         int cityPathPoints = data.scenePath("proximozz_city").size();
         source.sendSuccess(() -> Component.literal("§6Proxmiozz sin sentrumspath: §f" + cityPathPoints + "§7/§f10 punkter"
-            + (cityPathPoints >= 3 ? " §a– eskorteruten er klar for skip og casino." : " §e– valgfri eskorterute mangler/er ufullstendig; spillerne kan gå til skipet selv.")), false);
+            + (cityPathPoints >= 4 ? " §a– ruten har plass til begge stoppene." : " §e– ruten trenger fire punkter for stopp ved skip og casino; spillerne kan gå selv.")), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
@@ -516,8 +516,8 @@ public final class MysteryService {
             + "§e2. §fPlasser hovedbevis: §7/jul admin evidence place <id> surface §8(eller buried)\n"
             + "§e3. §fKontroller alle plasseringer: §7/jul admin setup\n"
             + "§e4. §fBygg NPC-ruter ved å stå på hvert punkt: §7/jul admin npc path start <scene> §8→ §7/jul admin npc path add <scene>\n"
-            + "§e5. §fSentrumspath §7proximozz_city §8må ha minst tre punkter: start ved Proxmiozz, stopp 1 ved skipet, stopp 2 ved casinoet, punkt 3 etter casinoet.\n"
-            + "§8Sett stopptekst med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f... stop proximozz_city 2 <tekst>.\n"
+            + "§e5. §fSentrumspath §7proximozz_city §8må ha fire punkter: 1 skipet (stopp), 2 ved casinoinngangen (sjekkpunkt), 3 inne i casinoet (stopp), 4 utenfor casinoet (sjekkpunkt).\n"
+            + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>.\n"
             + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
             + "§e7. §fSett fasit før avsløring: §7/jul admin fasit set <morder> <forklaring>\n"
             + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
