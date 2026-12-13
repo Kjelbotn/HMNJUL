@@ -192,7 +192,7 @@ Installer Easy NPC Core 7.22.2 og Easy NPC Config UI 7.22.2 på både server og 
 Bind NPC-ene én og én mens du står tett på riktig figur:
 
 ~~~mcfunction
-/jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]
+/jul admin npc bind-nearest
 ~~~
 
 ## Plassering av bevis
@@ -237,7 +237,7 @@ Opprett fem Easy NPC-figurer med nøyaktig disse navnene: Proxmiozz, NerdOmega, 
 Bind de fem samtale-NPC-ene én og én mens du står nær riktig figur:
 
 ~~~mcfunction
-/jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]
+/jul admin npc bind-nearest
 ~~~
 
 NPC-ene fungerer helt fint uten pathfinding. Hvis du vil gi dem mer liv, kan du lage en valgfri path med opptil 10 punkter. Stå på hvert punkt i riktig rekkefølge og kjør `add`:
@@ -310,7 +310,7 @@ Dette fungerer for vanlige dører, jerndører, falluker og porter som er tagget 
 
 Alle admin-kommandoer krever permission level 2.
 
-- /jul admin npc bind <targets> – bind valgte Easy NPC-figurer.
+- /jul admin npc bind <targets> (eller bind-nearest) – bind valgte Easy NPC-figurer.
 - /jul admin npc waypoint <scene> – lagre et veipunkt der du står.
 - /jul admin npc waypoints – list eldre enkeltveipunkter.
 - /jul admin npc path start <scene> – start en tom path.
@@ -329,6 +329,15 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
 - /jul admin fasit – vis privat status for den forhåndskonfigurerte fasiten.
 - /jul admin fasit reveal – publiser fasiten 24. desember 2026 (Europe/Oslo). Kan bare gjøres én gang; heller ikke administratorer kan åpne den tidligere.
+
+### Administratorbøker i spillet
+
+Gi deg selv de to ferdigskrevne adminbøkene:
+
+- `/jul admin bok handling` – manus med handling, scenerekkefølge, NPC-replikker, bevisreaksjoner og deduksjoner.
+- `/jul admin bok oppsett` – praktisk oppskrift med NPC-binding, alle bevisplasseringer, kommandoer og testløp.
+
+Bøkene gis som signerte Written Books. Kommandoene krever OP/permission level 2.
 
 ### Administrator: enkelt oppsett
 
