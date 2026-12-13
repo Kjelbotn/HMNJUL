@@ -27,7 +27,7 @@ public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
     private static final String CANONICAL_SOLUTION = "RockThatClock";
-    private static final String DEFAULT_FINALE_TEXT = "RockThatClock var personen bak identiteten HMS. Han iscenesatte HMS sin død for å forlate den gamle operatørrollen uten å miste tilgangene. Den forseglede lasten NORDLYS-17 fraktet den gamle navnelappen og operatørnøkkelen ut av HMS HQ. Casinoet delte betalingen for å holde forflytningen utenfor protokollen. Xapham ble brukt til å flytte lasten, mens redstone-kretsen stanset veggklokken ved midnatt og lot serverloggen fortsette. Den gamle operatørprotokollen viser at HMS og R.K. brukte samme nøkkel. RockThatClock var ikke en tilfeldig tekniker som fant sporene – han var HMS hele tiden. Han var ansvarlig for den iscenesatte døden og forsøket på å skjule identiteten sin.";
+    private static final String DEFAULT_FINALE_TEXT = "Morderen var RockThatClock. Det var han som var HMS. Han iscenesatte HMS-identitetens død ved å fjerne den gamle avataren gjennom en administrativ overføring og la en HMS-liknende figur bli stående som avledningsspor. Han kunne deretter opptre som RockThatClock, mens den gamle operatørnøkkelen og rettighetene fortsatt var aktive. Kassen NORDLYS-17 fraktet den gamle HMS-navneplaten og operatørnøkkelen ut av HMS HQ. Casinoet delte betalingen for å holde forflytningen utenfor den vanlige protokollen. Xapham ble brukt til å flytte lasten. Redstone-kretsen stanset veggklokken ved midnatt mens serverloggen fortsatte, og skapte dermed et falskt tidsbilde. Den gamle operatørprotokollen viser at HMS og R.K. brukte samme nøkkel. RockThatClock var ikke bare teknikeren som fant sporene – han var HMS hele tiden, og han sto bak den iscenesatte døden og forsøket på å skjule identiteten sin.";
 
     private record EvidenceLink(
         String id, String first, String second, String title, String question,
@@ -98,13 +98,13 @@ public final class MysteryService {
             "Casinoet eide klokkesystemet.", "b",
             "Riktig. Du har en forbindelse mellom pengesporet og klokkejusteringen. Men R.K. er fortsatt en kode – ikke et bevist navn.",
             "Se etter den samme merkingen i begge dokumentene. En lik kode viser en forbindelse, ikke automatisk hvem som brukte den."),
-        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Var HMS og R.K. samme operatør?",
-            "Den gamle protokollen viser samme operatørnøkkel ved HMS og R.K. Hva kan dette bety?",
-            "Det beviser at RockThatClock var HMS.",
-            "HMS og R.K. brukte samme operatørnøkkel. Det kan være én person med nytt visningsnavn, en delt konto eller en ufullstendig overføring.",
-            "Protokollen er verdiløs fordi visningsnavn kan endres.", "b",
-            "Riktig. Nøkkelen overlevde navneendringen, men vi vet ikke hvem som faktisk brukte den. Finn ut hvem som hadde tilgang etter overføringen.",
-            "Dokumentet kobler to etiketter til én nøkkel. Det beviser ikke alene hvem som satt bak skjermen."),
+        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Hva skjedde med HMS-identiteten?",
+            "Vedlikeholdsloggen ender med en administrativ overføring. Den gamle operatørprotokollen viser samme nøkkel ved «HMS» og «R.K.». Hva er den best støttede konklusjonen?",
+            "RockThatClock er bevist som morderen fordi HMS og R.K. må være samme person.",
+            "HMS-profilen kan ha blitt avviklet mens samme operatørnøkkel fortsatte under R.K. Det peker mot en mulig iscenesatt identitetsendring, men beviser ikke hvem som utførte den.",
+            "HMS døde garantert på vanlig måte, og nøkkelen ble slettet.", "b",
+            "Riktig. To dokumenter peker mot at HMS-identiteten ble avviklet gjennom en overføring mens nøkkelen fortsatte under R.K. Det er et sterkt spor etter en iscenesatt identitetsendring – men ikke en direkte identifikasjon av personen.",
+            "Se både på avslutningen i serverloggen og den samme nøkkelen i protokollen. De støtter en overføring, men et ufullstendig uttrekk kan ikke fortelle hvem som utførte den."),
         new EvidenceLink("identity_alias", "clockwork_note", "operator_ledger", "Hva forteller den gamle nøkkelen sammen med R.K.-merket?",
             "Kalibreringslappen er merket R.K. Operatørprotokollen viser at samme gamle nøkkel ble brukt under HMS og R.K. Hvilken forklaring er best støttet?",
             "HMS og R.K. er garantert samme person, og RockThatClock er bevist som morderen.",
@@ -566,15 +566,20 @@ public final class MysteryService {
             + "§e5. §fSentrumspath §7proximozz_city §8må ha fire punkter: 1 skipet (stopp), 2 ved casinoinngangen (sjekkpunkt), 3 inne i casinoet (stopp), 4 utenfor casinoet (sjekkpunkt).\n"
             + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>.\n"
             + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
-            + "§e7. §fSett fasit før avsløring: §7/jul admin fasit set <morder> <forklaring>\n"
+            + "§e7. §fKontroller fasiten: §7/jul admin fasit §8(status uten avsløring). Den er låst til 24. desember 2026.\n"
+            + "§e8. §fAvslør på julaften: §7/jul admin fasit reveal\n"
             + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: surface binder nærmeste item frame, og nekter å overskrive en frame som inneholder en dekorasjon. Stå helt inntil den tomme, riktige framen. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
-        source.sendSuccess(() -> Component.literal("§6§lDE TI HOVEDBEVISENE"), false);
+        source.sendSuccess(() -> Component.literal("§6§lALLE HOVEDBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
                 + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
         }
-        source.sendSuccess(() -> Component.literal("§7Bruk §fburied §7i stedet for §fsurface §7hvis beviset skal ligge under bakken. Skip og casino er obligatoriske hovedspor; julebjellene/eldre bonusbevis er valgfrie."), false);
+        source.sendSuccess(() -> Component.literal(
+            "§7Bruk §fburied §7i stedet for §fsurface §7hvis beviset skal ligge under bakken. Skip og casino er obligatoriske hovedspor; julebjellene er valgfrie.\n"
+                + "§eMinecraft-rekvisitter: §fclockwork_note §7bruker komparator-/redstone-lampeikon. Bygg en synlig klokkemekanisme med repeater (3 ticks) og skjul dokumentet i en tønne bak veggklokken.\n"
+                + "§eoperator_ledger §7bruker navnelappikon. Legg en bok og fjærpenn + skrapt navnelapp i en tønne bak jernstenger i et låst teknisk rom.\n"
+                + "§eSjørøverskip §7bruker kartikon; §ecasino-regnskap §7bruker gullklumpikon. De ferdige dokumentene deles ut som lesbare bøker når riktig spiller undersøker riktig item frame."), false);
         return 1;
     }
 
@@ -850,9 +855,9 @@ public final class MysteryService {
                 report.append("§f• Kalibreringslappen viser en redstone-krets som kan stanse veggklokken mens serverloggen fortsetter.\n");
             }
             if (data.hasEvidence(player, "operator_ledger")) {
-                report.append("§f• Operatørprotokollen viser samme nøkkel ved HMS og R.K. – men en delt konto er fortsatt mulig.\n");
+                report.append("§f• Operatørprotokollen viser samme nøkkel ved HMS og R.K., og at HMS-avatarens profil ble fjernet via administrativ overføring.\n");
             }
-            report.append("§7Foreløpig betydning: Tidsmanipulering og en mulig identitetsoverføring kan knyttes til samme tekniske spor. Det peker mot noen med tilgang til klokkesystemet, men beviser ikke hvem.\n");
+            report.append("§7Foreløpig betydning: Tidsmanipulering og en mulig identitetsoverføring kan knyttes til samme tekniske spor. Det kan være en iscenesatt avvikling av HMS-identiteten, men et ufullstendig logguttrekk beviser ikke hvem som utførte den.\n");
         } else {
             report.append("§8Ikke undersøkt ennå.\n");
         }
