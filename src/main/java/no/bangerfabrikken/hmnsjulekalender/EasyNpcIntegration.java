@@ -157,8 +157,8 @@ public final class EasyNpcIntegration {
             String location = EvidenceCatalog.get(evidenceId)
                 .map(EvidenceCatalog.Evidence::location).orElse("området");
             String searchNote = placement.isBuried()
-                ? "§7Dette er søkesenteret. Hold spaden og undersøk tre ulike blokker i et område på omtrent 7×7 blokker rundt punktet."
-                : "§7Se etter den virtuelle bokmarkøren ved koordinatene.";
+                ? "§7Dette er den nøyaktige dekkblokken. Grav den opp med en spade for å avdekke kisten."
+                : "§7Se etter dokumentet i item frame ved koordinatene.";
             player.displayClientMessage(Component.literal(
                 "§6§lKOORDINATER §8» §f" + title + " – " + location + "\n"
                     + "§eX: " + coordinates.getX() + "  Y: " + coordinates.getY()
@@ -433,11 +433,9 @@ public final class EasyNpcIntegration {
         String location = EvidenceCatalog.get(evidenceId)
             .map(EvidenceCatalog.Evidence::location)
             .orElse("området");
-        int searched = data.buriedSearchCount(player, evidenceId);
         return surfaceObjective + " §6Beviset er gravd ned ved " + location
-            + ". Hold en spade og grav opp tre forskjellige jord-, sand-, grus- eller snøblokker "
-            + "innenfor omtrent 7×7 blokker rundt søkepunktet. Når du forlater området, fylles hullene automatisk igjen med gress. "
-            + "§eGravefremdrift: " + searched + "/" + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + " blokker.";
+            + ". Finn den markerte dekkblokken og grav akkurat denne blokken opp med en spade. "
+            + "Da kommer en kiste til syne i hullet. Høyreklikk kisten for å hente dokumentet.";
     }
 
     /** A single concrete next step for the player's own investigation. */
