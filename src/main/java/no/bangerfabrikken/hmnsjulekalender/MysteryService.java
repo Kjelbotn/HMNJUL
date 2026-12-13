@@ -215,6 +215,7 @@ public final class MysteryService {
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
+                + "\n§f/jul koble <bevis1> <bevis2> §7sammenligner to dokumenter på etterforskningsbrettet"
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
@@ -393,7 +394,20 @@ public final class MysteryService {
         report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).size())
             .append("§7/§f").append(EvidenceCatalog.all().size())
             .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
-            .append("§7/§f").append(REQUIRED_DELIVERIES.length).append("\n\n");
+            .append("§7/§f").append(REQUIRED_DELIVERIES.length)
+            .append(" §8| §7Sammenhenger: §f").append(completedLinkCount(data, player))
+            .append("§7/§f").append(REQUIRED_LINKS.size()).append("\n\n");
+
+        report.append("§e§lETTERFORSKNINGSBRETT\n");
+        for (EvidenceLink link : REQUIRED_LINKS) {
+            if (data.hasEvidenceConnection(player, link.first(), link.second())) {
+                report.append("§a✓ §f").append(link.title()).append("\n");
+            } else if (data.hasEvidence(player, link.first()) && data.hasEvidence(player, link.second())) {
+                report.append("§6• §f").append(link.title()).append(" §8– §7/jul koble ")
+                    .append(link.first()).append(" ").append(link.second()).append("\n");
+            }
+        }
+        report.append("\n");
 
         boolean accessFound = data.hasEvidence(player, "vaktliste")
             || data.hasEvidence(player, "inventar");
