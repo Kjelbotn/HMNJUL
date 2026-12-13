@@ -101,6 +101,7 @@ public final class EvidenceEvents {
                     false);
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
+                MysteryService.notifyAvailableDeductions(player);
                 EasyNpcIntegration.notifyNextObjective(player);
             } else {
                 player.displayClientMessage(Component.literal(
