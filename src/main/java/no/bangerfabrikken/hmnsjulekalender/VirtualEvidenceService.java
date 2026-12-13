@@ -110,6 +110,7 @@ public final class VirtualEvidenceService {
             case "analyse", "vitne_notat" -> 2;
             case "inventar" -> 3;
             case "skisse", "leveranse", "melding" -> 4;
+            case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
             default -> 1;
         };
         if (episode < requiredEpisode) return false;
@@ -130,6 +131,12 @@ public final class VirtualEvidenceService {
                 data.hasEvidenceDelivery(player, "xapham", "skisse");
             case "melding" ->
                 data.hasEvidenceDelivery(player, "xapham", "leveranse");
+            case "julebjelle_1" ->
+                data.hasInterview(player, "lfpsas_topic_5");
+            case "julebjelle_2" ->
+                data.hasEvidence(player, "julebjelle_1");
+            case "julebjelle_3" ->
+                data.hasEvidence(player, "julebjelle_2");
             default -> false;
         };
     }
