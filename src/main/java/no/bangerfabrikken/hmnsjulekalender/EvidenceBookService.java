@@ -36,7 +36,7 @@ public final class EvidenceBookService {
 
             ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
             book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-                Filterable.passThrough(evidence.title()), "HMS – Etterforskningsmappen",
+                Filterable.passThrough(evidence.title()), "HMS Arkiv",
                 0, pages, true));
             book.set(DataComponents.CUSTOM_NAME, Component.literal("§6Saksdokument: §f" + evidence.title()));
 
