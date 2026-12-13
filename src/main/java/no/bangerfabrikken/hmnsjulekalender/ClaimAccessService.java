@@ -137,15 +137,41 @@ public final class ClaimAccessService {
         BlockState state = event.getState();
 
         boolean diggableGround = state.is(BlockTags.DIRT)
+            || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
             || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
         if (!isShovel(player) || !diggableGround || !isBuriedSearchBlock(player, pos)) {
             event.setCanceled(true);
             return;
         }
 
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String evidenceId = VirtualEvidenceService.findBuriedEvidenceNear(player, pos);
+        if (evidenceId == null || !data.recordBuriedSearch(player, evidenceId, pos)) {
+            event.setCanceled(true);
+            player.displayClientMessage(Component.literal(
+                "§7Du har allerede gravd på akkurat dette stedet. Prøv en annen blokk i nærheten."), true);
+            return;
+        }
+
         DUG_BLOCKS.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>())
             .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable()));
         event.setExpToDrop(0);
+
+        int progress = data.buriedSearchCount(player, evidenceId);
+        if (progress < VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED) {
+            String hint = progress == 1
+                ? "Spaden skjærer gjennom overflaten. Det kan ligge noe begravd her …"
+                : "Du hører en hul lyd under bakken. Ett søk til kan avsløre noe.";
+            player.displayClientMessage(Component.literal(
+                "§6§lDU GRAVER ETTER BEVIS §8(" + progress + "/"
+                    + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + ") §7" + hint), false);
+        } else {
+            data.revealBuriedCache(player, evidenceId);
+            VirtualEvidenceService.sync(player, true);
+            player.displayClientMessage(Component.literal(
+                "§6§lNOE GLIMTER I JORDA! §fDu finner noe begravd under bakken. "
+                    + "Se etter den virtuelle tretønnen og høyreklikk den for å hente beviset."), false);
+        }
     }
 
     @SubscribeEvent
