@@ -105,7 +105,7 @@ public final class VirtualEvidenceService {
             case "analyse", "vitne_notat" -> 2;
             case "inventar" -> 3;
             case "skisse" -> 3;
-            case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "melding" -> 4;
+            case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note", "operator_ledger", "melding" -> 4;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
             default -> 1;
         };
@@ -130,9 +130,17 @@ public final class VirtualEvidenceService {
                     && data.hasInterview(player, "proximozz_city_lead");
             case "casino_regnskap" ->
                 data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
-            case "melding" ->
+            case "clockwork_note" ->
                 data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
                     && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap");
+            case "operator_ledger" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
+                    && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+                    && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note");
+            case "melding" ->
+                data.hasEvidenceDelivery(player, "hms", "operator_ledger")
+                    && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+                    && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
             case "julebjelle_1" ->
                 data.hasInterview(player, "lfpsas_topic_5");
             case "julebjelle_2" ->
