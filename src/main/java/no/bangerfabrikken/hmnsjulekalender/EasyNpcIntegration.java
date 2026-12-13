@@ -407,7 +407,7 @@ public final class EasyNpcIntegration {
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            greeting = "HMS HQ ble funnet forlatt, men papirene forteller forskjellige historier. Fire personer må avhøres. Jeg vil ha fakta, ikke magefølelse. Og ja – jeg har telt dem fire ganger.";
+            greeting = "HMS ble funnet død i hovedkvarteret, men papirene forteller forskjellige historier. Fire personer må avhøres. Jeg vil ha fakta, ikke magefølelse. Og ja – jeg har telt dem fire ganger.";
             topics = new String[][] {
                 {"Hva vet politiet?", "HMS ble funnet død i hovedkvarteret. Vi vet ikke sikkert når hendelsen fant sted. Fire personer hadde grunn til å være i eller rundt bygget, men registreringene våre har hull. Ingen skal pekes ut før sporene kan kontrolleres."},
                 {"Hvorfor er vaktlisten viktig?", "Den viser hvem som skulle ha tilgang, ikke nødvendigvis hvem som faktisk var der. Kopien vår har en endring som mangler initialer. Vi må finne ut om den endringen passer med andre registreringer."},
