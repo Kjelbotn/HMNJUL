@@ -44,8 +44,12 @@ public final class NPCSceneService {
             source.sendFailure(Component.literal("Stå på stedet NPC-en skal gå til når du setter veipunktet."));
             return 0;
         }
-        if (!sceneId.matches("[a-z0-9_]{3,48}")) {
-            source.sendFailure(Component.literal("Ugyldig scene-ID. Bruk små bokstaver, tall og understrek."));
+        if (!java.util.Set.of(
+            "proximozz_office", "nerdomega_bunker", "lfpsas_garden",
+            "xapham_serverroom", "rockthatclock_fourth_floor").contains(sceneId)) {
+            source.sendFailure(Component.literal(
+                "Ukjent scene-ID. Bruk proximozz_office, nerdomega_bunker, lfpsas_garden, "
+                    + "xapham_serverroom eller rockthatclock_fourth_floor."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
