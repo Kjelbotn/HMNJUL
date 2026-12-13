@@ -56,7 +56,7 @@ public final class EvidenceEvents {
         // Physical excavation and cache progress are handled by ClaimAccessService.
     }
 
-    private static void collectEvidence(
+    static void collectEvidence(
         ServerPlayer player, MysterySavedData data, String id, boolean buried) {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
