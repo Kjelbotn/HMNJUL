@@ -109,7 +109,8 @@ public final class VirtualEvidenceService {
             case "vaktliste", "hms_logg" -> 1;
             case "analyse", "vitne_notat" -> 2;
             case "inventar" -> 3;
-            case "skisse", "leveranse", "melding" -> 4;
+            case "skisse" -> 3;
+            case "leveranse", "melding" -> 4;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
             default -> 1;
         };
