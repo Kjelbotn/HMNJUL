@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -507,7 +508,7 @@ public final class MysteryService {
 
             ItemStack paper = new ItemStack(Items.PAPER);
             String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
-            paper.setHoverName(Component.literal("§6Dokument: §f" + title));
+            paper.set(DataComponents.CUSTOM_NAME, Component.literal("§6Dokument: §f" + title));
             frame.setItem(paper, false);
             data.placeEvidence(id, dimension, frame.blockPosition(), "surface");
             data.setEvidenceFrame(id, frame.getUUID());
@@ -573,7 +574,6 @@ public final class MysteryService {
             Entity entity = source.getLevel().getEntity(frameId);
             if (entity instanceof ItemFrame frame) {
                 frame.setItem(ItemStack.EMPTY, false);
-                frame.setFixed(false);
             }
         }
         boolean removed = data.removeEvidencePlacement(id);
