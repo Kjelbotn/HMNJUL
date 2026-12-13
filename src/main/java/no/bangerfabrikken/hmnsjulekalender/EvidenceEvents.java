@@ -1,7 +1,11 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,6 +14,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class EvidenceEvents {
+    private static final int DIGS_REQUIRED = 3;
+
     private EvidenceEvents() {}
 
     @SubscribeEvent
@@ -19,41 +25,94 @@ public final class EvidenceEvents {
         if (!JulModeService.isActive(player)) return;
 
         MysterySavedData data = MysterySavedData.get(level);
-        String id = data.findEvidenceAtMarker(
+        String markerId = data.findEvidenceAtMarker(
             level.dimension().location().toString(), event.getPos());
-        if (id == null) return;
 
-        // A stale client-side marker must never bypass the player's current story stage.
-        if (!VirtualEvidenceService.isAvailableFor(player, id)) {
+        // A revealed virtual lectern or cache is collected with a normal right-click.
+        if (markerId != null) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
-            VirtualEvidenceService.sync(player, true);
-            player.displayClientMessage(Component.literal(
-                "§7Dette sporet er ikke tilgjengelig ennå. Følg neste steg i etterforskningen."), true);
+
+            if (!VirtualEvidenceService.isAvailableFor(player, markerId)) {
+                VirtualEvidenceService.sync(player, true);
+                player.displayClientMessage(Component.literal(
+                    "§7Dette sporet er ikke tilgjengelig ennå. Følg neste steg i etterforskningen."), true);
+                return;
+            }
+
+            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(markerId);
+            if (placement != null && placement.isBuried()
+                && !data.isBuriedCacheRevealed(player, markerId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Denne cachen er fremdeles skjult. Let i bakken rundt området med en spade."), true);
+                return;
+            }
+
+            collectEvidence(player, data, markerId, placement != null && placement.isBuried());
             return;
         }
 
-        // The lectern exists only in this player's client. Never let vanilla interact with
-        // the real air block or the block underneath the marker.
+        // Buried clues are not visible until the player actively searches the ground.
+        if (!isShovel(player.getItemInHand(event.getHand()).getItem())) return;
+        if (!event.getLevel().getBlockState(event.getPos()).is(BlockTags.MINEABLE_WITH_SHOVEL)) return;
+
+        String buriedId = VirtualEvidenceService.findBuriedEvidenceNear(player, event.getPos());
+        if (buriedId == null) return;
+
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
 
+        if (!data.recordBuriedSearch(player, buriedId, event.getPos())) {
+            player.displayClientMessage(Component.literal(
+                "§7Du har allerede undersøkt akkurat dette jordstykket. Prøv et annet sted i nærheten."), true);
+            return;
+        }
+
+        int progress = data.buriedSearchCount(player, buriedId);
+        if (progress < DIGS_REQUIRED) {
+            String hint = switch (progress) {
+                case 1 -> "Spaden treffer hard jord. Det kan ligge noe begravd her ...";
+                default -> "Du hører en hul lyd under overflaten. Ett eller to spadetak til bør avsløre noe.";
+            };
+            player.displayClientMessage(Component.literal(
+                "§6§lDU UNDERSØKER BAKKEN §8(" + progress + "/" + DIGS_REQUIRED + ") §7" + hint), false);
+            return;
+        }
+
+        data.revealBuriedCache(player, buriedId);
+        VirtualEvidenceService.sync(player, true);
+        player.displayClientMessage(Component.literal(
+            "§6§lNOE GLIMTER I SNØEN! §fDu har avdekket en skjult cache. "
+                + "Høyreklikk tønnen for å undersøke innholdet."), false);
+    }
+
+    private static void collectEvidence(
+        ServerPlayer player, MysterySavedData data, String id, boolean buried) {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
-            int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
-                EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
+                int previousChapter = EasyNpcIntegration.chapterFor(player);
                 player.displayClientMessage(Component.literal(
-                    "§6§lBEVIS FUNNET: §f" + evidence.title()
+                    (buried ? "§6§lCACHE FUNNET: §f" : "§6§lBEVIS FUNNET: §f")
+                        + evidence.title()
                         + "\n§7Lagt til i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese det."),
                     false);
                 VirtualEvidenceService.sync(player, true);
+                EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 EasyNpcIntegration.notifyNextObjective(player);
             } else {
                 player.displayClientMessage(Component.literal(
-                    "§7Du har allerede registrert dette beviset i etterforskningsmappen."),
-                    true);
+                    "§7Du har allerede registrert dette beviset i etterforskningsmappen."), true);
                 VirtualEvidenceService.sync(player, true);
             }
         });
+    }
+
+    private static boolean isShovel(Item item) {
+        return item == Items.WOODEN_SHOVEL
+            || item == Items.STONE_SHOVEL
+            || item == Items.IRON_SHOVEL
+            || item == Items.GOLDEN_SHOVEL
+            || item == Items.DIAMOND_SHOVEL
+            || item == Items.NETHERITE_SHOVEL;
     }
 }
