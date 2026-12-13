@@ -769,8 +769,9 @@ public final class EasyNpcIntegration {
             ActionDataSet closeActions = new ActionDataSet();
             closeActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
             closeActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
-            main.setDialogButton(new DialogButtonEntry("Lukk samtalen", "jul_close_scene_" + sceneId, closeActions)
-                .withConditions(Set.of(new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId))));
+            // Keep the close action available even before an admin finishes path setup.
+            // NPCSceneService reports the missing path and the dialog still closes cleanly.
+            main.setDialogButton(new DialogButtonEntry("Lukk samtalen", "jul_close_scene_" + sceneId, closeActions));
         } else {
             main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         }
