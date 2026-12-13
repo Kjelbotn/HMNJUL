@@ -110,6 +110,28 @@ public final class EvidenceCatalog {
             "Sammenlign med gangklokken i vitnenotatet og de automatiske tidsstemplene i vedlikeholdsloggen.",
             "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock. Be ham forklare klokkesystemet, og sammenlign svaret med de andre sporene."
         )),
+        Map.entry("bonus_sjopiratskip", new Evidence(
+            "bonus_sjopiratskip",
+            "Det skjulte skipsmanifestet",
+            "Sjørøverskipet i sentrum",
+            "Valgfritt sidespor",
+            "Mellom gamle tauverk og en rusten kiste finner du et sammenbrettet manifest. Det gjelder en umerket pakke levert til sentrum før juleavslutningen. Mottakerfeltet er revet bort, men en egen referanse er skrevet tydelig: NORDLYS-17. Ved siden av står det: «Ikke før dette i vanlig varemottak.»",
+            "Pakken ble bevisst holdt utenfor den vanlige mottaksrutinen. Referansen NORDLYS-17 kan knyttes til en annen registrering.",
+            "Manifestet viser ikke hvem som bestilte pakken, hvem som fraktet den videre, eller hva den inneholdt.",
+            "Undersøk casinoet i sentrum. Se etter en regnskapsføring med samme referanse NORDLYS-17.",
+            "Ta vare på manifestet. Referansen NORDLYS-17 er det viktigste sporet."
+        )),
+        Map.entry("bonus_casino_regnskap", new Evidence(
+            "bonus_casino_regnskap",
+            "Den doble regnskapsføringen",
+            "Casinoet i sentrum",
+            "Valgfritt sidespor",
+            "Bak spillebordene finner du en løs side fra casinoets interne regnskapsbok. En utbetaling er ført med referansen NORDLYS-17 – den samme som på skipsmanifestet. Beløpet er delt i to poster for å se mindre ut. Mottakeren er skjult bak initialene «R.K.», og notatet sier: «Oppgjør for å holde lasten ute av protokollen.»",
+            "Noen betalte for at en leveranse skulle holdes utenfor den ordinære registreringen. Den samme referansen binder regnskapet til manifestet fra sjørøverskipet.",
+            "Initialene er ikke nok til å identifisere en person. Regnskapssiden beviser heller ikke at mottakeren kjente til drapet.",
+            "Sammenlign referansen med skipsmanifestet. Ikke trekk en konklusjon om «R.K.» før andre bevis støtter den.",
+            "Behold regnskapssiden som et sidespor. Den viser en mulig forbindelse mellom leveransen og casinoet, ikke hvem som drepte HMS."
+        )),
         Map.entry("julebjelle_1", new Evidence(
             "julebjelle_1",
             "Den første julebjellen",
@@ -158,6 +180,6 @@ public final class EvidenceCatalog {
 
     /** Main investigation evidence excludes optional seasonal collectibles. */
     public static List<Evidence> storyEvidence() {
-        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")).toList();
+        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")\n            && !evidence.id().startsWith("bonus_")).toList();
     }
 }
