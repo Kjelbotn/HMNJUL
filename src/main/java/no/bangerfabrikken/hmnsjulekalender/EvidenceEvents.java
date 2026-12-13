@@ -14,8 +14,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class EvidenceEvents {
-    private static final int DIGS_REQUIRED = 3;
-
     private EvidenceEvents() {}
 
     @SubscribeEvent
@@ -74,7 +72,7 @@ public final class EvidenceEvents {
         }
 
         int progress = data.buriedSearchCount(player, buriedId);
-        if (progress < DIGS_REQUIRED) {
+        if (progress < VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED) {
             String hint = switch (progress) {
                 case 1 -> "Spaden skraper mot hardpakket jord under snøen. Det kan ligge noe begravd her ...";
                 default -> "Du hører en hul lyd under overflaten. Et siste søk kan avsløre noe.";
