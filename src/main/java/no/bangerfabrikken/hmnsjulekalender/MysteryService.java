@@ -74,6 +74,26 @@ public final class MysteryService {
         return 1;
     }
 
+    private static final String[][] REQUIRED_DELIVERIES = {
+        {"proximozz", "vaktliste"},
+        {"nerdomega", "hms_logg"},
+        {"nerdomega", "analyse"},
+        {"lfpsas", "vitne_notat"},
+        {"lfpsas", "inventar"},
+        {"xapham", "skisse"},
+        {"xapham", "leveranse"},
+        {"hms", "melding"},
+        {"hms", "hms_logg"}
+    };
+
+    private static int completedDeliveryCount(MysterySavedData data, ServerPlayer player) {
+        int count = 0;
+        for (String[] delivery : REQUIRED_DELIVERIES) {
+            if (data.hasEvidenceDelivery(player, delivery[0], delivery[1])) count++;
+        }
+        return count;
+    }
+
     public static int status(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
@@ -83,13 +103,17 @@ public final class MysteryService {
         int found = data.evidenceFor(player).size();
         int interviews = data.interviewsFor(player).size();
         int total = EvidenceCatalog.all().size();
+        int deliveries = completedDeliveryCount(data, player);
+        String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
                 + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
-                + "\n§7Bevis registrert: §f" + found + "§7/§f" + total
-                + "\n§7Avhør/temaer undersøkt: §f" + interviews
+                + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
+                + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
+                + "\n§7Samtaletemaer undersøkt: §f" + interviews
                 + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
-                + "\n§7Fasiten: §eLåst til 24. desember."),
+                + "\n§7Fasiten: " + finaleStatus
+                + "\n§7Skriv §f/jul sak §7for å se hva sporene samlet forteller."),
             false);
         return 1;
     }
@@ -99,7 +123,8 @@ public final class MysteryService {
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
-                + "\n§f/jul teori <navn> §7leverer din mistenkte (svaret holdes hemmelig til finalen)"
+                + "\n§f/jul sak §7viser hva sporene samlet forteller"
+                + "\n§f/jul teori <navn> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
             false);
@@ -164,8 +189,11 @@ public final class MysteryService {
                     + "\n§8Funnet ved: §7" + evidence.location()
                     + "\n§8Legges fram for: §7" + evidence.recipients()
                     + "\n§8Allerede framlagt for: §7" + presentedTo
-                    + "\n§f" + evidence.description()
-                    + "\n§aNeste steg: §f" + evidence.nextStep()),
+                    + "\n\n§f" + evidence.description()
+                    + "\n\n§aHva dette viser: §f" + evidence.finding()
+                    + "\n§cHva det ikke beviser: §f" + evidence.limitation()
+                    + "\n§bSammenlign med: §f" + evidence.crossCheck()
+                    + "\n\n§aNeste steg: §f" + evidence.nextStep()),
                 false);
             return 1;
         }).orElseGet(() -> {
@@ -246,6 +274,88 @@ public final class MysteryService {
         return 0;
     }
 
+    /** Shows the player's current interpretation of the three independent evidence tracks. */
+    public static int showCaseSummary(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Etterforskningsbildet kan bare åpnes av en spiller."));
+            return 0;
+        }
+
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
+        report.append("§7Dette er det materialet faktisk støtter. Skill mellom observasjoner og antakelser.\n");
+        report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).size())
+            .append("§7/§f").append(EvidenceCatalog.all().size())
+            .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
+            .append("§7/§f").append(REQUIRED_DELIVERIES.length).append("\n\n");
+
+        boolean accessFound = data.hasEvidence(player, "vaktliste")
+            || data.hasEvidence(player, "inventar");
+        report.append("§e§l1. TILGANG OG ADGANGSBRIKKER\n");
+        if (accessFound) {
+            if (data.hasEvidence(player, "vaktliste")) {
+                report.append("§f• Vaktlisten er endret etter utskrift, uten initialer.\n");
+            }
+            if (data.hasEvidence(player, "inventar")) {
+                report.append("§f• Inventarlisten har en brikke uten signert retur og et duplisert brikkenummer.\n");
+            }
+            report.append("§7Foreløpig betydning: Registreringene kan ikke alene bekrefte hvem som hadde tilgang.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå.\n");
+        }
+
+        boolean timeFound = data.hasEvidence(player, "hms_logg")
+            || data.hasEvidence(player, "analyse")
+            || data.hasEvidence(player, "vitne_notat")
+            || data.hasEvidence(player, "melding");
+        report.append("\n§e§l2. TIDSLINJE OG OBSERVASJONER\n");
+        if (timeFound) {
+            if (data.hasEvidence(player, "hms_logg")) {
+                report.append("§f• Vedlikeholdsloggen registrerer aktivitet etter planlagt stengetid.\n");
+            }
+            if (data.hasEvidence(player, "analyse")) {
+                report.append("§f• NerdOmega har to tidslinjer som begge mangler uavhengig bekreftelse.\n");
+            }
+            if (data.hasEvidence(player, "vitne_notat")) {
+                report.append("§f• Et vitne så lys og en skikkelse, men kunne ikke identifisere personen eller klokkeslettet sikkert.\n");
+            }
+            if (data.hasEvidence(player, "melding")) {
+                report.append("§f• En anonym melding advarer mot å stole på det første klokkeslettet.\n");
+            }
+            report.append("§7Foreløpig betydning: Systemtid, veggklokke og menneskelig observasjon må ikke blandes sammen.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå.\n");
+        }
+
+        boolean movementFound = data.hasEvidence(player, "skisse")
+            || data.hasEvidence(player, "leveranse");
+        report.append("\n§e§l3. RUTE OG FORFLYTNING\n");
+        if (movementFound) {
+            if (data.hasEvidence(player, "skisse")) {
+                report.append("§f• En senere rød markering viser en mulig rute fra varemottaket via servicegangen.\n");
+            }
+            if (data.hasEvidence(player, "leveranse")) {
+                report.append("§f• En forseglet pakke ble registrert ved varemottaket, men mottakeren er ukjent.\n");
+            }
+            report.append("§7Foreløpig betydning: En pakke kan ha blitt flyttet inn via servicegangen, men dokumentene viser ikke hvem som tok imot den.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå.\n");
+        }
+
+        report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
+        if (EasyNpcIntegration.isInvestigationComplete(player)) {
+            report.append("§aAlle åtte bevis er funnet og lagt fram for riktige personer.\n");
+            report.append("§fDu har nå tre spor å veie mot hverandre: tilgang, tid og bevegelse.\n");
+            report.append("§fLever din endelige anklage med §e/jul teori <navn>§f. Du får ikke vite om du har rett før fasiten åpnes.");
+        } else {
+            report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
+            report.append("§aNeste steg: §f").append(EasyNpcIntegration.objectiveFor(player));
+        }
+
+        source.sendSuccess(() -> Component.literal(report.toString()), false);
+        return 1;
+    }
+
     public static int showTheory(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Teorien kan bare vises for en spiller."));
@@ -287,6 +397,15 @@ public final class MysteryService {
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!EasyNpcIntegration.isInvestigationComplete(player)) {
+            source.sendFailure(Component.literal(
+                "§cDu er ikke ferdig med etterforskningen. Alle åtte bevis må finnes og legges fram for riktige personer før du kan levere en endelig teori."));
+            source.sendSuccess(() -> Component.literal(
+                "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
+                    + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
+                false);
+            return 0;
+        }
         data.setTheory(player, canonical);
         if (data.isFinaleRevealed()) {
             boolean correct = isCorrectTheory(canonical, data);
@@ -295,14 +414,45 @@ public final class MysteryService {
                     + (correct ? "§aDet var riktig!" : "§cDet var ikke riktig.")
                     + " §7Fasiten var §f" + data.solutionName() + "§7."),
                 false);
+            grantFinalReward(player);
         } else {
             source.sendSuccess(() -> Component.literal(
-                "§aTeorien din er registrert: §f" + canonical
-                    + "\n§7Ingen får vite om de har rett før fasiten avsløres på julaften. "
-                    + "Du kan endre teorien din frem til avsløringen."),
+                "§aDen endelige teorien din er registrert: §f" + canonical
+                    + "\n§7Du har fullført etterforskningen. Ingen får vite om teorien er riktig før fasiten åpnes på julaften."),
                 false);
         }
         return 1;
+    }
+
+    /**
+     * Gives a one-time keepsake to players who completed the investigation and submitted
+     * a theory. It is deliberately awarded only after the finale is officially revealed.
+     */
+    public static void grantFinalReward(ServerPlayer player) {
+        if (player == null) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String theory = data.theoryFor(player);
+        if (!data.isFinaleRevealed()
+            || theory.isBlank()
+            || !EasyNpcIntegration.isInvestigationComplete(player)
+            || data.hasFinalRewardClaimed(player)) {
+            return;
+        }
+
+        boolean correct = isCorrectTheory(theory, data);
+        net.minecraft.world.item.ItemStack medal =
+            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET);
+        medal.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            Component.literal(correct ? "§6Mesteretterforskermerket – HMS" : "§eEtterforskermerket – HMS"));
+        if (!player.getInventory().add(medal.copy())) {
+            player.drop(medal, false);
+        }
+        data.markFinalRewardClaimed(player);
+        player.displayClientMessage(Component.literal(
+            correct
+                ? "§aDu løste saken. Du har fått Mesteretterforskermerket som bevis på etterforskningen."
+                : "§6Du fullførte etterforskningen. Du har fått Etterforskermerket som minne om saken."),
+            false);
     }
 
     private static String canonicalSuspect(String suspect) {
@@ -377,6 +527,7 @@ public final class MysteryService {
                         + " §7Fasiten var §f" + data.solutionName() + "§7."),
                     false);
             }
+            grantFinalReward(online);
         }
         source.sendSuccess(() -> Component.literal("§aFasiten er avslørt for alle spillere."), false);
         return 1;
