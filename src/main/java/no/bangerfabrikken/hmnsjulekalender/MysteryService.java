@@ -207,20 +207,32 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(level);
         source.sendSuccess(() -> Component.literal("§6§lBEVISPLASSERINGER"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
-            boolean placed = data.placedEvidenceIds().contains(evidence.id());
+            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
+            boolean placed = placement != null;
+            String mode = placed ? placement.mode() : "ikke plassert";
             source.sendSuccess(() -> Component.literal(
                 (placed ? "§a[REGISTRERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
-                    + " §8— §7" + evidence.title()),
+                    + " §8— §7" + evidence.title() + " §8(" + mode + ")"),
                 false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Se på en solid blokk og bruk §f/jul admin evidence place <id>§7. "
-                + "En virtuell bok-lectern vises én blokk over den valgte blokken."),
+            "§7Se på en solid jord-/bakke-blokk og bruk §f/jul admin evidence place <id> buried§7 "
+                + "for en skjult cache, eller §f/jul admin evidence place <id> surface§7 "
+                + "for en synlig bokmarkør. Ingen verdensblokk blir plassert eller fjernet."),
             false);
         return 1;
     }
 
     public static int adminPlaceEvidence(CommandSourceStack source, String id) {
+        return adminPlaceEvidence(source, id, "surface");
+    }
+
+    public static int adminPlaceEvidence(CommandSourceStack source, String id, String requestedMode) {
+        String mode = requestedMode == null ? "surface" : requestedMode.toLowerCase(java.util.Locale.ROOT);
+        if (!mode.equals("surface") && !mode.equals("buried")) {
+            source.sendFailure(Component.literal("§cUkjent plasseringstype. Bruk §fsurface §cellers §fburied§c."));
+            return 0;
+        }
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Stå ved blokken og se på den når du bruker kommandoen."));
             return 0;
@@ -249,12 +261,15 @@ public final class MysteryService {
                 "§cEt annet bevis er allerede registrert på denne markørplassen. Velg en annen blokk."));
             return 0;
         }
-        boolean changed = data.placeEvidence(id, dimension, anchor);
+        boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
+        String placementDescription = mode.equals("buried")
+            ? "En skjult cache må graves fram med spade ved å undersøke tre forskjellige jordblokker innen tre blokker fra stedet."
+            : "En virtuell bokmarkør vises én blokk over stedet for spillere som har låst opp beviset.";
         source.sendSuccess(() -> Component.literal(
-            "§aBeviset §f" + id + " §able registrert ved §f" + anchor.getX() + " "
-                + anchor.getY() + " " + anchor.getZ()
-                + "§a. En bok-lectern vises kun for spillere med aktiv etterforskning innen 48 blokker."
+            "§aBeviset §f" + id + " §able registrert som §f" + mode
+                + " §aved §f" + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
+                + "§a. " + placementDescription
                 + (changed ? "" : " §7(Plasseringen var allerede registrert.)")),
             false);
         return 1;
