@@ -612,17 +612,21 @@ public final class MysteryService {
             return 0;
         }
         if (mode.equals("surface")) {
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
             ItemFrame frame = player.serverLevel().getEntitiesOfClass(
-                ItemFrame.class, player.getBoundingBox().inflate(6.0D)).stream()
+                ItemFrame.class, player.getBoundingBox().inflate(2.5D)).stream()
+                .filter(candidate -> {
+                    String boundId = data.evidenceForFrame(candidate.getUUID());
+                    return id.equals(boundId) || (boundId == null && candidate.getItem().isEmpty());
+                })
                 .min(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(player)))
                 .orElse(null);
             if (frame == null) {
                 source.sendFailure(Component.literal(
-                    "§cFant ingen item frame i nærheten. Plasser en item frame på veggen og stå ved den før du kjører kommandoen."));
+                    "§cFant ingen tom eller allerede riktig bundet item frame innen 2,5 blokker. Stå helt inntil den tomme bevisframen og prøv igjen."));
                 return 0;
             }
 
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
             String alreadyBound = data.evidenceForFrame(frame.getUUID());
             if (alreadyBound != null && !alreadyBound.equals(id)) {
                 source.sendFailure(Component.literal(
