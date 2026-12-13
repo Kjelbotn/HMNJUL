@@ -496,7 +496,6 @@ public final class MysteryService {
                 Entity previousEntity = player.serverLevel().getEntity(previousFrameId);
                 if (previousEntity instanceof ItemFrame previousFrame) {
                     previousFrame.setItem(ItemStack.EMPTY, false);
-                    previousFrame.setFixed(false);
                 }
             }
 
@@ -504,7 +503,6 @@ public final class MysteryService {
             String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
             paper.setHoverName(Component.literal("§6Dokument: §f" + title));
             frame.setItem(paper, false);
-            frame.setFixed(true);
             data.placeEvidence(id, dimension, frame.blockPosition(), "surface");
             data.setEvidenceFrame(id, frame.getUUID());
             VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
