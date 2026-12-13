@@ -459,12 +459,14 @@ public final class MysteryService {
             MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
             boolean placed = placement != null;
             String mode = placed ? placement.mode() : "ikke plassert";
+            String clueType = evidence.id().startsWith("bonus_") ? "§8[ELDRE SIDESPOR] "
+                : evidence.id().startsWith("julebjelle_") ? "§d[VALGFRITT] " : "§6[HOVEDSPOR] ";
             String position = placed
                 ? placement.anchor().getX() + " " + placement.anchor().getY() + " " + placement.anchor().getZ()
                     + " §8(" + placement.dimension() + ")"
                 : "ingen koordinater";
             source.sendSuccess(() -> Component.literal(
-                (placed ? "§a[REGISTRERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
+                clueType + (placed ? "§a[REGISTRERT] " : "§c[MANGLER] ") + "§f" + evidence.id()
                     + " §8— §7" + evidence.title() + " §8(" + mode + ") §7" + position),
                 false);
         }
@@ -589,9 +591,9 @@ public final class MysteryService {
             return 0;
         }
         if (mode.equals("buried")
-            && !player.serverLevel().getBlockState(anchor).is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+            && !ClaimAccessService.isSupportedBuriedCover(player.serverLevel().getBlockState(anchor))) {
             source.sendFailure(Component.literal(
-                "§cFor en nedgravd cache må ankeret være en blokk i bakken som kan graves opp med spade."));
+                "§cUgyldig dekkblokk. Bruk gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus eller snøblokk."));
             return 0;
         }
 
@@ -668,7 +670,7 @@ public final class MysteryService {
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
         report.append("§7Dette er det materialet faktisk støtter. Skill mellom observasjoner og antakelser.\n");
         report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).stream()
-                .filter(id -> !id.startsWith("julebjelle_")).count())
+                .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count())
             .append("§7/§f").append(EvidenceCatalog.storyEvidence().size())
             .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
             .append("§7/§f").append(REQUIRED_DELIVERIES.length)
