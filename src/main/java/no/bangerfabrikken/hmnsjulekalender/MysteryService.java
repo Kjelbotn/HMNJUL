@@ -2,6 +2,8 @@ package no.bangerfabrikken.hmnsjulekalender;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -15,6 +17,21 @@ import net.minecraft.world.phys.HitResult;
 public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
+
+    private record EvidenceLink(String first, String second, String title, String finding) {}
+
+    private static final List<EvidenceLink> REQUIRED_LINKS = List.of(
+        new EvidenceLink("vaktliste", "hms_logg", "Planlagt vakt mot registrert aktivitet",
+            "Vaktlisten sier at fjerde etasje skulle være tom, mens vedlikeholdsloggen registrerer aktivitet. Minst én av registreringene gir et ufullstendig bilde av kvelden."),
+        new EvidenceLink("hms_logg", "vitne_notat", "Systemtid mot vitneobservasjon",
+            "Loggen og vitnet støtter at det var aktivitet i fjerde etasje, men de gir ikke en sikker felles tid. Systemstempelet og gangklokken må behandles som to ulike kilder."),
+        new EvidenceLink("inventar", "skisse", "Adgangsbrikke mot servicegang",
+            "Inventarlisten viser et hull i kontrollen av en adgangsbrikke. Skissen viser at servicegangen kan omgå hovedinngangen. Sammen viser de en mulig adgangsvei, men ikke hvem som brukte den."),
+        new EvidenceLink("skisse", "leveranse", "Ruten mot den forseglede pakken",
+            "Leveringskvitteringen plasserer en pakke ved varemottaket. Den røde ruten på skissen viser hvordan noe kunne flyttes videre via servicegangen. Innhold og mottaker er fremdeles ukjent."),
+        new EvidenceLink("hms_logg", "melding", "Advarselen mot tidsstempelet",
+            "Den avbrutte meldingen advarer mot å stole på det første klokkeslettet. Vedlikeholdsloggen forklarer hvorfor advarselen er relevant, men ingen av dokumentene identifiserer avsenderen.")
+    );
 
     private MysteryService() {}
 
@@ -94,6 +111,79 @@ public final class MysteryService {
         return count;
     }
 
+    private static String linkKey(String first, String second) {
+        return first.compareTo(second) < 0 ? first + ":" + second : second + ":" + first;
+    }
+
+    private static EvidenceLink requiredLink(String first, String second) {
+        String key = linkKey(first, second);
+        return REQUIRED_LINKS.stream()
+            .filter(link -> linkKey(link.first(), link.second()).equals(key))
+            .findFirst().orElse(null);
+    }
+
+    private static int completedLinkCount(MysterySavedData data, ServerPlayer player) {
+        int count = 0;
+        for (EvidenceLink link : REQUIRED_LINKS) {
+            if (data.hasEvidenceConnection(player, link.first(), link.second())) count++;
+        }
+        return count;
+    }
+
+    /** The player actively compares two collected documents and records a deduction. */
+    public static int connectEvidence(CommandSourceStack source, String firstId, String secondId) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Sammenligningen må gjøres av en spiller."));
+            return 0;
+        }
+        if (!JulModeService.isActive(player)) {
+            source.sendFailure(Component.literal("Start etterforskningen med /jul først."));
+            return 0;
+        }
+        String first = firstId.toLowerCase(Locale.ROOT);
+        String second = secondId.toLowerCase(Locale.ROOT);
+        if (first.equals(second) || EvidenceCatalog.get(first).isEmpty() || EvidenceCatalog.get(second).isEmpty()) {
+            source.sendFailure(Component.literal(
+                "§cUgyldige bevis. Bruk ID-ene fra /jul bevis, for eksempel vaktliste og hms_logg."));
+            return 0;
+        }
+
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasEvidence(player, first) || !data.hasEvidence(player, second)) {
+            source.sendFailure(Component.literal(
+                "§cDu må ha funnet begge dokumentene før du kan sammenligne dem."));
+            return 0;
+        }
+
+        EvidenceLink link = requiredLink(first, second);
+        if (link == null) {
+            source.sendSuccess(() -> Component.literal(
+                "§7Du har lagt dokumentene ved siden av hverandre, men finner ingen tydelig sammenheng ennå. "
+                    + "Prøv å sammenligne opplysninger om tilgang, klokkeslett eller forflytning."),
+                false);
+            return 1;
+        }
+
+        if (data.hasEvidenceConnection(player, first, second)) {
+            source.sendSuccess(() -> Component.literal(
+                "§7Denne sammenhengen er allerede ført inn i saksoversikten: §f" + link.title() + "§7."),
+                false);
+            return 1;
+        }
+
+        int previousChapter = EasyNpcIntegration.chapterFor(player);
+        data.recordEvidenceConnection(player, first, second);
+        source.sendSuccess(() -> Component.literal(
+            "§6§lSAMMENHENG OPPDAGET: §f" + link.title()
+                + "\n§7" + link.finding()
+                + "\n\n§aDu har ført sammenhengen inn i saksoversikten."),
+            false);
+        EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
+        VirtualEvidenceService.sync(player, true);
+        EasyNpcIntegration.notifyNextObjective(player);
+        return 1;
+    }
+
     public static int status(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
@@ -110,6 +200,7 @@ public final class MysteryService {
                 + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
                 + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
+                + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
                 + "\n§7Samtaletemaer undersøkt: §f" + interviews
                 + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                 + "\n§7Fasiten: " + finaleStatus
