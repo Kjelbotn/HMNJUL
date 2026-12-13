@@ -82,6 +82,27 @@ public final class MysteryService {
             "HMS kan ha begynt å undersøke den skjulte lasten eller betalingen. Det gir en mulig grunn til at noen ville stoppe ham, men identifiserer verken mottakeren eller morderen.", "c",
             "Riktig. Nå har du en mulig motivlinje: HMS hadde notert samme referanse som dukker opp i en skjult betaling. Det er et mulig motiv – ikke bevis for hvem som handlet eller hvorfor.",
             "Hold deg til det dokumentene viser. Den samme referansen tyder på at HMS undersøkte lasten, men sier ikke hvem som sto bak eller hvem som drepte ham."),
+        new EvidenceLink("clock_calibration", "clockwork_note", "melding", "Kan noen ha styrt hva klokken viste?",
+            "Kalibreringslappen viser hvordan veggklokken kan stanses ved 00:00 mens serverloggen fortsetter. Den anonyme meldingen sier at vi ikke skal stole på det første klokkeslettet. Hva kan vi si?",
+            "Meldingen beviser at RockThatClock manipulerte klokken.",
+            "Noen hadde en teknisk metode for å skape ulike tidsvisninger, men vi vet ikke hvem som brukte den eller hvorfor.",
+            "Veggklokken må ha vært ødelagt av strømbruddet.", "b",
+            "Riktig. Du har funnet en konkret metode som kan forklare tidsforskjellen. Men tilgang til en metode er ikke bevis for hvem som brukte den.",
+            "Ikke hopp fra en teknisk mulighet til et navn. Lappen viser hvordan klokken kan påvirkes, ikke hvem som gjorde det."),
+        new EvidenceLink("clock_signature", "casino_regnskap", "clockwork_note", "Hvem står bak R.K.-merket?",
+            "Casinoets regnskap bruker R.K. ved NORDLYS-17. Kalibreringslappen har samme merke og tre korte streker. Hva er den tryggeste konklusjonen?",
+            "R.K. er definitivt morderen.",
+            "Betalingen og klokkejusteringen kan knyttes til samme merking eller operatør, men det identifiserer ikke personen.",
+            "Casinoet eide klokkesystemet.", "b",
+            "Riktig. Du har en forbindelse mellom pengesporet og klokkejusteringen. Men R.K. er fortsatt en kode – ikke et bevist navn.",
+            "Se etter den samme merkingen i begge dokumentene. En lik kode viser en forbindelse, ikke automatisk hvem som brukte den."),
+        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Var HMS og R.K. samme operatør?",
+            "Den gamle protokollen viser samme operatørnøkkel ved HMS og R.K. Hva kan dette bety?",
+            "Det beviser at RockThatClock var HMS.",
+            "HMS og R.K. brukte samme operatørnøkkel. Det kan være én person med nytt visningsnavn, en delt konto eller en ufullstendig overføring.",
+            "Protokollen er verdiløs fordi visningsnavn kan endres.", "b",
+            "Riktig. Nøkkelen overlevde navneendringen, men vi vet ikke hvem som faktisk brukte den. Finn ut hvem som hadde tilgang etter overføringen.",
+            "Dokumentet kobler to etiketter til én nøkkel. Det beviser ikke alene hvem som satt bak skjermen."),
         new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
             "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
             "Meldingen viser at noen visste at tidsopplysningene kunne villede, men avsenderen er ukjent.",
@@ -186,6 +207,8 @@ public final class MysteryService {
         {"xapham", "leveranse"},
         {"proximozz", "sjopiratskip_manifest"},
         {"nerdomega", "casino_regnskap"},
+        {"nerdomega", "clockwork_note"},
+        {"hms", "operator_ledger"},
         {"hms", "melding"},
         {"hms", "hms_logg"}
     };
@@ -809,8 +832,8 @@ public final class MysteryService {
 
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle ti hovedbevis er funnet, alle elleve leveringer er gjort og alle åtte sammenhenger er vurdert.\n");
-            report.append("§fDu har nå fire spor å veie mot hverandre: tilgang, tid, bevegelse og den skjulte lasten/betalingen.\n");
+            report.append("§aAlle tolv hovedbevis er funnet, alle tretten leveringer er gjort og alle elleve sammenhenger er vurdert.\n");
+            report.append("§fDu har nå fem spor å veie mot hverandre: tilgang, tid, bevegelse, pengesporet og den gamle operatøridentiteten.\n");
             report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
             report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
