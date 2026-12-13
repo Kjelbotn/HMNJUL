@@ -625,6 +625,10 @@ public final class EasyNpcIntegration {
             "RockThatClock: Du konfronterte ham med motsetningene i loggene.");
         addChoiceNote(notes, interviews, "choice_hms_defence_b",
             "RockThatClock: Du lot ham forklare hvorfor inspeksjonene gikk så langt.");
+        addChoiceNote(notes, interviews, "choice_hms_operator_a",
+            "RockThatClock: Du ba ham forklare hvorfor den gamle operatørnøkkelen ikke var sperret.");
+        addChoiceNote(notes, interviews, "choice_hms_operator_b",
+            "RockThatClock: Du konfronterte ham med navnefragmentet i den gamle protokollen.");
         return List.copyOf(notes);
     }
 
@@ -890,12 +894,20 @@ public final class EasyNpcIntegration {
                 "Xapham åpner to versjoner side om side. «Originalen har bare blyantskissen. Den røde ruta kom inn i en senere versjon. Jeg kan vise at filene er forskjellige, men ikke hvem som satt ved maskinen da endringen ble gjort. Jeg skulle ha låst ned originalen med en gang.»",
                 "Konfronter ham med flyttingen av pakken",
                 "Han gnir seg over panna. «Jeg flyttet den. Jeg fikk beskjed gjennom en intern kanal og stolte på at den var godkjent. Jeg sjekket ikke avsenderen ordentlig, og jeg krevde ingen signatur. Det er min feil. Men jeg åpnet aldri pakken, og jeg vet fortsatt ikke hvem som tok imot den.»");
-            case "hms" -> addInterrogationChoice(
-                dialogs, main, displayName, npcId, "melding", "defence",
-                "Konfronter ham med motsetningene i loggene",
-                "RockThatClock lar blikket hvile på loggutskriften litt for lenge. «Jeg hadde tilgang, ja. Det har aldri vært noen hemmelighet. Men tilgang er ikke det samme som handling, og en konto er ikke et ansikt. Finn ut hvem som hadde nøkkelen, hvem som kunne komme inn i etasjen, og hvem som hadde noe å tjene på at klokken viste feil. Ikke la meg slippe unna kontrollen – men ikke la meg bli dømt på tilgang alene heller.»",
-                "La ham forklare hvorfor inspeksjonene gikk så langt",
-                "Han ser bort et øyeblikk. «Jeg mente at jeg beskyttet serveren. Noen ganger lot jeg inspeksjoner vare altfor lenge, og jeg skjønner at det kunne føles som tortur når folk bare ville spille. Jeg burde ha satt tydeligere grenser. Men jeg ønsket faktisk at serveren skulle være et bra sted, også for dem som var uenige med meg.»");
+            case "hms" -> {
+                addInterrogationChoice(
+                    dialogs, main, displayName, npcId, "melding", "defence",
+                    "Konfronter ham med motsetningene i loggene",
+                    "RockThatClock lar blikket hvile på loggutskriften litt for lenge. «Jeg hadde tilgang, ja. Det har aldri vært noen hemmelighet. Men tilgang er ikke det samme som handling, og en konto er ikke et ansikt. Finn ut hvem som hadde nøkkelen, hvem som kunne komme inn i etasjen, og hvem som hadde noe å tjene på at klokken viste feil. Ikke la meg slippe unna kontrollen – men ikke la meg bli dømt på tilgang alene heller.»",
+                    "La ham forklare hvorfor inspeksjonene gikk så langt",
+                    "Han ser bort et øyeblikk. «Jeg mente at jeg beskyttet serveren. Noen ganger lot jeg inspeksjoner vare altfor lenge, og jeg skjønner at det kunne føles som tortur når folk bare ville spille. Jeg burde ha satt tydeligere grenser. Men jeg ønsket faktisk at serveren skulle være et bra sted, også for dem som var uenige med meg.»");
+                addInterrogationChoice(
+                    dialogs, main, displayName, npcId, "operator_ledger", "operator",
+                    "Spør rolig hvorfor nøkkelen fortsatt var aktiv",
+                    "RockThatClock ser på nøkkelnummeret. «Jeg trodde den var sperret etter overføringen.» Han stanser. «Jeg mener – den skulle vært sperret. Det er nettopp derfor gamle protokoller må kontrolleres. Men du vet ikke hvem som brukte den sist, og du vet ikke hvem som godkjente endringen.» Han skyver boka tilbake, men lar en finger bli liggende på siden med R.K.",
+                    "Konfronter ham med navnefragmentet",
+                    "Når du nevner «Rock…Clock», blir han helt stille. «Det fragmentet kan passe med flere navn.» Han svarer for fort, før han ser ned på den avrevne kanten. «Xapham hadde tilgang til filene. Han kunne ha endret en eksport.» Så retter han på seg. «Det er en mulighet. Ikke et bevis.»"); 
+            }
             default -> { }
         }
 
