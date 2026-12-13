@@ -19,6 +19,7 @@ public final class JulModeService {
     public static boolean leave(ServerPlayer player) {
         if (player == null) return false;
         boolean wasActive = ACTIVE_PLAYERS.remove(player.getUUID());
+        NPCSceneService.cancel(player);
         ClaimAccessService.leave(player);
         return wasActive;
     }
