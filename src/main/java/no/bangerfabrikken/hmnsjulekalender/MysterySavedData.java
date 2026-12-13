@@ -26,7 +26,7 @@ public final class MysterySavedData extends SavedData {
     /** The anchor is the real block the admin looks at; the virtual clue appears one block above it. */
     public record EvidencePlacement(String dimension, long anchorPosition, String mode) {
         public BlockPos anchor() { return BlockPos.of(anchorPosition); }
-        public BlockPos displayPosition() { return anchor().above(); }
+        public BlockPos displayPosition() { return isBuried() ? anchor() : anchor().above(); }
         public boolean isBuried() { return "buried".equalsIgnoreCase(mode); }
     }
 
