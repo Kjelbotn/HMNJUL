@@ -376,7 +376,7 @@ public final class EasyNpcIntegration {
             case 2 -> "Den fjerde etasjen";
             case 3 -> "Vitnet i snøen";
             case 4 -> "Lasten som forsvant";
-            case 5 -> "Natten før julaften";
+            case 5 -> "Klokken og den gamle operatøren";
             default -> "Et nytt spor";
         };
     }
@@ -386,7 +386,7 @@ public final class EasyNpcIntegration {
             case 2 -> "En registrering dukker opp i en etasje som skulle være tom. Men hvem var der – og hvorfor er NerdOmega så redd for backupen sin?";
             case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
             case 4 -> "NORDLYS-17 dukker opp i et skipsmanifest, et casinoregnskap og HMS sin egen logg. Han kan ha vært nær et svar – men hvem ønsket at han skulle slutte å lete?";
-            case 5 -> "En siste melding snur tidslinjen på hodet. I morgen får du møte personen som kan forklare systemet – RockThatClock.";
+            case 5 -> "En gammel operatørnøkkel dukker opp under to visningsnavn. RockThatClock har en forklaring – men svarene hans skaper flere spørsmål.";
             default -> "Saken tar en ny vending. Følg med i neste episode.";
         };
     }
@@ -470,12 +470,6 @@ public final class EasyNpcIntegration {
             return "Start etterforskningen med /jul, og oppsøk Proxmiozz på politistasjonen.";
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if (waitingForNextEpisode(player)) {
-            String nextDate = data.nextEpisodeDateFor(player);
-            return "Du har fullført dagens episode! Neste luke åpnes "
-                + (nextDate.isBlank() ? "i morgen" : nextDate)
-                + ". Følg med i neste episode – skriv /jul luke for en liten smakebit.";
-        }
         if (!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2")) {
             return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
         }
@@ -698,8 +692,8 @@ public final class EasyNpcIntegration {
         String message = switch (currentChapter) {
             case 2 -> "§aEPISODE 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
             case 3 -> "§aEPISODE 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
-            case 4 -> "§aEPISODE 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder deg til sjørøverskipet. Et manifest med NORDLYS-17 viser en videre transport, og casinoet har et regnskap som ikke skulle finnes. Følg sporene – men ikke trekk en konklusjon om «R.K.» ennå.";
-            case 5 -> "§aEPISODE 5 – DET SISTE VARSELET §8» §fPakken ble flyttet, og noen advarte om at klokkeslettene kunne være feil. RockThatClock kan forklare hva systemet faktisk registrerte. Ta med meldingen og vedlikeholdsloggen til fjerde etasje.";
+            case 4 -> "§aKAPITTEL 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder til sjørøverskipet og casinoet. NORDLYS-17 binder transporten til et skjult pengespor. Følg dokumentene – men ikke gjør «R.K.» om til et navn ennå.";
+            case 5 -> "§aKAPITTEL 5 – KLOKKEN OG OPERATØREN §8» §fEn redstone-krets kan forklare tidsforskjellen. En gammel operatørnøkkel finnes under to visningsnavn. Finn ut hvem som hadde kontroll over den, og hvorfor den aldri ble trukket tilbake.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
