@@ -87,8 +87,8 @@ public final class EvidenceEvents {
         data.revealBuriedCache(player, buriedId);
         VirtualEvidenceService.sync(player, true);
         player.displayClientMessage(Component.literal(
-            "§6§lNOE GLIMTER I SNØEN! §fDu har avdekket en skjult cache. "
-                + "Høyreklikk tønnen for å undersøke innholdet."), false);
+            "§6§lNOE GLIMTER I SNØEN! §fDu børster bort det siste laget med snø og finner en liten, værbitt tretønne. "
+                + "Høyreklikk tønnen for å hente fram beviset."), false);
     }
 
     private static void collectEvidence(
@@ -97,9 +97,9 @@ public final class EvidenceEvents {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
                 player.displayClientMessage(Component.literal(
-                    (buried ? "§6§lCACHE FUNNET: §f" : "§6§lBEVIS FUNNET: §f")
+                    (buried ? "§6§lCACHE ÅPNET: §f" : "§6§lBEVIS FUNNET: §f")
                         + evidence.title()
-                        + "\n§7Lagt til i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese det."),
+                        + "\n§7Du har lagt funnet i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese dokumentet."),
                     false);
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
