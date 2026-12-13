@@ -975,6 +975,9 @@ public final class EasyNpcIntegration {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "casino_regnskap",
                     "Jeg fant regnskapssiden fra casinoet.", "NerdOmega sammenligner postene og trekker en strek mellom dem. «To delbetalinger, samme referanse. Vent ... HMS skrev NORDLYS-17 i vedlikeholdsloggen også. Han ba meg kontrollere en avvikspost før juleavslutningen, men sa aldri hva han mistenkte. Han må ha fulgt denne lasten. Det kan forklare hvorfor noen ville stoppe undersøkelsen, men det forteller oss ikke hvem morderen er. R.K. er fremdeles bare en forkortelse.»",
                     "konfronter_casino_regnskap");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "clockwork_note",
+                    "Jeg fant kalibreringslappen bak veggklokken.", "NerdOmega legger lappen ved siden av vedlikeholdsloggen. «Tre korte streker. Samme merke som i margen her. Og se på kretsen: komparator, tre ticks, lampe. Noen kunne stoppe veggklokken uten å stoppe serverloggen. Men det forteller oss bare hvordan det kunne gjøres – ikke hvem som gjorde det.»",
+                    "konfronter_clockwork_note");
             }
             case "lfpsas" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
@@ -1002,6 +1005,9 @@ public final class EasyNpcIntegration {
                     "konfronter_leveranse");
             }
             case "hms" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "operator_ledger",
+                    "Jeg fant den gamle operatørprotokollen.", "RockThatClock leser siden uten å bla. Han kjenner straks igjen nøkkelidentifikatoren, men lar som om det er en gammel systemrest. «De gamle profilene ble flyttet rundt under oppgraderingen. En nøkkel kan være delt, eller et navn kan være endret. Det er ikke bevis for at én person var to.» Han legger boken ned med litt for stor forsiktighet. «Hvor fant du denne?»",
+                    "konfronter_operator_ledger");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
                     "Jeg fant den avbrutte meldingen.", "RockThatClock leser meldingen og blir alvorlig. «Den advarer om klokkeslett, ikke om at noen har misbrukt adminrettighetene. Jeg skjønner at folk blander det sammen når de allerede er sinte på meg. Men vi må undersøke hva meldingen faktisk sier.»",
                     "konfronter_melding");
@@ -1037,6 +1043,10 @@ public final class EasyNpcIntegration {
                 "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Det er sannsynligvis samme forsendelse. Men nå trenger vi å finne ut hvem som betalte for å skjule den. Sjekk casinoets interne regnskap.»";
             case "nerdomega:casino_regnskap" ->
                 "NerdOmega leser begge postene og blir stille. «HMS skrev NORDLYS-17 i vedlikeholdsloggen også. Han må ha begynt å undersøke lasten før han døde. Det kan gi oss et mulig motiv, men vi må koble dokumentene før vi vet hvor sterkt sporet er. R.K. er fortsatt ikke et navn.»";
+            case "nerdomega:clockwork_note" ->
+                "NerdOmega holder kalibreringslappen opp mot lyset. «Tre streker. Samme trykk, samme plassering. Den som skrev dette, visste nøyaktig hvordan veggklokken kunne vise én ting mens serveren lagret noe annet. Men det forteller ikke hvem som sto ved kretsen den kvelden.»";
+            case "hms:operator_ledger" ->
+                "RockThatClock legger hånden over nøkkelnummeret. «Dette er en gammel nøkkel. Den ble brukt under systemovergangen. Ikke bland et visningsnavn med en person.» Han skyver boken tilbake. «Hvor mange andre har sett den?»";
             case "hms:melding" ->
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
@@ -1077,7 +1087,11 @@ public final class EasyNpcIntegration {
             case "proximozz:sjopiratskip_manifest" ->
                 "Undersøk casinoet i sentrum. Let etter en løs side fra den interne kassaboken med referansen NORDLYS-17. Ta den med til NerdOmega.";
             case "nerdomega:casino_regnskap" ->
-                "Sammenlign casino-regnskapet med HMS sin vedlikeholdslogg. Begge viser NORDLYS-17. Vurder hva dette forteller om HMS sin etterforskning før du går videre til den avbrutte meldingen.";
+                "Finn kalibreringslappen bak veggklokken i fjerde etasje og ta den med til NerdOmega.";
+            case "nerdomega:clockwork_note" ->
+                "Finn den gamle operatørprotokollen i det låste tekniske rommet ved fjerde etasje. Sammenlign nøkkelidentifikatoren med HMS sin logg, og ta boken med til RockThatClock.";
+            case "hms:operator_ledger" ->
+                "Gå tilbake til politistasjonens arkiv og finn den avbrutte meldingen. Ta den med til RockThatClock.";
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
