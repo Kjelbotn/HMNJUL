@@ -47,6 +47,7 @@ public final class MysterySavedData extends SavedData {
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
+    private final Map<String, UUID> evidenceFrames = new HashMap<>();
     private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
     private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
 
@@ -127,6 +128,24 @@ public final class MysterySavedData extends SavedData {
         }
     }
 
+    public boolean setEvidenceFrame(String evidenceId, UUID frameId) {
+        if (EvidenceCatalog.get(evidenceId).isEmpty() || frameId == null) return false;
+        UUID previous = evidenceFrames.put(evidenceId, frameId);
+        if (frameId.equals(previous)) return false;
+        setDirty();
+        return true;
+    }
+
+    public UUID evidenceFrame(String evidenceId) { return evidenceFrames.get(evidenceId); }
+
+    public String evidenceForFrame(UUID frameId) {
+        if (frameId == null) return null;
+        for (Map.Entry<String, UUID> entry : evidenceFrames.entrySet()) {
+            if (frameId.equals(entry.getValue())) return entry.getKey();
+        }
+        return null;
+    }
+
     /** Stores a named NPC scene destination selected by an administrator. */
     public boolean setSceneWaypoint(String sceneId, String dimension, BlockPos position) {
         if (sceneId == null || !sceneId.matches("[a-z0-9_]{3,48}")) return false;
@@ -189,6 +208,7 @@ public final class MysterySavedData extends SavedData {
         EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong(), normalizedMode);
         if (next.equals(placements.get(id))) return false;
         placements.put(id, next);
+        if (normalizedMode.equals("buried")) evidenceFrames.remove(id);
         clearBuriedProgress(id);
         setDirty();
         return true;
@@ -277,6 +297,7 @@ public final class MysterySavedData extends SavedData {
 
     public boolean removeEvidencePlacement(String id) {
         if (placements.remove(id) == null) return false;
+        evidenceFrames.remove(id);
         clearBuriedProgress(id);
         setDirty();
         return true;
@@ -494,6 +515,17 @@ public final class MysterySavedData extends SavedData {
             }
         }
 
+        ListTag evidenceFrameList = tag.getList("EvidenceFrames", Tag.TAG_COMPOUND);
+        for (int i = 0; i < evidenceFrameList.size(); i++) {
+            CompoundTag entry = evidenceFrameList.getCompound(i);
+            String evidenceId = entry.getString("Id");
+            try {
+                if (EvidenceCatalog.get(evidenceId).isPresent()) {
+                    data.evidenceFrames.put(evidenceId, UUID.fromString(entry.getString("Frame")));
+                }
+            } catch (IllegalArgumentException ignored) { }
+        }
+
         ListTag sceneWaypointList = tag.getList("SceneWaypoints", Tag.TAG_COMPOUND);
         for (int i = 0; i < sceneWaypointList.size(); i++) {
             CompoundTag entry = sceneWaypointList.getCompound(i);
@@ -585,6 +617,15 @@ public final class MysterySavedData extends SavedData {
             mysteryDoorList.add(entry);
         }
         tag.put("MysteryDoors", mysteryDoorList);
+        ListTag evidenceFrameList = new ListTag();
+        evidenceFrames.forEach((id, frameId) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            entry.putString("Frame", frameId.toString());
+            evidenceFrameList.add(entry);
+        });
+        tag.put("EvidenceFrames", evidenceFrameList);
+
         ListTag sceneWaypointList = new ListTag();
         sceneWaypoints.forEach((id, waypoint) -> {
             CompoundTag entry = new CompoundTag();
