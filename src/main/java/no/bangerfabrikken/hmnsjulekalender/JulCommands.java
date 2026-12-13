@@ -14,6 +14,7 @@ public final class JulCommands {
             .executes(c -> MysteryService.open(c.getSource()))
             .then(Commands.literal("leave").executes(c -> MysteryService.leave(c.getSource())))
             .then(Commands.literal("status").executes(c -> MysteryService.status(c.getSource())))
+            .then(Commands.literal("sak").executes(c -> MysteryService.showCaseSummary(c.getSource())))
             .then(Commands.literal("hjelp").executes(c -> MysteryService.help(c.getSource())));
 
         var theory = Commands.literal("teori")
