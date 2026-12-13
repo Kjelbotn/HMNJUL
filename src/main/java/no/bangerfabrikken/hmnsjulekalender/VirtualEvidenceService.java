@@ -104,6 +104,15 @@ public final class VirtualEvidenceService {
     public static boolean isAvailableFor(ServerPlayer player, String evidenceId) {
         if (player == null || !JulModeService.isActive(player)) return false;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        int episode = EasyNpcIntegration.chapterFor(player);
+        int requiredEpisode = switch (evidenceId) {
+            case "vaktliste", "hms_logg" -> 1;
+            case "analyse", "vitne_notat" -> 2;
+            case "inventar" -> 3;
+            case "skisse", "leveranse", "melding" -> 4;
+            default -> 1;
+        };
+        if (episode < requiredEpisode) return false;
         return switch (evidenceId) {
             case "vaktliste" ->
                 data.hasInterview(player, "proximozz_topic_2");
