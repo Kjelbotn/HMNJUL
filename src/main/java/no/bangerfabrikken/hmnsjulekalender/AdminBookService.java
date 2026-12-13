@@ -343,7 +343,7 @@ public final class AdminBookService {
                         pages.add(page.toString());
                         page.setLength(0);
                     }
-                    if (!paragraphPage.isEmpty()) {
+                    if (paragraphPage.length() > 0) {
                         pages.add(paragraphPage.toString());
                         paragraphPage.setLength(0);
                     }
@@ -352,11 +352,11 @@ public final class AdminBookService {
                 paragraphPage.append(word);
             }
             if (!paragraphPage.isEmpty()) {
-                if (!page.isEmpty() && page.length() + paragraphPage.length() + 2 > MAX_PAGE_CHARS) {
+                if (page.length() > 0 && page.length() + paragraphPage.length() + 2 > MAX_PAGE_CHARS) {
                     pages.add(page.toString());
                     page.setLength(0);
                 }
-                if (!page.isEmpty()) page.append("\n\n");
+                if (!page.length() == 0) page.append("\n\n");
                 page.append(paragraphPage);
             }
         }
