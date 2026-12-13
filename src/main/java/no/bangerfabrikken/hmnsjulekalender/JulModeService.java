@@ -12,11 +12,16 @@ public final class JulModeService {
     private JulModeService() {}
 
     public static boolean enter(ServerPlayer player) {
-        return player != null && ACTIVE_PLAYERS.add(player.getUUID());
+        if (player == null || !ACTIVE_PLAYERS.add(player.getUUID())) return false;
+        ClaimAccessService.enter(player);
+        return true;
     }
 
     public static boolean leave(ServerPlayer player) {
-        return player != null && ACTIVE_PLAYERS.remove(player.getUUID());
+        if (player == null) return false;
+        boolean wasActive = ACTIVE_PLAYERS.remove(player.getUUID());
+        ClaimAccessService.leave(player);
+        return wasActive;
     }
 
     public static boolean isActive(ServerPlayer player) {
