@@ -137,9 +137,9 @@ public final class EvidenceCatalog {
             "Den gamle operatørprotokollen",
             "Et låst teknisk rom ved fjerde etasje på HMS HQ",
             "RockThatClock",
-            "I en tønne bak jernstengene ligger en bok og fjærpenn sammen med en navnelapp som er skrapt ren på den ene siden. Boken er en eldre operatørprotokoll. Den samme nøkkelidentifikatoren står to steder: først ved visningsnavnet «HMS», senere ved etiketten «R.K.». En merknad sier: «Visningsnavn kan byttes. Operatørnøkkel og rettigheter består til nøkkelen trekkes tilbake.» Feltet for hvem som godkjente endringen er revet bort. På innsiden av omslaget er de tre korte strekene fra kalibreringslappen tegnet på nytt.",
-            "Protokollen viser at HMS og R.K. på et tidspunkt brukte samme operatørnøkkel. Det kan være en navneendring, en delt konto eller en ufullstendig overføring.",
-            "En delt eller gjenbrukt operatørnøkkel beviser ikke alene at to visningsnavn tilhørte samme person. Protokollen viser heller ikke hvem som brukte nøkkelen da HMS ble meldt død.",
+            "I en tønne bak jernstengene ligger en bok og fjærpenn sammen med en navnelapp som er skrapt ren på den ene siden. Boken er en eldre operatørprotokoll. Den samme nøkkelidentifikatoren står to steder: først ved visningsnavnet «HMS», senere ved etiketten «R.K.». En merknad sier: «Visningsnavn kan byttes. Operatørnøkkel og rettigheter består til nøkkelen trekkes tilbake.» En egen statuslinje sier: «HMS-avatar fjernet ved administrativ overføring. Dødsoppføring: ikke registrert i dette uttrekket.» Feltet for hvem som godkjente endringen er revet bort. På innsiden av omslaget er de tre korte strekene fra kalibreringslappen tegnet på nytt.",
+            "Protokollen viser at HMS og R.K. brukte samme operatørnøkkel, og at HMS-avatarens profil ble fjernet gjennom en administrativ overføring. Det gjør en iscenesatt identitetsendring mulig.",
+            "En delt eller gjenbrukt operatørnøkkel beviser ikke alene at to visningsnavn tilhørte samme person. Logguttrekket er ufullstendig og viser ikke hvem som brukte nøkkelen da HMS ble meldt død, eller hva som faktisk skjedde med figuren som ble funnet.",
             "Sammenlign nøkkelidentifikatoren og tre-strek-merket med kalibreringslappen, vedlikeholdsloggen og casinoets regnskap. Undersøk hvem som fortsatt hadde tilgang til den gamle nøkkelen.",
             "Legg protokollen fram for RockThatClock. Spør hvorfor den gamle operatørnøkkelen fortsatt var aktiv – og hvorfor navneendringen aldri ble signert."
         )),
