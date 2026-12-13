@@ -317,7 +317,7 @@ public final class AdminBookService {
     private static int give(ServerPlayer player, String title, String text) {
         if (player == null) return 0;
         List<Filterable<Component>> pages = splitPages(text).stream()
-            .map(page -> Filterable.passThrough(Component.literal(page)))
+            .map(page -> Filterable.<Component>passThrough(Component.literal(page)))
             .toList();
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
