@@ -82,13 +82,13 @@ public final class MysteryService {
             "HMS kan ha begynt å undersøke den skjulte lasten eller betalingen. Det gir en mulig grunn til at noen ville stoppe ham, men identifiserer verken mottakeren eller morderen.", "c",
             "Riktig. Nå har du en mulig motivlinje: HMS hadde notert samme referanse som dukker opp i en skjult betaling. Det er et mulig motiv – ikke bevis for hvem som handlet eller hvorfor.",
             "Hold deg til det dokumentene viser. Den samme referansen tyder på at HMS undersøkte lasten, men sier ikke hvem som sto bak eller hvem som drepte ham."),
-        new EvidenceLink("clock_calibration", "clockwork_note", "melding", "Kan noen ha styrt hva klokken viste?",
-            "Kalibreringslappen viser hvordan veggklokken kan stanses ved 00:00 mens serverloggen fortsetter. Den anonyme meldingen sier at vi ikke skal stole på det første klokkeslettet. Hva kan vi si?",
-            "Meldingen beviser at RockThatClock manipulerte klokken.",
-            "Noen hadde en teknisk metode for å skape ulike tidsvisninger, men vi vet ikke hvem som brukte den eller hvorfor.",
+        new EvidenceLink("clock_calibration", "hms_logg", "clockwork_note", "Kan noen ha styrt hva klokken viste?",
+            "Vedlikeholdsloggen viser aktivitet og et klokkesymbol med tre korte streker. Kalibreringslappen viser en krets som kan stanse veggklokken mens serverloggen fortsetter. Hva kan vi si?",
+            "Det beviser at RockThatClock manipulerte klokken.",
+            "Loggen og lappen bruker samme kalibreringsmerke. Noen hadde en metode for å skape ulike tidsvisninger, men vi vet ikke hvem som brukte den.",
             "Veggklokken må ha vært ødelagt av strømbruddet.", "b",
-            "Riktig. Du har funnet en konkret metode som kan forklare tidsforskjellen. Men tilgang til en metode er ikke bevis for hvem som brukte den.",
-            "Ikke hopp fra en teknisk mulighet til et navn. Lappen viser hvordan klokken kan påvirkes, ikke hvem som gjorde det."),
+            "Riktig. Du har en konkret metode og et gjentatt merke. Det viser at klokkejusteringen kan være del av saken, men identifiserer ikke personen ved kretsen.",
+            "Se etter det samme tre-strek-merket. Det knytter dokumentene sammen, men ikke til et navn."),
         new EvidenceLink("clock_signature", "casino_regnskap", "clockwork_note", "Hvem står bak R.K.-merket?",
             "Casinoets regnskap bruker R.K. ved NORDLYS-17. Kalibreringslappen har samme merke og tre korte streker. Hva er den tryggeste konklusjonen?",
             "R.K. er definitivt morderen.",
@@ -103,6 +103,13 @@ public final class MysteryService {
             "Protokollen er verdiløs fordi visningsnavn kan endres.", "b",
             "Riktig. Nøkkelen overlevde navneendringen, men vi vet ikke hvem som faktisk brukte den. Finn ut hvem som hadde tilgang etter overføringen.",
             "Dokumentet kobler to etiketter til én nøkkel. Det beviser ikke alene hvem som satt bak skjermen."),
+        new EvidenceLink("identity_alias", "clockwork_note", "operator_ledger", "Hva forteller den gamle nøkkelen sammen med R.K.-merket?",
+            "Kalibreringslappen er merket R.K. Operatørprotokollen viser at samme gamle nøkkel ble brukt under HMS og R.K. Hvilken forklaring er best støttet?",
+            "HMS og R.K. er garantert samme person, og RockThatClock er bevist som morderen.",
+            "Merkene og nøkkelen peker mot en mulig identitets- eller kontomigrering. Det gjør en navneendring sannsynlig, men en delt nøkkel er fortsatt mulig.",
+            "R.K. var casinoets regnskapsfører og hadde ingen tilgang til klokkesystemet.", "b",
+            "Riktig. To uavhengige dokumenter knytter R.K.-merket til den gamle operatørnøkkelen. Det er et sterkt identitetsspor, men du må fortsatt vurdere hvem som kunne bruke nøkkelen.",
+            "Sammenlign nøkkelnummeret og R.K.-merket. Ikke gjør en sannsynlig identitetsoverføring om til et sikkert navn uten flere spor."),
         new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
             "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
             "Meldingen viser at noen visste at tidsopplysningene kunne villede, men avsenderen er ukjent.",
@@ -830,9 +837,24 @@ public final class MysteryService {
             report.append("§8Ikke undersøkt ennå.\n");
         }
 
+        boolean identityTrailFound = data.hasEvidence(player, "clockwork_note")
+            || data.hasEvidence(player, "operator_ledger");
+        report.append("\n§e§l5. KLOKKEVERK OG OPERATØRIDENTITET\n");
+        if (identityTrailFound) {
+            if (data.hasEvidence(player, "clockwork_note")) {
+                report.append("§f• Kalibreringslappen viser en redstone-krets som kan stanse veggklokken mens serverloggen fortsetter.\n");
+            }
+            if (data.hasEvidence(player, "operator_ledger")) {
+                report.append("§f• Operatørprotokollen viser samme nøkkel ved HMS og R.K. – men en delt konto er fortsatt mulig.\n");
+            }
+            report.append("§7Foreløpig betydning: Tidsmanipulering og en mulig identitetsoverføring kan knyttes til samme tekniske spor. Det peker mot noen med tilgang til klokkesystemet, men beviser ikke hvem.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå.\n");
+        }
+
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle tolv hovedbevis er funnet, alle tretten leveringer er gjort og alle elleve sammenhenger er vurdert.\n");
+            report.append("§aAlle tolv hovedbevis er funnet, alle tretten leveringer er gjort og alle tolv sammenhenger er vurdert.\n");
             report.append("§fDu har nå fem spor å veie mot hverandre: tilgang, tid, bevegelse, pengesporet og den gamle operatøridentiteten.\n");
             report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
