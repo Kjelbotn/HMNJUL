@@ -279,7 +279,7 @@ public final class MysteryService {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int found = (int) data.evidenceFor(player).stream()
-            .filter(id -> !id.startsWith("julebjelle_")).count();
+            .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count();
         int interviews = data.interviewsFor(player).size();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
