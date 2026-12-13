@@ -490,6 +490,12 @@ public final class MysteryService {
             }
 
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            String alreadyBound = data.evidenceForFrame(frame.getUUID());
+            if (alreadyBound != null && !alreadyBound.equals(id)) {
+                source.sendFailure(Component.literal(
+                    "§cDenne item frame er allerede knyttet til beviset §f" + alreadyBound + "§c."));
+                return 0;
+            }
             String dimension = player.serverLevel().dimension().location().toString();
             UUID previousFrameId = data.evidenceFrame(id);
             if (previousFrameId != null) {
