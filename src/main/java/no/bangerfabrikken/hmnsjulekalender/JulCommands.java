@@ -45,6 +45,8 @@ public final class JulCommands {
         root.then(evidence);
 
         var npc = Commands.literal("npc")
+            .then(Commands.literal("bind-nearest")
+                .executes(c -> EasyNpcIntegration.bindNearest(c.getSource())))
             .then(Commands.literal("bind")
                 .then(Commands.argument("targets", EntityArgument.entities())
                     .executes(c -> EasyNpcIntegration.bind(
