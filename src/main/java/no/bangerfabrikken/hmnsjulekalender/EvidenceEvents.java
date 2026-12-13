@@ -89,8 +89,8 @@ public final class EvidenceEvents {
     private static void collectEvidence(
         ServerPlayer player, MysterySavedData data, String id, boolean buried) {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
+            int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
-                int previousChapter = EasyNpcIntegration.chapterFor(player);
                 player.displayClientMessage(Component.literal(
                     (buried ? "§6§lCACHE FUNNET: §f" : "§6§lBEVIS FUNNET: §f")
                         + evidence.title()
