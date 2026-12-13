@@ -48,6 +48,11 @@ public final class MysterySavedData extends SavedData {
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
     private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
+    private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
+
+    public record SceneWaypoint(String dimension, long position) {
+        public BlockPos blockPos() { return BlockPos.of(position); }
+    }
     private final Map<UUID, PlayerFile> players = new HashMap<>();
     private boolean finaleRevealed;
     private String solutionName = "";
@@ -120,6 +125,36 @@ public final class MysterySavedData extends SavedData {
             playerFile.gardenRewardClaimed = true;
             setDirty();
         }
+    }
+
+    /** Stores a named NPC scene destination selected by an administrator. */
+    public boolean setSceneWaypoint(String sceneId, String dimension, BlockPos position) {
+        if (sceneId == null || !sceneId.matches("[a-z0-9_]{3,48}")) return false;
+        SceneWaypoint next = new SceneWaypoint(dimension, position.asLong());
+        if (next.equals(sceneWaypoints.put(sceneId, next))) return false;
+        setDirty();
+        return true;
+    }
+
+    public SceneWaypoint sceneWaypoint(String sceneId) {
+        return sceneWaypoints.get(sceneId);
+    }
+
+    public Map<String, SceneWaypoint> sceneWaypoints() {
+        return Map.copyOf(sceneWaypoints);
+    }
+
+    /** Returns the registered door positions in a dimension for NPC scene routing. */
+    public Set<BlockPos> mysteryDoorsIn(String dimension) {
+        Set<BlockPos> result = new LinkedHashSet<>();
+        for (String key : mysteryDoorPositions) {
+            int split = key.lastIndexOf("|");
+            if (split > 0 && key.substring(0, split).equals(dimension)) {
+                try { result.add(BlockPos.of(Long.parseLong(key.substring(split + 1)))); }
+                catch (NumberFormatException ignored) { }
+            }
+        }
+        return Set.copyOf(result);
     }
 
     /** Registers a world door position as part of the mystery route. */
@@ -459,6 +494,16 @@ public final class MysterySavedData extends SavedData {
             }
         }
 
+        ListTag sceneWaypointList = tag.getList("SceneWaypoints", Tag.TAG_COMPOUND);
+        for (int i = 0; i < sceneWaypointList.size(); i++) {
+            CompoundTag entry = sceneWaypointList.getCompound(i);
+            String sceneId = entry.getString("Id");
+            if (sceneId.matches("[a-z0-9_]{3,48}")) {
+                data.sceneWaypoints.put(sceneId, new SceneWaypoint(
+                    entry.getString("Dimension"), entry.getLong("Position")));
+            }
+        }
+
         ListTag mysteryDoors = tag.getList("MysteryDoors", Tag.TAG_COMPOUND);
         for (int i = 0; i < mysteryDoors.size(); i++) {
             CompoundTag entry = mysteryDoors.getCompound(i);
@@ -540,6 +585,15 @@ public final class MysterySavedData extends SavedData {
             mysteryDoorList.add(entry);
         }
         tag.put("MysteryDoors", mysteryDoorList);
+        ListTag sceneWaypointList = new ListTag();
+        sceneWaypoints.forEach((id, waypoint) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            entry.putString("Dimension", waypoint.dimension());
+            entry.putLong("Position", waypoint.position());
+            sceneWaypointList.add(entry);
+        });
+        tag.put("SceneWaypoints", sceneWaypointList);
 
         ListTag playerList = new ListTag();
         players.forEach((id, file) -> {
