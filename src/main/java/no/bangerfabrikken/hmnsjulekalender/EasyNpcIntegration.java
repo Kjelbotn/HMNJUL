@@ -280,6 +280,7 @@ public final class EasyNpcIntegration {
                 net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(3.0D)).stream()
             .filter(entity -> entity instanceof EasyNPC<?>
                 && npcKey(entity.getName().getString()) != null
+                && !entity.getName().getString().trim().equalsIgnoreCase("HMS")
                 && !entity.getTags().contains("hmns_jul_dead_hms"))
             .min(java.util.Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
             .orElse(null);
