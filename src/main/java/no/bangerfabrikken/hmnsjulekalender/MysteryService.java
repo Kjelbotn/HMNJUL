@@ -46,8 +46,8 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
-                    + "§fEtterforskningen er åpnet for deg. Gå til politistasjonen og snakk med Proxmiozz. Følg instruksjonene hans videre.\n"
-                    + "§7Mysteriets spor vises bare for deg mens historien er aktiv. "
+                    + "§fSnøen ligger tung rundt bygningene, og julelysene gløder i vinduene. Men noe skjedde under juleforberedelsene på HMS HQ. Gå til politistasjonen og snakk med Proxmiozz.\n"
+                    + "§7Noen spor ligger synlig. Andre er gjemt under bakken og må letes fram med spade. Alt du finner, registreres i din personlige sak. "
                     + "Skriv §f/jul bevis§7 for å åpne mappen. Fasiten er låst til julaften."),
                 false);
         } else {
