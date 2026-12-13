@@ -189,12 +189,16 @@ public final class NPCSceneService {
         player.displayClientMessage(Component.literal(message), false);
     }
 
-    public static void onDisconnect(ServerPlayer player) {
+    public static void cancel(ServerPlayer player) {
         if (player == null) return;
         ActiveScene scene = ACTIVE_BY_PLAYER.remove(player.getUUID());
         if (scene == null) return;
         OWNER_BY_NPC.remove(scene.npcId(), player.getUUID());
         Entity entity = player.serverLevel().getEntity(scene.npcId());
         if (entity instanceof Mob npc) npc.getNavigation().stop();
+    }
+
+    public static void onDisconnect(ServerPlayer player) {
+        cancel(player);
     }
 }
