@@ -154,9 +154,9 @@ For at NPC-enes oppgaver og spillernes søk skal stemme overens, anbefales denne
 
 Viktig: `buried`-ankeret er den nøyaktige dekkblokken spilleren skal grave opp med spade. Når blokken brytes, vises kisten i hullet for akkurat den spilleren. Velger du `surface`, bruker spilleren i stedet item frame-markøren.
 
-## De fem etterforskningsspørsmålene
+## De tolv etterforskningssammenhengene
 
-Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare svar i spillerens chat. Spilleren trenger ikke skrive noen koblingskommando.
+Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare svar i spillerens chat. Spilleren trenger ikke skrive noen koblingskommando. Alle tolv sammenhengene må vurderes før en endelig teori kan leveres.
 
 | Dokumenter | Hva spilleren må forstå |
 |---|---|
@@ -164,7 +164,14 @@ Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare
 | Vedlikeholdslogg + vitnenotat | Systemtid og gangklokke er ulike tidskilder. Et nøyaktig minutt kan ikke fastslås. |
 | Inventarliste + skisse | En brikke kan ha vært ute av kontroll, og servicegangen kan være en alternativ rute. Det identifiserer ikke brukeren. |
 | Skisse + leveringskvittering | Pakken kan ha blitt flyttet via servicegangen. Innhold og mottaker er ukjent. |
-| Vedlikeholdslogg + melding | Noen advarte om tidsavviket, men meldingen avslører ikke avsenderen. |
+| Leveringskvittering + skipsmanifest | Vekt og emballasjespor peker mot samme forsendelse, men viser ikke hvem som fraktet eller mottok den. |
+| Skipsmanifest + casino-regnskap | NORDLYS-17 knytter lasten til en skjult betaling. «R.K.» er fortsatt bare en kode. |
+| Vedlikeholdslogg + casino-regnskap | HMS undersøkte samme referanse som dukker opp i betalingen. Det gir en mulig motivlinje, ikke en identifisert morder. |
+| Vedlikeholdslogg + kalibreringslapp | Det finnes en metode for å få veggklokken og serverloggen til å vise ulik tid. |
+| Casino-regnskap + kalibreringslapp | R.K.-merkingen knytter pengesporet til klokkemekanismen, men beviser ikke hvem som brukte den. |
+| Vedlikeholdslogg + operatørprotokoll | HMS-profilen ble fjernet gjennom en administrativ overføring, og den gamle nøkkelen fortsatte å eksistere. |
+| Kalibreringslapp + operatørprotokoll | Den samme merkingen finnes ved nøkkelsporet. Det peker mot en forbindelse, men ikke hvem som utførte handlingene. |
+| Vedlikeholdslogg + avbrutt melding | Noen advarte om tidsavviket, men avsenderen og hensikten er ukjent. |
 
 Feil svar blokkerer ikke spilleren permanent. Spillet forklarer hvilken detalj som må vurderes på nytt og viser svaralternativene igjen.
 
