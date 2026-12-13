@@ -52,6 +52,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_interview");
     private static final ResourceLocation UNASKED_INTERVIEW_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_not_asked_interview");
+    private static final ResourceLocation CHOICE_AVAILABLE_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "interrogation_choice_available");
     private static final ResourceLocation CHAPTER_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
     private static final ResourceLocation PRESENTABLE_EVIDENCE_CONDITION =
@@ -64,6 +66,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
     private static final ResourceLocation RECORD_EVIDENCE_DELIVERY_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_evidence_delivery");
+    private static final ResourceLocation RECORD_INTERROGATION_CHOICE_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interrogation_choice");
     private static final ResourceLocation SEND_CLUE_COORDINATES_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
 
@@ -81,6 +85,14 @@ public final class EasyNpcIntegration {
         ConditionRegistry.register(UNASKED_INTERVIEW_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && !MysterySavedData.get(player.serverLevel()).hasInterview(player, condition.customData()));
+        ConditionRegistry.register(CHOICE_AVAILABLE_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] pair = condition.customData().split(":", 2);
+            if (pair.length != 2) return false;
+            String prefix = "choice_" + pair[0] + "_" + pair[1] + "_";
+            return MysterySavedData.get(player.serverLevel()).interviewsFor(player).stream()
+                .noneMatch(interview -> interview.startsWith(prefix));
+        });
         ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && isNpcUnlocked(player, condition.customData()));
@@ -162,6 +174,14 @@ public final class EasyNpcIntegration {
                 MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(0));
                 notifyChapterAdvance(player, previousChapter);
                 VirtualEvidenceService.sync(player, true);
+            }
+        });
+        ActionRegistry.register(RECORD_INTERROGATION_CHOICE_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player == null || arguments.isEmpty()) return;
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            if (data.recordInterview(player, arguments.get(0))) {
+                player.displayClientMessage(Component.literal(
+                    "§8[SAKSMAPPEN] §7Avhørsvalget er lagret. Du kan lese valget igjen i samtalen med personen."), false);
             }
         });
 
@@ -588,6 +608,42 @@ public final class EasyNpcIntegration {
             "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
         main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
 
+        // Optional, player-specific interrogation choices unlock after the relevant evidence
+        // has been presented. Either approach is valid; choosing one hides the alternative.
+        switch (npcId) {
+            case "proximozz" -> addInterrogationChoice(
+                dialogs, main, displayName, npcId, "vaktliste", "accountability",
+                "Konfronter ham: Hvorfor lot du HMS holde på?",
+                "Proxmiozz ser ned på politimerket. «Fordi jeg var feig, greit? Jeg tenkte at hvis HMS fikk kontrollere kaoset, slapp resten av oss å ta kampen. Jeg så inspeksjoner gå for langt og lot det skje. Jeg skrev heller ikke alle avvikene. Det betyr ikke at jeg drepte ham, men det betyr at du ikke skal stole blindt på meg.»",
+                "Be ham forklare rakettene",
+                "Han trekker på skuldrene, men smilet forsvinner. «Ja, jeg sendte rakettene. Jeg var forbanna etter enda en inspeksjon, og jeg ville at han skulle skjønne hvor lei folk var. Det var dumt, og jeg prøver ikke å pynte på det. Men rakettene viser ikke hvem som var i fjerde etasje. Sjekk heller papirene mine – også de jeg helst skulle sluppet å vise deg.»");
+            case "nerdomega" -> addInterrogationChoice(
+                dialogs, main, displayName, npcId, "hms_logg", "method",
+                "Krev rådata: Ikke flere teorier",
+                "NerdOmega sukker. «Greit. Rålinjen viser en konto og en registrering, ikke et ansikt. Jeg har brukt altfor mye tid på å koble punkter som kanskje ikke hører sammen. Det betyr ikke at loggen er ubrukelig – bare at vi må finne en uavhengig kilde før vi peker på noen.»",
+                "Be ham vise backupkopien",
+                "Han drar en mappe ut fra under bordet. «Denne kopien er eldre enn den siste oppryddingen. En linje ser annerledes ut her, men jeg kan ikke bevise hvem som endret den eller hvorfor. Jeg holdt den skjult fordi jeg visste at noen kom til å kalle det konspirasjon. Nå får du se den. Ikke spre den som en tilståelse.»");
+            case "lfpsas" -> addInterrogationChoice(
+                dialogs, main, displayName, npcId, "vitne_notat", "trust",
+                "Berolig henne før du spør videre",
+                "LFPSAS puster litt lettere. «Takk. Jeg vil ikke at noen skal bli anklaget på grunn av noe jeg ikke faktisk så. Jeg hørte en metallport smelle ved servicegangen etter at jeg hadde sett lyset. Jeg vet ikke hvem det var, men kanskje det hjelper dere å undersøke ruten.»",
+                "Spør hvorfor hun ikke sa fra med en gang",
+                "Hun trekker jakka tettere rundt seg. «Fordi jeg var redd for å bli dratt inn i enda en inspeksjon. HMS kunne få en til å føle seg skyldig bare ved å stille spørsmål. Jeg skulle ønske jeg hadde sagt fra tidligere. Jeg så ikke ansiktet, og det kommer jeg ikke til å late som.»");
+            case "xapham" -> addInterrogationChoice(
+                dialogs, main, displayName, npcId, "skisse", "audit",
+                "Krev originalfila og versjonshistorikken",
+                "Xapham åpner to versjoner side om side. «Originalen har bare blyantskissen. Den røde ruta kom inn i en senere versjon. Jeg kan vise at filene er forskjellige, men ikke hvem som satt ved maskinen da endringen ble gjort. Jeg skulle ha låst ned originalen med en gang.»",
+                "Konfronter ham med flyttingen av pakken",
+                "Han gnir seg over panna. «Jeg flyttet den. Jeg fikk beskjed gjennom en intern kanal og stolte på at den var godkjent. Jeg sjekket ikke avsenderen ordentlig, og jeg krevde ingen signatur. Det er min feil. Men jeg åpnet aldri pakken, og jeg vet fortsatt ikke hvem som tok imot den.»");
+            case "hms" -> addInterrogationChoice(
+                dialogs, main, displayName, npcId, "melding", "defence",
+                "Konfronter ham med motsetningene i loggene",
+                "RockThatClock blir stille. «Jeg ser hva du mener. Jeg hadde tilgang til systemet, og det gir meg mulighet til å endre mye. Men mulighet er ikke bevis. Hvis en konto ble brukt, må vi finne ut hvem som faktisk satt bak den. Jeg ber deg ikke om å stole på meg – jeg ber deg kontrollere det.»",
+                "La ham forklare hvorfor inspeksjonene gikk så langt",
+                "Han ser bort et øyeblikk. «Jeg mente at jeg beskyttet serveren. Noen ganger lot jeg inspeksjoner vare altfor lenge, og jeg skjønner at det kunne føles som tortur når folk bare ville spille. Jeg burde ha satt tydeligere grenser. Men jeg ønsket faktisk at serveren skulle være et bra sted, også for dem som var uenige med meg.»");
+            default -> { }
+        }
+
         final int questionsPerPage = 4;
         int pageCount = (topics.length + questionsPerPage - 1) / questionsPerPage;
         for (int page = 0; page < pageCount; page++) {
@@ -783,6 +839,65 @@ public final class EasyNpcIntegration {
         revisit = revisit.withConditions(Set.of(
             new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
         evidenceMenu.setDialogButton(revisit);
+    }
+
+    /**
+     * Adds a one-time branch to an NPC conversation. The branch is unlocked only after
+     * the player has presented the relevant clue. Both options share a choice key, so
+     * selecting either one permanently hides the alternative for that player's case file.
+     */
+    private static void addInterrogationChoice(
+        DialogDataSet dialogs,
+        DialogDataEntry main,
+        String npcName,
+        String npcId,
+        String requiredEvidence,
+        String branchId,
+        String firstButton,
+        String firstResponse,
+        String secondButton,
+        String secondResponse) {
+        addInterrogationChoiceOption(
+            dialogs, main, npcName, npcId, requiredEvidence, branchId,
+            "a", firstButton, firstResponse);
+        addInterrogationChoiceOption(
+            dialogs, main, npcName, npcId, requiredEvidence, branchId,
+            "b", secondButton, secondResponse);
+    }
+
+    private static void addInterrogationChoiceOption(
+        DialogDataSet dialogs,
+        DialogDataEntry main,
+        String npcName,
+        String npcId,
+        String requiredEvidence,
+        String branchId,
+        String optionId,
+        String buttonText,
+        String responseText) {
+        String dialogId = "jul_choice_" + npcId + "_" + branchId + "_" + optionId;
+        String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
+
+        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
+            + "\\n\\n<gold><bold>ETTERFORSKNINGSMAPPEN</bold></gold>\\n"
+            + "<dark_gray>Dette er en tilleggsforklaring, ikke et nytt bevis. Vurder den sammen med dokumentene.</dark_gray>");
+        response.setDialogButton(openDialogButton(
+            "Tilbake til hovedmenyen", "default", null, null));
+        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        dialogs.addDialog(response);
+
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(
+            ActionDataType.CUSTOM, RECORD_INTERROGATION_CHOICE_ACTION + " " + interviewId));
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
+        DialogButtonEntry choice = new DialogButtonEntry(
+            buttonText, dialogId + "_button", actions);
+        choice = choice.withConditions(Set.of(
+            new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION)
+                .withCustomData(npcId + ":" + requiredEvidence),
+            new ConditionDataEntry(CHOICE_AVAILABLE_CONDITION)
+                .withCustomData(npcId + ":" + branchId)));
+        main.setDialogButton(choice);
     }
 
     private static DialogButtonEntry openCoordinateHintDialogButton(
