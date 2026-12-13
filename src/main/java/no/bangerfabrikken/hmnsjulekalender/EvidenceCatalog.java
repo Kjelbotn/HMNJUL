@@ -38,10 +38,10 @@ public final class EvidenceCatalog {
             "Vedlikeholdsloggen",
             "HMS HQ",
             "NerdOmega og RockThatClock",
-            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk, og ved siden av er det tegnet et lite klokkesymbol. Nederst står signaturen HMS. Systemtiden er ført inn automatisk.",
-            "Loggen viser at aktivitet ble registrert i bygget etter den planlagte avslutningen. Det er et konkret avvik fra vaktlisten.",
-            "En automatisk tidsstempel viser når systemet registrerte oppføringen, ikke nødvendigvis når arbeidet faktisk skjedde. Signaturen beviser heller ikke hvem som var fysisk til stede.",
-            "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet og den avbrutte meldingen.",
+            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol. Nederst står signaturen HMS. Systemtiden er ført inn automatisk.",
+            "Loggen viser aktivitet i fjerde etasje og et separat notat om å avstemme NORDLYS-17 før jul. HMS kan ha begynt å undersøke den uregistrerte lasten eller betalingen.",
+            "Systemstempelet viser når registreringen ble skrevet, ikke nødvendigvis når handlingen skjedde. Notatet beviser heller ikke at HMS kjente mottakeren eller visste hvem som sto bak betalingen.",
+            "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet, NORDLYS-17 i casinoets regnskap og den avbrutte meldingen.",
             "Legg loggen fram for NerdOmega utenfor fjøset. Han kan sammenligne registreringene og vise hvorfor klokkeslettene ikke er entydige."
         )),
         Map.entry("analyse", new Evidence(
@@ -116,9 +116,9 @@ public final class EvidenceCatalog {
             "Casinoet i sentrum",
             "NerdOmega",
             "I en låst skuff under casinoets regnskapsdisk finner du en løs side fra den interne kassaboken. Referansen NORDLYS-17 står ved to mindre utbetalinger som til sammen utgjør én større sum. I mottakerfeltet står bare «R.K.». Ved siden av er det skrevet: «Oppgjør for å holde lasten ute av protokollen.» Summene er ført på to ulike datoer, men med samme håndskrift.",
-            "Noen betalte for at lasten skulle holdes utenfor ordinær registrering. Referansen binder betalingen til manifestet fra sjørøverskipet.",
-            "«R.K.» kan være initialer, en intern kontokode eller en forkortelse. Regnskapssiden identifiserer ingen person og beviser ikke hvem som kjente til dødsfallet.",
-            "Sammenlign NORDLYS-17 med skipsmanifestet og leveringskvitteringen. Ikke gjør «R.K.» om til et navn uten uavhengig bevis.",
+            "Noen betalte for at lasten skulle holdes utenfor ordinær registrering. Referansen binder betalingen til manifestet – og den samme referansen dukker opp i HMS sin egen vedlikeholdslogg.",
+            "«R.K.» kan være initialer, en intern kontokode eller en forkortelse. Regnskapssiden identifiserer ingen person og beviser ikke hvem som kjente til dødsfallet. At HMS noterte NORDLYS-17 viser mulig interesse for saken, ikke at han rakk å avdekke mottakeren.",
+            "Sammenlign NORDLYS-17 med skipsmanifestet, leveringskvitteringen og notatet i HMS sin vedlikeholdslogg. Ikke gjør «R.K.» om til et navn uten uavhengig bevis.",
             "Legg regnskapssiden fram for NerdOmega. Be ham kontrollere om de to utbetalingene faktisk hører sammen."
         )),
         Map.entry("melding", new Evidence(
