@@ -513,7 +513,7 @@ public final class EasyNpcIntegration {
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            greeting = "HMS ble funnet død i fjerde etasje etter at juleforberedelsene var avsluttet. Etasjen skulle være tom. Likevel finnes det en registrering av aktivitet, en endret vaktliste og en pakke som ble flyttet gjennom bygget. Jeg vil vite hvem som kom seg inn, når det skjedde og hva som ble flyttet. Vi tar én ting av gangen.";
+            greeting = "HMS ble funnet død i fjerde etasje etter at juleforberedelsene var avsluttet. Dagen før hadde han bedt meg undersøke en leveranse som ikke stemte med registreringene. Han mente at noen hadde flyttet noe inn i bygget uten å føre det riktig. Nå er han død, vaktlisten er endret, og ingen kan forklare aktiviteten i etasjen. Vi må finne ut hva HMS oppdaget – og hvem som ville holde det skjult.";
             topics = new String[][] {
                 {"Hva vet politiet om kvelden HMS døde?", "HMS ble funnet i fjerde etasje. Vi har ikke et sikkert dødstidspunkt, og vi har heller ikke en bekreftet gjerningsperson. Det vi vet, er at bygget skulle være stengt, men at papirene ikke forteller den samme historien. Jeg vil ikke arrestere noen på grunnlag av rykter."},
                 {"Hva er det første som ikke stemmer?", "Kopien av vaktlisten sier at fjerde etasje skulle være tom. Men noen har skrevet om en adgangsperiode etter at kopien ble skrevet ut. Endringen mangler initialer. Finn kopien, så kan jeg legge den ved siden av originalen."},
@@ -524,7 +524,7 @@ public final class EasyNpcIntegration {
             coordinateHintTopics = Map.of(4, "vaktliste");
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            greeting = "Jeg har sett på loggen fra HMS HQ. Det er en registrering av aktivitet i fjerde etasje, men tidspunktet er ikke nødvendigvis tidspunktet handlingen skjedde. HMS ba meg faktisk se nærmere på dette før han døde. Jeg rakk aldri å gi ham et ordentlig svar. Nå må vi finne ut hva han prøvde å fortelle oss.";
+            greeting = "HMS ba meg undersøke hvorfor vedlikeholdsloggen viste aktivitet i fjerde etasje når vaktlisten sa at etasjen skulle være tom. Han nevnte også en pakke som var flyttet inn uten en tydelig mottaker. Jeg rakk aldri å gi ham svaret. Hvis vi finner ut når loggen ble skrevet, hvem som kunne komme inn og hvor pakken tok veien, kan vi kanskje forstå hva han hadde oppdaget.";
             topics = new String[][] {
                 {"Hva ba HMS deg undersøke?", "Han mente at noen hadde tuklet med registreringene rundt juleforberedelsene. Han ba meg sammenligne vedlikeholdsloggen med vaktlisten. Da jeg gjorde det, fant jeg aktivitet i en etasje som skulle være tom. Jeg trodde først det var en ren systemfeil. Nå er jeg ikke så sikker."},
                 {"Hvorfor er tidslinjen din delt i to?", "Fordi systemet kan lagre tidspunktet en oppføring blir skrevet inn, ikke tidspunktet arbeidet faktisk ble gjort. Den andre tidslinjen bygger på det noen så utenfor bygget. Vi mangler en uavhengig observasjon som kan fortelle hvilken rekkefølge som er mulig."},
@@ -544,7 +544,7 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            greeting = "Jeg vet at navnet mitt dukker opp i papirene om pakken. Jeg flyttet den fra varemottaket, ja. Men jeg åpnet den ikke, og jeg fikk aldri vite hva den inneholdt. Etterpå så jeg at noen hadde tegnet en rød rute på skissen min. Det er den delen jeg ikke får til å stemme.";
+            greeting = "Jeg vet at navnet mitt dukker opp i papirene om pakken. Jeg flyttet den fra varemottaket fordi noen sa den måtte opp før juleavslutningen. Men ingen skrev under som mottaker, og jeg åpnet den ikke. Nå er HMS død, og noen har tegnet en rød rute på skissen min. Jeg begynner å lure på om pakken var grunnen til at han undersøkte registreringene.";
             topics = new String[][] {
                 {"Hvorfor tegnet du skissen av HMS HQ?", "Jeg tegnet grunnskissen for å vise rommene og adkomsten. Den røde ruten var ikke med da jeg tegnet den. Blyanten er min; den røde markeringen kom senere. Den går fra varemottaket og videre gjennom servicegangen."},
                 {"Hvorfor flyttet du pakken?", "Jeg fikk beskjed om å flytte en forseglet pakke fra varemottaket. Det var juleforberedelser overalt, så jeg tenkte det var vanlig utstyr. Jeg satte den fra meg der jeg fikk beskjed om. Jeg åpnet den ikke, og jeg skrev ikke under som mottaker."},
@@ -553,7 +553,7 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Du har funnet flere biter av det HMS prøvde å få fram. Jeg kjenner igjen formatet på vedlikeholdsloggen, og jeg vet hvorfor meldingen advarer mot det første klokkeslettet. Men før vi snakker om hvem som kan ha gjort dette, må vi vite hva som faktisk skjedde i bygget.";
+            greeting = "HMS kom til meg fordi to forskjellige klokker ga to forskjellige svar. Han sa at leveransen og adgangsregistreringene ikke stemte, og at noen måtte kontrollere tidslinjen før juleavslutningen. Jeg forklarte hvordan systemet lagrer tidspunkt. Han ba meg se nærmere på en bestemt oppføring. Så ble han funnet død. Jeg vil vite om noen brukte tidsforvirringen til å skjule hvor de var.";
             topics = new String[][] {
                 {"Hva er forskjellen på systemtid og gangklokken?", "Systemloggen registrerer når systemet lagrer en oppføring. Gangklokken viser den lokale tiden noen kunne lese av. Etter strømblinket var ikke de to nødvendigvis synkronisert. En tidslinje som blander dem, kan bli helt feil."},
                 {"Hvem kunne ha kommet inn i fjerde etasje?", "Flere hadde grunn til å være i bygget. Vaktlisten viser hvem som skulle ha adgang, inventarlisten viser hva som skjedde med brikkene, og skissen viser en mulig alternativ rute. Først når du setter dem sammen, kan du vurdere hvem som faktisk hadde mulighet."},
