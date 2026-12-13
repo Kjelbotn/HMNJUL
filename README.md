@@ -80,9 +80,9 @@ De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Pl
 Alle åtte hovedbevis legges ut av administratoren på selvvalgte koordinater. Juleoppdraget har i tillegg tre valgfrie samleobjekter. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
 - **surface:** Administratoren plasserer en vanlig item frame på veggen og binder beviset til den. Den viser et navngitt papirark. Høyreklikk rammen for å hente dokumentet når historien har låst det opp. Spilleren får en ferdig skrevet bok med hele dokumentet.
-- **buried:** Spilleren må holde en spade og faktisk grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en spiller-spesifikk kiste. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet bok. De gravde hullene fylles automatisk med gress når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
+- **buried:** Administratoren velger én bestemt jord-, sand-, grus- eller snøblokk som dekker cachen. Spilleren må grave akkurat denne blokken med en spade. Da dukker en kiste opp i hullet – bare i spillerens egen visning. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet, skrivebeskyttet bok. Ingen tre-blokkers søkemekanikk. Hullet fylles tilbake med den opprinnelige blokken når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
 
-Item frames for synlige dokumenter er vanlige, permanente dekorasjoner som administratoren plasserer. Nedgravde kister er bare en spiller-spesifikk visuell markør; de endrer ikke verden. Terrenget blir midlertidig gravd i, og modden fyller igjen hullene den selv har registrert.
+Item frames for synlige dokumenter er vanlige, permanente dekorasjoner som administratoren plasserer. Nedgravde kister er spiller-spesifikke kistemarkører som vises i det faktiske hullet etter at spilleren har gravd opp den registrerte dekkblokken. Hvert dokument gis som en signert Written Book: lesbar, men ikke redigerbar.
 
 ## Kapitlene
 
@@ -148,7 +148,7 @@ For at NPC-enes oppgaver og spillernes søk skal stemme overens, anbefales denne
 
 **LFPSAS sine tre julebjeller:** Plasser alle tre som `buried` i hagen hennes, men på tre separate steder: første i snøen, andre ved lyslykten og tredje ved det store grantreet. De blir tilgjengelige én etter én.
 
-Viktig: `buried`-ankeret er midtpunktet i søkeområdet, ikke en blokk der du skal plassere en kiste. Se på en egnet jord-/sand-/grus-/snøblokk på bakken og kjør kommandoen. Spilleren kan deretter grave i et område på omtrent 7×7 blokker rundt ankeret. Det er denne plasseringen som styrer teksten «Beviset er gravd ned ved …» i spillerens neste oppgave. Velger du `surface`, får spilleren i stedet beskjed om å lete etter den synlige markøren.
+Viktig: `buried`-ankeret er den nøyaktige dekkblokken spilleren skal grave opp med spade. Når blokken brytes, vises kisten i hullet for akkurat den spilleren. Velger du `surface`, bruker spilleren i stedet item frame-markøren.
 
 ## De fem etterforskningsspørsmålene
 
@@ -219,20 +219,54 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 
 ## NPC-scener og pathfinding
 
-Plasser hver NPC fysisk ved døren eller møtepunktet der spilleren skal treffe personen. Hver hovedperson har en egen «Bli med meg»-knapp i den genererte Easy NPC-samtalen. Når spilleren velger den, starter NPC-en en spillerlåst scene og går til et administratordefinert veipunkt. En NPC kan bare følge én spiller om gangen, slik at to spillere ikke overstyrer samme rute. Hvis NPC-en ikke finner veien, kontroller gangene og veipunktet.
+Opprett Easy NPC-figurene Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock som vanlige samtale-NPC-er. Opprett i tillegg en egen Easy NPC med navnet **HMS** og plasser ham liggende i fjerde etasje. Når du binder en NPC som heter nøyaktig «HMS», blir han automatisk gjort stillestående, taus og uten dialog. Han er bare en del av åstedet. Ikke bruk navnet HMS på RockThatClock – RockThatClock er den levende NPC-en som spilleren kan snakke med.
 
-Sett ett veipunkt per scene ved å gå til stedet NPC-en skal ende opp og kjøre kommandoen:
+Bind alle NPC-er én og én mens du står nær riktig figur:
 
 ~~~mcfunction
-/jul admin npc waypoint proximozz_office
-/jul admin npc waypoint nerdomega_bunker
-/jul admin npc waypoint lfpsas_garden
-/jul admin npc waypoint xapham_serverroom
-/jul admin npc waypoint rockthatclock_fourth_floor
-/jul admin npc waypoints
+/jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]
 ~~~
 
-Veipunktet lagres i verden og trenger ikke settes på nytt etter restart. Registrer dører langs ruten med `/jul admin door add`. Når en scene starter, åpner modden de registrerte mysteriedørene i samme dimensjon. De blir stående åpne etterpå.
+For hver samtale-NPC lager du en path med opptil 10 punkter. Du kan bruke bare to eller tre hvis ruten er kort. Stå på hvert punkt i riktig rekkefølge og kjør `add`:
+
+~~~mcfunction
+/jul admin npc path start nerdomega_bunker
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path list nerdomega_bunker
+~~~
+
+Det første punktet er første stedet NPC-en skal gå til. Neste punkt er neste del av ruten. NPC-en bruker Minecraft sin vanlige mob-navigation mellom punktene, så plasser dem i gangene og på gulv der NPC-en faktisk kan gå. Legg inn nok punkter til å lede den rundt hjørner, dører og hindringer. Registrerte mysteriedører i nærheten av den direkte delstrekningen åpnes når NPC-en går mot punktet, og blir stående åpne.
+
+### Stopp og heiser
+
+Et stoppunkt er et sted der NPC-en skal vente mens spilleren gjør noe selv. Når NPC-en kommer fram, vises instruksjonen i en taleboble over NPC-en. Spilleren må gå til neste path-punkt – for eksempel ta heisen ned og gå til heisens utgang. Når spilleren kommer fram, flyttes NPC-en til dette neste kontrollpunktet og fortsetter å gå langs resten av pathen.
+
+Eksempel:
+
+~~~mcfunction
+/jul admin npc path start nerdomega_bunker
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path stop nerdomega_bunker 1 Ta heisen ned til reaktorrommet. Jeg venter på deg.
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path add nerdomega_bunker
+/jul admin npc path list nerdomega_bunker
+~~~
+
+I eksemplet er punkt 1 heisen på øverste etasje. Punkt 2 er stedet spilleren skal gå til etter å ha tatt heisen. NPC-en venter ved punkt 1, viser beskjeden, og flyttes til punkt 2 når spilleren når heisens utgang. Derfra pathfinder NPC-en videre til punkt 3.
+
+Kommandoer:
+
+- `/jul admin npc path start <scene>` – slett gammel path og start på nytt.
+- `/jul admin npc path add <scene>` – legg til et punkt der du står (maks 10).
+- `/jul admin npc path stop <scene> <punkt> <melding>` – gjør punktet til et stopp med taleboble og spillerinstruksjon.
+- `/jul admin npc path list <scene>` – vis punkter, rekkefølge og stoppmeldinger.
+- `/jul admin npc path remove <scene> <punkt>` – fjern et punkt.
+- `/jul admin npc path clear <scene>` – slett hele pathen.
+- `/jul admin npc waypoint <scene>` – eldre enkeltveipunkt, fortsatt støttet.
+
+Pathene lagres i verden og overlever serveromstart. Bruk scene-ID-ene `proximozz_office`, `nerdomega_bunker`, `lfpsas_garden`, `xapham_serverroom` og `rockthatclock_fourth_floor` i dialogene.
 
 ## FTB Claims og mysteriedører
 
@@ -265,10 +299,16 @@ Alle admin-kommandoer krever permission level 2.
 
 - /jul admin npc bind <targets> – bind valgte Easy NPC-figurer.
 - /jul admin npc waypoint <scene> – lagre et veipunkt der du står.
-- /jul admin npc waypoints – list lagrede NPC-veipunkter.
+- /jul admin npc waypoints – list eldre enkeltveipunkter.
+- /jul admin npc path start <scene> – start en tom path.
+- /jul admin npc path add <scene> – legg til punkt der du står (maks 10).
+- /jul admin npc path stop <scene> <punkt> <melding> – sett stoppmelding med taleboble.
+- /jul admin npc path list <scene> – vis pathen.
+- /jul admin npc path remove <scene> <punkt> – fjern punkt.
+- /jul admin npc path clear <scene> – slett path.
 - /jul admin evidence list – vis alle bevisplasseringer, modus og koordinater.
 - /jul admin evidence place <id> surface – bind nærmeste item frame (plasser rammen først og stå ved den).
-- /jul admin evidence place <id> buried – sett skjult cache ved blokken du ser på.
+- /jul admin evidence place <id> buried – velg den eksakte dekkblokken spilleren må grave opp.
 - /jul admin evidence remove <id> – fjern en plassering.
 - /jul admin door add – registrer døren du ser på som en dør som hører til mysteriet.
 - /jul admin door remove – fjern døren du ser på fra mysteriets adgangsliste.
