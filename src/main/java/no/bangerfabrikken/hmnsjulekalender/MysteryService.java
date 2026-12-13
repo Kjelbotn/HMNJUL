@@ -3,6 +3,7 @@ package no.bangerfabrikken.hmnsjulekalender;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Comparator;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
@@ -12,6 +13,9 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -472,6 +476,42 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Ukjent bevis-ID. Bruk §f/jul admin evidence list§c."));
             return 0;
         }
+        if (mode.equals("surface")) {
+            ItemFrame frame = player.serverLevel().getEntitiesOfClass(
+                ItemFrame.class, player.getBoundingBox().inflate(6.0D)).stream()
+                .min(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(player)))
+                .orElse(null);
+            if (frame == null) {
+                source.sendFailure(Component.literal(
+                    "§cFant ingen item frame i nærheten. Plasser en item frame på veggen og stå ved den før du kjører kommandoen."));
+                return 0;
+            }
+
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            String dimension = player.serverLevel().dimension().location().toString();
+            UUID previousFrameId = data.evidenceFrame(id);
+            if (previousFrameId != null) {
+                Entity previousEntity = player.serverLevel().getEntity(previousFrameId);
+                if (previousEntity instanceof ItemFrame previousFrame) {
+                    previousFrame.setItem(ItemStack.EMPTY, false);
+                    previousFrame.setFixed(false);
+                }
+            }
+
+            ItemStack paper = new ItemStack(Items.PAPER);
+            String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
+            paper.setHoverName(Component.literal("§6Dokument: §f" + title));
+            frame.setItem(paper, false);
+            frame.setFixed(true);
+            data.placeEvidence(id, dimension, frame.blockPosition(), "surface");
+            data.setEvidenceFrame(id, frame.getUUID());
+            VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
+            source.sendSuccess(() -> Component.literal(
+                "§aDokumentet §f" + title + " §aer nå festet i item frame. Spillere kan hente det når historien låser det opp. "
+                    + "De får en ferdig skrevet bok i inventaret."), false);
+            return 1;
+        }
+
         HitResult hit = player.pick(8.0D, 0.0F, false);
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
             source.sendFailure(Component.literal("Se direkte på en blokk innen 8 blokker."));
@@ -521,7 +561,16 @@ public final class MysteryService {
     }
 
     public static int adminRemoveEvidence(CommandSourceStack source, String id) {
-        boolean removed = MysterySavedData.get(source.getLevel()).removeEvidencePlacement(id);
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        UUID frameId = data.evidenceFrame(id);
+        if (frameId != null && source.getLevel() instanceof ServerLevel level) {
+            Entity entity = level.getEntity(frameId);
+            if (entity instanceof ItemFrame frame) {
+                frame.setItem(ItemStack.EMPTY, false);
+                frame.setFixed(false);
+            }
+        }
+        boolean removed = data.removeEvidencePlacement(id);
         if (removed) {
             VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
             source.sendSuccess(() -> Component.literal(
