@@ -16,7 +16,7 @@ Spilleren skal rekonstruere den siste delen av kvelden og finne svar på tre sp�
 2. **Tid:** Når skjedde tingene egentlig, og hvorfor stemmer ikke klokkeslettene?
 3. **Forflytning:** Hva ble flyttet fra varemottaket, hvilken rute ble brukt, og hvem ba om det?
 
-Målet er ikke å gjette en morder ut fra én replikk. Spilleren må finne spor, høre forklaringene, undersøke motsetningene og velge den konklusjonen dokumentene faktisk støtter. Den endelige løsningen er sperret til 24. desember 2026 for vanlige spillere. Administratorer kan åpne fasiten tidlig for å teste hele historien.
+Målet er ikke å gjette en morder ut fra én replikk. Spilleren må finne spor, høre forklaringene, undersøke motsetningene og velge den konklusjonen dokumentene faktisk støtter. Alle fem kapitlene kan gjennomføres samme dag. Den endelige løsningen er sperret for alle – også administratorer – til 24. desember 2026 (Europe/Oslo).
 
 ## Hva spilleren gjør
 
@@ -315,11 +315,11 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin door list – vis antall registrerte mysteriedører.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
 - /jul admin fasit set <morder> <forklaring> – konfigurer fasiten.
-- /jul admin fasit – åpne fasiten på eller etter 24. desember 2026; administratorer kan også gjøre dette tidligere for test. Kan bare gjøres én gang.
+- /jul admin fasit – publiser fasiten på eller etter 24. desember 2026 (Europe/Oslo). Kan bare gjøres én gang; heller ikke administratorer kan åpne den tidligere.
 
 ### Administrator: spill hele historien samme dag
 
-Administratorer med permission level 2 (vanligvis OP) hopper over ventingen mellom kalenderlukene. De må fortsatt fullføre bevis, innleveringer og deduksjoner i riktig rekkefølge. Vanlige spillere beholder den daglige episodeåpningen.
+Alle spillere kan gjennomføre hele etterforskningen på én dag. Administratorer trenger ikke aktivere en egen hurtigmodus eller konfigurere kalenderdatoer. Det eneste som er tidslåst, er den globale fasiten 24. desember 2026.
 
 For en ren test: `/jul admin reset @s` og deretter `/jul`. Dette nullstiller bare din egen sak, ikke NPC-veipunkter, dørregistreringer eller bevisplasseringer.
 
