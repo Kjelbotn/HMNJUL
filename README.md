@@ -46,7 +46,7 @@ Bruk `/jul luke` for å se hvilket kapittel du er på og neste konkrete oppgave.
 
 Hvert spørsmål kan stilles én gang. Når spilleren har valgt et spørsmål og fått svaret, forsvinner det fra spørsmålslisten. Spilleren kan gå tilbake og velge et annet spørsmål, men får ikke samme spørsmål om igjen.
 
-Når spilleren kommer tilbake med et nytt dokument, får NPC-en en egen reaksjon på akkurat det funnet. Det er ikke bare den samme velkomstmeldingen på nytt.
+Når spilleren kommer tilbake med et nytt dokument, får NPC-en en egen reaksjon på akkurat det funnet. Det er ikke bare den samme velkomstmeldingen på nytt. I siste kapittel får RockThatClock dessuten en ekstra avhørsrunde knyttet til operatørprotokollen. Spilleren kan enten spørre rolig om nøkkelen eller konfrontere ham med navnefragmentet. Begge svarene gir en ny detalj, men ingen av dem er en tilståelse.
 
 NPC-ene har tydelige, forskjellige syn på HMS og hverandre:
 
@@ -60,9 +60,9 @@ Hver NPC reagerer særskilt når spilleren legger fram et nytt dokument. Samtale
 
 ### Avhør med konsekvenser
 
-Når et relevant dokument er lagt fram for en hovedperson, låses det opp to valgfrie måter å følge opp avhøret på. Spilleren kan for eksempel konfrontere Proxmiozz med at han lot inspeksjonene fortsette, eller be NerdOmega vise rådata i stedet for teoriene sine. LFPSAS kan møtes med trygghet eller press, Xapham kan utfordres på filhistorikken eller pakkeleveransen, og RockThatClock kan få forklare loggene eller inspeksjonene.
+Når et relevant dokument er lagt fram for en hovedperson, låses det opp valgfrie måter å følge opp avhøret på. Spilleren kan for eksempel konfrontere Proxmiozz med at han lot inspeksjonene fortsette, eller be NerdOmega vise rådata i stedet for teoriene sine. LFPSAS kan møtes med trygghet eller press, Xapham kan utfordres på filhistorikken eller pakkeleveransen. RockThatClock har to separate avhørsrunder: først om loggene og inspeksjonene, senere om den gamle operatørnøkkelen og det avrevne navnefragmentet.
 
-Dette er reelle, spillerlagrede valg – ikke bare to svar som kan trykkes om igjen. Når ett alternativ er valgt, forsvinner det andre for den spilleren. Valgene kan gi ulike tilleggsforklaringer og fargerikere karakterøyeblikk, men de låser ikke hovedhistorien eller gjør det umulig å fullføre saken. De registreres i «Avhørsvalg og tilleggsmomenter» i `/jul sak`, og antallet vises i `/jul status`.
+Dette er reelle, spillerlagrede valg – ikke bare svar som kan trykkes om igjen. Når ett alternativ i en runde er valgt, forsvinner det andre for den spilleren. Valgene kan gi ulike tilleggsforklaringer og karakterøyeblikk, men de låser ikke hovedhistorien eller gjør det umulig å fullføre saken. De registreres i «Avhørsvalg og tilleggsmomenter» i `/jul sak`, og antallet vises i `/jul status` (seks avhørsrunder totalt).
 
 ### Et lite juleoppdrag i hagen
 
@@ -110,11 +110,13 @@ Xapham bekrefter at han flyttet en forseglet pakke fra varemottaket. Skissen vis
 
 **Spørsmålet spilleren skal besvare:** Hva kan dokumentene si om hvor pakken ble flyttet, uten å late som de avslører innholdet eller mottakeren?
 
-### 5 – Det siste varselet
+### 5 – Klokken og operatøren
 
-En avbrutt melding advarer mot å stole på det første klokkeslettet. RockThatClock forklarer forskjellen mellom systemtid og gangklokken. Spilleren legger fram meldingen og vedlikeholdsloggen, går gjennom saksoversikten og leverer sin egen begrunnede teori.
+En avbrutt melding advarer mot å stole på det første klokkeslettet. Kalibreringslappen viser hvordan veggklokken kan ha blitt stanset mens serverloggen fortsatte. Den gamle operatørprotokollen knytter samme nøkkel til HMS og R.K. Når spilleren legger protokollen fram for RockThatClock, får de anledning til å presse ham på nøkkelen eller det avrevne navnefragmentet. Han gir en forklaring – men en liten forsnakkelse og en rask skyldforskyvning gjør ikke saken enklere.
 
-**Spørsmålet spilleren skal besvare:** Hvilke deler av tidslinjen kan etterforskningen faktisk stole på?
+Spilleren må deretter finne meldingen, legge fram både meldingen og vedlikeholdsloggen for RockThatClock, gå gjennom hele saksoversikten og levere sin egen begrunnede teori. Fasiten forblir låst til julaften.
+
+**Spørsmålet spilleren skal besvare:** Hvem hadde både mulighet, motiv og kontroll over sporene – og hvilke deler av tidslinjen kan faktisk bevises?
 
 ## De tolv hovedbevisene
 
