@@ -488,7 +488,7 @@ public final class MysteryService {
         if (mode.equals("buried")
             && !player.serverLevel().getBlockState(anchor).is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             source.sendFailure(Component.literal(
-                "§cFor en nedgravd cache må ankeret være en jord-, sand-, grus- eller snøblokk som kan undersøkes med spade."));
+                "§cFor en nedgravd cache må ankeret være en blokk i bakken som kan graves opp med spade."));
             return 0;
         }
 
@@ -509,7 +509,7 @@ public final class MysteryService {
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
         String placementDescription = mode.equals("buried")
-            ? "Spilleren må høyreklikke med spade på tre forskjellige jordblokker innen tre blokker horisontalt fra stedet. Da avdekkes en virtuell tretønne."
+            ? "Spilleren må grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innen tre blokker horisontalt fra stedet. Da avdekkes en virtuell tretønne. Hullene fylles med gress når spilleren går minst åtte blokker unna."
             : "En virtuell bok-lectern vises én blokk over stedet for spillere som har låst opp beviset.";
         source.sendSuccess(() -> Component.literal(
             "§aBeviset §f" + id + " §able registrert som §f" + mode
