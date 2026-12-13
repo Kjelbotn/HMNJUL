@@ -365,9 +365,9 @@ public final class EasyNpcIntegration {
         return 5;
     }
 
+    /** Retained for compatibility; story chapters are no longer calendar-gated. */
     public static boolean waitingForNextEpisode(ServerPlayer player) {
-        if (player == null || !JulModeService.isActive(player)) return false;
-        return storyChapterFor(player) > chapterFor(player);
+        return false;
     }
 
     public static String episodeTitle(int episode) {
@@ -675,23 +675,10 @@ public final class EasyNpcIntegration {
 
     public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
         int currentChapter = chapterFor(player);
-        if (currentChapter <= previousChapter) {
-            if (waitingForNextEpisode(player)) {
-                int nextEpisode = currentChapter + 1;
-                MysterySavedData data = MysterySavedData.get(player.serverLevel());
-                if (data.markEpisodeTeaserShown(player, nextEpisode)) {
-                    String date = data.nextEpisodeDateFor(player);
-                    player.displayClientMessage(Component.literal(
-                        "§6§lFORTSETTES I NESTE EPISODE …\n§f" + episodeCliffhanger(nextEpisode)
-                            + "\n§7Neste luke åpnes " + (date.isBlank() ? "i morgen" : date)
-                            + ". Julekrimmen er ikke ferdig for i dag!"), false);
-                }
-            }
-            return;
-        }
+        if (currentChapter <= previousChapter) return;
         String message = switch (currentChapter) {
-            case 2 -> "§aEPISODE 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
-            case 3 -> "§aEPISODE 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
+            case 2 -> "§aKAPITTEL 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
+            case 3 -> "§aKAPITTEL 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
             case 4 -> "§aKAPITTEL 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder til sjørøverskipet og casinoet. NORDLYS-17 binder transporten til et skjult pengespor. Følg dokumentene – men ikke gjør «R.K.» om til et navn ennå.";
             case 5 -> "§aKAPITTEL 5 – KLOKKEN OG OPERATØREN §8» §fEn redstone-krets kan forklare tidsforskjellen. En gammel operatørnøkkel finnes under to visningsnavn. Finn ut hvem som hadde kontroll over den, og hvorfor den aldri ble trukket tilbake.";
             default -> "§aDu har kommet videre i etterforskningen.";
