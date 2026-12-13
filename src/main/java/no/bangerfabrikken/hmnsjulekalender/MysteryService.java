@@ -566,31 +566,26 @@ public final class MysteryService {
 
     /** Prints the recommended administrator setup sequence and route IDs. */
     public static int adminSetupGuide(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal("§6§lOPPSETTSGUIDE – HVEM DREPTE HMS?\n"
-            + "§e1. §fBind NPC-ene: §7/jul admin npc bind <mål>\n"
-            + "§e2. §fPlasser hovedbevis: §7/jul admin evidence place <id> surface §8(eller buried)\n"
-            + "§e3. §fKontroller alle plasseringer: §7/jul admin setup\n"
-            + "§e4. §fFor hver NPC-rute: bruk §7/jul admin npc path start <scene>§f, stå på hvert rutepunkt og kjør §7/jul admin npc path add <scene> §ffor hvert punkt. Punkt 1 bør være NPC-ens første mål; hold alle punkter i samme dimensjon.\n"
-            + "§e5. §fSentrumspath §7proximozz_city §8må ha fire punkter: 1 skipet (stopp), 2 ved casinoinngangen (sjekkpunkt), 3 inne i casinoet (stopp), 4 utenfor casinoet (sjekkpunkt).\n"
-            + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>. Kontroller begge stoppene med §f/jul admin setup§8.\n"
-            + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
-            + "§e7. §fKontroller fasiten: §7/jul admin fasit §8viser bare privat status. RockThatClock er forhåndsdefinert; ingen fasit må settes manuelt.\n"
-            + "§e8. §fAvslør på julaften: §7/jul admin fasit reveal §8(fungerer først 24. desember 2026, også for OP).\n"
-            + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
-            + "§8Viktig: surface binder nærmeste item frame, og nekter å overskrive en frame som inneholder en dekorasjon. Stå helt inntil den tomme, riktige framen. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
-        source.sendSuccess(() -> Component.literal("§6§lALLE HOVEDBEVISENE"), false);
+        source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
+            + "§eOBLIGATORISK – 3 STEG\n"
+            + "§e1. §fOpprett og bind samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Stå ved én NPC om gangen og bruk §7/jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]\n"
+            + "§e2. §fPlasser de tolv hovedbevisene. Stå ved en tom item frame for §7surface§f, eller se på en egnet jord-/snøblokk for §7buried§f. Bruk §7/jul admin evidence place <id> surface§f.\n"
+            + "§e3. §fKjør §7/jul admin setup§f. Alle tolv hovedbevis skal vise §a[OK]§f. Ferdig – spillerne kan starte med §7/jul§f.\n\n"
+            + "§6VALGFRITT – MER LIV I VERDENEN\n"
+            + "§7NPC-ruter er bare en visuell bonus. Hvis du vil at NPC-ene skal gå foran spillerne, bruk §f/jul admin npc path start <scene>§7, stå på hvert punkt og bruk §f/jul admin npc path add <scene>§7. Hopp over dette hvis du vil ha enklest mulig oppsett.\n"
+            + "§7Registrer bare dører med §f/jul admin door add§7 hvis en valgfri NPC-rute faktisk må åpne dem. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
+            + "§7De tre julebjellene hos LFPSAS er valgfrie. De påvirker ikke hovedhistorien.\n\n"
+            + "§6FASITEN\n"
+            + "§7Løsningen er allerede konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 fungerer først 24. desember 2026 (Europe/Oslo), også for OP.\n"
+            + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
+            + "§8Viktig: surface binder nærmeste tomme item frame og overskriver aldri dekor. Buried er én eksakt dekkblokk som spilleren må grave opp med spade."), false);
+        source.sendSuccess(() -> Component.literal("§6§lDE TOLV HOVEDBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
                 + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Bruk §fburied §7i stedet for §fsurface §7hvis beviset skal ligge under bakken. Skip og casino er obligatoriske hovedspor; julebjellene er valgfrie.\n"
-                + "§eMinecraft-rekvisitter: §fclockwork_note §7viser komparator i item frame. Bygg en synlig mekanisme med komparator, repeater satt til tre ticks og redstone-lampe; skjul dokumentet i en tønne bak veggklokken.\n"
-                + "§eoperator_ledger §7viser navnelapp i item frame. Legg en bok og fjærpenn og en navnelapp kalt «R.K.» i en tønne bak jernstenger i et låst teknisk rom.\n"
-                + "§eSjørøverskip §7viser kartikon: plasser en tønne bak en løs planke i lasterommet. Manifestet sier at kassen fraktet HMS-navneplaten og R.K.-operatørnøkkelen.\n"
-                + "§eCasino §7viser gullklumpikon: skjul regnskapssiden i en tønne/skuff under disken. Delbetalingspostene må vise NORDLYS-17 og R.K.\n"
-                + "§eHMS-figuren §7kan bygges som en rustningsstand med HMS-rustning/hode eller en tilsvarende stillestående corpse-NPC. Det er et avledningsspor; ikke legg inn et skilt som avslører RockThatClock.\n"
-                + "§7Dokumentene deles ut som lesbare bøker når riktig spiller undersøker riktig item frame."), false);
+            "§7Bruk §fburied §7i stedet for §fsurface §7for nedgravde funn. Julebjellene er valgfrie og trenger ikke plasseres for at saken skal kunne fullføres."), false);
         return 1;
     }
 
