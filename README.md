@@ -217,7 +217,7 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 
 ## FTB Claims og mysteriedører
 
-FTB Chunks er valgfritt. Når en spiller aktiverer /jul, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg dersom FTB Chunks er installert. Modden begrenser samtidig interaksjonene: spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner og blokkødeleggelse blir blokkert. Den opprinnelige bypass-innstillingen gjenopprettes når spilleren bruker /jul leave eller logger ut.
+FTB Chunks er valgfritt. Når en spiller med aktiv /jul forsøker en tillatt handling, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg bare rundt akkurat den handlingen dersom FTB Chunks er installert. Spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner, blokkødeleggelse og blokkplassering blir blokkert. Spillerens opprinnelige bypass-innstilling blir gjenopprettet umiddelbart etter hver handling.
 
 Registrer bare dører som er nødvendige for mysteriet – for eksempel inngangsdøren til HMS HQ og døren til servicegangen. Stå nær døren, se på den og kjør:
 
