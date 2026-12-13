@@ -53,7 +53,10 @@ public final class NPCSceneService {
     }
 
     public static boolean hasPathForScene(MysterySavedData data, String sceneId, String dimension) {
-        return pathFor(data, sceneId).stream().anyMatch(node -> node.dimension().equals(dimension));
+        List<MysterySavedData.ScenePathNode> path = pathFor(data, sceneId);
+        return !path.isEmpty()
+            && path.get(0).dimension().equals(dimension)
+            && path.stream().allMatch(node -> node.dimension().equals(dimension));
     }
 
     public static int beginPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
