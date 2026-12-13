@@ -17,6 +17,15 @@ public final class JulCommands {
             .then(Commands.literal("sak").executes(c -> MysteryService.showCaseSummary(c.getSource())))
             .then(Commands.literal("hjelp").executes(c -> MysteryService.help(c.getSource())));
 
+        var connect = Commands.literal("koble")
+            .then(Commands.argument("første_bevis", StringArgumentType.word())
+                .then(Commands.argument("andre_bevis", StringArgumentType.word())
+                    .executes(c -> MysteryService.connectEvidence(
+                        c.getSource(),
+                        StringArgumentType.getString(c, "første_bevis"),
+                        StringArgumentType.getString(c, "andre_bevis")))));
+        root.then(connect);
+
         var theory = Commands.literal("teori")
             .executes(c -> MysteryService.showTheory(c.getSource()))
             .then(Commands.argument("mistenkt", StringArgumentType.word())
@@ -45,7 +54,12 @@ public final class JulCommands {
             .then(Commands.literal("place")
                 .then(Commands.argument("id", StringArgumentType.word())
                     .executes(c -> MysteryService.adminPlaceEvidence(c.getSource(),
-                        StringArgumentType.getString(c, "id")))))
+                        StringArgumentType.getString(c, "id")))
+                    .then(Commands.argument("mode", StringArgumentType.word())
+                        .executes(c -> MysteryService.adminPlaceEvidence(
+                            c.getSource(),
+                            StringArgumentType.getString(c, "id"),
+                            StringArgumentType.getString(c, "mode"))))))
             .then(Commands.literal("remove")
                 .then(Commands.argument("id", StringArgumentType.word())
                     .executes(c -> MysteryService.adminRemoveEvidence(c.getSource(),
