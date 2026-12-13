@@ -47,6 +47,7 @@ public final class MysterySavedData extends SavedData {
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
+    private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
     private final Map<UUID, PlayerFile> players = new HashMap<>();
     private boolean finaleRevealed;
     private String solutionName = "";
@@ -119,6 +120,28 @@ public final class MysterySavedData extends SavedData {
             playerFile.gardenRewardClaimed = true;
             setDirty();
         }
+    }
+
+    /** Registers a world door position as part of the mystery route. */
+    public boolean addMysteryDoor(String dimension, BlockPos position) {
+        boolean changed = mysteryDoorPositions.add(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean isMysteryDoor(String dimension, BlockPos position) {
+        return mysteryDoorPositions.contains(dimension + "|" + position.asLong());
+    }
+
+    public int mysteryDoorCount() { return mysteryDoorPositions.size(); }
+
+    public boolean removeMysteryDoor(String dimension, BlockPos position) {
+        boolean changed = false;
+        for (BlockPos candidate : List.of(position, position.above(), position.below())) {
+            changed |= mysteryDoorPositions.remove(dimension + "|" + candidate.asLong());
+        }
+        if (changed) setDirty();
+        return changed;
     }
 
     public boolean placeEvidence(String id, String dimension, BlockPos anchor) {
@@ -436,6 +459,12 @@ public final class MysterySavedData extends SavedData {
             }
         }
 
+        ListTag mysteryDoors = tag.getList("MysteryDoors", Tag.TAG_COMPOUND);
+        for (int i = 0; i < mysteryDoors.size(); i++) {
+            CompoundTag entry = mysteryDoors.getCompound(i);
+            data.mysteryDoorPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
+        }
+
         data.finaleRevealed = tag.getBoolean("FinaleRevealed");
         data.solutionName = tag.getString("SolutionName");
         data.finaleText = tag.getString("FinaleText");
@@ -500,6 +529,17 @@ public final class MysterySavedData extends SavedData {
             placementList.add(entry);
         });
         tag.put("EvidencePlacements", placementList);
+
+        ListTag mysteryDoorList = new ListTag();
+        for (String key : mysteryDoorPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0) continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", key.substring(0, split));
+            entry.putLong("Position", Long.parseLong(key.substring(split + 1)));
+            mysteryDoorList.add(entry);
+        }
+        tag.put("MysteryDoors", mysteryDoorList);
 
         ListTag playerList = new ListTag();
         players.forEach((id, file) -> {
