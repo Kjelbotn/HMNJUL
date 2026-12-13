@@ -15,6 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -129,6 +131,13 @@ public final class ClaimAccessService {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
+        // Buttons and levers are legitimate world controls (not building). Keep them usable
+        // in mystery mode so elevator controls, gates and puzzle mechanisms still work.
+        if (state.getBlock() instanceof ButtonBlock || state.getBlock() instanceof LeverBlock) {
+            temporarilyEnableFtbBypass(player);
+            return;
+        }
+
         if (isAllowedMysteryDoor(player, pos, state)) {
             // Directly toggle vanilla door families so iron doors work without redstone.
             if (state.getBlock() instanceof DoorBlock door) {
