@@ -24,9 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class VirtualEvidenceService {
     private static final double SHOW_DISTANCE_SQR = 48.0D * 48.0D;
-    public static final int BURIED_SEARCH_RADIUS = 3;
-    public static final int BURIED_SEARCH_BLOCKS_REQUIRED = 3;
-    private static final int BURIED_SEARCH_VERTICAL_RADIUS = 1;
+    public static final int BURIED_SEARCH_RADIUS = 0;
     private record Overlay(String dimension, BlockPos position, BlockState state) {}
 
     private static final Map<UUID, Set<Overlay>> SHOWN = new HashMap<>();
@@ -162,19 +160,13 @@ public final class VirtualEvidenceService {
                 continue;
             }
 
-            BlockPos centre = placement.anchor();
-            int dx = Math.abs(searchedBlock.getX() - centre.getX());
-            int dz = Math.abs(searchedBlock.getZ() - centre.getZ());
-            int dy = Math.abs(searchedBlock.getY() - centre.getY());
-            if (dx > BURIED_SEARCH_RADIUS
-                || dz > BURIED_SEARCH_RADIUS
-                || dy > BURIED_SEARCH_VERTICAL_RADIUS) continue;
-
-            double distance = searchedBlock.distSqr(centre);
-            if (distance < bestDistance) {
-                bestDistance = distance;
-                bestId = evidenceId;
-            }
+            BlockPos cacheBlock = placement.anchor();
+            // The admin marks the exact cover block. Breaking this block reveals the chest
+            // at that same position for this player only.
+            if (!searchedBlock.equals(cacheBlock)) continue;
+            bestDistance = 0.0D;
+            bestId = evidenceId;
+            break;
         }
         return bestId;
     }
