@@ -194,7 +194,7 @@ public final class AdminBookService {
 
         BIND NPC-ENE
         Stå helt inntil én Easy NPC om gangen. Kjør:
-        /jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]
+        /jul admin npc bind-nearest
         Gjenta for alle fem. Kommandoen hopper over vanlige mobs og andre entiteter. Sjekk at riktig figur ble valgt. Modden lager dialogene automatisk dersom NPC-en ikke allerede har en egen samtale. Ikke fyll Dialog-fanen manuelt først.
         Hvis en feil NPC ble valgt, stå nær riktig figur og bind den. Andre Easy NPC-er blir ikke endret med mindre du binder dem.
 
@@ -279,7 +279,7 @@ public final class AdminBookService {
         /jul leave – avslutt aktiv modus; fremdriften beholdes.
 
         ADMIN-KOMMANDOER
-        /jul admin npc bind <targets> – bind Easy NPC.
+        /jul admin npc bind-nearest – bind nærmeste Easy NPC.
         /jul admin evidence list – alle plasseringer.
         /jul admin evidence place <id> surface – bind item frame.
         /jul admin evidence place <id> buried – velg dekkblokk.
