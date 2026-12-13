@@ -38,7 +38,7 @@ public final class EvidenceCatalog {
             "Vedlikeholdsloggen",
             "HMS HQ",
             "NerdOmega og RockThatClock",
-            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol. Nederst står signaturen HMS. Systemtiden er ført inn automatisk.",
+            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol og tre korte streker. Nederst står signaturen HMS. Systemtiden er ført inn automatisk.",
             "Loggen viser aktivitet i fjerde etasje og et separat notat om å avstemme NORDLYS-17 før jul. HMS kan ha begynt å undersøke den uregistrerte lasten eller betalingen.",
             "Systemstempelet viser når registreringen ble skrevet, ikke nødvendigvis når handlingen skjedde. Notatet beviser heller ikke at HMS kjente mottakeren eller visste hvem som sto bak betalingen.",
             "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet, NORDLYS-17 i casinoets regnskap og den avbrutte meldingen.",
@@ -120,6 +120,28 @@ public final class EvidenceCatalog {
             "«R.K.» kan være initialer, en intern kontokode eller en forkortelse. Regnskapssiden identifiserer ingen person og beviser ikke hvem som kjente til dødsfallet. At HMS noterte NORDLYS-17 viser mulig interesse for saken, ikke at han rakk å avdekke mottakeren.",
             "Sammenlign NORDLYS-17 med skipsmanifestet, leveringskvitteringen og notatet i HMS sin vedlikeholdslogg. Ikke gjør «R.K.» om til et navn uten uavhengig bevis.",
             "Legg regnskapssiden fram for NerdOmega. Be ham kontrollere om de to utbetalingene faktisk hører sammen."
+        )),
+        Map.entry("clockwork_note", new Evidence(
+            "clockwork_note",
+            "Kalibreringslappen",
+            "Klokkemekanismen i fjerde etasje på HMS HQ",
+            "NerdOmega",
+            "Bak veggklokken finner du en tønne med en klokke, litt redstone-støv og en sammenbrettet lapp. Tegningen viser en komparator koblet til en repeater med tre redstone-ticks før signalet går til en redstone-lampe. Instruksjonen lyder: «Stans viseren ved 00:00. La serverloggen gå videre. Synkroniser først etter at avviket er lukket.» Nederst står merket R.K. og tre korte streker – samme merke som i vedlikeholdsloggen.",
+            "Noen har laget en metode for å få gangklokken til å vise noe annet enn serverens registrerte tid. Merket R.K. kobler lappen til pengesporet.",
+            "Lappen viser at noen kjente klokkemekanismen. Den beviser ikke hvem som bygde kretsen, hvem som brukte den den aktuelle kvelden, eller om klokkejusteringen ble brukt til å skjule et dødsfall.",
+            "Sammenlign tre-strek-merket med vedlikeholdsloggen og R.K.-postene i casinoets regnskap. Se også etter hvem som hadde tilgang til klokkesystemet.",
+            "Ta lappen med til NerdOmega. Han kan sammenligne merket og vurdere om dette forklarer avviket mellom veggklokken og serverloggen."
+        )),
+        Map.entry("operator_ledger", new Evidence(
+            "operator_ledger",
+            "Den gamle operatørprotokollen",
+            "Et låst teknisk rom ved fjerde etasje på HMS HQ",
+            "RockThatClock",
+            "I en tønne bak jernstengene ligger en bok og fjærpenn sammen med en navnelapp som er skrapt ren på den ene siden. Boken er en eldre operatørprotokoll. Den samme nøkkelidentifikatoren står to steder: først ved visningsnavnet «HMS», senere ved etiketten «R.K.». En merknad sier: «Visningsnavn kan byttes. Operatørnøkkel og rettigheter består til nøkkelen trekkes tilbake.» Feltet for hvem som godkjente endringen er revet bort. På innsiden av omslaget er de tre korte strekene fra kalibreringslappen tegnet på nytt.",
+            "Protokollen viser at HMS og R.K. på et tidspunkt brukte samme operatørnøkkel. Det kan være en navneendring, en delt konto eller en ufullstendig overføring.",
+            "En delt eller gjenbrukt operatørnøkkel beviser ikke alene at to visningsnavn tilhørte samme person. Protokollen viser heller ikke hvem som brukte nøkkelen da HMS ble meldt død.",
+            "Sammenlign nøkkelidentifikatoren og tre-strek-merket med kalibreringslappen, vedlikeholdsloggen og casinoets regnskap. Undersøk hvem som fortsatt hadde tilgang til den gamle nøkkelen.",
+            "Legg protokollen fram for RockThatClock. Spør hvorfor den gamle operatørnøkkelen fortsatt var aktiv – og hvorfor navneendringen aldri ble signert."
         )),
         Map.entry("melding", new Evidence(
             "melding",
