@@ -8,6 +8,7 @@ import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,19 +20,47 @@ public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
 
-    private record EvidenceLink(String first, String second, String title, String finding) {}
+    private record EvidenceLink(
+        String id, String first, String second, String title, String question,
+        String optionA, String optionB, String optionC, String correct, String finding, String wrongHint
+    ) {}
 
     private static final List<EvidenceLink> REQUIRED_LINKS = List.of(
-        new EvidenceLink("vaktliste", "hms_logg", "Planlagt vakt mot registrert aktivitet",
-            "Vaktlisten sier at fjerde etasje skulle være tom, mens vedlikeholdsloggen registrerer aktivitet. Minst én av registreringene gir et ufullstendig bilde av kvelden."),
-        new EvidenceLink("hms_logg", "vitne_notat", "Systemtid mot vitneobservasjon",
-            "Loggen og vitnet støtter at det var aktivitet i fjerde etasje, men de gir ikke en sikker felles tid. Systemstempelet og gangklokken må behandles som to ulike kilder."),
-        new EvidenceLink("inventar", "skisse", "Adgangsbrikke mot servicegang",
-            "Inventarlisten viser et hull i kontrollen av en adgangsbrikke. Skissen viser at servicegangen kan omgå hovedinngangen. Sammen viser de en mulig adgangsvei, men ikke hvem som brukte den."),
-        new EvidenceLink("skisse", "leveranse", "Ruten mot den forseglede pakken",
-            "Leveringskvitteringen plasserer en pakke ved varemottaket. Den røde ruten på skissen viser hvordan noe kunne flyttes videre via servicegangen. Innhold og mottaker er fremdeles ukjent."),
-        new EvidenceLink("hms_logg", "melding", "Advarselen mot tidsstempelet",
-            "Den avbrutte meldingen advarer mot å stole på det første klokkeslettet. Vedlikeholdsloggen forklarer hvorfor advarselen er relevant, men ingen av dokumentene identifiserer avsenderen.")
+        new EvidenceLink("access", "vaktliste", "hms_logg", "Hvem var egentlig på fjerde etasje?",
+            "Vaktlisten sier at etasjen skulle være tom, men loggen registrerer aktivitet. Hva kan du konkludere med?",
+            "Vaktlisten beviser at ingen kom inn.",
+            "Minst én registrering gir et ufullstendig bilde. Loggen viser aktivitet, men ikke hvem som var der.",
+            "Vedlikeholdsloggen må være falsk fordi vaktlisten sier noe annet.", "b",
+            "Du kan ikke bruke vaktlisten til å utelukke noen. Loggen viser aktivitet i etasjen, men identifiserer ikke personen.",
+            "Se forskjellen mellom planlagt adgang og registrert aktivitet. Ingen av dokumentene navngir personen."),
+        new EvidenceLink("time", "hms_logg", "vitne_notat", "Hva vet vi om tidspunktet?",
+            "Loggen og vitnet beskriver aktivitet i fjerde etasje, men tidene stemmer ikke. Hva er den tryggeste tolkningen?",
+            "Vitnet må ha husket feil, så systemtiden er riktig.",
+            "Systemstempelet og gangklokken er ulike tidskilder. Vi vet at det var aktivitet, men ikke nøyaktig når.",
+            "Vitnet så personen som gjorde det.", "b",
+            "Riktig. Strømblinket kan ha påvirket gangklokken, mens systemet registrerte sin egen tid. Du har et tidsrom – ikke et sikkert minutt eller et navn.",
+            "Vitnet så lys og en skikkelse, men kunne ikke se ansiktet. Sammenlign hva klokkene faktisk målte."),
+        new EvidenceLink("entry", "inventar", "skisse", "Hvordan kunne noen komme inn?",
+            "Inventarlisten har en brikke uten signert retur. Skissen viser en servicegang. Hva forteller kombinasjonen?",
+            "En bestemt person brukte brikken.",
+            "En brikke kan ha vært ute av kontroll, og servicegangen gir en mulig rute utenom hovedinngangen.",
+            "Servicegangen var låst, så ingen kunne bruke den.", "b",
+            "Du har funnet en mulig adgangsvei som ikke nødvendigvis vises i den vanlige oversikten. Det er en mulighet, ikke en identifikasjon.",
+            "Inventarlisten sier ikke hvem som hadde brikken. Skissen viser en rute, ikke hvem som gikk den."),
+        new EvidenceLink("parcel", "skisse", "leveranse", "Hvor ble pakken flyttet?",
+            "Xapham flyttet en forseglet pakke, og skissen viser en rød rute fra varemottaket. Hva kan dette bevise?",
+            "Pakken inneholdt det som drepte HMS.",
+            "Pakken kan ha blitt flyttet via servicegangen, men innhold og mottaker er fortsatt ukjent.",
+            "Xapham må ha åpnet pakken og visste hva den inneholdt.", "b",
+            "Dette gir en konkret mulig bevegelse gjennom bygget. Du må fortsatt finne ut hvem som ba om flyttingen, og hva pakken hadde med saken å gjøre.",
+            "Kvitteringen sier ikke hva pakken inneholdt. Xapham bekrefter flyttingen, ikke bestilleren eller mottakeren."),
+        new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
+            "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
+            "Avsenderen har innrømmet å ha manipulert loggen.",
+            "Noen visste at tidsopplysningene kunne villede. Advarselen gjør loggens tidsstempel viktig å kontrollere, men avsenderen er ukjent.",
+            "Meldingen beviser nøyaktig når HMS døde.", "b",
+            "Advarselen er et spor om mulig feil i tidslinjen – ikke en tilståelse. Avsenderen og motivet er fortsatt ukjent.",
+            "Meldingen mangler avsender og gir ikke et nytt klokkeslett. Den ber deg kontrollere om tidskilden er pålitelig.")
     );
 
     private MysteryService() {}
@@ -156,54 +185,78 @@ public final class MysteryService {
         return count;
     }
 
-    /** The player actively compares two collected documents and records a deduction. */
-    public static int connectEvidence(CommandSourceStack source, String firstId, String secondId) {
+    /** Presents any evidence comparisons the player can now reason through. */
+    public static void notifyAvailableDeductions(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        for (EvidenceLink link : REQUIRED_LINKS) {
+            if (data.hasEvidence(player, link.first()) && data.hasEvidence(player, link.second())
+                && !data.hasEvidenceConnection(player, link.first(), link.second())) {
+                sendDeductionChallenge(player, link);
+            }
+        }
+    }
+
+    private static void sendDeductionChallenge(ServerPlayer player, EvidenceLink link) {
+        player.displayClientMessage(Component.literal(
+            "§6§lETTERFORSKNING – " + link.title()
+                + "\n§f" + link.question()
+                + "\n§eVelg den forklaringen som faktisk støttes av bevisene:"), false);
+        player.displayClientMessage(deductionChoice(link, "a", "A", link.optionA()), false);
+        player.displayClientMessage(deductionChoice(link, "b", "B", link.optionB()), false);
+        player.displayClientMessage(deductionChoice(link, "c", "C", link.optionC()), false);
+    }
+
+    private static Component deductionChoice(EvidenceLink link, String choice, String letter, String answer) {
+        return Component.literal("§e[" + letter + "] §f" + answer)
+            .withStyle(style -> style.withClickEvent(new ClickEvent(
+                ClickEvent.Action.RUN_COMMAND, "/jul sak velg " + link.id() + " " + choice)));
+    }
+
+    /** A clickable case-board choice replaces the old manual /jul koble command. */
+    public static int answerDeduction(CommandSourceStack source, String deductionId, String choice) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
-            source.sendFailure(Component.literal("Sammenligningen må gjøres av en spiller."));
+            source.sendFailure(Component.literal("Dette må besvares av en spiller."));
             return 0;
         }
         if (!JulModeService.isActive(player)) {
             source.sendFailure(Component.literal("Start etterforskningen med /jul først."));
             return 0;
         }
-        String first = firstId.toLowerCase(Locale.ROOT);
-        String second = secondId.toLowerCase(Locale.ROOT);
-        if (first.equals(second) || EvidenceCatalog.get(first).isEmpty() || EvidenceCatalog.get(second).isEmpty()) {
-            source.sendFailure(Component.literal(
-                "§cUgyldige bevis. Bruk ID-ene fra /jul bevis, for eksempel vaktliste og hms_logg."));
+        EvidenceLink link = REQUIRED_LINKS.stream()
+            .filter(candidate -> candidate.id().equalsIgnoreCase(deductionId))
+            .findFirst().orElse(null);
+        if (link == null) {
+            source.sendFailure(Component.literal("Dette spørsmålet finnes ikke lenger i saksoversikten."));
             return 0;
         }
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if (!data.hasEvidence(player, first) || !data.hasEvidence(player, second)) {
-            source.sendFailure(Component.literal(
-                "§cDu må ha funnet begge dokumentene før du kan sammenligne dem."));
+        if (!data.hasEvidence(player, link.first()) || !data.hasEvidence(player, link.second())) {
+            source.sendFailure(Component.literal("Du trenger begge dokumentene før du kan vurdere denne sammenhengen."));
             return 0;
         }
-
-        EvidenceLink link = requiredLink(first, second);
-        if (link == null) {
-            source.sendSuccess(() -> Component.literal(
-                "§7Du har lagt dokumentene ved siden av hverandre, men finner ingen tydelig sammenheng ennå. "
-                    + "Prøv å sammenligne opplysninger om tilgang, klokkeslett eller forflytning."),
-                false);
+        if (data.hasEvidenceConnection(player, link.first(), link.second())) {
+            source.sendSuccess(() -> Component.literal("§7Denne delen av saken er allerede avklart."), false);
             return 1;
         }
 
-        if (data.hasEvidenceConnection(player, first, second)) {
-            source.sendSuccess(() -> Component.literal(
-                "§7Denne sammenhengen er allerede ført inn i saksoversikten: §f" + link.title() + "§7."),
-                false);
+        String selected = choice.toLowerCase(Locale.ROOT);
+        if (!selected.equals(link.correct())) {
+            player.displayClientMessage(Component.literal(
+                "§cIkke helt. §7" + link.wrongHint()
+                    + "\n§7Les dokumentene en gang til, og prøv en annen forklaring."), false);
+            sendDeductionChallenge(player, link);
             return 1;
         }
 
         int previousChapter = EasyNpcIntegration.chapterFor(player);
-        data.recordEvidenceConnection(player, first, second);
-        source.sendSuccess(() -> Component.literal(
-            "§6§lSAMMENHENG OPPDAGET: §f" + link.title()
+        data.recordEvidenceConnection(player, link.first(), link.second());
+        player.displayClientMessage(Component.literal(
+            "§a§lDU HAR AVDEKKET EN SAMMENHENG"
+                + "\n§f" + link.title()
                 + "\n§7" + link.finding()
-                + "\n\n§aDu har ført sammenhengen inn i saksoversikten."),
-            false);
+                + "\n\n§fDette er et viktig spor – men det er ikke hele forklaringen."), false);
         EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
         VirtualEvidenceService.sync(player, true);
         EasyNpcIntegration.notifyNextObjective(player);
@@ -241,7 +294,7 @@ public final class MysteryService {
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
-                + "\n§f/jul koble <bevis1> <bevis2> §7sammenligner to dokumenter på etterforskningsbrettet"
+                + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
@@ -448,8 +501,7 @@ public final class MysteryService {
             if (data.hasEvidenceConnection(player, link.first(), link.second())) {
                 report.append("§a✓ §f").append(link.title()).append("\n");
             } else if (data.hasEvidence(player, link.first()) && data.hasEvidence(player, link.second())) {
-                report.append("§6• §f").append(link.title()).append(" §8– §7/jul koble ")
-                    .append(link.first()).append(" ").append(link.second()).append("\n");
+                report.append("§6• §f").append(link.title()).append(" §8– §7klar til å vurderes\n");
             }
         }
         report.append("\n");
@@ -518,6 +570,7 @@ public final class MysteryService {
         }
 
         source.sendSuccess(() -> Component.literal(report.toString()), false);
+        notifyAvailableDeductions(player);
         return 1;
     }
 
