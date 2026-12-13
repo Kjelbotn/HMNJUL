@@ -640,34 +640,34 @@ public final class EasyNpcIntegration {
                 "konfronter_vaktliste");
             case "nerdomega" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.", "NerdOmega leser linjen to ganger og slår opp i notatene sine. «Der er den. HMS hadde rett – noen registrerte aktivitet i fjerde etasje. Men dette er systemtiden, ikke nødvendigvis hendelsestiden. Jeg vil sette opp to mulige tidslinjer. Vi trenger et vitne før vi kan velge mellom dem.»",
+                    "Jeg fant vedlikeholdsloggen.", "NerdOmega leser linjen to ganger og slår opp i notatene sine. «Der er den jævla registreringen. HMS ba meg finne akkurat denne. Systemtiden er ikke nødvendigvis hendelsestiden, men den viser at noe ble registrert i fjerde etasje. Nå må vi finne ut hva han prøvde å skjule.»",
                     "konfronter_logg");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "analyse",
-                    "Jeg fant analysen din.", "NerdOmega skyver stolen bakover. «Jeg prøvde å få alt til å passe, men jeg mangler én brikke: noen som så noe uten å lese loggen først. LFPSAS skrev ned en observasjon. Finn notatet og få henne til å bekrefte hva hun faktisk så.»",
+                    "Jeg fant analysen din.", "NerdOmega skyver stolen bakover. «Jeg har to tidslinjer, og begge gjør meg forbanna. Vi trenger vitnet før noen bestemmer seg for at dette bare er enda en av konspirasjonene mine. Få LFPSAS til å bekrefte hva hun faktisk så.»",
                     "konfronter_analyse");
             }
             case "lfpsas" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
-                    "Jeg fant vitnenotatet.", "LFPSAS kjenner igjen håndskriften. «Det er mitt. Jeg så lyset og en skikkelse ved servicegangen. Jeg så ikke ansiktet, og jeg vil ikke at noen skal late som jeg gjorde det. Men jeg er sikker på at fjerde etasje ikke var tom.»",
+                    "Jeg fant vitnenotatet.", "LFPSAS kjenner igjen håndskriften. «Det er mitt. Jeg så lyset og en skikkelse ved servicegangen. Jeg så ikke ansiktet, og jeg vil ikke at noen skal late som jeg gjorde det. Jeg håper bare vi kan finne ut av dette uten at alle blir uvenner.»",
                     "konfronter_notat");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "inventar",
-                    "Jeg fant inventarlisten.", "LFPSAS sammenligner numrene. «Denne brikken er ført tilbake uten signatur, og nummeret dukker opp igjen i kopien. Da kan ingen bevise hvem som hadde den. Det betyr at vi må undersøke om det fantes en annen vei inn.»",
+                    "Jeg fant inventarlisten.", "LFPSAS sammenligner numrene. «Denne brikken er ført tilbake uten signatur, og nummeret dukker opp igjen i kopien. Jeg forstår ikke alt det tekniske, men det ser ikke riktig ut. Kanskje Xapham kan forklare hva det betyr.»",
                     "konfronter_inventar");
             }
             case "xapham" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
-                    "Jeg fant skissen.", "Xapham peker på den røde linjen. «Den der tegnet jeg ikke. Den er lagt til etterpå. Den viser at noen kunne gå fra varemottaket via servicegangen og opp mot fjerde etasje uten å bruke hovedinngangen. Men en rute på papir beviser ikke at den ble brukt.»",
+                    "Jeg fant skissen.", "Xapham peker på den røde linjen. «Den der tegnet jeg ikke. Jeg har sammenlignet med den lagrede originalen – den røde ruta er lagt til etterpå. Den viser en mulig vei fra varemottaket gjennom servicegangen. Jeg kan sjekke filhistorikken, men jeg trenger et tidsrom.»",
                     "konfronter_skisse");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "leveranse",
-                    "Jeg fant leveringskvitteringen.", "Xapham blir stille et øyeblikk. «Det er pakken jeg flyttet. Jeg fikk beskjed om å sette den fra meg, men ingen skrev under som mottaker. Jeg åpnet den ikke. Nå skjønner jeg hvorfor den røde ruta bekymrer meg.»",
+                    "Jeg fant leveringskvitteringen.", "Xapham åpner notatene sine. «Dette er pakken jeg flyttet. Det finnes ingen vanlig mottakskvittering. Jeg burde ha stoppet og krevd en bestilling, men jeg stolte på beskjeden. Det gjør jeg ikke igjen.»",
                     "konfronter_leveranse");
             }
             case "hms" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
-                    "Jeg fant den avbrutte meldingen.", "RockThatClock leser meldingen og blir alvorlig. «Dette ble skrevet av noen som visste at tidslinjen ikke var til å stole på. Men avsenderen er borte. Vi må kontrollere den mot både gangklokken og systemloggen.»",
+                    "Jeg fant den avbrutte meldingen.", "RockThatClock leser meldingen og blir alvorlig. «Den advarer om klokkeslett, ikke om at noen har misbrukt adminrettighetene. Jeg skjønner at folk blander det sammen når de allerede er sinte på meg. Men vi må undersøke hva meldingen faktisk sier.»",
                     "konfronter_melding");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.", "RockThatClock peker på registreringsfeltet. «Dette klokkeslettet er når systemet lagret linjen. Ikke når noen nødvendigvis sto i rommet. HMS prøvde å få meg til å forstå den forskjellen før det var for sent.»",
+                    "Jeg fant vedlikeholdsloggen.", "RockThatClock peker på registreringsfeltet. «Dette er når systemet lagret linjen, ikke nødvendigvis når noen sto i rommet. Jeg har prøvd å forklare den forskjellen lenge. Det betyr ikke at jeg har redigert loggen.»",
                     "konfronter_logg");
             }
             default -> { }
@@ -678,138 +678,7 @@ public final class EasyNpcIntegration {
         return dialogs;
     }
 
-    private static DialogDataEntry createDialogEntry(String label, String displayName, String text) {
-        DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<dark_gray>" + text);
-        dialog.setDialogOptions(new DialogOptionsData(
-            true, true, true, null, null, null, DialogButtonConditionMode.HIDE));
-        return dialog;
-    }
-
-    private static String nextStepAfterDelivery(String npcId, String evidenceId) {
-        return switch (npcId + ":" + evidenceId) {
-            case "proximozz:vaktliste" ->
-                "Gå til HMS HQ og finn vedlikeholdsloggen. Ta den med til NerdOmega når du har funnet den.";
-            case "nerdomega:hms_logg" ->
-                "Finn NerdOmegas uferdige analyse på arbeidsbordet i låven, og legg den fram for ham.";
-            case "nerdomega:analyse" ->
-                "Finn det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg. Ta det med til LFPSAS.";
-            case "lfpsas:vitne_notat" ->
-                "Finn inventarlisten i lager-/inventarområdet på HMS HQ. Vis den til LFPSAS etterpå.";
-            case "lfpsas:inventar" ->
-                "Gå til Xapham sin base og finn skissen av HMS HQ på planleggingsbordet. Ta den med til Xapham.";
-            case "xapham:skisse" ->
-                "Finn leveringskvitteringen ved varemottaket på HMS HQ, og vis den til Xapham.";
-            case "xapham:leveranse" ->
-                "Gå tilbake til politistasjonen og finn den avbrutte meldingen i arkivet. Den skal vises til RockThatClock.";
-            case "hms:melding" ->
-                "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
-            case "hms:hms_logg" ->
-                "Etterforskningen er komplett. Bruk /jul sak for å gå gjennom sporene, og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
-            default ->
-                "Bruk /jul status for å se neste oppgave i etterforskningen.";
-        };
-    }
-
-    private static void addEvidenceTopic(
-        DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
-        String evidenceId, String question, String answerText, String interviewSuffix) {
-        String label = "jul_evidence_" + evidenceId;
-        String repeatLabel = "jul_evidence_repeat_" + evidenceId;
-
-        String guidedAnswer = answerText + "\n\n<gold><bold>NESTE STEG</bold></gold>\n<dark_gray>"
-            + nextStepAfterDelivery(npcId, evidenceId);
-        DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
-        answer.setDialogButton(openDialogButton(
-            "Tilbake til listen over funn og dokumenter", "jul_evidence", null, null));
-        answer.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(answer);
-
-        DialogDataEntry repeat = createDialogEntry(
-            repeatLabel, npcName,
-            "Vi har allerede lagt fram dette dokumentet. " + answerText
-                + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon."
-                + "\n\nFor å se hva du bør gjøre videre nå, bruk /jul status.");
-        repeat.setDialogButton(openDialogButton(
-            "Tilbake til bevislisten", "jul_evidence", null, null));
-        repeat.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(repeat);
-
-        String pair = npcId + ":" + evidenceId;
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(
-            ActionDataType.CUSTOM,
-            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId + " "
-                + npcId + "_" + interviewSuffix));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
-        DialogButtonEntry deliver = new DialogButtonEntry(
-            "Legg fram dokument: " + question.replace("Jeg fant ", ""),
-            "jul_present_" + evidenceId, actions);
-        deliver = deliver.withConditions(Set.of(
-            new ConditionDataEntry(PRESENTABLE_EVIDENCE_CONDITION).withCustomData(pair)));
-        evidenceMenu.setDialogButton(deliver);
-
-        ActionDataSet repeatActions = new ActionDataSet();
-        repeatActions.add(new ActionDataEntry(
-            ActionDataType.OPEN_NAMED_DIALOG, repeatLabel));
-        DialogButtonEntry revisit = new DialogButtonEntry(
-            "Snakk videre om: " + question.replace("Jeg fant ", ""),
-            "jul_repeat_" + evidenceId, repeatActions);
-        revisit = revisit.withConditions(Set.of(
-            new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
-        evidenceMenu.setDialogButton(revisit);
-    }
-
-    private static DialogButtonEntry openCoordinateHintDialogButton(
-        String buttonText, String targetLabel, String interviewId, String evidenceId) {
-        ActionDataSet actions = new ActionDataSet();
-        if (interviewId != null) {
-            actions.add(new ActionDataEntry(ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
-        }
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(
-            buttonText, targetLabel + "_button", actions);
-        return button.withConditions(Set.of(
-            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId),
-            new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId)));
-    }
-
-    private static void addCoordinateRequestButton(
-        DialogDataEntry answer, String targetLabel, String evidenceId) {
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(
-            ActionDataType.CUSTOM, SEND_CLUE_COORDINATES_ACTION + " " + evidenceId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(
-            "Send meg koordinatene i chatten", "jul_coordinates_" + evidenceId, actions);
-        answer.setDialogButton(button.withConditions(Set.of(
-            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId))));
-    }
-
-    private static DialogButtonEntry openDialogButton(
-        String buttonText, String targetLabel, String interviewId, String requiredEvidence) {
-        ActionDataSet actions = new ActionDataSet();
-        if (interviewId != null) {
-            actions.add(new ActionDataEntry(
-                ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
-        }
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(buttonText, targetLabel + "_button", actions);
-        if (interviewId != null || requiredEvidence != null) {
-            Set<ConditionDataEntry> conditions = new java.util.HashSet<>();
-            if (interviewId != null) {
-                conditions.add(new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId));
-            }
-            if (requiredEvidence != null) {
-                conditions.add(new ConditionDataEntry(EVIDENCE_CONDITION).withCustomData(requiredEvidence));
-            }
-            button = button.withConditions(conditions);
-        }
-        return button;
-    }
-
-}    private static String evidenceReaction(String npcId, String evidenceId) {
+    private static String evidenceReaction(String npcId, String evidenceId) {
         return switch (npcId + ":" + evidenceId) {
             case "proximozz:vaktliste" ->
                 "Han legger kopien ved siden av originalen og blir stille. «Den er endret etter utskrift. HMS krevde at alle andre fulgte reglene, men hans egne spor var tydeligvis ikke like ryddige.»";
@@ -831,6 +700,13 @@ public final class EasyNpcIntegration {
                 "Han peker på tidsstempelet. «Dette er når systemet skrev linjen. Jeg har sagt det før: en logg er ikke et øye som ser alt. Men det betyr ikke at jeg manipulerte den.»";
             default -> "Han tar imot dokumentet og leser det nøye før han svarer.";
         };
+    }
+
+    private static DialogDataEntry createDialogEntry(String label, String displayName, String text) {
+        DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<dark_gray>" + text);
+        dialog.setDialogOptions(new DialogOptionsData(
+            true, true, true, null, null, null, DialogButtonConditionMode.HIDE));
+        return dialog;
     }
 
     private static String nextStepAfterDelivery(String npcId, String evidenceId) {
