@@ -46,6 +46,12 @@ NPC-ene har tydelige, forskjellige syn på HMS og hverandre:
 
 Hver NPC reagerer særskilt når spilleren legger fram et nytt dokument. Samtalene er skrevet med deres egne interesser og skjeve perspektiver, ikke som nøytrale faktaark.
 
+### Avhør med konsekvenser
+
+Når et relevant dokument er lagt fram for en hovedperson, låses det opp to valgfrie måter å følge opp avhøret på. Spilleren kan for eksempel konfrontere Proxmiozz med at han lot inspeksjonene fortsette, eller be NerdOmega vise rådata i stedet for teoriene sine. LFPSAS kan møtes med trygghet eller press, Xapham kan utfordres på filhistorikken eller pakkeleveransen, og RockThatClock kan få forklare loggene eller inspeksjonene.
+
+Dette er reelle, spillerlagrede valg – ikke bare to svar som kan trykkes om igjen. Når ett alternativ er valgt, forsvinner det andre for den spilleren. Valgene kan gi ulike tilleggsforklaringer og fargerikere karakterøyeblikk, men de låser ikke hovedhistorien eller gjør det umulig å fullføre saken. De registreres i «Avhørsvalg og tilleggsmomenter» i `/jul sak`, og antallet vises i `/jul status`.
+
 ### Let etter spor
 
 Alle åtte bevis legges ut av administratoren på selvvalgte koordinater. Spilleren får bare se spor som er låst opp i riktig del av historien.
