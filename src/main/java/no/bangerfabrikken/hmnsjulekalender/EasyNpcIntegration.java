@@ -562,7 +562,7 @@ public final class EasyNpcIntegration {
     }
 
     private static DialogDataEntry createDialogEntry(String label, String displayName, String text) {
-        DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<white>" + text);
+        DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<dark_gray>" + text);
         dialog.setDialogOptions(new DialogOptionsData(
             true, true, true, null, null, null, DialogButtonConditionMode.HIDE));
         return dialog;
