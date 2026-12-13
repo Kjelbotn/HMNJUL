@@ -162,6 +162,9 @@ public final class EasyNpcIntegration {
                     "§6" + npcDisplayName(npcId) + " §8» §f" + evidenceReaction(npcId, evidenceId)),
                     false);
             }
+            if ("lfpsas".equals(npcId) && MysteryService.isGardenQuestComplete(player)) {
+                MysteryService.grantGardenReward(player);
+            }
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
