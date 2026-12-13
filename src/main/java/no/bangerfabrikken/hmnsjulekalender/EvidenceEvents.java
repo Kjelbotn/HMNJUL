@@ -30,6 +30,9 @@ public final class EvidenceEvents {
 
         // A revealed virtual lectern or cache is collected with a normal right-click.
         if (markerId != null) {
+            // A virtual marker may only replace air. Never consume a click intended for
+            // a real block if the administrator later builds over the old marker spot.
+            if (!level.getBlockState(event.getPos()).isAir()) return;
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
 
@@ -54,6 +57,8 @@ public final class EvidenceEvents {
 
         // Buried clues are not visible until the player actively searches the ground.
         if (!isShovel(player.getItemInHand(event.getHand()).getItem())) return;
+        // Search is performed on the top face of soil/snow, not against a wall or underside.
+        if (event.getFace() != net.minecraft.core.Direction.UP) return;
         if (!event.getLevel().getBlockState(event.getPos()).is(BlockTags.MINEABLE_WITH_SHOVEL)) return;
 
         String buriedId = VirtualEvidenceService.findBuriedEvidenceNear(player, event.getPos());
@@ -71,8 +76,8 @@ public final class EvidenceEvents {
         int progress = data.buriedSearchCount(player, buriedId);
         if (progress < DIGS_REQUIRED) {
             String hint = switch (progress) {
-                case 1 -> "Spaden treffer hard jord. Det kan ligge noe begravd her ...";
-                default -> "Du hører en hul lyd under overflaten. Ett eller to spadetak til bør avsløre noe.";
+                case 1 -> "Spaden skraper mot hardpakket jord under snøen. Det kan ligge noe begravd her ...";
+                default -> "Du hører en hul lyd under overflaten. Et siste søk kan avsløre noe.";
             };
             player.displayClientMessage(Component.literal(
                 "§6§lDU UNDERSØKER BAKKEN §8(" + progress + "/" + DIGS_REQUIRED + ") §7" + hint), false);
