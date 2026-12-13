@@ -2,6 +2,7 @@ package no.bangerfabrikken.hmnsjulekalender;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -54,6 +55,39 @@ public final class JulCommands {
                         c.getSource(), StringArgumentType.getString(c, "scene")))))
             .then(Commands.literal("waypoints")
                 .executes(c -> NPCSceneService.listWaypoints(c.getSource())));
+
+        var path = Commands.literal("path")
+            .then(Commands.literal("start")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .executes(c -> NPCSceneService.beginPath(c.getSource(),
+                        StringArgumentType.getString(c, "scene")))))
+            .then(Commands.literal("add")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .executes(c -> NPCSceneService.addPathPoint(c.getSource(),
+                        StringArgumentType.getString(c, "scene")))))
+            .then(Commands.literal("stop")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .then(Commands.argument("punkt", IntegerArgumentType.integer(1, 10))
+                        .then(Commands.argument("instruksjon", StringArgumentType.greedyString())
+                            .executes(c -> NPCSceneService.setStop(c.getSource(),
+                                StringArgumentType.getString(c, "scene"),
+                                IntegerArgumentType.getInteger(c, "punkt"),
+                                StringArgumentType.getString(c, "instruksjon")))))))
+            .then(Commands.literal("remove")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .then(Commands.argument("punkt", IntegerArgumentType.integer(1, 10))
+                        .executes(c -> NPCSceneService.removePathPoint(c.getSource(),
+                            StringArgumentType.getString(c, "scene"),
+                            IntegerArgumentType.getInteger(c, "punkt"))))))
+            .then(Commands.literal("list")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .executes(c -> NPCSceneService.listPath(c.getSource(),
+                        StringArgumentType.getString(c, "scene")))))
+            .then(Commands.literal("clear")
+                .then(Commands.argument("scene", StringArgumentType.word())
+                    .executes(c -> NPCSceneService.clearPath(c.getSource(),
+                        StringArgumentType.getString(c, "scene")))));
+        npc.then(path);
 
         var adminEvidence = Commands.literal("evidence")
             .then(Commands.literal("list").executes(c -> MysteryService.adminEvidenceList(c.getSource())))
