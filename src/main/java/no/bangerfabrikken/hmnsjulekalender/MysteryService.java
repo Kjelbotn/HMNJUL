@@ -75,6 +75,13 @@ public final class MysteryService {
             "Casinoet eide pakken og beviste at den inneholdt ulovlige gjenstander.", "b",
             "Riktig. Du har dokumentert en skjult betaling knyttet til lasten. Men forkortelsen kan være en kontokode eller initialer – den er ikke en identifikasjon eller en drapstilståelse.",
             "Ikke hopp fra en forkortelse til en person. Hva er det regnskapssiden faktisk dokumenterer?"),
+        new EvidenceLink("audit_motive", "hms_logg", "casino_regnskap", "Hvorfor undersøkte HMS NORDLYS-17?",
+            "Vedlikeholdsloggen har HMS sitt notat om å avstemme NORDLYS-17 før jul. Casinoets regnskap viser en skjult betaling med samme referanse. Hva kan vi konkludere?",
+            "HMS hadde identifisert R.K. og ble drept for å hindre en avsløring.",
+            "Casinoets betaling er bevist å være helt uten forbindelse til HMS.",
+            "HMS kan ha begynt å undersøke den skjulte lasten eller betalingen. Det gir en mulig grunn til at noen ville stoppe ham, men identifiserer verken mottakeren eller morderen.", "c",
+            "Riktig. Nå har du en mulig motivlinje: HMS hadde notert samme referanse som dukker opp i en skjult betaling. Det er et mulig motiv – ikke bevis for hvem som handlet eller hvorfor.",
+            "Hold deg til det dokumentene viser. Den samme referansen tyder på at HMS undersøkte lasten, men sier ikke hvem som sto bak eller hvem som drepte ham."),
         new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
             "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
             "Meldingen viser at noen visste at tidsopplysningene kunne villede, men avsenderen er ukjent.",
@@ -789,14 +796,14 @@ public final class MysteryService {
             if (data.hasEvidence(player, "casino_regnskap")) {
                 report.append("§f• Casinoets regnskap viser to delbetalinger med samme referanse og merknaden om å holde lasten ute av protokollen.\n");
             }
-            report.append("§7Foreløpig betydning: En skjult betaling kan knyttes til transporten. «R.K.» er ikke identifisert og må ikke behandles som en person uten mer bevis.\n");
+            report.append("§7Foreløpig betydning: En skjult betaling kan knyttes til transporten. HMS hadde notert samme referanse, så han kan ha begynt å undersøke pengesporet. Det er en mulig motivlinje – ikke bevis for hvem som drepte ham. «R.K.» er fortsatt uidentifisert.\n");
         } else {
             report.append("§8Ikke undersøkt ennå.\n");
         }
 
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle ti hovedbevis er funnet og lagt fram for riktige personer.\n");
+            report.append("§aAlle ti hovedbevis er funnet, alle elleve leveringer er gjort og alle åtte sammenhenger er vurdert.\n");
             report.append("§fDu har nå fire spor å veie mot hverandre: tilgang, tid, bevegelse og den skjulte lasten/betalingen.\n");
             report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
