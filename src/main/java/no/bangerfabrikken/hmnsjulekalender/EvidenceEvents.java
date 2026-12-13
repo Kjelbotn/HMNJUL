@@ -110,7 +110,13 @@ public final class EvidenceEvents {
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 MysteryService.notifyAvailableDeductions(player);
-                EasyNpcIntegration.notifyNextObjective(player);
+                if (id.startsWith("julebjelle_")) {
+                    player.displayClientMessage(Component.literal(
+                        "§dValgfritt juleoppdrag §8» §fSkriv §e/jul status §ffor å se hvor mange bjeller du har funnet."),
+                        false);
+                } else {
+                    EasyNpcIntegration.notifyNextObjective(player);
+                }
             } else {
                 player.displayClientMessage(Component.literal(
                     "§7Du har allerede registrert dette beviset i etterforskningsmappen."), true);
