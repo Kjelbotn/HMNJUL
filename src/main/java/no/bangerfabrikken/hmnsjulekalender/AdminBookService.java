@@ -239,7 +239,7 @@ public final class AdminBookService {
         KONTROLLER OPPSETTET
         Kjør:
         /jul admin setup
-        Du skal se 12/12 hovedbevis og 5/5 samtale-NPC-er. Hvis noe mangler, bind NPC-en eller plasser beviset. /jul admin evidence list viser alle bevis, inkludert valgfrie.
+        Du skal se 12/12 hovedbevis og 5/5 samtale-NPC-er. NPC-kontrollen ser bare entiteter i innlastede chunks. Hvis en NPC vises som MANGLER, reis til eller last inn området der den står og kjør kontrollen på nytt før du binder den på nytt. Hvis et bevis mangler, plasser det. /jul admin evidence list viser alle bevis, inkludert valgfrie.
         Oppsettet krever ikke pathfinding eller dørregistrering.
 
         VALGFRITT – NPC-RUTER
