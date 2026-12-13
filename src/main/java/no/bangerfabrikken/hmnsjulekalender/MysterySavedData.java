@@ -81,6 +81,19 @@ public final class MysterySavedData extends SavedData {
         return placements.get(id);
     }
 
+    /** Prevents two hidden cache search areas from competing for the same ground blocks. */
+    public boolean hasOverlappingBuriedSearchArea(String exceptId, String dimension, BlockPos centre) {
+        return placements.entrySet().stream().anyMatch(entry -> {
+            if (entry.getKey().equals(exceptId)) return false;
+            EvidencePlacement other = entry.getValue();
+            if (!other.isBuried() || !other.dimension().equals(dimension)) return false;
+            BlockPos otherCentre = other.anchor();
+            return Math.abs(centre.getX() - otherCentre.getX()) <= 6
+                && Math.abs(centre.getZ() - otherCentre.getZ()) <= 6
+                && Math.abs(centre.getY() - otherCentre.getY()) <= 2;
+        });
+    }
+
     /** Records one unique shovel-search position for this player's buried cache hunt. */
     public boolean recordBuriedSearch(ServerPlayer player, String evidenceId, BlockPos searchedBlock) {
         if (player == null || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
@@ -173,9 +186,14 @@ public final class MysterySavedData extends SavedData {
     }
 
     public boolean collectEvidence(ServerPlayer player, String id) {
-        if (EvidenceCatalog.get(id).isEmpty()) return false;
-        boolean added = file(player.getUUID()).evidence.add(id);
-        if (added) setDirty();
+        if (player == null || EvidenceCatalog.get(id).isEmpty()) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        boolean added = playerFile.evidence.add(id);
+        if (added) {
+            playerFile.buriedSearches.remove(id);
+            playerFile.revealedBuriedCaches.remove(id);
+            setDirty();
+        }
         return added;
     }
 
