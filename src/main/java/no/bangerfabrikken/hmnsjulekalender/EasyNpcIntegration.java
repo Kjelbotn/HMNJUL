@@ -471,7 +471,7 @@ public final class EasyNpcIntegration {
                 + (nextDate.isBlank() ? "i morgen" : nextDate)
                 + ". Følg med i neste episode – skriv /jul luke for en liten smakebit.";
         }
-        if (!data.hasInterview(player, "proximozz_topic_2")) {
+        if (!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2")) {
             return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
         }
         if (!data.hasEvidence(player, "vaktliste")) {
@@ -666,7 +666,7 @@ public final class EasyNpcIntegration {
         String message = switch (currentChapter) {
             case 2 -> "§aEPISODE 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
             case 3 -> "§aEPISODE 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
-            case 4 -> "§aEPISODE 4 – DEN SKJULTE RUTEN §8» §fAdgangslisten kan ikke forklare hvordan noen kom seg inn. Inventarlisten har et usignert brikkenummer, og Xaphams skisse viser servicegangen. Nå må du undersøke om den forseglede pakken passer med den ruten.";
+            case 4 -> "§aEPISODE 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder deg til sjørøverskipet. Et manifest med NORDLYS-17 viser en videre transport, og casinoet har et regnskap som ikke skulle finnes. Følg sporene – men ikke trekk en konklusjon om «R.K.» ennå.";
             case 5 -> "§aEPISODE 5 – DET SISTE VARSELET §8» §fPakken ble flyttet, og noen advarte om at klokkeslettene kunne være feil. RockThatClock kan forklare hva systemet faktisk registrerte. Ta med meldingen og vedlikeholdsloggen til fjerde etasje.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
