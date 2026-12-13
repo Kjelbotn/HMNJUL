@@ -930,7 +930,7 @@ public final class MysteryService {
     }
 
     public static int adminRevealStatus(CommandSourceStack source) {
-        if (!isRevealDate()) {
+        if (!isRevealDate() && !source.hasPermission(2)) {
             source.sendFailure(Component.literal(
                 "§cDen endelige fasiten er låst. Den kan først åpnes 24. desember 2026 (Europe/Oslo)."));
             return 0;
