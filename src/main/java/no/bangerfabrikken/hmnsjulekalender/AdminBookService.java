@@ -193,7 +193,7 @@ public final class AdminBookService {
         • LFPSAS – utenfor huset sitt.
         • Xapham – ved serverbasen.
         • RockThatClock – i fjerde etasje på HMS HQ.
-        Ikke opprett en samtale-NPC som heter HMS. RockThatClock er den levende karakteren. En egen taus Easy NPC ved åstedet kan hete HMS og brukes som liggende lik-prop; den er valgfri dekorasjon.
+        Ikke opprett en samtale-NPC som heter HMS. RockThatClock er den levende karakteren. En egen taus Easy NPC ved åstedet kan hete HMS og brukes som liggende lik-prop; den er valgfri dekorasjon. Hvis du binder lik-propen, bruk den eksplisitte kommandoen /jul admin npc bind <targets> mens du står ved den. bind-nearest ignorerer HMS-propen med vilje.
 
         BIND NPC-ENE
         Stå helt inntil én Easy NPC om gangen. Kjør:
