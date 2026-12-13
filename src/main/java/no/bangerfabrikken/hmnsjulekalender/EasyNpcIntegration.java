@@ -125,11 +125,13 @@ public final class EasyNpcIntegration {
         });
         ConditionRegistry.register(SCENE_WAYPOINT_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
-            MysterySavedData.SceneWaypoint waypoint =
-                MysterySavedData.get(player.serverLevel()).sceneWaypoint(condition.customData());
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            MysterySavedData.SceneWaypoint waypoint = data.sceneWaypoint(condition.customData());
             String dimension = player.serverLevel().dimension().location().toString();
-            boolean hasPath = NPCSceneService.hasPathForScene(
-                MysterySavedData.get(player.serverLevel()), condition.customData(), dimension);
+            boolean hasPath = NPCSceneService.hasPathForScene(data, condition.customData(), dimension);
+            if ("proximozz_city".equals(condition.customData())) {
+                return hasPath && data.scenePath("proximozz_city").size() >= 3;
+            }
             return hasPath || (waypoint != null && waypoint.dimension().equals(dimension));
         });
         ActionRegistry.register(START_SCENE_ACTION, (entry, easyNPC, player, arguments) -> {
