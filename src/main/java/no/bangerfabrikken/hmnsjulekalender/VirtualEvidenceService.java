@@ -25,6 +25,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class VirtualEvidenceService {
     private static final double SHOW_DISTANCE_SQR = 48.0D * 48.0D;
+    public static final int BURIED_SEARCH_RADIUS = 3;
+    private static final int BURIED_SEARCH_VERTICAL_RADIUS = 1;
     private static final BlockState MARKER_STATE =
         Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.HAS_BOOK, true);
 
@@ -149,7 +151,9 @@ public final class VirtualEvidenceService {
             int dx = Math.abs(searchedBlock.getX() - centre.getX());
             int dz = Math.abs(searchedBlock.getZ() - centre.getZ());
             int dy = Math.abs(searchedBlock.getY() - centre.getY());
-            if (dx > 3 || dz > 3 || dy > 1) continue;
+            if (dx > BURIED_SEARCH_RADIUS
+                || dz > BURIED_SEARCH_RADIUS
+                || dy > BURIED_SEARCH_VERTICAL_RADIUS) continue;
 
             double distance = searchedBlock.distSqr(centre);
             if (distance < bestDistance) {
