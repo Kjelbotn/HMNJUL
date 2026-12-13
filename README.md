@@ -79,10 +79,10 @@ De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Pl
 
 Alle åtte hovedbevis legges ut av administratoren på selvvalgte koordinater. Juleoppdraget har i tillegg tre valgfrie samleobjekter. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
-- **surface:** En virtuell bokmarkør dukker opp over ankerblokken. Høyreklikk for å samle beviset.
-- **buried:** Spilleren må holde en spade og faktisk grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en virtuell tretønne. Høyreklikk tønnen for å samle beviset. De gravde hullene fylles automatisk med gress når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
+- **surface:** Administratoren plasserer en vanlig item frame på veggen og binder beviset til den. Den viser et navngitt papirark. Høyreklikk rammen for å hente dokumentet når historien har låst det opp. Spilleren får en ferdig skrevet bok med hele dokumentet.
+- **buried:** Spilleren må holde en spade og faktisk grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en spiller-spesifikk kiste. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet bok. De gravde hullene fylles automatisk med gress når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
 
-Ingen beviskister eller permanente byggverk plasseres. Terrenget blir midlertidig gravd i, og modden fyller igjen hullene den selv har registrert.
+Item frames for synlige dokumenter er vanlige, permanente dekorasjoner som administratoren plasserer. Nedgravde kister er bare en spiller-spesifikk visuell markør; de endrer ikke verden. Terrenget blir midlertidig gravd i, og modden fyller igjen hullene den selv har registrert.
 
 ## Kapitlene
 
@@ -215,6 +215,23 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 /jul admin evidence remove hms_logg
 ~~~
 
+## NPC-scener og pathfinding
+
+Hver hovedperson har en egen «Bli med meg»-knapp i den genererte Easy NPC-samtalen. Når spilleren velger den, starter NPC-en en spillerlåst scene og går til et administratordefinert veipunkt. En NPC kan bare følge én spiller om gangen, slik at to spillere ikke overstyrer samme rute. Hvis NPC-en ikke finner veien, kontroller gangene og veipunktet.
+
+Sett ett veipunkt per scene ved å gå til stedet NPC-en skal ende opp og kjøre kommandoen:
+
+~~~mcfunction
+/jul admin npc waypoint proximozz_office
+/jul admin npc waypoint nerdomega_bunker
+/jul admin npc waypoint lfpsas_garden
+/jul admin npc waypoint xapham_serverroom
+/jul admin npc waypoint rockthatclock_fourth_floor
+/jul admin npc waypoints
+~~~
+
+Veipunktet lagres i verden og trenger ikke settes på nytt etter restart. Registrer dører langs ruten med `/jul admin door add`. Når en scene starter, åpner modden de registrerte mysteriedørene i samme dimensjon. De blir stående åpne etterpå.
+
 ## FTB Claims og mysteriedører
 
 FTB Chunks er valgfritt. Når en spiller med aktiv /jul forsøker en tillatt handling, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg bare rundt akkurat den handlingen dersom FTB Chunks er installert. Spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner, blokkødeleggelse og blokkplassering blir blokkert. Spillerens opprinnelige bypass-innstilling blir gjenopprettet umiddelbart etter hver handling.
@@ -245,8 +262,10 @@ Dette fungerer for vanlige dører, jerndører, falluker og porter som er tagget 
 Alle admin-kommandoer krever permission level 2.
 
 - /jul admin npc bind <targets> – bind valgte Easy NPC-figurer.
+- /jul admin npc waypoint <scene> – lagre et veipunkt der du står.
+- /jul admin npc waypoints – list lagrede NPC-veipunkter.
 - /jul admin evidence list – vis alle bevisplasseringer, modus og koordinater.
-- /jul admin evidence place <id> surface – sett synlig bokmarkør ved blokken du ser på.
+- /jul admin evidence place <id> surface – bind nærmeste item frame (plasser rammen først og stå ved den).
 - /jul admin evidence place <id> buried – sett skjult cache ved blokken du ser på.
 - /jul admin evidence remove <id> – fjern en plassering.
 - /jul admin door add – registrer døren du ser på som en dør som hører til mysteriet.
@@ -255,6 +274,12 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
 - /jul admin fasit set <morder> <forklaring> – konfigurer fasiten.
 - /jul admin fasit – åpne fasiten på eller etter 24. desember 2026. Kan bare gjøres én gang.
+
+### Administrator: spill hele historien samme dag
+
+Administratorer med permission level 2 (vanligvis OP) hopper over ventingen mellom kalenderlukene. De må fortsatt fullføre bevis, innleveringer og deduksjoner i riktig rekkefølge. Vanlige spillere beholder den daglige episodeåpningen.
+
+For en ren test: `/jul admin reset @s` og deretter `/jul`. Dette nullstiller bare din egen sak, ikke NPC-veipunkter, dørregistreringer eller bevisplasseringer.
 
 ### Test fra begynnelsen
 
