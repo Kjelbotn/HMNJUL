@@ -355,6 +355,14 @@ public final class EasyNpcIntegration {
             || !data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
             || !data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
             || !data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
+            || !data.hasEvidence(player, "clockwork_note")
+            || !data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+            || !data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+            || !data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
+            || !data.hasEvidence(player, "operator_ledger")
+            || !data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+            || !data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return 4;
+        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")
             || !data.hasEvidence(player, "melding")
             || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
@@ -414,6 +422,14 @@ public final class EasyNpcIntegration {
             && data.hasEvidence(player, "casino_regnskap")
             && data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
             && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
+            && data.hasEvidence(player, "clockwork_note")
+            && data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
+            && data.hasEvidence(player, "operator_ledger")
+            && data.hasEvidenceDelivery(player, "hms", "operator_ledger")
+            && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+            && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+            && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
             && data.hasEvidenceDelivery(player, "hms", "hms_logg")
@@ -423,6 +439,11 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "skisse", "leveranse")
             && data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
             && data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
+            && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
+            && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+            && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+            && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
             && data.hasEvidenceConnection(player, "hms_logg", "melding");
     }
 
