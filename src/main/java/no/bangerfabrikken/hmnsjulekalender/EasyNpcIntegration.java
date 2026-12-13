@@ -276,8 +276,9 @@ public final class EasyNpcIntegration {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
             return 0;
         }
-        EasyNPC<?> nearest = player.serverLevel().getEntitiesOfClass(
-                EasyNPC.class, player.getBoundingBox().inflate(3.0D)).stream()
+        net.minecraft.world.entity.Mob nearest = player.serverLevel().getEntitiesOfClass(
+                net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(3.0D)).stream()
+            .filter(entity -> entity instanceof EasyNPC<?>)
             .min(java.util.Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
             .orElse(null);
         if (nearest == null) {
