@@ -322,6 +322,10 @@ public final class MysteryService {
             message.append("§7Status: §aDenne luken er åpen.\n")
                 .append("§eDagens oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
         }
+        if (data.hasInterview(player, "lfpsas_topic_5")) {
+            message.append("\n\n§d§lVALGFRITT JULEOPPDRAG §8» §fHjelp LFPSAS med å finne julebjellene: ")
+                .append(gardenBellCount(data, player)).append("/3 funnet.");
+        }
         message.append("\n\n§8En ny episode kan åpnes per kalenderdag. Klokken følger norsk tid.");
         source.sendSuccess(() -> Component.literal(message.toString()), false);
         return 1;
