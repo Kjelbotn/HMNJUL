@@ -16,7 +16,7 @@ Spilleren skal rekonstruere den siste delen av kvelden og finne svar på tre sp�
 2. **Tid:** Når skjedde tingene egentlig, og hvorfor stemmer ikke klokkeslettene?
 3. **Forflytning:** Hva ble flyttet fra varemottaket, hvilken rute ble brukt, og hvem ba om det?
 
-Målet er ikke å gjette en morder ut fra én replikk. Spilleren må finne spor, høre forklaringene, undersøke motsetningene og velge den konklusjonen dokumentene faktisk støtter. Den endelige løsningen er fortsatt sperret til 24. desember 2026.
+Målet er ikke å gjette en morder ut fra én replikk. Spilleren må finne spor, høre forklaringene, undersøke motsetningene og velge den konklusjonen dokumentene faktisk støtter. Den endelige løsningen er sperret til 24. desember 2026 for vanlige spillere. Administratorer kan åpne fasiten tidlig for å teste hele historien.
 
 ## Hva spilleren gjør
 
@@ -198,7 +198,7 @@ Synlig dokument i item frame (plasser rammen først, og stå nær den):
 /jul admin evidence place vaktliste surface
 ~~~
 
-Rammen viser et navngitt papirark. Spilleren høyreklikker rammen og får en skrevet bok med dokumentets fulle tekst. Rammen er låst mot å bli rotert eller ødelagt.
+Rammen viser et navngitt papirark. Spilleren høyreklikker rammen og får en skrevet bok med dokumentets fulle tekst. Interaksjon med rammen blir brukt til å hente dokumentet, og modden stopper vanlig rotasjon og spillerangrep på registrerte bevisrammer.
 
 Nedgravd cache (se på en jord-, sand-, grus- eller snøblokk):
 
@@ -275,7 +275,7 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin door list – vis antall registrerte mysteriedører.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
 - /jul admin fasit set <morder> <forklaring> – konfigurer fasiten.
-- /jul admin fasit – åpne fasiten på eller etter 24. desember 2026. Kan bare gjøres én gang.
+- /jul admin fasit – åpne fasiten på eller etter 24. desember 2026; administratorer kan også gjøre dette tidligere for test. Kan bare gjøres én gang.
 
 ### Administrator: spill hele historien samme dag
 
