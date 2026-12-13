@@ -127,10 +127,8 @@ public final class JulCommands {
                             StringArgumentType.getString(c, "forklaring"))))));
 
         var adminBooks = Commands.literal("bok")
-            .then(Commands.literal("handling").executes(c -> AdminBookService.giveStory(
-                c.getSource().getPlayerOrException())))
-            .then(Commands.literal("oppsett").executes(c -> AdminBookService.giveSetup(
-                c.getSource().getPlayerOrException())));
+            .then(Commands.literal("handling").executes(c -> AdminBookService.giveStory(c.getSource())))
+            .then(Commands.literal("oppsett").executes(c -> AdminBookService.giveSetup(c.getSource())));
 
         var admin = Commands.literal("admin").requires(s -> s.hasPermission(2))
             .then(adminBooks)
