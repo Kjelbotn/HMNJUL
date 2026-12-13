@@ -840,12 +840,13 @@ public final class MysteryService {
             else changed |= data.removeMysteryDoor(dimension, candidate);
         }
 
+        final boolean doorChanged = changed;
         if (add) {
-            source.sendSuccess(() -> Component.literal(changed
+            source.sendSuccess(() -> Component.literal(doorChanged
                 ? "§aDøren er registrert som en del av julemysteriet. Den kan nå åpnes av spillere med /jul aktiv."
                 : "§7Denne døren er allerede registrert."), false);
         } else {
-            source.sendSuccess(() -> Component.literal(changed
+            source.sendSuccess(() -> Component.literal(doorChanged
                 ? "§aDøren er fjernet fra mysteriets adgangsliste."
                 : "§7Døren var ikke registrert."), false);
         }
