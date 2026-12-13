@@ -362,9 +362,6 @@ public final class EasyNpcIntegration {
             || !data.hasEvidence(player, "operator_ledger")
             || !data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             || !data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return 4;
-        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")
-            || !data.hasEvidence(player, "melding")
-            || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
     }
 
@@ -446,7 +443,8 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
-            && data.hasEvidenceConnection(player, "hms_logg", "melding");
+            && data.hasEvidenceConnection(player, "hms_logg", "melding")
+            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
     }
 
     /**
