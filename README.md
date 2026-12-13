@@ -30,6 +30,18 @@ Etterforskningen har fem kapitler, men hvert kapittel har én tydelig hensikt. S
 
 Det finnes ikke lenger noen manuell koblingskommando.
 
+### Fem daglige episoder
+
+Mysteriet er delt inn i fem episoder – ikke fem kapitler som kan spilles ferdig på én kveld. Når spilleren har fullført hovedoppgaven i en episode, stopper etterforskningen ved en bevisst cliffhanger. Neste luke åpnes først neste kalenderdag etter norsk tid (Europe/Oslo). Det er én ny episode per dag, også dersom spilleren har rukket å samle inn flere spor på forhånd.
+
+- **Luke 1 – Den endrede vaktlisten:** Start hos Proxmiozz. Undersøk vaktlisten og den første motsetningen i HMS HQ.
+- **Luke 2 – Den fjerde etasjen:** NerdOmega viser hva vedlikeholdsloggen kan – og ikke kan – fortelle. Tidslinjen begynner å slå sprekker.
+- **Luke 3 – Vitnet i snøen:** LFPSAS forteller om lyset og skikkelsen ved servicegangen. Inventarlisten og skissen peker mot en mulig inngang.
+- **Luke 4 – Den forseglede pakken:** Xapham må forklare hvorfor han flyttet pakken. En avbrutt melding gjør tidslinjen enda mer mistenkelig.
+- **Luke 5 – Natten før julaften:** RockThatClock får svare på de siste spørsmålene. Spilleren går gjennom saken og leverer sin begrunnede teori.
+
+Når en episode er fullført, vises «FØLG MED I NESTE EPISODE …» med en liten forhåndsvisning av det som kommer. Bruk `/jul luke` for å se hvilken luke som er åpen, neste åpningsdato og dagens oppgave. `/jul status` viser den samme progresjonen sammen med bevisene. Episodestatus lagres per spiller, og serveren bruker norsk kalenderdato – ikke spilletid eller ticks.
+
 ### Samtaler som husker
 
 Hvert spørsmål kan stilles én gang. Når spilleren har valgt et spørsmål og fått svaret, forsvinner det fra spørsmålslisten. Spilleren kan gå tilbake og velge et annet spørsmål, men får ikke samme spørsmål om igjen.
@@ -52,9 +64,20 @@ Når et relevant dokument er lagt fram for en hovedperson, låses det opp to val
 
 Dette er reelle, spillerlagrede valg – ikke bare to svar som kan trykkes om igjen. Når ett alternativ er valgt, forsvinner det andre for den spilleren. Valgene kan gi ulike tilleggsforklaringer og fargerikere karakterøyeblikk, men de låser ikke hovedhistorien eller gjør det umulig å fullføre saken. De registreres i «Avhørsvalg og tilleggsmomenter» i `/jul sak`, og antallet vises i `/jul status`.
 
+### Et lite juleoppdrag i hagen
+
+Når luke 3 er åpnet, kan spilleren spørre LFPSAS om hun trenger hjelp med noe. Hun har mistet tre små messingbjeller fra julelenken sin i hagen. Dette er et valgfritt sideoppdrag, helt uavhengig av drapssaken:
+
+1. Finn den første bjellen i snøen.
+2. Følg sporene videre til lyslykten.
+3. Let ved det store grantreet etter den siste.
+4. Lever alle tre til LFPSAS for å få åtte hjemmelagde pepperkaker og en liten julebjelle.
+
+De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Plasser dem som vanlige bevis, gjerne som nedgravde cacher i hagen. De vises én etter én etter hvert som spilleren finner den forrige. Fremdriften er personlig, og belønningen kan bare hentes én gang.
+
 ### Let etter spor
 
-Alle åtte bevis legges ut av administratoren på selvvalgte koordinater. Spilleren får bare se spor som er låst opp i riktig del av historien.
+Alle åtte hovedbevis legges ut av administratoren på selvvalgte koordinater. Juleoppdraget har i tillegg tre valgfrie samleobjekter. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
 - **surface:** En virtuell bokmarkør dukker opp over ankerblokken. Høyreklikk for å samle beviset.
 - **buried:** Spilleren må holde en spade og høyreklikke toppen av tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en virtuell tretønne. Høyreklikk tønnen for å samle beviset.
@@ -160,6 +183,9 @@ Nedgravd cache (ankeret må være en jord-, sand-, grus- eller snøblokk):
 
 ~~~mcfunction
 /jul admin evidence place hms_logg buried
+/jul admin evidence place julebjelle_1 buried
+/jul admin evidence place julebjelle_2 buried
+/jul admin evidence place julebjelle_3 buried
 ~~~
 
 For en nedgravd cache søker spilleren i et område på omtrent 7×7 blokker ved å høyreklikke på toppen av tre forskjellige søkeblokker med spade. Søkeprogress lagres per spiller. To nedgravde cacheområder kan ikke overlappe.
@@ -173,7 +199,8 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 ## Spillerkommandoer
 
 - /jul – start eller gjenoppta etterforskningen.
-- /jul status – vis kapittel, funn, innleveringer og neste oppgave.
+- /jul status – vis luke, funn, innleveringer, avhørsvalg og julebjeller.
+- /jul luke – vis dagens episode, cliffhanger og når neste luke åpner.
 - /jul bevis – åpne etterforskningsmappen.
 - /jul bevis <id> – les et funnet dokument.
 - /jul sak – se saksoversikten og få opp uløste etterforskningsspørsmål.
