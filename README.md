@@ -219,7 +219,7 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 
 ## NPC-scener og pathfinding
 
-Hver hovedperson har en egen «Bli med meg»-knapp i den genererte Easy NPC-samtalen. Når spilleren velger den, starter NPC-en en spillerlåst scene og går til et administratordefinert veipunkt. En NPC kan bare følge én spiller om gangen, slik at to spillere ikke overstyrer samme rute. Hvis NPC-en ikke finner veien, kontroller gangene og veipunktet.
+Plasser hver NPC fysisk ved døren eller møtepunktet der spilleren skal treffe personen. Hver hovedperson har en egen «Bli med meg»-knapp i den genererte Easy NPC-samtalen. Når spilleren velger den, starter NPC-en en spillerlåst scene og går til et administratordefinert veipunkt. En NPC kan bare følge én spiller om gangen, slik at to spillere ikke overstyrer samme rute. Hvis NPC-en ikke finner veien, kontroller gangene og veipunktet.
 
 Sett ett veipunkt per scene ved å gå til stedet NPC-en skal ende opp og kjøre kommandoen:
 
