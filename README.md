@@ -30,17 +30,17 @@ Etterforskningen har fem kapitler, men hvert kapittel har én tydelig hensikt. S
 
 Det finnes ikke lenger noen manuell koblingskommando.
 
-### Fem daglige episoder
+### Fem kapitler – spill alt samme dag
 
-Mysteriet er delt inn i fem episoder – ikke fem kapitler som kan spilles ferdig på én kveld. Når spilleren har fullført hovedoppgaven i en episode, stopper etterforskningen ved en bevisst cliffhanger. Neste luke åpnes først neste kalenderdag etter norsk tid (Europe/Oslo). Det er én ny episode per dag, også dersom spilleren har rukket å samle inn flere spor på forhånd.
+Historien er delt i fem kapitler for å gi etterforskningen en tydelig retning, men det er ingen daglig venting eller kalenderlås mellom kapitlene. Når spilleren har funnet og levert de nødvendige sporene og løst deduksjonene, åpnes neste kapittel umiddelbart. Hele mysteriet kan fullføres i én sammenhengende spilløkt.
 
-- **Luke 1 – Den endrede vaktlisten:** Start hos Proxmiozz. Undersøk vaktlisten og den første motsetningen i HMS HQ.
-- **Luke 2 – Den fjerde etasjen:** NerdOmega viser hva vedlikeholdsloggen kan – og ikke kan – fortelle. Tidslinjen begynner å slå sprekker.
-- **Luke 3 – Vitnet i snøen:** LFPSAS forteller om lyset og skikkelsen ved servicegangen. Inventarlisten og skissen peker mot en mulig inngang.
-- **Luke 4 – Den forseglede pakken:** Xapham må forklare hvorfor han flyttet pakken. En avbrutt melding gjør tidslinjen enda mer mistenkelig.
-- **Luke 5 – Natten før julaften:** RockThatClock får svare på de siste spørsmålene. Spilleren går gjennom saken og leverer sin begrunnede teori.
+- **Kapittel 1 – Den endrede vaktlisten:** Start hos Proxmiozz. Undersøk vaktlisten og den første motsetningen i HMS HQ.
+- **Kapittel 2 – Den fjerde etasjen:** NerdOmega viser hva vedlikeholdsloggen kan – og ikke kan – fortelle. Tidslinjen begynner å slå sprekker.
+- **Kapittel 3 – Vitnet i snøen:** LFPSAS forteller om lyset og skikkelsen ved servicegangen. Inventarlisten og skissen peker mot en mulig inngang.
+- **Kapittel 4 – Den forseglede pakken:** Xapham må forklare hvorfor han flyttet pakken. Skipsmanifestet og casinoets regnskap avdekker et skjult pengespor.
+- **Kapittel 5 – Klokken og operatøren:** RockThatClock får svare på de siste spørsmålene. Spilleren undersøker den gamle operatørnøkkelen, leverer sin teori og venter på fasiten.
 
-Når en episode er fullført, vises «FØLG MED I NESTE EPISODE …» med en liten forhåndsvisning av det som kommer. Bruk `/jul luke` for å se hvilken luke som er åpen, neste åpningsdato og dagens oppgave. `/jul status` viser den samme progresjonen sammen med bevisene. Episodestatus lagres per spiller, og serveren bruker norsk kalenderdato – ikke spilletid eller ticks.
+Bruk `/jul luke` for å se hvilket kapittel du er på og neste konkrete oppgave. `/jul status` viser fremdriften. Progresjonen lagres per spiller. Det eneste som ikke kan fremskyndes, er avsløringen av fasiten 24. desember 2026.
 
 ### Samtaler som husker
 
@@ -66,7 +66,7 @@ Dette er reelle, spillerlagrede valg – ikke bare to svar som kan trykkes om ig
 
 ### Et lite juleoppdrag i hagen
 
-Når luke 3 er åpnet, kan spilleren spørre LFPSAS om hun trenger hjelp med noe. Hun har mistet tre små messingbjeller fra julelenken sin i hagen. Dette er et valgfritt sideoppdrag, helt uavhengig av drapssaken:
+Når kapittel 3 er nådd, kan spilleren spørre LFPSAS om hun trenger hjelp med noe. Hun har mistet tre små messingbjeller fra julelenken sin i hagen. Dette er et valgfritt sideoppdrag, helt uavhengig av drapssaken:
 
 1. Finn den første bjellen i snøen.
 2. Følg sporene videre til lyslykten.
@@ -77,7 +77,7 @@ De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Pl
 
 ### Let etter spor
 
-Alle åtte hovedbevis legges ut av administratoren på selvvalgte koordinater. Juleoppdraget har i tillegg tre valgfrie samleobjekter. Spilleren får bare se spor som er låst opp i riktig del av historien.
+Alle tolv hovedbevis legges ut av administratoren på selvvalgte koordinater. I tillegg finnes to valgfrie sidespor og tre julebjeller. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
 - **surface:** Administratoren plasserer en vanlig item frame på veggen og binder beviset til den. Den viser et navngitt papirark. Høyreklikk rammen for å hente dokumentet når historien har låst det opp. Spilleren får en ferdig skrevet bok med hele dokumentet.
 - **buried:** Administratoren velger én bestemt jord-, sand-, grus- eller snøblokk som dekker cachen. Spilleren må grave akkurat denne blokken med en spade. Da dukker en kiste opp i hullet – bare i spillerens egen visning. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet, skrivebeskyttet bok. Ingen tre-blokkers søkemekanikk. Hullet fylles tilbake med den opprinnelige blokken når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
@@ -116,7 +116,7 @@ En avbrutt melding advarer mot å stole på det første klokkeslettet. RockThatC
 
 **Spørsmålet spilleren skal besvare:** Hvilke deler av tidslinjen kan etterforskningen faktisk stole på?
 
-## De åtte bevisene
+## De tolv hovedbevisene
 
 | ID | Bevis | Foreslått område | Legges fram for |
 |---|---|---|---|
@@ -128,6 +128,10 @@ En avbrutt melding advarer mot å stole på det første klokkeslettet. RockThatC
 | skisse | Skissen av HMS HQ | Xaphams base | Xapham |
 | leveranse | Leveringskvitteringen | Varemottaket ved HMS HQ | Xapham |
 | melding | Den avbrutte meldingen | Politistasjonen | RockThatClock |
+| sjopiratskip_manifest | Det skjulte skipsmanifestet | Sjørøverskipet i sentrum | Proxmiozz |
+| casino_regnskap | Den doble regnskapsføringen | Casinoet i sentrum | NerdOmega |
+| clockwork_note | Kalibreringslappen | Klokkemekanismen i fjerde etasje | NerdOmega |
+| operator_ledger | Den gamle operatørprotokollen | Teknisk rom ved fjerde etasje | RockThatClock |
 
 Dette er forslag til fortellermessige steder, ikke tvungne koordinater. Administratoren velger selv hvor hvert bevis ligger og om det skal være synlig eller nedgravd.
 
@@ -184,7 +188,7 @@ Bind NPC-ene én og én mens du står tett på riktig figur:
 
 ## Plassering av bevis
 
-Alle åtte bevis må plasseres av administratoren. For `surface` plasserer du først en item frame på veggen og står ved den. For `buried` ser du på en egnet blokk i bakken.
+Alle tolv hovedbevis må plasseres av administratoren. For `surface` plasserer du først en item frame på veggen og står ved den. For `buried` ser du på en egnet blokk i bakken.
 
 Se status for alle plasseringer:
 
