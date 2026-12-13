@@ -108,13 +108,13 @@ Du kan også utelate modus; standard er `surface`:
 
 Spilleren får ikke se en markør med en gang. Når beviset er låst opp, må spilleren:
 
-- Holde en spade.
+- Holde en spade. Hvis spilleren ikke har noen spade i inventaret når `/jul` startes, får vedkommende en navngitt etterforskerspade automatisk.
 - Høyreklikke på oversiden av tre forskjellige jord-, sand-, grus- eller snøblokker.
 - Søke innenfor et område på omtrent 7×7 blokker rundt ankeret.
 - Når tre ulike blokker er undersøkt, avdekkes en virtuell tretønne én blokk over ankeret.
 - Høyreklikk tønnen for å hente beviset.
 
-Samme blokk teller bare én gang per spiller. Søket lagres, så det kan fortsettes etter logout eller serverrestart. Å flytte eller fjerne plasseringen nullstiller delvis cache-søk for den aktuelle cachen.
+Samme blokk teller bare én gang per spiller. `/jul status` viser hvor mange av de tre søkeblokkene som er undersøkt. Søket lagres, så det kan fortsettes etter logout eller serverrestart. Å flytte eller fjerne plasseringen nullstiller delvis cache-søk for den aktuelle cachen.
 
 **Viktig:** Søket bruker høyreklikk med spade som en undersøkelseshandling. Modden avbryter vanlig spadebruk på akkurat disse søkeblokkene, slik at bakken ikke blir gjort om til stier eller ødelagt. Den faktiske verdenen forblir urørt.
 
