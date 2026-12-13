@@ -319,33 +319,13 @@ public final class EasyNpcIntegration {
         ensureOpeningDialog(easyNPC);
     }
 
-    /** Returns the highest episode unlocked by this player's evidence and the Oslo advent calendar. */
+    /** All five story chapters are evidence-driven and can be completed in one session. */
     public static int chapterFor(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return 0;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        int previousEpisode = data.unlockedEpisodeFor(player);
-        int storyEpisode = storyChapterFor(player);
-
-        // Operators can playtest the complete mystery in one session. This bypasses
-        // only the real-world advent-calendar date gate; evidence and story conditions
-        // still determine which episode is actually available.
-        if (player.hasPermissions(2)) {
-            return storyEpisode;
-        }
-
-        int availableEpisode = data.refreshUnlockedEpisode(
-            player, storyEpisode, java.time.LocalDate.now(java.time.ZoneId.of("Europe/Oslo")));
-        if (availableEpisode > previousEpisode) {
-            player.displayClientMessage(Component.literal(
-                "§6§lNY LUKE ER ÅPEN! §8» §fEpisode " + availableEpisode + " – "
-                    + episodeTitle(availableEpisode)
-                    + "§7. En ny del av mysteriet venter. Skriv §f/jul luke §7for å se oppgaven."),
-                false);
-        }
-        return Math.min(storyEpisode, availableEpisode);
+        return storyChapterFor(player);
     }
 
-    /** Story progress before the once-per-day episode gate is applied. */
+    /** Story progress is based only on this player's collected, linked and presented evidence. */
     private static int storyChapterFor(ServerPlayer player) {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if ((!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2"))
