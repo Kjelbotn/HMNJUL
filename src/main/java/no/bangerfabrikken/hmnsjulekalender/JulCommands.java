@@ -116,7 +116,9 @@ public final class JulCommands {
                     c.getSource(), EntityArgument.getPlayer(c, "player"))));
 
         var finale = Commands.literal("fasit")
-            .executes(c -> MysteryService.adminRevealStatus(c.getSource()))
+            .executes(c -> MysteryService.adminFinaleStatus(c.getSource()))
+            .then(Commands.literal("reveal")
+                .executes(c -> MysteryService.adminRevealStatus(c.getSource())))
             .then(Commands.literal("set")
                 .then(Commands.argument("morder", StringArgumentType.word())
                     .then(Commands.argument("forklaring", StringArgumentType.greedyString())
