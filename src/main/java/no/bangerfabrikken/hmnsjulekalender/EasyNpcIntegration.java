@@ -467,10 +467,10 @@ public final class EasyNpcIntegration {
         int currentChapter = chapterFor(player);
         if (currentChapter <= previousChapter) return;
         String message = switch (currentChapter) {
-            case 2 -> "§aKAPITTEL 2 – TIDSLINJEN §8» §fNerdOmega er tilgjengelig utenfor fjøset. Vaktlisten og vedlikeholdsloggen stemmer ikke. Legg loggen fram for ham, og finn analysen hans.";
-            case 3 -> "§aKAPITTEL 3 – VITNET §8» §fLFPSAS venter utenfor huset. NerdOmegas tidslinjer trenger en uavhengig observasjon. Legg fram vitnenotatet, og undersøk inventarlisten.";
-            case 4 -> "§aKAPITTEL 4 – RUTEN §8» §fXapham står utenfor basen. Nå må dere finne ut hvordan noen kunne bevege seg i HMS HQ. Legg fram skissen og leveringskvitteringen.";
-            case 5 -> "§aKAPITTEL 5 – KLOKKEN §8» §fRockThatClock er tilgjengelig i fjerde etasje. Legg fram meldingen og vedlikeholdsloggen. Sammenlign tilgang, tidslinje og bevegelse før du anklager noen.";
+            case 2 -> "§aKAPITTEL 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
+            case 3 -> "§aKAPITTEL 3 – VITNET §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
+            case 4 -> "§aKAPITTEL 4 – DEN SKJULTE RUTEN §8» §fAdgangslisten kan ikke forklare hvordan noen kom seg inn. Inventarlisten har et usignert brikkenummer, og Xaphams skisse viser servicegangen. Nå må du undersøke om den forseglede pakken passer med den ruten.";
+            case 5 -> "§aKAPITTEL 5 – DET SISTE VARSELET §8» §fPakken ble flyttet, og noen advarte om at klokkeslettene kunne være feil. RockThatClock kan forklare hva systemet faktisk registrerte. Ta med meldingen og vedlikeholdsloggen til fjerde etasje.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
