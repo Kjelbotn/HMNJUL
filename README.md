@@ -209,7 +209,7 @@ Nedgravd cache (se på en jord-, sand-, grus- eller snøblokk):
 /jul admin evidence place julebjelle_3 buried
 ~~~
 
-For en nedgravd cache graver spilleren opp tre forskjellige blokker i et område på omtrent 7×7 blokker rundt ankeret. Ankeret skal være en blokk i bakken som passer til graving (jord/gress, sand, grus eller snø). Spilleren må bruke en spade. Fremdriften lagres per spiller. Når spilleren går minst åtte blokker fra et gravd hull, fylles akkurat den blokken igjen med gress. Eventuelle gjenværende hull fylles også ved /jul leave eller frakobling. To nedgravde cacheområder kan ikke overlappe.
+For en nedgravd cache graver spilleren opp nøyaktig den registrerte dekkblokken med en spade. Kistemarkøren vises i hullet bare for den spilleren. Høyreklikk kisten for å hente Written Book-dokumentet. Når spilleren går minst åtte blokker unna, bruker /jul leave eller kobler fra, fylles hullet tilbake med den opprinnelige blokken. To nedgravde cacheområder kan ikke overlappe.
 
 Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 
