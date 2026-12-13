@@ -280,6 +280,7 @@ public final class MysteryService {
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
                 + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
                 + "\n§7Samtaletemaer undersøkt: §f" + interviews
+                + "\n§7Avhørsvalg tatt: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f5"
                 + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                 + "\n§7Fasiten: " + finaleStatus
                 + "\n§7Skriv §f/jul sak §7for å se hva sporene samlet forteller."),
@@ -502,6 +503,18 @@ public final class MysteryService {
             } else if (data.hasEvidence(player, link.first()) && data.hasEvidence(player, link.second())) {
                 report.append("§6• §f").append(link.title()).append(" §8– §7klar til å vurderes\n");
             }
+        }
+        report.append("\n");
+
+        List<String> interrogationNotes = EasyNpcIntegration.interrogationChoiceNotes(player);
+        report.append("§e§lAVHØRSVALG OG TILLEGGSMOMENTER\n");
+        if (interrogationNotes.isEmpty()) {
+            report.append("§8Ingen valgfrie avhør er gjennomført ennå. Når du har lagt fram et relevant bevis for en NPC, kan du følge opp saken på to ulike måter.\n");
+        } else {
+            for (String note : interrogationNotes) {
+                report.append("§b• §f").append(note).append("\n");
+            }
+            report.append("§7Disse forklaringene gir kontekst, men er ikke selvstendige bevis.\n");
         }
         report.append("\n");
 
