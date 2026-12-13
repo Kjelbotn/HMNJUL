@@ -131,7 +131,8 @@ public final class VirtualEvidenceService {
             case "casino_regnskap" ->
                 data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
             case "melding" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap");
+                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
+                    && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap");
             case "julebjelle_1" ->
                 data.hasInterview(player, "lfpsas_topic_5");
             case "julebjelle_2" ->
