@@ -343,7 +343,7 @@ public final class MysteryService {
         String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\n§7Luke: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
+                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
                 + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
                 + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
@@ -371,7 +371,7 @@ public final class MysteryService {
         int episode = EasyNpcIntegration.chapterFor(player);
         String title = EasyNpcIntegration.episodeTitle(episode);
         StringBuilder message = new StringBuilder("§c§lJULEKALENDEREN – HVEM DREPTE HMS?\n");
-        message.append("§6§lLUKE ").append(episode).append(" AV 5 §8» §f").append(title).append("\n");
+        message.append("§6§lKAPITTEL ").append(episode).append(" AV 5 §8» §f").append(title).append("\n");
         message.append("§7Status: §aEtterforskningen er åpen.\n")
             .append("§eNeste oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
         if (data.hasInterview(player, "lfpsas_topic_5")) {
