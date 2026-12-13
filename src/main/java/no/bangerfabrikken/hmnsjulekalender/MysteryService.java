@@ -543,13 +543,19 @@ public final class MysteryService {
             + "§e1. §fBind NPC-ene: §7/jul admin npc bind <mål>\n"
             + "§e2. §fPlasser hovedbevis: §7/jul admin evidence place <id> surface §8(eller buried)\n"
             + "§e3. §fKontroller alle plasseringer: §7/jul admin setup\n"
-            + "§e4. §fBygg NPC-ruter ved å stå på hvert punkt: §7/jul admin npc path start <scene> §8→ §7/jul admin npc path add <scene>\n"
+            + "§e4. §fFor hver NPC-rute: bruk §7/jul admin npc path start <scene>§f, stå på hvert rutepunkt og kjør §7/jul admin npc path add <scene> §ffor hvert punkt.\n"
             + "§e5. §fSentrumspath §7proximozz_city §8må ha fire punkter: 1 skipet (stopp), 2 ved casinoinngangen (sjekkpunkt), 3 inne i casinoet (stopp), 4 utenfor casinoet (sjekkpunkt).\n"
             + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>.\n"
             + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
             + "§e7. §fSett fasit før avsløring: §7/jul admin fasit set <morder> <forklaring>\n"
             + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
-            + "§8Viktig: surface binder nærmeste item frame. Stå tett på og ha bare riktig frame i nærheten. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
+            + "§8Viktig: surface binder nærmeste item frame, og nekter å overskrive en frame som inneholder en dekorasjon. Stå helt inntil den tomme, riktige framen. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
+        source.sendSuccess(() -> Component.literal("§6§lDE TI HOVEDBEVISENE"), false);
+        for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
+            source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
+                + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
+        }
+        source.sendSuccess(() -> Component.literal("§7Bruk §fburied §7i stedet for §fsurface §7hvis beviset skal ligge under bakken. Skip og casino er obligatoriske hovedspor; julebjellene/eldre bonusbevis er valgfrie."), false);
         return 1;
     }
 
