@@ -861,6 +861,12 @@ public final class EasyNpcIntegration {
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
                 "Han peker på tidsstempelet. «Dette er når systemet skrev linjen. Jeg har sagt det før: en logg er ikke et øye som ser alt. Men det betyr ikke at jeg manipulerte den.»";
+            case "lfpsas:julebjelle_1" ->
+                "LFPSAS smiler. «Den første! Se etter den neste ved lyslykten. Jeg håper ikke den har frosset fast.»";
+            case "lfpsas:julebjelle_2" ->
+                "«To av tre!» Hun ler lett. «Den siste må ligge ved det store grantreet. Der pleier jeg å henge fuglematen.»";
+            case "lfpsas:julebjelle_3" ->
+                "«Alle tre! Nå blir det jul i hagen. Kom tilbake med bjellene, så skal du få en liten overraskelse.»";
             default -> "Han tar imot dokumentet og leser det nøye før han svarer.";
         };
     }
@@ -892,6 +898,12 @@ public final class EasyNpcIntegration {
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
                 "Etterforskningen er komplett. Bruk /jul sak for å gå gjennom sporene, og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
+            case "lfpsas:julebjelle_1" ->
+                "Se etter den andre bjellen ved lyslykten i LFPSAS sin hage.";
+            case "lfpsas:julebjelle_2" ->
+                "Den siste bjellen ligger ved det store grantreet i hagen.";
+            case "lfpsas:julebjelle_3" ->
+                "Lever alle tre bjellene tilbake til LFPSAS for juleoverraskelsen.";
             default ->
                 "Bruk /jul status for å se neste oppgave i etterforskningen.";
         };
