@@ -116,6 +116,9 @@ public final class AdminBookService {
 
         Deduksjonen skal være at det finnes et pengespor for å skjule lasten, men R.K. er ikke identifisert.
 
+        VALGFRITT SIDESPOR I SENTRUM
+        Etter at hovedmanifestet er levert til Proxmiozz, låses et ekstra manifest opp i kapteinens lugar på sjørøverskipet. Det peker tilbake på NORDLYS-17. Når dette er funnet, låses en ekstra regnskapsside opp bak spillebordene på casinoet. De to dokumentene gir mer bakgrunn om den skjulte betalingen, men teller ikke i hovedsakens krav.
+
         SCENE 6 – KLOKKEN OG OPERATØREN
         Spilleren finner kalibreringslappen bak veggklokken i fjerde etasje. Den viser en krets som kunne stoppe veggklokken mens serverloggen fortsatte. Spilleren leverer lappen til NerdOmega.
 
@@ -228,8 +231,8 @@ public final class AdminBookService {
         Det må være luft over dekkblokken. Nedgravde cacher må stå minst sju blokker fra hverandre i X eller Z og ikke overlappe i høyde. Ikke bygg en permanent kiste på markørposisjonen.
 
         VALGFRIE SIDESPOR
-        bonus_sjopiratskip låses opp etter at hovedmanifestet er levert til Proxmiozz.
-        bonus_casino_regnskap låses opp etter at bonusmanifestet er funnet.
+        bonus_sjopiratskip – anbefalt i kapteinens lugar på sjørøverskipet. Låses opp etter at hovedmanifestet er levert til Proxmiozz.
+        bonus_casino_regnskap – anbefalt bak spillebordene/i casinoets bakrom. Låses opp etter at bonusmanifestet er funnet.
         Disse to dokumentene er valgfrie og teller ikke i hovedsakens tolv bevis eller deduksjoner.
         LFPSAS sine julebjeller: julebjelle_1, julebjelle_2 og julebjelle_3. Plasser dem i hagen: først i snøen, deretter ved lyslykten, til slutt ved grantreet. De låses opp i rekkefølge etter at LFPSAS har fortalt om dem. Alle tre leveres tilbake til LFPSAS for en engangsbelønning.
 
