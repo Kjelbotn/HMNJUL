@@ -181,7 +181,7 @@ public final class EasyNpcIntegration {
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
             if (data.recordInterview(player, arguments.get(0))) {
                 player.displayClientMessage(Component.literal(
-                    "§8[SAKSMAPPEN] §7Avhørsvalget er lagret. Du kan lese valget igjen i samtalen med personen."), false);
+                    "§8[SAKSMAPPEN] §7Avhørsvalget er lagret i din personlige etterforskningsmappe."), false);
             }
         });
 
@@ -432,6 +432,38 @@ public final class EasyNpcIntegration {
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
             : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
+    }
+
+    /** Returns the optional interrogation outcomes recorded by this player's own case file. */
+    public static List<String> interrogationChoiceNotes(ServerPlayer player) {
+        if (player == null) return List.of();
+        Set<String> interviews = MysterySavedData.get(player.serverLevel()).interviewsFor(player);
+        List<String> notes = new ArrayList<>();
+        addChoiceNote(notes, interviews, "choice_proximozz_accountability_a",
+            "Proxmiozz: Du konfronterte ham med at han lot HMS sine inspeksjoner fortsette.");
+        addChoiceNote(notes, interviews, "choice_proximozz_accountability_b",
+            "Proxmiozz: Du ba ham forklare rakettoppskytningen mot HMS sin base.");
+        addChoiceNote(notes, interviews, "choice_nerdomega_method_a",
+            "NerdOmega: Du krevde rådata og ba ham skille registrering fra teori.");
+        addChoiceNote(notes, interviews, "choice_nerdomega_method_b",
+            "NerdOmega: Du fikk se den skjulte backupkopien.");
+        addChoiceNote(notes, interviews, "choice_lfpsas_trust_a",
+            "LFPSAS: Du bygget tillit, og hun fortalte om metallporten ved servicegangen.");
+        addChoiceNote(notes, interviews, "choice_lfpsas_trust_b",
+            "LFPSAS: Du spurte hvorfor hun ventet med å fortelle om observasjonen.");
+        addChoiceNote(notes, interviews, "choice_xapham_audit_a",
+            "Xapham: Du krevde originalfila og versjonshistorikken.");
+        addChoiceNote(notes, interviews, "choice_xapham_audit_b",
+            "Xapham: Du konfronterte ham med at han flyttet pakken uten signert kvittering.");
+        addChoiceNote(notes, interviews, "choice_hms_defence_a",
+            "RockThatClock: Du konfronterte ham med motsetningene i loggene.");
+        addChoiceNote(notes, interviews, "choice_hms_defence_b",
+            "RockThatClock: Du lot ham forklare hvorfor inspeksjonene gikk så langt.");
+        return List.copyOf(notes);
+    }
+
+    private static void addChoiceNote(List<String> notes, Set<String> interviews, String id, String note) {
+        if (interviews.contains(id)) notes.add(note);
     }
 
     public static String displayNameForCommand(String npcId) {
@@ -879,7 +911,7 @@ public final class EasyNpcIntegration {
         String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
 
         DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\\n\\n<gold><bold>ETTERFORSKNINGSMAPPEN</bold></gold>\\n"
+            + "\n\n<gold><bold>ETTERFORSKNINGSMAPPEN</bold></gold>\n"
             + "<dark_gray>Dette er en tilleggsforklaring, ikke et nytt bevis. Vurder den sammen med dokumentene.</dark_gray>");
         response.setDialogButton(openDialogButton(
             "Tilbake til hovedmenyen", "default", null, null));
