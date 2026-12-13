@@ -120,17 +120,26 @@ public final class ClaimAccessService {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        if (isAllowedMysteryDoor(player, pos, state)) return;
+        if (isAllowedMysteryDoor(player, pos, state)) {
+            temporarilyEnableFtbBypass(player);
+            return;
+        }
 
         // Preserve the existing virtual clue interaction (the marker is client-side only).
         String marker = MysterySavedData.get(level).findEvidenceAtMarker(
             level.dimension().location().toString(), pos);
-        if (marker != null && state.isAir()) return;
+        if (marker != null && state.isAir()) {
+            temporarilyEnableFtbBypass(player);
+            return;
+        }
 
         // Shovel searching remains a right-click action, but only at an assigned cache site.
         if (isShovel(player) && event.getFace() == Direction.UP
             && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
-            && isBuriedSearchBlock(player, pos)) return;
+            && isBuriedSearchBlock(player, pos)) {
+            temporarilyEnableFtbBypass(player);
+            return;
+        }
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
@@ -142,7 +151,9 @@ public final class ClaimAccessService {
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
 
-        boolean diggableGround = state.is(BlockTags.DIRT)
+        boolean diggableGround = state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
+            || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT)
+            || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)
             || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
             || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
         if (!isShovel(player) || !diggableGround || !isBuriedSearchBlock(player, pos)) {
@@ -162,6 +173,7 @@ public final class ClaimAccessService {
         DUG_BLOCKS.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>())
             .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable()));
         event.setExpToDrop(0);
+        temporarilyEnableFtbBypass(player);
 
         int progress = data.buriedSearchCount(player, evidenceId);
         if (progress < VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED) {
@@ -178,6 +190,16 @@ public final class ClaimAccessService {
                 "§6§lNOE GLIMTER I JORDA! §fDu finner noe begravd under bakken. "
                     + "Se etter den virtuelle tretønnen og høyreklikk den for å hente beviset."), false);
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onRightClickBlockEnd(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBreakBlockEnd(BlockEvent.BreakEvent event) {
+        if (event.getPlayer() instanceof ServerPlayer player) restoreTemporaryBypass(player);
     }
 
     @SubscribeEvent
@@ -207,7 +229,8 @@ public final class ClaimAccessService {
 
     private static void restoreGrass(ServerPlayer player, TrackedBlock block) {
         ServerLevel level = player.getServer().getLevel(block.dimension());
-        if (level == null || !level.hasChunkAt(block.position())) return;
+        if (level == null) return;
+        level.getChunkAt(block.position());
         if (level.getBlockState(block.position()).isAir()) {
             level.setBlock(block.position(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
         }
