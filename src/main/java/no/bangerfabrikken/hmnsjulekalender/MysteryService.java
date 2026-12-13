@@ -26,6 +26,8 @@ import net.minecraft.world.phys.HitResult;
 public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
+    private static final String CANONICAL_SOLUTION = "RockThatClock";
+    private static final String DEFAULT_FINALE_TEXT = "RockThatClock var personen bak identiteten HMS. Han iscenesatte HMS sin død for å forlate den gamle operatørrollen uten å miste tilgangene. Den forseglede lasten NORDLYS-17 fraktet den gamle navnelappen og operatørnøkkelen ut av HMS HQ. Casinoet delte betalingen for å holde forflytningen utenfor protokollen. Xapham ble brukt til å flytte lasten, mens redstone-kretsen stanset veggklokken ved midnatt og lot serverloggen fortsette. Den gamle operatørprotokollen viser at HMS og R.K. brukte samme nøkkel. RockThatClock var ikke en tilfeldig tekniker som fant sporene – han var HMS hele tiden. Han var ansvarlig for den iscenesatte døden og forsøket på å skjule identiteten sin.";
 
     private record EvidenceLink(
         String id, String first, String second, String title, String question,
@@ -126,6 +128,7 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
             return 0;
         }
+        ensureCanonicalFinale(MysterySavedData.get(player.serverLevel()));
         ensureInvestigationShovel(player);
         boolean newlyOpened = JulModeService.enter(player);
         if (newlyOpened) {
@@ -1088,10 +1091,35 @@ public final class MysteryService {
         return 1;
     }
 
+    /** Seeds the fixed culprit and default reveal text without exposing either to players. */
+    private static void ensureCanonicalFinale(MysterySavedData data) {
+        if (data == null || data.isFinaleRevealed()) return;
+        String explanation = data.finaleText().isBlank() ? DEFAULT_FINALE_TEXT : data.finaleText();
+        if (!CANONICAL_SOLUTION.equals(data.solutionName()) || !explanation.equals(data.finaleText())) {
+            data.configureFinale(CANONICAL_SOLUTION, explanation);
+        }
+    }
+
+    /** Administrator-only status; this never reveals the culprit or the stored explanation. */
+    public static int adminFinaleStatus(CommandSourceStack source) {
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        ensureCanonicalFinale(data);
+        if (data.isFinaleRevealed()) {
+            source.sendSuccess(() -> Component.literal("§aFasiten er allerede avslørt."), false);
+            return 1;
+        }
+        source.sendSuccess(() -> Component.literal(
+            "§6§lFASITSTATUS\n§aLøsningen er konfigurert og lagret privat.\n"
+                + "§eAvsløring låst til 24. desember 2026 (Europe/Oslo).\n"
+                + "§7Bruk §f/jul admin fasit reveal §7på julaften for å publisere forklaringen."), false);
+        return 1;
+    }
+
     public static int configureFinale(CommandSourceStack source, String suspect, String explanation) {
         String canonical = canonicalSuspect(suspect);
-        if (canonical == null || explanation == null || explanation.isBlank()) {
-            source.sendFailure(Component.literal("§cOppgi en gyldig morder og en forklaring."));
+        if (canonical == null || !CANONICAL_SOLUTION.equals(canonical)
+            || explanation == null || explanation.isBlank()) {
+            source.sendFailure(Component.literal("§cMorderen er fastlagt i historien. Bruk RockThatClock (eller HMS som eldre alias) og oppgi en forklaring."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(source.getLevel());
@@ -1108,13 +1136,13 @@ public final class MysteryService {
     }
 
     public static int adminRevealStatus(CommandSourceStack source) {
-        if (!isRevealDate() && !source.hasPermission(2)) {
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        ensureCanonicalFinale(data);
+        if (!isRevealDate()) {
             source.sendFailure(Component.literal(
-                "§cDen endelige fasiten er låst. Den kan først åpnes 24. desember 2026 (Europe/Oslo)."));
+                "§cFasiten er låst for alle, også administratorer. Den kan først åpnes 24. desember 2026 (Europe/Oslo)."));
             return 0;
         }
-
-        MysterySavedData data = MysterySavedData.get(source.getLevel());
         if (data.isFinaleRevealed()) {
             source.sendFailure(Component.literal("§eFasiten er allerede avslørt."));
             return 0;
