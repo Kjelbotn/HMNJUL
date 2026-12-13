@@ -372,7 +372,7 @@ public final class MysterySavedData extends SavedData {
                     ListTag positions = search.getList("Positions", Tag.TAG_LONG);
                     Set<Long> searched = new LinkedHashSet<>();
                     for (int positionIndex = 0; positionIndex < positions.size(); positionIndex++) {
-                        searched.add(positions.getLong(positionIndex));
+                        searched.add(((net.minecraft.nbt.LongTag) positions.get(positionIndex)).getAsLong());
                     }
                     file.buriedSearches.put(evidenceId, searched);
                 }
