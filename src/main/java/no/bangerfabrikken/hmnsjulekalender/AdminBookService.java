@@ -2,6 +2,7 @@ package no.bangerfabrikken.hmnsjulekalender;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -297,11 +298,19 @@ public final class AdminBookService {
 
     private AdminBookService() {}
 
-    public static int giveStory(ServerPlayer player) {
+    public static int giveStory(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Bøkene må gis til en spiller. Stå i spillet og bruk kommandoen."));
+            return 0;
+        }
         return give(player, "Hvem drepte HMS?", STORY);
     }
 
-    public static int giveSetup(ServerPlayer player) {
+    public static int giveSetup(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Bøkene må gis til en spiller. Stå i spillet og bruk kommandoen."));
+            return 0;
+        }
         return give(player, "Julemysteriet – Oppsett", SETUP);
     }
 
@@ -328,9 +337,9 @@ public final class AdminBookService {
             StringBuilder paragraphPage = new StringBuilder();
             for (String word : paragraph.trim().split("\\s+")) {
                 if (word.isEmpty()) continue;
-                int extra = paragraphPage.isEmpty() ? word.length() : word.length() + 1;
+                int extra = paragraphPage.length() == 0 ? word.length() : word.length() + 1;
                 if (paragraphPage.length() + extra > MAX_PAGE_CHARS) {
-                    if (!page.isEmpty()) {
+                    if (page.length() > 0) {
                         pages.add(page.toString());
                         page.setLength(0);
                     }
