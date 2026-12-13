@@ -94,11 +94,19 @@ public final class EvidenceEvents {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
-                player.displayClientMessage(Component.literal(
-                    (buried ? "§6§lCACHE ÅPNET: §f" : "§6§lBEVIS FUNNET: §f")
-                        + evidence.title()
-                        + "\n§7Du har lagt funnet i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese dokumentet."),
-                    false);
+                if (id.startsWith("julebjelle_")) {
+                    player.displayClientMessage(Component.literal(
+                        "§6§lJULEBJELLE FUNNET! §f" + evidence.title()
+                            + "\n§7" + evidence.finding()
+                            + "\n§e" + evidence.nextStep()),
+                        false);
+                } else {
+                    player.displayClientMessage(Component.literal(
+                        (buried ? "§6§lCACHE ÅPNET: §f" : "§6§lBEVIS FUNNET: §f")
+                            + evidence.title()
+                            + "\n§7Du har lagt funnet i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese dokumentet."),
+                        false);
+                }
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 MysteryService.notifyAvailableDeductions(player);
