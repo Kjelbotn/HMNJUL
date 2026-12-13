@@ -72,6 +72,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
     private static final ResourceLocation START_SCENE_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_scene");
+    private static final ResourceLocation SCENE_WAYPOINT_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "scene_waypoint_available");
 
     private EasyNpcIntegration() {}
 
@@ -119,6 +121,13 @@ public final class EasyNpcIntegration {
             return !data.hasEvidence(player, evidenceId)
                 && data.evidencePlacement(evidenceId) != null
                 && VirtualEvidenceService.isAvailableFor(player, evidenceId);
+        });
+        ConditionRegistry.register(SCENE_WAYPOINT_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            MysterySavedData.SceneWaypoint waypoint =
+                MysterySavedData.get(player.serverLevel()).sceneWaypoint(condition.customData());
+            return waypoint != null
+                && waypoint.dimension().equals(player.serverLevel().dimension().location().toString());
         });
         ActionRegistry.register(START_SCENE_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
@@ -1095,7 +1104,9 @@ public final class EasyNpcIntegration {
         ActionDataSet actions = new ActionDataSet();
         actions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
         actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, "jul_scene_started"));
-        return new DialogButtonEntry(buttonText, "jul_scene_" + sceneId, actions);
+        DialogButtonEntry button = new DialogButtonEntry(buttonText, "jul_scene_" + sceneId, actions);
+        return button.withConditions(Set.of(
+            new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
     }
 
     private static DialogButtonEntry openDialogButton(
