@@ -875,7 +875,7 @@ public final class EasyNpcIntegration {
             case "nerdomega" -> addInterrogationChoice(
                 dialogs, main, displayName, npcId, "hms_logg", "method",
                 "Krev rådata: Ikke flere teorier",
-                "NerdOmega sukker. «Greit. Rålinjen viser en konto og en registrering, ikke et ansikt. Jeg har brukt altfor mye tid på å koble punkter som kanskje ikke hører sammen. Det betyr ikke at loggen er ubrukelig – bare at vi må finne en uavhengig kilde før vi peker på noen.»",
+                "NerdOmega slår pekefingeren i bordet. «Greit. Rålinjen viser en konto og en registrering, ikke et jævla ansikt. Jeg har brukt altfor mye tid på å koble punkter som kanskje ikke hører sammen. Men den linja er ikke verdiløs. Finn en uavhengig kilde, så kan vi begynne å skille fakta fra alt det forbanna røyksløret.»",
                 "Be ham vise backupkopien",
                 "Han drar en mappe ut fra under bordet. «Denne kopien er eldre enn den siste oppryddingen. En linje ser annerledes ut her, men jeg kan ikke bevise hvem som endret den eller hvorfor. Jeg holdt den skjult fordi jeg visste at noen kom til å kalle det konspirasjon. Nå får du se den. Ikke spre den som en tilståelse.»");
             case "lfpsas" -> addInterrogationChoice(
@@ -893,7 +893,7 @@ public final class EasyNpcIntegration {
             case "hms" -> addInterrogationChoice(
                 dialogs, main, displayName, npcId, "melding", "defence",
                 "Konfronter ham med motsetningene i loggene",
-                "RockThatClock blir stille. «Jeg ser hva du mener. Jeg hadde tilgang til systemet, og det gir meg mulighet til å endre mye. Men mulighet er ikke bevis. Hvis en konto ble brukt, må vi finne ut hvem som faktisk satt bak den. Jeg ber deg ikke om å stole på meg – jeg ber deg kontrollere det.»",
+                "RockThatClock lar blikket hvile på loggutskriften litt for lenge. «Jeg hadde tilgang, ja. Det har aldri vært noen hemmelighet. Men tilgang er ikke det samme som handling, og en konto er ikke et ansikt. Finn ut hvem som hadde nøkkelen, hvem som kunne komme inn i etasjen, og hvem som hadde noe å tjene på at klokken viste feil. Ikke la meg slippe unna kontrollen – men ikke la meg bli dømt på tilgang alene heller.»",
                 "La ham forklare hvorfor inspeksjonene gikk så langt",
                 "Han ser bort et øyeblikk. «Jeg mente at jeg beskyttet serveren. Noen ganger lot jeg inspeksjoner vare altfor lenge, og jeg skjønner at det kunne føles som tortur når folk bare ville spille. Jeg burde ha satt tydeligere grenser. Men jeg ønsket faktisk at serveren skulle være et bra sted, også for dem som var uenige med meg.»");
             default -> { }
@@ -1017,7 +1017,7 @@ public final class EasyNpcIntegration {
             case "proximozz:vaktliste" ->
                 "Han legger kopien ved siden av originalen og blir stille. «Den er endret etter utskrift. HMS krevde at alle andre fulgte reglene, men hans egne spor var tydeligvis ikke like ryddige.»";
             case "nerdomega:hms_logg" ->
-                "Han griper arket med begge hender. «Der! Den jævla registreringen! HMS ba meg finne denne. Se på tidsstempelet – det er ikke sikkert det er tidspunktet handlingen skjedde.»";
+                "Han griper arket med begge hender. «Der! Den jævla registreringen! HMS ba meg finne akkurat denne. Se på tidsstempelet. Det er tidspunktet systemet skrev linja, ikke nødvendigvis da noen sto der. Hvis vi blander de to, får vi en pen tidslinje som er fullstendig forbanna ubrukelig.»";
             case "nerdomega:analyse" ->
                 "Han sprer arkene utover bordet. «Jeg har ikke blitt gal! To tidslinjer, to muligheter. Jeg trenger vitnet før noen kommer og sier at dette bare er enda en av NerdOmegas konspirasjoner.»";
             case "lfpsas:vitne_notat" ->
@@ -1029,13 +1029,13 @@ public final class EasyNpcIntegration {
             case "xapham:leveranse" ->
                 "Han åpner servernotatene sine. «Dette er pakken jeg flyttet. Jeg finner ingen vanlig mottakskvittering. Det betyr at noen ba meg gjøre jobben uten å etterlate den vanlige tekniske sporrekken. Ta kvitteringen til Proxmiozz. En patrulje fant noe ved sjørøverskipet.»";
             case "proximozz:sjopiratskip_manifest" ->
-                "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Det er sannsynligvis samme forsendelse. Men nå trenger vi å finne ut hvem som betalte for å skjule den. Sjekk casinoets interne regnskap.»";
+                "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Samme jævla kasse, vil jeg si. Men mottakeren er skåret bort, og noen har betalt for å holde lasten ute av protokollen. Sjekk casinoets interne regnskap. Og ikke kom tilbake med at R.K. må være et navn – jeg vil ha noe som faktisk holder i en avhørsrapport.»";
             case "nerdomega:casino_regnskap" ->
-                "NerdOmega leser begge postene og blir stille. «HMS skrev NORDLYS-17 i vedlikeholdsloggen også. Han må ha begynt å undersøke lasten før han døde. Det kan gi oss et mulig motiv, men vi må koble dokumentene før vi vet hvor sterkt sporet er. R.K. er fortsatt ikke et navn.»";
+                "NerdOmega leser begge postene og slutter å fikle med blyanten. «HMS skrev NORDLYS-17 i loggen også. Han fulgte altså samme spor. Det kan gi noen et motiv, men det beviser ikke at betalingen hadde noe med drapet å gjøre. Og R.K. er fortsatt ikke et navn, så slutt å stirre på de bokstavene som om de skal tilstå av seg selv.»";
             case "nerdomega:clockwork_note" ->
                 "NerdOmega holder kalibreringslappen opp mot lyset. «Tre streker. Samme trykk, samme plassering. Den som skrev dette, visste nøyaktig hvordan veggklokken kunne vise én ting mens serveren lagret noe annet. Men det forteller ikke hvem som sto ved kretsen den kvelden.»";
             case "hms:operator_ledger" ->
-                "RockThatClock legger hånden over nøkkelnummeret. «Dette er en gammel nøkkel. Den ble brukt under systemovergangen. Ikke bland et visningsnavn med en person.» Han skyver boken tilbake. «Hvor mange andre har sett den?»";
+                "RockThatClock legger hånden over nøkkelnummeret. «Dette er en gammel nøkkel fra systemovergangen. Slike nøkler ble beholdt mens profilene ble flyttet. Ikke bland et visningsnavn med en person.» Han lukker boken rolig, men blir sittende med hånden på omslaget. «Hvor mange andre har sett den? Og har noen tatt kopi av siden?»";
             case "hms:melding" ->
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
