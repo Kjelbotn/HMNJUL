@@ -77,7 +77,10 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
-                    + "§7Oppgaven din er å rekonstruere den siste delen av kvelden: hvem kunne komme inn, hvilken rute ble brukt, og hvorfor stemmer ikke klokkeslettene? Finn sporene, undersøk dem og velg forklaringen som bevisene støtter. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."),
+                    + "§7Oppgaven din er å rekonstruere den siste delen av kvelden: hvem kunne komme inn, hvilken rute ble brukt, og hvorfor stemmer ikke klokkeslettene? Finn sporene, undersøk dem og velg forklaringen som bevisene støtter. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
+                    + "\\n\\n§6§lFEM EPISODER – ÉN NY LUKE OM DAGEN"
+                    + "\\n§7Når du har fullført dagens episode, må du vente til neste kalenderdag før neste del åpnes. Følg med i neste episode …"
+                    + "\\n§7Skriv §f/jul luke §7for å se dagens oppgave og neste cliffhanger."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
