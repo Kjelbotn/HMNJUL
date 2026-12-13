@@ -105,14 +105,14 @@ public final class VirtualEvidenceService {
             case "analyse", "vitne_notat" -> 2;
             case "inventar" -> 3;
             case "skisse" -> 3;
-            case "leveranse", "melding" -> 4;
+            case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "melding" -> 4;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
             default -> 1;
         };
         if (episode < requiredEpisode) return false;
         return switch (evidenceId) {
             case "vaktliste" ->
-                data.hasInterview(player, "proximozz_topic_2");
+                data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2");
             case "hms_logg" ->
                 data.hasEvidenceDelivery(player, "proximozz", "vaktliste");
             case "analyse" ->
@@ -125,8 +125,13 @@ public final class VirtualEvidenceService {
                 data.hasEvidenceDelivery(player, "lfpsas", "inventar");
             case "leveranse" ->
                 data.hasEvidenceDelivery(player, "xapham", "skisse");
+            case "sjopiratskip_manifest" ->
+                data.hasEvidenceDelivery(player, "xapham", "leveranse")
+                    && data.hasInterview(player, "proximozz_city_lead");
+            case "casino_regnskap" ->
+                data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
             case "melding" ->
-                data.hasEvidenceDelivery(player, "xapham", "leveranse");
+                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap");
             case "julebjelle_1" ->
                 data.hasInterview(player, "lfpsas_topic_5");
             case "julebjelle_2" ->
@@ -138,8 +143,7 @@ public final class VirtualEvidenceService {
     }
 
     /**
-     * Resolves a shovel interaction to the nearest unlocked buried cache within its
-     * search radius. The admin chooses the centre by placing the clue on a block.
+     * Resolves a shovel break only when it hits the exact cover block registered by the admin.
      */
     public static String findBuriedEvidenceNear(ServerPlayer player, BlockPos searchedBlock) {
         if (player == null || !JulModeService.isActive(player)) return null;
