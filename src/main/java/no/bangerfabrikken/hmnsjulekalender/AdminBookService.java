@@ -348,7 +348,7 @@ public final class AdminBookService {
                         paragraphPage.setLength(0);
                     }
                 }
-                if (!paragraphPage.isEmpty()) paragraphPage.append(' ');
+                if (paragraphPage.length() > 0) paragraphPage.append(' ');
                 paragraphPage.append(word);
             }
             if (!paragraphPage.isEmpty()) {
@@ -356,11 +356,11 @@ public final class AdminBookService {
                     pages.add(page.toString());
                     page.setLength(0);
                 }
-                if (!page.length() == 0) page.append("\n\n");
+                if (page.length() > 0) page.append("\n\n");
                 page.append(paragraphPage);
             }
         }
-        if (!page.isEmpty()) pages.add(page.toString());
+        if (page.length() > 0) pages.add(page.toString());
         if (pages.size() > 100) throw new IllegalStateException("Adminboken overskrider Minecrafts grense på 100 sider.");
         return List.copyOf(pages);
     }
