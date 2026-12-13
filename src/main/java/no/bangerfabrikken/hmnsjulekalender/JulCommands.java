@@ -65,6 +65,11 @@ public final class JulCommands {
                     .executes(c -> MysteryService.adminRemoveEvidence(c.getSource(),
                         StringArgumentType.getString(c, "id")))));
 
+        var doors = Commands.literal("door")
+            .then(Commands.literal("add").executes(c -> MysteryService.adminMysteryDoor(c.getSource(), true)))
+            .then(Commands.literal("remove").executes(c -> MysteryService.adminMysteryDoor(c.getSource(), false)))
+            .then(Commands.literal("list").executes(c -> MysteryService.adminMysteryDoorList(c.getSource())));
+
         var reset = Commands.literal("reset")
             .then(Commands.argument("player", EntityArgument.player())
                 .executes(c -> MysteryService.adminResetPlayer(
@@ -82,6 +87,7 @@ public final class JulCommands {
         var admin = Commands.literal("admin").requires(s -> s.hasPermission(2))
             .then(npc)
             .then(adminEvidence)
+            .then(doors)
             .then(reset)
             .then(finale);
         root.then(admin);
