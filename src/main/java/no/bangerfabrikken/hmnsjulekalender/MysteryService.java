@@ -348,7 +348,7 @@ public final class MysteryService {
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
                 + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
                 + "\n§7Samtaletemaer undersøkt: §f" + interviews
-                + "\n§7Avhørsvalg tatt: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f5"
+                + "\n§7Avhørsvalg tatt: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f6"
                 + "\n§7Julebjeller funnet: §f" + gardenBellCount(data, player) + "§7/§f3"
                 + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                 + "\n§7Fasiten: " + finaleStatus
@@ -937,7 +937,7 @@ public final class MysteryService {
         }
         if (explanation == null || explanation.trim().length() < 12) {
             source.sendFailure(Component.literal(
-                "§cSkriv en kort begrunnelse. Forklar minst hva du mener sporene om tilgang, tid eller bevegelse viser."));
+                "§cSkriv en kort begrunnelse. Forklar hvordan tilgang, tidslinje, forflytning, pengesporet og operatøridentiteten støtter anklagen din."));
             return 0;
         }
         if (!JulModeService.isActive(player)) {
@@ -947,14 +947,14 @@ public final class MysteryService {
         if (EasyNpcIntegration.chapterFor(player) < 5) {
             String nextDate = MysterySavedData.get(player.serverLevel()).nextEpisodeDateFor(player);
             source.sendFailure(Component.literal(
-                "§cDen siste luken er ikke åpen ennå. Fullfør episodene i rekkefølge. "
+                "§cKapittel 5 er ikke åpnet ennå. Fullfør de foregående sporene i rekkefølge. "
                     + (nextDate.isBlank() ? "Fortsett etterforskningen først." : "Neste episode åpner " + nextDate + ".")));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
-                "§cDu er ikke ferdig med etterforskningen. Alle ti hovedbevis må finnes, kobles og legges fram for riktige personer før du kan levere en endelig teori."));
+                "§cDu er ikke ferdig med etterforskningen. Alle tolv hovedbevis må finnes, alle tretten nødvendige leveringer må gjøres, og alle tolv sammenhenger må vurderes før du kan levere en endelig teori."));
             source.sendSuccess(() -> Component.literal(
                 "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                     + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
