@@ -53,7 +53,7 @@ public final class EvidenceEvents {
             return;
         }
 
-        // Physical excavation and cache progress are handled by ClaimAccessService.\n
+        // Physical excavation and cache progress are handled by ClaimAccessService.
     }
 
     private static void collectEvidence(
