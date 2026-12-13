@@ -430,6 +430,8 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
+            && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
             && data.hasEvidenceDelivery(player, "hms", "hms_logg")
