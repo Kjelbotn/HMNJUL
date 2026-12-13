@@ -65,7 +65,8 @@ Bevis er knyttet til bestemte ankerblokker i verden. Når en spiller med aktiv m
 - `/jul bevis` viser alle bevis spilleren har funnet.
 - `/jul bevis <id>` viser hele teksten, funnstedet og et forslag til neste etterforskningssteg.
 - `/jul status` viser hvor mange bevis og avhørstemaer spilleren har registrert.
-- `/jul teori <navn>` lagrer spillerens egen anklage. Ingen får vite om teorien er riktig før finalen.
+- `/jul sak` viser spillerens etterforskningsbilde: hva sporene om tilgang, tid og bevegelse faktisk viser, og hva som fortsatt er usikkert.
+- `/jul teori <navn> <begrunnelse>` låser inn den endelige anklagen først når alle åtte bevis er funnet og lagt fram for riktige NPC-er. Begrunnelsen lagres privat i spillerens etterforskningsmappe. Ingen får vite om teorien er riktig før finalen.
 
 Spillerne trenger ikke bære fysiske papirer eller gjenstander i inventaret. Etterforskningsmappen er den autoritative loggen.
 
@@ -98,9 +99,9 @@ Spilleren skal få tydelige beskjeder i chatten når et nytt kapittel åpnes. De
 3. **Utenfor fjøset – NerdOmega:** Når kapittel 2 åpnes, oppsøk NerdOmega utenfor fjøset hans. Spør om vedlikeholdsloggen og ta med `hms_logg`. Finn også `vitne_notat`.
 4. **Utenfor huset – LFPSAS:** Når kapittel 3 åpnes, oppsøk LFPSAS utenfor huset hennes. Spør hva hun har observert, og vis henne `vitne_notat`. Finn `skisse`.
 5. **Utenfor basen – Xapham:** Når kapittel 4 åpnes, oppsøk Xapham utenfor basen hans. Konfronter ham med `skisse`. Finn `melding` og `inventar`.
-6. **HMS HQ, 4. etasje – RockThatClock:** Når kapittel 5 åpnes, gå til 4. etasje i HMS HQ og oppsøk RockThatClock. Spør om HMS, nedleggelsen og hendelsene før den. Bruk dokumentene til å sette sammen din egen teori.
+6. **HMS HQ, 4. etasje – RockThatClock:** Når kapittel 5 åpnes, gå til 4. etasje i HMS HQ og oppsøk RockThatClock. Legg fram den avbrutte meldingen og vedlikeholdsloggen. Sammenlign forklaringen hans med vitnenotatet og de andre registreringene. Når alle bevisene er behandlet, viser `/jul sak` den samlede etterforskningen, og spilleren kan levere en begrunnet anklage.
 
-Spilleren kan når som helst bruke `/jul status` for å se kapittel og `/jul bevis` for å åpne etterforskningsmappen. Når et bevis er funnet, kan hele teksten og neste anbefalte steg leses med `/jul bevis <id>`.
+Spilleren kan når som helst bruke `/jul status` for å se kapittel og `/jul bevis` for å åpne etterforskningsmappen. Når et bevis er funnet, kan hele teksten, begrensningene og relevante kryssjekker leses med `/jul bevis <id>`. Bruk `/jul sak` for å se hvordan de tre sporene henger sammen.
 
 ## Beviskatalog og planlagte plasseringer
 
@@ -168,7 +169,7 @@ Plasseringen lagres med dimensjon og ankerposisjon. Flere bevis kan ligge på ul
 
 ## Viktig om fasiten
 
-Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. På selve dagen åpner `/jul admin fasit` avsløringen én gang.
+Fasiten er låst til 24. desember 2026, Europe/Oslo. Før datoen skal ingen spillervendt dialog, bevistekst, status eller kommando avsløre morderen eller den egentlige forklaringen. Fasiten og forklaringen lagres i serverens verdensdata, ikke som tekst i spillerrettet dialog eller i klientens mod-kode. Administrator må konfigurere den med `/jul admin fasit set <morder> <forklaring>` før julaften. På selve dagen åpner `/jul admin fasit` avsløringen én gang. Spillere som har fullført hele etterforskningen og levert en begrunnet teori, får et personlig etterforskermerke når fasiten åpnes. Riktig teori gir en egen mesteretterforsker-variant. Belønningen gis én gang og kan også hentes når spilleren logger inn etter avsløringen.
 
 ## Bygg
 
