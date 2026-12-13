@@ -70,6 +70,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interrogation_choice");
     private static final ResourceLocation SEND_CLUE_COORDINATES_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
+    private static final ResourceLocation START_SCENE_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_scene");
 
     private EasyNpcIntegration() {}
 
@@ -117,6 +119,11 @@ public final class EasyNpcIntegration {
             return !data.hasEvidence(player, evidenceId)
                 && data.evidencePlacement(evidenceId) != null
                 && VirtualEvidenceService.isAvailableFor(player, evidenceId);
+        });
+        ActionRegistry.register(START_SCENE_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player != null && !arguments.isEmpty()) {
+                NPCSceneService.start(easyNPC.getEntity(), player, arguments.get(0));
+            }
         });
         ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
@@ -712,6 +719,37 @@ public final class EasyNpcIntegration {
             "Jeg vil stille ett spørsmål", "jul_questions_1", null, null));
         main.setDialogButton(openDialogButton(
             "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
+
+        String sceneId = switch (npcId) {
+            case "proximozz" -> "proximozz_office";
+            case "nerdomega" -> "nerdomega_bunker";
+            case "lfpsas" -> "lfpsas_garden";
+            case "xapham" -> "xapham_serverroom";
+            case "hms" -> "rockthatclock_fourth_floor";
+            default -> null;
+        };
+        String sceneInvitation = switch (npcId) {
+            case "proximozz" -> "Bli med meg opp på kontoret";
+            case "nerdomega" -> "Bli med meg inn i bunkeren";
+            case "lfpsas" -> "Bli med meg ut i hagen";
+            case "xapham" -> "Bli med meg inn på serverrommet";
+            case "hms" -> "Bli med meg opp i fjerde etasje";
+            default -> null;
+        };
+        String sceneLine = switch (npcId) {
+            case "proximozz" -> "Proxmiozz nikker mot døra. «Kom. Vi tar det på kontoret. Det er noen papirer jeg ikke vil ha liggende framme her.»";
+            case "nerdomega" -> "NerdOmega senker stemmen. «Kom igjen. Bunkeren er sikrere. Jeg har backupene der inne – og nei, jeg overdriver ikke.»";
+            case "lfpsas" -> "LFPSAS smiler forsiktig. «Ja, selvfølgelig. Kom, så skal jeg vise deg hvor jeg fant notatet. Pass på isen ved trappa.»";
+            case "xapham" -> "Xapham peker mot basen. «Kom inn på serverrommet. Jeg kan vise deg den opprinnelige versjonen der.»";
+            case "hms" -> "RockThatClock ser mot trappa. «Vi tar dette i fjerde etasje. Det er på tide at du ser stedet selv.»";
+            default -> null;
+        };
+        if (sceneId != null) {
+            main.setDialogButton(openSceneButton(sceneInvitation, sceneId));
+            DialogDataEntry sceneDialog = createDialogEntry("jul_scene_started", displayName, sceneLine);
+            sceneDialog.setDialogButton(openDialogButton("Greit, jeg følger etter.", "default", null, null));
+            dialogs.addDialog(sceneDialog);
+        }
         main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
 
         // Optional, player-specific interrogation choices unlock after the relevant evidence
@@ -1051,6 +1089,13 @@ public final class EasyNpcIntegration {
             "Send meg koordinatene i chatten", "jul_coordinates_" + evidenceId, actions);
         answer.setDialogButton(button.withConditions(Set.of(
             new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId))));
+    }
+
+    private static DialogButtonEntry openSceneButton(String buttonText, String sceneId) {
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, "jul_scene_started"));
+        return new DialogButtonEntry(buttonText, "jul_scene_" + sceneId, actions);
     }
 
     private static DialogButtonEntry openDialogButton(
