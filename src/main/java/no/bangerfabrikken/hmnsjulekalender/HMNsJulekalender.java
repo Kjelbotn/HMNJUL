@@ -24,6 +24,13 @@ public final class HMNsJulekalender {
         }
 
         @SubscribeEvent
+        public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                MysteryService.grantFinalReward(player);
+            }
+        }
+
+        @SubscribeEvent
         public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
                 JulModeService.leave(player);
