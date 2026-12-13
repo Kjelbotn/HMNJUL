@@ -13,7 +13,6 @@ public final class JulModeService {
 
     public static boolean enter(ServerPlayer player) {
         if (player == null || !ACTIVE_PLAYERS.add(player.getUUID())) return false;
-        ClaimAccessService.enter(player);
         return true;
     }
 
