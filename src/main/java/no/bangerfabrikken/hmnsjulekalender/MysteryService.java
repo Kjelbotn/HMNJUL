@@ -527,6 +527,22 @@ public final class MysteryService {
         final int placedCount = placed;
         source.sendSuccess(() -> Component.literal("§6Hovedbevis plassert: §f" + placedCount + "§7/§f" + mainEvidence.size()
             + (placedCount == mainEvidence.size() ? " §a– alle hovedbevis har en plassering." : " §c– plasser de manglende bevisene før spilltest.")), false);
+
+        Set<String> boundNpcs = EasyNpcIntegration.boundStoryNpcNames(source.getServer().getAllLevels());
+        Map<String, String> requiredNpcs = java.util.Map.of(
+            "proximozz", "Proxmiozz", "nerdomega", "NerdOmega", "lfpsas", "LFPSAS",
+            "xapham", "Xapham", "hms", "RockThatClock");
+        source.sendSuccess(() -> Component.literal("§6§lSAMTALE-NPC-ER"), false);
+        int boundCount = 0;
+        for (Map.Entry<String, String> npc : requiredNpcs.entrySet()) {
+            boolean present = boundNpcs.contains(npc.getKey());
+            if (present) boundCount++;
+            source.sendSuccess(() -> Component.literal((present ? "§a[OK] " : "§c[MANGLER] ")
+                + "§f" + npc.getValue() + (present ? " §8– bundet" : " §8– bind med /jul admin npc bind")), false);
+        }
+        final int boundNpcCount = boundCount;
+        source.sendSuccess(() -> Component.literal("§6NPC-er bundet: §f" + boundNpcCount + "§7/§f5"), false);
+
         String[] routeScenes = {
             "proxmiozz_office", "nerdomega_bunker", "lfpsas_garden",
             "xapham_serverroom", "rockthatclock_fourth_floor"
@@ -561,7 +577,7 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
-        return placedCount == mainEvidence.size() ? 1 : 0;
+        return placedCount == mainEvidence.size() && boundNpcCount == requiredNpcs.size() ? 1 : 0;
     }
 
     /** Prints the recommended administrator setup sequence and route IDs. */
