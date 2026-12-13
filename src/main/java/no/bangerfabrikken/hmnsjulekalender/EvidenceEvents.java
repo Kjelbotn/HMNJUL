@@ -47,6 +47,7 @@ public final class EvidenceEvents {
                         + "\n§7Lagt til i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese det."),
                     false);
                 VirtualEvidenceService.sync(player, true);
+                EasyNpcIntegration.notifyNextObjective(player);
             } else {
                 player.displayClientMessage(Component.literal(
                     "§7Du har allerede registrert dette beviset i etterforskningsmappen."),
