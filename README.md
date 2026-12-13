@@ -80,9 +80,9 @@ De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Pl
 Alle åtte hovedbevis legges ut av administratoren på selvvalgte koordinater. Juleoppdraget har i tillegg tre valgfrie samleobjekter. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
 - **surface:** En virtuell bokmarkør dukker opp over ankerblokken. Høyreklikk for å samle beviset.
-- **buried:** Spilleren må holde en spade og høyreklikke toppen av tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en virtuell tretønne. Høyreklikk tønnen for å samle beviset.
+- **buried:** Spilleren må holde en spade og faktisk grave opp tre forskjellige jord-, sand-, grus- eller snøblokker innenfor søkeområdet. Da avdekkes en virtuell tretønne. Høyreklikk tønnen for å samle beviset. De gravde hullene fylles automatisk med gress når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
 
-Ingen ekte blokker, kister, lecterns eller dekorasjoner blir plassert, endret eller fjernet.
+Ingen beviskister eller permanente byggverk plasseres. Terrenget blir midlertidig gravd i, og modden fyller igjen hullene den selv har registrert.
 
 ## Kapitlene
 
@@ -188,13 +188,25 @@ Nedgravd cache (ankeret må være en jord-, sand-, grus- eller snøblokk):
 /jul admin evidence place julebjelle_3 buried
 ~~~
 
-For en nedgravd cache søker spilleren i et område på omtrent 7×7 blokker ved å høyreklikke på toppen av tre forskjellige søkeblokker med spade. Søkeprogress lagres per spiller. To nedgravde cacheområder kan ikke overlappe.
+For en nedgravd cache graver spilleren opp tre forskjellige blokker i et område på omtrent 7×7 blokker rundt ankeret. Ankeret skal være en blokk i bakken som passer til graving (jord/gress, sand, grus eller snø). Spilleren må bruke en spade. Fremdriften lagres per spiller. Når spilleren går minst åtte blokker fra et gravd hull, fylles akkurat den blokken igjen med gress. Eventuelle gjenværende hull fylles også ved /jul leave eller frakobling. To nedgravde cacheområder kan ikke overlappe.
 
 Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 
 ~~~mcfunction
 /jul admin evidence remove hms_logg
 ~~~
+
+## FTB Claims og mysteriedører
+
+FTB Chunks er valgfritt. Når en spiller aktiverer /jul, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg dersom FTB Chunks er installert. Modden begrenser samtidig interaksjonene: spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner og blokkødeleggelse blir blokkert. Den opprinnelige bypass-innstillingen gjenopprettes når spilleren bruker /jul leave eller logger ut.
+
+Registrer bare dører som er nødvendige for mysteriet – for eksempel inngangsdøren til HMS HQ og døren til servicegangen. Stå nær døren, se på den og kjør:
+
+~~~mcfunction
+/jul admin door add
+~~~
+
+Dette fungerer for vanlige dører, jerndører, falluker og porter som er tagget som dører i Minecraft. Registrer hver dør separat. Fjern en registrering ved å se på døren og kjøre /jul admin door remove.
 
 ## Spillerkommandoer
 
@@ -218,6 +230,9 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin evidence place <id> surface – sett synlig bokmarkør ved blokken du ser på.
 - /jul admin evidence place <id> buried – sett skjult cache ved blokken du ser på.
 - /jul admin evidence remove <id> – fjern en plassering.
+- /jul admin door add – registrer døren du ser på som en dør som hører til mysteriet.
+- /jul admin door remove – fjern døren du ser på fra mysteriets adgangsliste.
+- /jul admin door list – vis antall registrerte mysteriedører.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
 - /jul admin fasit set <morder> <forklaring> – konfigurer fasiten.
 - /jul admin fasit – åpne fasiten på eller etter 24. desember 2026. Kan bare gjøres én gang.
@@ -237,6 +252,7 @@ Reset fjerner ikke bevisplasseringene, andre spilleres mapper eller den globale 
 
 - Minecraft 1.21.1
 - NeoForge 21.1.265
+- FTB Chunks (valgfritt; kompatibiliteten oppdages automatisk)
 - Java 21
 - Easy NPC Core 7.22.2
 - Easy NPC Config UI 7.22.2
