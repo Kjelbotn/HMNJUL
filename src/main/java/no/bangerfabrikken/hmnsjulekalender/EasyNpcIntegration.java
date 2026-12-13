@@ -663,12 +663,15 @@ public final class EasyNpcIntegration {
 
     private static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
         int chapter = chapterFor(player);
+        // chapterFor() returns the chapter whose requirements are still in progress.
+        // NPCs must therefore unlock at the START of the chapter that needs them,
+        // not after that chapter has already been completed.
         return switch (npcId) {
             case "proximozz" -> chapter >= 1;
-            case "nerdomega" -> chapter >= 2;
-            case "lfpsas" -> chapter >= 3;
-            case "xapham" -> chapter >= 4;
-            case "hms" -> chapter >= 5;
+            case "nerdomega" -> chapter >= 1;
+            case "lfpsas" -> chapter >= 2;
+            case "xapham" -> chapter >= 3;
+            case "hms" -> chapter >= 4;
             default -> true;
         };
     }
