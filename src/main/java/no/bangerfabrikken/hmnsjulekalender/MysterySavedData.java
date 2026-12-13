@@ -50,9 +50,59 @@ public final class MysterySavedData extends SavedData {
     private final Map<String, UUID> evidenceFrames = new HashMap<>();
     private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
     private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
+    private final Map<String, List<ScenePathNode>> scenePaths = new HashMap<>();
 
     public record SceneWaypoint(String dimension, long position) {
         public BlockPos blockPos() { return BlockPos.of(position); }
+    }
+    public record ScenePathNode(String dimension, long position, String instruction) {
+        public BlockPos blockPos() { return BlockPos.of(position); }
+    }
+
+    public boolean clearScenePath(String sceneId) {
+        boolean changed = scenePaths.remove(sceneId) != null;
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean addScenePathPoint(String sceneId, String dimension, BlockPos position) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (current.size() >= 10) return false;
+        current.add(new ScenePathNode(dimension, position.asLong(), ""));
+        scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public boolean setScenePathInstruction(String sceneId, int oneBasedIndex, String instruction) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (oneBasedIndex < 1 || oneBasedIndex > current.size()) return false;
+        ScenePathNode old = current.get(oneBasedIndex - 1);
+        current.set(oneBasedIndex - 1, new ScenePathNode(
+            old.dimension(), old.position(), instruction == null ? "" : instruction));
+        scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public boolean removeScenePathPoint(String sceneId, int oneBasedIndex) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (oneBasedIndex < 1 || oneBasedIndex > current.size()) return false;
+        current.remove(oneBasedIndex - 1);
+        if (current.isEmpty()) scenePaths.remove(sceneId);
+        else scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public List<ScenePathNode> scenePath(String sceneId) {
+        return List.copyOf(scenePaths.getOrDefault(sceneId, List.of()));
+    }
+
+    public Map<String, List<ScenePathNode>> scenePaths() {
+        Map<String, List<ScenePathNode>> copy = new HashMap<>();
+        scenePaths.forEach((id, nodes) -> copy.put(id, List.copyOf(nodes)));
+        return Map.copyOf(copy);
     }
     private final Map<UUID, PlayerFile> players = new HashMap<>();
     private boolean finaleRevealed;
@@ -536,6 +586,21 @@ public final class MysterySavedData extends SavedData {
             }
         }
 
+        ListTag scenePathList = tag.getList("ScenePaths", Tag.TAG_COMPOUND);
+        for (int i = 0; i < scenePathList.size(); i++) {
+            CompoundTag entry = scenePathList.getCompound(i);
+            String sceneId = entry.getString("Id");
+            if (!sceneId.matches("[a-z0-9_]{3,48}")) continue;
+            ListTag nodes = entry.getList("Nodes", Tag.TAG_COMPOUND);
+            List<ScenePathNode> path = new ArrayList<>();
+            for (int n = 0; n < nodes.size() && n < 10; n++) {
+                CompoundTag node = nodes.getCompound(n);
+                path.add(new ScenePathNode(
+                    node.getString("Dimension"), node.getLong("Position"), node.getString("Instruction")));
+            }
+            if (!path.isEmpty()) data.scenePaths.put(sceneId, path);
+        }
+
         ListTag mysteryDoors = tag.getList("MysteryDoors", Tag.TAG_COMPOUND);
         for (int i = 0; i < mysteryDoors.size(); i++) {
             CompoundTag entry = mysteryDoors.getCompound(i);
@@ -635,6 +700,23 @@ public final class MysterySavedData extends SavedData {
             sceneWaypointList.add(entry);
         });
         tag.put("SceneWaypoints", sceneWaypointList);
+
+        ListTag scenePathList = new ListTag();
+        scenePaths.forEach((id, path) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            ListTag nodes = new ListTag();
+            for (ScenePathNode node : path) {
+                CompoundTag savedNode = new CompoundTag();
+                savedNode.putString("Dimension", node.dimension());
+                savedNode.putLong("Position", node.position());
+                savedNode.putString("Instruction", node.instruction());
+                nodes.add(savedNode);
+            }
+            entry.put("Nodes", nodes);
+            scenePathList.add(entry);
+        });
+        tag.put("ScenePaths", scenePathList);
 
         ListTag playerList = new ListTag();
         players.forEach((id, file) -> {
