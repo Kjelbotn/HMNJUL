@@ -269,6 +269,23 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "hms_logg", "melding");
     }
 
+    /**
+     * Gives placement-aware instructions without revealing coordinates. The administrator
+     * chooses the anchor; players receive only the story location and the search mechanic.
+     */
+    private static String clueSearchObjective(ServerPlayer player, String evidenceId, String surfaceObjective) {
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
+        if (placement == null || !placement.isBuried()) return surfaceObjective;
+
+        String location = EvidenceCatalog.get(evidenceId)
+            .map(EvidenceCatalog.Evidence::location)
+            .orElse("området");
+        return surfaceObjective + " §6Beviset er gjemt under bakken ved " + location
+            + ". Hold en spade og høyreklikk på toppen av tre forskjellige jord-, sand-, grus- eller snøblokker "
+            + "innen omtrent 7×7 blokker. Du skal undersøke bakken – ikke ødelegge terrenget.";
+    }
+
     /** A single concrete next step for the player's own investigation. */
     public static String objectiveFor(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) {
@@ -279,13 +296,13 @@ public final class EasyNpcIntegration {
             return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
         }
         if (!data.hasEvidence(player, "vaktliste")) {
-            return "Let etter vaktlisten på politistasjonen. Den skal ligge i eller ved vaktkontoret.";
+            return clueSearchObjective(player, "vaktliste", "Let etter vaktlisten på politistasjonen. Den skal ligge i eller ved vaktkontoret.");
         }
         if (!data.hasEvidenceDelivery(player, "proximozz", "vaktliste")) {
             return "Gå tilbake til Proxmiozz og legg fram vaktlisten.";
         }
         if (!data.hasEvidence(player, "hms_logg")) {
-            return "Undersøk HMS HQ og finn vedlikeholdsloggen.";
+            return clueSearchObjective(player, "hms_logg", "Undersøk HMS HQ og finn vedlikeholdsloggen.");
         }
         if (!data.hasEvidenceConnection(player, "vaktliste", "hms_logg")) {
             return "Sammenlign vaktlisten med vedlikeholdsloggen. Bruk /jul koble vaktliste hms_logg.";
@@ -294,13 +311,13 @@ public final class EasyNpcIntegration {
             return "Oppsøk NerdOmega utenfor fjøset og legg fram vedlikeholdsloggen.";
         }
         if (!data.hasEvidence(player, "analyse")) {
-            return "Let etter NerdOmegas uferdige analyse på arbeidsbordet i låven.";
+            return clueSearchObjective(player, "analyse", "Let etter NerdOmegas uferdige analyse på arbeidsbordet i låven.");
         }
         if (!data.hasEvidenceDelivery(player, "nerdomega", "analyse")) {
             return "Legg den uferdige analysen fram for NerdOmega.";
         }
         if (!data.hasEvidence(player, "vitne_notat")) {
-            return "Søk etter det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg.";
+            return clueSearchObjective(player, "vitne_notat", "Søk etter det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg.");
         }
         if (!data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) {
             return "Sammenlign vitnenotatet med vedlikeholdsloggen. Bruk /jul koble hms_logg vitne_notat.";
@@ -309,13 +326,13 @@ public final class EasyNpcIntegration {
             return "Oppsøk LFPSAS utenfor huset hennes og legg fram vitnenotatet.";
         }
         if (!data.hasEvidence(player, "inventar")) {
-            return "Undersøk lager-/inventarområdet på HMS HQ og finn inventarlisten.";
+            return clueSearchObjective(player, "inventar", "Undersøk lager-/inventarområdet på HMS HQ og finn inventarlisten.");
         }
         if (!data.hasEvidenceDelivery(player, "lfpsas", "inventar")) {
             return "Vis inventarlisten til LFPSAS utenfor huset hennes.";
         }
         if (!data.hasEvidence(player, "skisse")) {
-            return "Let etter Xaphams skisse av HMS HQ på planleggingsbordet i basen hans.";
+            return clueSearchObjective(player, "skisse", "Let etter Xaphams skisse av HMS HQ på planleggingsbordet i basen hans.");
         }
         if (!data.hasEvidenceConnection(player, "inventar", "skisse")) {
             return "Sammenlign inventarlisten med skissen. Bruk /jul koble inventar skisse.";
@@ -324,7 +341,7 @@ public final class EasyNpcIntegration {
             return "Oppsøk Xapham utenfor basen hans og legg fram skissen.";
         }
         if (!data.hasEvidence(player, "leveranse")) {
-            return "Undersøk varemottaket ved HMS HQ og finn leveringskvitteringen.";
+            return clueSearchObjective(player, "leveranse", "Undersøk varemottaket ved HMS HQ og finn leveringskvitteringen.");
         }
         if (!data.hasEvidenceConnection(player, "skisse", "leveranse")) {
             return "Sammenlign leveringskvitteringen med skissen. Bruk /jul koble skisse leveranse.";
@@ -333,7 +350,7 @@ public final class EasyNpcIntegration {
             return "Vis leveringskvitteringen til Xapham og spør hvem som ba ham flytte pakken.";
         }
         if (!data.hasEvidence(player, "melding")) {
-            return "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.";
+            return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.");
         }
         if (!data.hasEvidenceConnection(player, "hms_logg", "melding")) {
             return "Sammenlign meldingen med vedlikeholdsloggen. Bruk /jul koble hms_logg melding.";
