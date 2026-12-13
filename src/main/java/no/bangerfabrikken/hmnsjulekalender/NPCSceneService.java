@@ -88,9 +88,10 @@ public final class NPCSceneService {
         source.sendSuccess(() -> Component.literal("§6§lPATH " + sceneId + " §8(" + path.size() + "/10)"), false);
         for (int i = 0; i < path.size(); i++) {
             MysterySavedData.ScenePathNode node = path.get(i);
+            int pointNumber = i + 1;
             String stop = node.instruction().isBlank() ? "§7automatisk videre"
                 : "§eSTOPP: §f" + node.instruction();
-            source.sendSuccess(() -> Component.literal("§a" + (i + 1) + ". §f"
+            source.sendSuccess(() -> Component.literal("§a" + pointNumber + ". §f"
                 + node.blockPos().getX() + " " + node.blockPos().getY() + " " + node.blockPos().getZ()
                 + " §8(" + node.dimension() + ") §7" + stop), false);
         }
