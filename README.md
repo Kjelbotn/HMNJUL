@@ -228,17 +228,17 @@ Flytt en plassering ved å kjøre place på nytt. Fjern den med:
 /jul admin evidence remove hms_logg
 ~~~
 
-## NPC-scener og pathfinding
+## NPC-er og valgfri pathfinding
 
-Opprett Easy NPC-figurene Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock som vanlige samtale-NPC-er. Opprett i tillegg en egen Easy NPC med navnet **HMS** og plasser ham liggende i fjerde etasje. Når du binder en NPC som heter nøyaktig «HMS», blir han automatisk gjort stillestående, taus og uten dialog. Han er bare en del av åstedet. Ikke bruk navnet HMS på RockThatClock – RockThatClock er den levende NPC-en som spilleren kan snakke med.
+Opprett fem Easy NPC-figurer med nøyaktig disse navnene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Dette er de eneste NPC-ene som må bindes for at historien skal kunne fullføres. En egen, taus HMS-figur som ligger ved åstedet i fjerde etasje er valgfri dekorasjon. Hvis du lager den, kan den bindes med navnet **HMS** for å gjøre den stillestående og uten dialog.
 
-Bind alle NPC-er én og én mens du står nær riktig figur:
+Bind de fem samtale-NPC-ene én og én mens du står nær riktig figur:
 
 ~~~mcfunction
 /jul admin npc bind @e[type=!player,distance=..3,limit=1,sort=nearest]
 ~~~
 
-For hver samtale-NPC lager du en path med opptil 10 punkter. Du kan bruke bare to eller tre hvis ruten er kort. Stå på hvert punkt i riktig rekkefølge og kjør `add`:
+NPC-ene fungerer helt fint uten pathfinding. Hvis du vil gi dem mer liv, kan du lage en valgfri path med opptil 10 punkter. Stå på hvert punkt i riktig rekkefølge og kjør `add`:
 
 ~~~mcfunction
 /jul admin npc path start nerdomega_bunker
@@ -283,7 +283,7 @@ Pathene lagres i verden og overlever serveromstart. Bruk scene-ID-ene `proxmiozz
 
 FTB Chunks er valgfritt. Når en spiller med aktiv /jul forsøker en tillatt handling, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg bare rundt akkurat den handlingen dersom FTB Chunks er installert. Spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner, blokkødeleggelse og blokkplassering blir blokkert. Spillerens opprinnelige bypass-innstilling blir gjenopprettet umiddelbart etter hver handling.
 
-Registrer bare dører som er nødvendige for mysteriet – for eksempel inngangsdøren til HMS HQ og døren til servicegangen. Stå nær døren, se på den og kjør:
+Dørregistrering er bare nødvendig dersom du bruker en valgfri NPC-rute som går gjennom en låst dør. Hvis NPC-ene ikke skal eskortere spillerne, trenger du ikke registrere noen dører.
 
 ~~~mcfunction
 /jul admin door add
@@ -294,8 +294,8 @@ Dette fungerer for vanlige dører, jerndører, falluker og porter som er tagget 
 ## Spillerkommandoer
 
 - /jul – start eller gjenoppta etterforskningen.
-- /jul status – vis luke, funn, innleveringer, avhørsvalg og julebjeller.
-- /jul luke – vis dagens episode, cliffhanger og når neste luke åpner.
+- /jul status – vis kapittel, funn, innleveringer, avhørsvalg og julebjeller.
+- /jul luke – vis aktivt kapittel og neste konkrete oppgave. Alle kapitler er åpne samme dag.
 - /jul bevis – åpne etterforskningsmappen.
 - /jul bevis <id> – les et funnet dokument.
 - /jul sak – se saksoversikten og få opp uløste etterforskningsspørsmål.
@@ -325,12 +325,16 @@ Alle admin-kommandoer krever permission level 2.
 - /jul admin door remove – fjern døren du ser på fra mysteriets adgangsliste.
 - /jul admin door list – vis antall registrerte mysteriedører.
 - /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
-- /jul admin fasit set <morder> <forklaring> – konfigurer fasiten.
-- /jul admin fasit – publiser fasiten på eller etter 24. desember 2026 (Europe/Oslo). Kan bare gjøres én gang; heller ikke administratorer kan åpne den tidligere.
+- /jul admin fasit – vis privat status for den forhåndskonfigurerte fasiten.
+- /jul admin fasit reveal – publiser fasiten 24. desember 2026 (Europe/Oslo). Kan bare gjøres én gang; heller ikke administratorer kan åpne den tidligere.
 
-### Administrator: spill hele historien samme dag
+### Administrator: enkelt oppsett
 
-Alle spillere kan gjennomføre hele etterforskningen på én dag. Administratorer trenger ikke aktivere en egen hurtigmodus eller konfigurere kalenderdatoer. Det eneste som er tidslåst, er den globale fasiten 24. desember 2026.
+Det eneste som er obligatorisk, er å binde de fem samtale-NPC-ene, plassere de tolv hovedbevisene og kontrollere oppsettet. Kjør `/jul admin guide` for en kort oppskrift og `/jul admin setup` for å se om noe mangler.
+
+NPC-pathfinding, stoppunkter, Proxmiozz sin tur til sentrum, dørregistrering og julebjellene er valgfrie. De gir ekstra stemning, men er ikke nødvendig for at mysteriet skal fungere.
+
+Alle kapitler kan gjennomføres samme dag. Det eneste som er tidslåst, er den globale fasiten 24. desember 2026.
 
 For en ren test: `/jul admin reset @s` og deretter `/jul`. Dette nullstiller bare din egen sak, ikke NPC-veipunkter, dørregistreringer eller bevisplasseringer.
 
