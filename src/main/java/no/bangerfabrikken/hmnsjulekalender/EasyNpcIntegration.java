@@ -753,6 +753,11 @@ public final class EasyNpcIntegration {
             : greeting + "\n\n" + sceneLine + "\n\n§eLukk samtalen når du er klar, så går jeg først. Følg etter meg.";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
+        if (sceneId != null) {
+            // The scene's "Lukk samtalen" action is the close control: closing it starts the escort.
+            main.setDialogOptions(new DialogOptionsData(
+                false, false, true, null, null, null, DialogButtonConditionMode.HIDE));
+        }
         DialogDataEntry evidenceMenu = createDialogEntry(
             "jul_evidence", displayName, "Hvilket dokument vil du legge fram? Velg ett om gangen. Når du har spurt om noe, forsvinner spørsmålet fra listen.");
 
