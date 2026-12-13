@@ -1092,7 +1092,7 @@ public final class EasyNpcIntegration {
             case "nerdomega:clockwork_note" ->
                 "Finn den gamle operatørprotokollen i det låste tekniske rommet ved fjerde etasje. Sammenlign nøkkelidentifikatoren med HMS sin logg, og ta boken med til RockThatClock.";
             case "hms:operator_ledger" ->
-                "Gå tilbake til politistasjonens arkiv og finn den avbrutte meldingen. Ta den med til RockThatClock.";
+                "Før du går: åpne hovedmenyen igjen og spør RockThatClock om den gamle nøkkelen eller konfronter ham med navnefragmentet. Han har mer å si enn han først innrømmer. Gå deretter til politistasjonens arkiv og finn den avbrutte meldingen.";
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
