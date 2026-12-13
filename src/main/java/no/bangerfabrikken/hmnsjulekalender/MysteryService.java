@@ -497,9 +497,10 @@ public final class MysteryService {
                 false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Se på blokken der beviset skal ligge og bruk §f/jul admin evidence place <id> surface§7 "
-                + "for å binde nærmeste item frame, eller §f/jul admin evidence place <id> buried§7 for en skjult cache. "
-                + "For en cache: se på den nøyaktige dekkblokken og grav opp akkurat den blokken med spade. En personlig kiste vises i hullet; ingen permanent kiste plasseres."),
+            "§7For §fsurface§7: stå innen 2,5 blokker fra en tom item frame og bruk §f/jul admin evidence place <id> surface§7. "
+                + "Systemet velger nærmeste tomme frame og overskriver aldri en dekorativ gjenstand. "
+                + "For §fburied§7: se direkte på den nøyaktige dekkblokken og bruk §f/jul admin evidence place <id> buried§7. "
+                + "Spilleren må grave opp akkurat den blokken med spade. En personlig kiste vises i hullet; ingen permanent kiste plasseres."),
             false);
         return 1;
     }
