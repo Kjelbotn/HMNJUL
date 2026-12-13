@@ -134,9 +134,10 @@ public final class MysteryService {
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
                     + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg papirsporet fra HMS HQ til sjørøverskipet og casinoet. Ikke forveksle et spor med en identifikasjon. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
-                    + "\n\n§6§lFEM EPISODER – ÉN NY LUKE OM DAGEN"
-                    + "\n§7Når du har fullført dagens episode, må du vente til neste kalenderdag før neste del åpnes. Følg med i neste episode …"
-                    + "\n§7Skriv §f/jul luke §7for å se dagens oppgave og neste cliffhanger."),
+                    + "\n\n§6§lFEM KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
+                    + "\n§7Alle kapitlene kan gjennomføres i én og samme dag. Du kan samle bevis, snakke med alle NPC-ene, løse deduksjonene og levere teorien når saken er komplett."
+                    + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."
+                    + "\n§7Skriv §f/jul luke §7for å se neste konkrete oppgave."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
@@ -365,31 +366,16 @@ public final class MysteryService {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int episode = EasyNpcIntegration.chapterFor(player);
-        boolean waiting = EasyNpcIntegration.waitingForNextEpisode(player);
         String title = EasyNpcIntegration.episodeTitle(episode);
         StringBuilder message = new StringBuilder("§c§lJULEKALENDEREN – HVEM DREPTE HMS?\n");
         message.append("§6§lLUKE ").append(episode).append(" AV 5 §8» §f").append(title).append("\n");
-        if (waiting) {
-            String nextDate = data.nextEpisodeDateFor(player);
-            message.append("§aDagens episode er fullført!\n")
-                .append("§7Neste luke åpner: §f").append(nextDate.isBlank() ? "i morgen" : nextDate).append("\n\n")
-                .append("§e§lFØLG MED I NESTE EPISODE …\n§f")
-                .append(switch (episode + 1) {
-                    case 2 -> "En registrering dukker opp i en etasje som skulle være tom. NerdOmega hevder at noen har tuklet med backupen.";
-                    case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS har sett noe hun ikke tør å fortelle alle.";
-                    case 4 -> "En forseglet pakke har skiftet plass. Xapham sverger på at han bare fulgte en beskjed.";
-                    case 5 -> "En siste melding snur tidslinjen på hodet. I morgen må du møte RockThatClock.";
-                    default -> "Julekrimmen nærmer seg slutten. Men den siste forklaringen kan snu alt.";
-                });
-        } else {
-            message.append("§7Status: §aDenne luken er åpen.\n")
-                .append("§eDagens oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
-        }
+        message.append("§7Status: §aEtterforskningen er åpen.\n")
+            .append("§eNeste oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
         if (data.hasInterview(player, "lfpsas_topic_5")) {
             message.append("\n\n§d§lVALGFRITT JULEOPPDRAG §8» §fHjelp LFPSAS med å finne julebjellene: ")
                 .append(gardenBellCount(data, player)).append("/3 funnet.");
         }
-        message.append("\n\n§8En ny episode kan åpnes per kalenderdag. Klokken følger norsk tid.");
+        message.append("\n\n§8Alle kapitler kan fullføres samme dag. Den endelige fasiten åpnes 24. desember 2026 (norsk tid).");
         source.sendSuccess(() -> Component.literal(message.toString()), false);
         return 1;
     }
@@ -407,7 +393,7 @@ public final class MysteryService {
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
-                + "\n§f/jul luke §7viser dagens episode og når neste luke åpner"
+                + "\n§f/jul luke §7viser hvilket kapittel du er på og neste oppgave"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
                 + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
