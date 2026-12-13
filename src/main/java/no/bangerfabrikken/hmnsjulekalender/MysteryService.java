@@ -270,17 +270,18 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int found = data.evidenceFor(player).size();
         int interviews = data.interviewsFor(player).size();
-        int total = EvidenceCatalog.all().size();
+        int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
         String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
+                + "\n§7Luke: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
                 + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
                 + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
                 + "\n§7Samtaletemaer undersøkt: §f" + interviews
                 + "\n§7Avhørsvalg tatt: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f5"
+                + "\n§7Julebjeller funnet: §f" + gardenBellCount(data, player) + "§7/§f3"
                 + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                 + "\n§7Fasiten: " + finaleStatus
                 + "\n§7Skriv §f/jul sak §7for å se hva sporene samlet forteller."),
@@ -288,11 +289,57 @@ public final class MysteryService {
         return 1;
     }
 
+    /** Shows the current advent episode, its cliffhanger and the next opening date. */
+    public static int showEpisode(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Julekalenderen må åpnes av en spiller."));
+            return 0;
+        }
+        if (!JulModeService.isActive(player)) {
+            source.sendFailure(Component.literal("Start etterforskningen med /jul først."));
+            return 0;
+        }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        int episode = EasyNpcIntegration.chapterFor(player);
+        boolean waiting = EasyNpcIntegration.waitingForNextEpisode(player);
+        String title = EasyNpcIntegration.episodeTitle(episode);
+        StringBuilder message = new StringBuilder("§c§lJULEKALENDEREN – HVEM DREPTE HMS?\n");
+        message.append("§6§lLUKE ").append(episode).append(" AV 5 §8» §f").append(title).append("\n");
+        if (waiting) {
+            String nextDate = data.nextEpisodeDateFor(player);
+            message.append("§aDagens episode er fullført!\n")
+                .append("§7Neste luke åpner: §f").append(nextDate.isBlank() ? "i morgen" : nextDate).append("\n\n")
+                .append("§e§lFØLG MED I NESTE EPISODE …\n§f")
+                .append(switch (episode + 1) {
+                    case 2 -> "En registrering dukker opp i en etasje som skulle være tom. NerdOmega hevder at noen har tuklet med backupen.";
+                    case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS har sett noe hun ikke tør å fortelle alle.";
+                    case 4 -> "En forseglet pakke har skiftet plass. Xapham sverger på at han bare fulgte en beskjed.";
+                    case 5 -> "En siste melding snur tidslinjen på hodet. I morgen må du møte RockThatClock.";
+                    default -> "Julekrimmen nærmer seg slutten. Men den siste forklaringen kan snu alt.";
+                });
+        } else {
+            message.append("§7Status: §aDenne luken er åpen.\n")
+                .append("§eDagens oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
+        }
+        message.append("\n\n§8En ny episode kan åpnes per kalenderdag. Klokken følger norsk tid.");
+        source.sendSuccess(() -> Component.literal(message.toString()), false);
+        return 1;
+    }
+
+    private static int gardenBellCount(MysterySavedData data, ServerPlayer player) {
+        int count = 0;
+        for (String id : List.of("julebjelle_1", "julebjelle_2", "julebjelle_3")) {
+            if (data.hasEvidence(player, id)) count++;
+        }
+        return count;
+    }
+
     public static int help(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal(
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
+                + "\n§f/jul luke §7viser dagens episode og når neste luke åpner"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
                 + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
@@ -490,7 +537,7 @@ public final class MysteryService {
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
         report.append("§7Dette er det materialet faktisk støtter. Skill mellom observasjoner og antakelser.\n");
         report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).size())
-            .append("§7/§f").append(EvidenceCatalog.all().size())
+            .append("§7/§f").append(EvidenceCatalog.storyEvidence().size())
             .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
             .append("§7/§f").append(REQUIRED_DELIVERIES.length)
             .append(" §8| §7Sammenhenger: §f").append(completedLinkCount(data, player))
