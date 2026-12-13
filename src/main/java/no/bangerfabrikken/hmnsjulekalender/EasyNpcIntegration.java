@@ -27,6 +27,7 @@ import de.markusbordihn.easynpc.entity.easynpc.data.DialogDataCapable;
 import de.markusbordihn.easynpc.entity.easynpc.data.DisplayAttributeDataCapable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -634,6 +635,20 @@ public final class EasyNpcIntegration {
 
     private static void addChoiceNote(List<String> notes, Set<String> interviews, String id, String note) {
         if (interviews.contains(id)) notes.add(note);
+    }
+
+    /** Returns the names of required story NPCs that have been explicitly bound in loaded worlds. */
+    public static Set<String> boundStoryNpcNames(Iterable<net.minecraft.server.level.ServerLevel> levels) {
+        Set<String> found = new HashSet<>();
+        for (net.minecraft.server.level.ServerLevel level : levels) {
+            for (Entity entity : level.getAllEntities()) {
+                if (!(entity instanceof EasyNPC<?>) || !entity.getTags().contains(NPC_TAG)
+                    || entity.getTags().contains("hmns_jul_dead_hms")) continue;
+                String key = npcKey(entity.getName().getString());
+                if (key != null) found.add(key);
+            }
+        }
+        return Set.copyOf(found);
     }
 
     public static String displayNameForCommand(String npcId) {
