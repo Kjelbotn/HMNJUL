@@ -659,7 +659,8 @@ public final class EasyNpcIntegration {
                 {"Hvorfor er tidspunktet i notatet usikkert?", "Det blinket i lysene, og klokken i gangen virket helt rar etterpå. Jeg skrev ned det den viste, men kanskje den hadde stoppet. Jeg er sikker på at jeg så lyset. Jeg er ikke sikker på klokkeslettet."},
                 {"Hva syntes du om HMS sine inspeksjoner?", "Jeg prøvde alltid å være hyggelig. Jeg tilbød ham te og viste ham hagen, men han begynte å kontrollere alt mulig – til og med om blomsterbedet mitt var plassert riktig og om jeg hadde satt en benk for nær gangveien. Han sa det var regler. Jeg syntes det var litt skummelt å si imot. Jeg ville bare passe plantene mine."},
                 {"Hvorfor sa du ikke fra tidligere?", "Jeg liker ikke bråk. Når folk begynner å rope om regler og rettigheter, blir jeg bare stille. Jeg tenkte at hvis jeg var grei, så ville de la meg være i fred. Men jeg skulle kanskje ha sagt fra da jeg så lyset. Jeg er lei meg for at jeg ikke gjorde det."},
-                {"Hva kan inventarlisten fortelle?", "Jeg forstår ikke alle numrene, men jeg kan se at én adgangsbrikke ikke har noen signatur ved retur. Det betyr vel at ingen skrev under? Jeg håper bare ikke noen blir beskyldt uten at vi vet sikkert. Det har vært nok uvennskap allerede."}
+                {"Hva kan inventarlisten fortelle?", "Jeg forstår ikke alle numrene, men jeg kan se at én adgangsbrikke ikke har noen signatur ved retur. Det betyr vel at ingen skrev under? Jeg håper bare ikke noen blir beskyldt uten at vi vet sikkert. Det har vært nok uvennskap allerede."},
+                {"Kan jeg hjelpe deg med litt julepynt?", "Å, hadde du gjort det? Jeg mistet tre små bjeller fra julelenken min da jeg ryddet i hagen før snøen kom. Jeg tror de ligger et sted mellom blomsterbedet, lyslykten og grantreet. Jeg vil så gjerne henge dem opp før julaften. Hvis du finner alle tre, har jeg en liten overraskelse til deg. Bare pass på de glatte steinene!"}
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
@@ -803,6 +804,15 @@ public final class EasyNpcIntegration {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "inventar",
                     "Jeg fant inventarlisten.", "LFPSAS sammenligner numrene. «Denne brikken er ført tilbake uten signatur, og nummeret dukker opp igjen i kopien. Jeg forstår ikke alt det tekniske, men det ser ikke riktig ut. Kanskje Xapham kan forklare hva det betyr.»",
                     "konfronter_inventar");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "julebjelle_1",
+                    "Jeg fant den første julebjellen.", "LFPSAS smiler bredt. «Å, den lille bjellen! Tusen takk. Men da må de to andre være der ute også. Jeg håper ikke snøen har dekket dem helt.»",
+                    "julebjelle_1");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "julebjelle_2",
+                    "Jeg fant den andre julebjellen.", "«To av tre!» LFPSAS klapper i hendene. «Nå mangler bare den siste. Jeg tror den lille bjellen satt fast i granbaret ved det store treet.»",
+                    "julebjelle_2");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "julebjelle_3",
+                    "Jeg fant den siste julebjellen.", "LFPSAS blir oppriktig glad. «Du fant alle sammen! Nå kan jeg endelig henge opp julelenken. Vent litt – jeg har bakt noen pepperkaker til deg. De er litt skjeve, men veldig gode!»",
+                    "julebjelle_3");
             }
             case "xapham" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
