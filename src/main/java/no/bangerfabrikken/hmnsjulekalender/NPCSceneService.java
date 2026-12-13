@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -98,8 +99,8 @@ public final class NPCSceneService {
             return;
         }
 
-        openRegisteredDoors(player.serverLevel(), data, dimension);
         BlockPos destination = waypoint.blockPos();
+        openRegisteredDoors(player.serverLevel(), data, dimension, npc.position(), destination.getCenter());
         npc.getNavigation().stop();
         boolean pathStarted = npc.getNavigation().moveTo(
             destination.getX() + 0.5D, destination.getY(), destination.getZ() + 0.5D, 0.9D);
@@ -119,8 +120,16 @@ public final class NPCSceneService {
     }
 
     private static void openRegisteredDoors(
-        ServerLevel level, MysterySavedData data, String dimension) {
+        ServerLevel level, MysterySavedData data, String dimension, Vec3 routeStart, Vec3 routeEnd) {
+        Vec3 route = routeEnd.subtract(routeStart);
+        double routeLengthSqr = route.lengthSqr();
         for (BlockPos pos : data.mysteryDoorsIn(dimension)) {
+            Vec3 point = pos.getCenter();
+            double progress = routeLengthSqr < 1.0E-6D ? 0.0D
+                : Math.max(0.0D, Math.min(1.0D, point.subtract(routeStart).dot(route) / routeLengthSqr));
+            Vec3 closest = routeStart.add(route.scale(progress));
+            if (point.distanceToSqr(closest) > 16.0D) continue;
+
             BlockState state = level.getBlockState(pos);
             if (state.getBlock() instanceof DoorBlock door) {
                 if (state.hasProperty(DoorBlock.OPEN) && !state.getValue(DoorBlock.OPEN)) {
