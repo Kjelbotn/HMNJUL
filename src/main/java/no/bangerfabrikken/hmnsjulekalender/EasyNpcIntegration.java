@@ -557,6 +557,30 @@ public final class EasyNpcIntegration {
         if (!data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")) {
             return "Legg HMS sin vedlikeholdslogg ved siden av casino-regnskapet. Begge viser NORDLYS-17. Hva forteller det om hva HMS kan ha undersøkt?";
         }
+        if (!data.hasEvidence(player, "clockwork_note")) {
+            return clueSearchObjective(player, "clockwork_note", "Undersøk veggklokken i fjerde etasje. Se etter en tønne eller et skjult rom bak redstone-lampen og klokkemekanismen.");
+        }
+        if (!data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")) {
+            return "Sammenlign R.K.-merket på kalibreringslappen med casinoets regnskap. Hva er det samme – og hva beviser det ikke?";
+        }
+        if (!data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")) {
+            return "Sammenlign tre-strek-merket på kalibreringslappen med notatet i HMS sin vedlikeholdslogg. Vurder hva det forteller om klokkejusteringen.";
+        }
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")) {
+            return "Ta kalibreringslappen med til NerdOmega. Be ham sammenligne merket med loggen.";
+        }
+        if (!data.hasEvidence(player, "operator_ledger")) {
+            return clueSearchObjective(player, "operator_ledger", "Undersøk det låste tekniske rommet ved fjerde etasje. Let etter en tønne med en gammel operatørprotokoll og en skrapt navnelapp.");
+        }
+        if (!data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")) {
+            return "Sammenlign operatørnøkkelen i protokollen med HMS-signaturen i vedlikeholdsloggen. Er dette samme tilgang – eller kan nøkkelen ha vært delt?";
+        }
+        if (!data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) {
+            return "Sammenlign R.K.-merket på kalibreringslappen med nøkkelen i operatørprotokollen. Hva kan du si om den gamle identiteten?";
+        }
+        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")) {
+            return "Ta den gamle operatørprotokollen med til RockThatClock i fjerde etasje. Spør hvorfor nøkkelen fortsatt var aktiv.";
+        }
         if (!data.hasEvidence(player, "melding")) {
             return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.");
         }
