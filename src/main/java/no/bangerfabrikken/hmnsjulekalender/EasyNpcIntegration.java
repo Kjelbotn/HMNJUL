@@ -126,8 +126,10 @@ public final class EasyNpcIntegration {
             if (player == null || !condition.hasCustomData()) return false;
             MysterySavedData.SceneWaypoint waypoint =
                 MysterySavedData.get(player.serverLevel()).sceneWaypoint(condition.customData());
-            return waypoint != null
-                && waypoint.dimension().equals(player.serverLevel().dimension().location().toString());
+            String dimension = player.serverLevel().dimension().location().toString();
+            boolean hasPath = MysterySavedData.get(player.serverLevel()).scenePath(condition.customData()).stream()
+                .anyMatch(node -> node.dimension().equals(dimension));
+            return hasPath || (waypoint != null && waypoint.dimension().equals(dimension));
         });
         ActionRegistry.register(START_SCENE_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
@@ -230,6 +232,12 @@ public final class EasyNpcIntegration {
         for (Entity entity : targets) {
             if (entity instanceof EasyNPC<?> easyNPC) {
                 easyNPC.getEntity().addTag(NPC_TAG);
+                if (entity.getName().getString().trim().equalsIgnoreCase("HMS")) {
+                    entity.addTag("hmns_jul_dead_hms");
+                    if (entity instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
+                    entity.setSilent(true);
+                    entity.setCustomNameVisible(true);
+                }
                 configure(easyNPC);
                 bound++;
             } else {
@@ -291,6 +299,12 @@ public final class EasyNpcIntegration {
             displayData.setVisibilityConditionSet(new VisibilityConditionSet(conditions));
         }
 
+        if (easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms")) {
+            if (easyNPC.getEasyNPCDialogData() != null) {
+                easyNPC.getEasyNPCDialogData().setDialogDataSet(new DialogDataSet());
+            }
+            return;
+        }
         ensureOpeningDialog(easyNPC);
     }
 
@@ -719,30 +733,12 @@ public final class EasyNpcIntegration {
             };
         }
 
-        DialogDataSet dialogs = new DialogDataSet();
-        DialogDataEntry main = createDialogEntry("default", displayName, greeting);
-        DialogDataEntry evidenceMenu = createDialogEntry(
-            "jul_evidence", displayName, "Hvilket dokument vil du legge fram? Velg ett om gangen. Når du har spurt om noe, forsvinner spørsmålet fra listen.");
-
-        main.setDialogButton(openDialogButton(
-            "Jeg vil stille ett spørsmål", "jul_questions_1", null, null));
-        main.setDialogButton(openDialogButton(
-            "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
-
         String sceneId = switch (npcId) {
             case "proximozz" -> "proximozz_office";
             case "nerdomega" -> "nerdomega_bunker";
             case "lfpsas" -> "lfpsas_garden";
             case "xapham" -> "xapham_serverroom";
             case "hms" -> "rockthatclock_fourth_floor";
-            default -> null;
-        };
-        String sceneInvitation = switch (npcId) {
-            case "proximozz" -> "Bli med meg opp på kontoret";
-            case "nerdomega" -> "Bli med meg inn i bunkeren";
-            case "lfpsas" -> "Bli med meg ut i hagen";
-            case "xapham" -> "Bli med meg inn på serverrommet";
-            case "hms" -> "Bli med meg opp i fjerde etasje";
             default -> null;
         };
         String sceneLine = switch (npcId) {
@@ -753,13 +749,26 @@ public final class EasyNpcIntegration {
             case "hms" -> "RockThatClock ser mot trappa. «Vi tar dette i fjerde etasje. Det er på tide at du ser stedet selv.»";
             default -> null;
         };
+        String openingText = sceneId == null ? greeting
+            : greeting + "\\n\\n" + sceneLine + "\\n\\n§eLukk samtalen når du er klar, så går jeg først. Følg etter meg.";
+        DialogDataSet dialogs = new DialogDataSet();
+        DialogDataEntry main = createDialogEntry("default", displayName, openingText);
+        DialogDataEntry evidenceMenu = createDialogEntry(
+            "jul_evidence", displayName, "Hvilket dokument vil du legge fram? Velg ett om gangen. Når du har spurt om noe, forsvinner spørsmålet fra listen.");
+
+        main.setDialogButton(openDialogButton(
+            "Jeg vil stille ett spørsmål", "jul_questions_1", null, null));
+        main.setDialogButton(openDialogButton(
+            "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
         if (sceneId != null) {
-            main.setDialogButton(openSceneButton(sceneInvitation, sceneId));
-            DialogDataEntry sceneDialog = createDialogEntry("jul_scene_started", displayName, sceneLine);
-            sceneDialog.setDialogButton(openDialogButton("Greit, jeg følger etter.", "default", null, null));
-            dialogs.addDialog(sceneDialog);
+            ActionDataSet closeActions = new ActionDataSet();
+            closeActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
+            closeActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+            main.setDialogButton(new DialogButtonEntry("Lukk samtalen", "jul_close_scene_" + sceneId, closeActions)
+                .withConditions(Set.of(new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId))));
+        } else {
+            main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         }
-        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
 
         // Optional, player-specific interrogation choices unlock after the relevant evidence
         // has been presented. Either approach is valid; choosing one hides the alternative.
@@ -1098,15 +1107,6 @@ public final class EasyNpcIntegration {
             "Send meg koordinatene i chatten", "jul_coordinates_" + evidenceId, actions);
         answer.setDialogButton(button.withConditions(Set.of(
             new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId))));
-    }
-
-    private static DialogButtonEntry openSceneButton(String buttonText, String sceneId) {
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, "jul_scene_started"));
-        DialogButtonEntry button = new DialogButtonEntry(buttonText, "jul_scene_" + sceneId, actions);
-        return button.withConditions(Set.of(
-            new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
     }
 
     private static DialogButtonEntry openDialogButton(
