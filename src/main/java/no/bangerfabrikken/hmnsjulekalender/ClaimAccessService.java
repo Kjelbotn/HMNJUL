@@ -39,7 +39,7 @@ public final class ClaimAccessService {
     private static final Map<UUID, Set<TrackedBlock>> DUG_BLOCKS = new HashMap<>();
     private static final double RESTORE_DISTANCE_SQR = 8.0D * 8.0D;
 
-    private record TrackedBlock(ResourceKey<Level> dimension, BlockPos position) {}
+    private record TrackedBlock(ResourceKey<Level> dimension, BlockPos position, BlockState originalState) {}
 
     private ClaimAccessService() {}
 
@@ -176,45 +176,35 @@ public final class ClaimAccessService {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
-
         boolean diggableGround = state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
             || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT)
             || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)
             || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
             || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
-        if (!isShovel(player) || !diggableGround || !isBuriedSearchBlock(player, pos)) {
+
+        // A buried clue is a single physical cover block. Breaking that exact block
+        // reveals a player-specific chest marker in the hole; no arbitrary three-block search.
+        String evidenceId = VirtualEvidenceService.findBuriedEvidenceNear(player, pos);
+        if (!isShovel(player) || !diggableGround || evidenceId == null) {
             event.setCanceled(true);
             return;
         }
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        String evidenceId = VirtualEvidenceService.findBuriedEvidenceNear(player, pos);
-        if (evidenceId == null || !data.recordBuriedSearch(player, evidenceId, pos)) {
+        if (!data.revealBuriedCache(player, evidenceId)) {
             event.setCanceled(true);
             player.displayClientMessage(Component.literal(
-                "§7Du har allerede gravd på akkurat dette stedet. Prøv en annen blokk i nærheten."), true);
+                "§7Denne cachen er allerede åpnet eller ikke tilgjengelig for deg."), true);
             return;
         }
 
         DUG_BLOCKS.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>())
-            .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable()));
+            .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable(), state));
         temporarilyEnableFtbBypass(player);
-
-        int progress = data.buriedSearchCount(player, evidenceId);
-        if (progress < VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED) {
-            String hint = progress == 1
-                ? "Spaden skjærer gjennom overflaten. Det kan ligge noe begravd her …"
-                : "Du hører en hul lyd under bakken. Ett søk til kan avsløre noe.";
-            player.displayClientMessage(Component.literal(
-                "§6§lDU GRAVER ETTER BEVIS §8(" + progress + "/"
-                    + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + ") §7" + hint), false);
-        } else {
-            data.revealBuriedCache(player, evidenceId);
-            VirtualEvidenceService.sync(player, true);
-            player.displayClientMessage(Component.literal(
-                "§6§lNOE GLIMTER I JORDA! §fDu finner noe begravd under bakken. "
-                    + "Se etter den virtuelle tretønnen og høyreklikk den for å hente beviset."), false);
-        }
+        player.displayClientMessage(Component.literal(
+            "§6§lDU FANT NOE! §fJorda gir etter, og en kiste kommer til syne under overflaten. "
+                + "Høyreklikk kisten for å undersøke innholdet."), false);
+        VirtualEvidenceService.sync(player, true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -257,7 +247,7 @@ public final class ClaimAccessService {
         if (level == null) return;
         level.getChunkAt(block.position());
         if (level.getBlockState(block.position()).isAir()) {
-            level.setBlock(block.position(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+            level.setBlock(block.position(), block.originalState(), 3);
         }
     }
 }
