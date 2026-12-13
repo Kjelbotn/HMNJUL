@@ -76,9 +76,8 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
-                    + "§fSnøen ligger tung rundt bygningene, og julelysene gløder i vinduene. Men noe skjedde under juleforberedelsene på HMS HQ. Gå til politistasjonen og snakk med Proxmiozz.\n"
-                    + "§7Noen spor ligger synlig. Andre er gjemt under bakken og må letes fram med spade. Alt du finner, registreres i din personlige sak. "
-                    + "Skriv §f/jul bevis§7 for å åpne mappen. Fasiten er låst til julaften."),
+                    + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
+                    + "§7Oppgaven din er å rekonstruere den siste delen av kvelden: hvem kunne komme inn, hvilken rute ble brukt, og hvorfor stemmer ikke klokkeslettene? Finn sporene, undersøk dem og velg forklaringen som bevisene støtter. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
