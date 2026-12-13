@@ -546,10 +546,17 @@ public final class MysteryService {
                 + (routePointCount > 0 ? "§a" + routePointCount + " path-punkt(er)"
                     : hasLegacy ? "§eeldre enkelt-veipunkt" : "§8ikke satt opp")), false);
         }
-        int cityPathPoints = data.scenePath("proximozz_city").size();
+        List<MysterySavedData.ScenePathNode> cityPath = data.scenePath("proximozz_city");
+        int cityPathPoints = cityPath.size();
+        boolean shipStopReady = cityPathPoints >= 1 && !cityPath.get(0).instruction().isBlank();
+        boolean casinoStopReady = cityPathPoints >= 3 && !cityPath.get(2).instruction().isBlank();
+        boolean cityPathSameDimension = cityPath.isEmpty()
+            || cityPath.stream().allMatch(node -> node.dimension().equals(cityPath.get(0).dimension()));
         source.sendSuccess(() -> Component.literal("§7proximozz_city: "
-            + (cityPathPoints >= 4 ? "§a" + cityPathPoints + "/10 punkter – begge stoppene kan brukes."
-                : "§e" + cityPathPoints + "/10 punkter – trenger minst fire for stopp ved skip og casino; gå selv er fortsatt mulig.")), false);
+            + (cityPathPoints >= 4 ? "§a" + cityPathPoints + "/10 punkter" : "§e" + cityPathPoints + "/10 punkter – trenger minst fire")
+            + (shipStopReady ? " §a| stopp ved skip OK" : " §c| mangler stopptekst på punkt 1")
+            + (casinoStopReady ? " §a| stopp ved casino OK" : " §c| mangler stopptekst på punkt 3")
+            + (cityPathSameDimension ? "" : " §c| punktene er i ulike dimensjoner")), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
@@ -562,12 +569,12 @@ public final class MysteryService {
             + "§e1. §fBind NPC-ene: §7/jul admin npc bind <mål>\n"
             + "§e2. §fPlasser hovedbevis: §7/jul admin evidence place <id> surface §8(eller buried)\n"
             + "§e3. §fKontroller alle plasseringer: §7/jul admin setup\n"
-            + "§e4. §fFor hver NPC-rute: bruk §7/jul admin npc path start <scene>§f, stå på hvert rutepunkt og kjør §7/jul admin npc path add <scene> §ffor hvert punkt.\n"
+            + "§e4. §fFor hver NPC-rute: bruk §7/jul admin npc path start <scene>§f, stå på hvert rutepunkt og kjør §7/jul admin npc path add <scene> §ffor hvert punkt. Punkt 1 bør være NPC-ens første mål; hold alle punkter i samme dimensjon.\n"
             + "§e5. §fSentrumspath §7proximozz_city §8må ha fire punkter: 1 skipet (stopp), 2 ved casinoinngangen (sjekkpunkt), 3 inne i casinoet (stopp), 4 utenfor casinoet (sjekkpunkt).\n"
-            + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>.\n"
+            + "§8Sett stopptekst på punkt 1 og 3 med §f/jul admin npc path stop proximozz_city 1 <tekst> §8og §f/jul admin npc path stop proximozz_city 3 <tekst>. Kontroller begge stoppene med §f/jul admin setup§8.\n"
             + "§e6. §fRegistrer dører NPC-ene skal åpne: §7/jul admin door add\n"
-            + "§e7. §fKontroller fasiten: §7/jul admin fasit §8(status uten avsløring). Den er låst til 24. desember 2026.\n"
-            + "§e8. §fAvslør på julaften: §7/jul admin fasit reveal\n"
+            + "§e7. §fKontroller fasiten: §7/jul admin fasit §8viser bare privat status. RockThatClock er forhåndsdefinert; ingen fasit må settes manuelt.\n"
+            + "§e8. §fAvslør på julaften: §7/jul admin fasit reveal §8(fungerer først 24. desember 2026, også for OP).\n"
             + "§8Scene-ID-er: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: surface binder nærmeste item frame, og nekter å overskrive en frame som inneholder en dekorasjon. Stå helt inntil den tomme, riktige framen. Buried er én eksakt dekkblokk som spilleren må grave med spade."), false);
         source.sendSuccess(() -> Component.literal("§6§lALLE HOVEDBEVISENE"), false);
@@ -577,9 +584,12 @@ public final class MysteryService {
         }
         source.sendSuccess(() -> Component.literal(
             "§7Bruk §fburied §7i stedet for §fsurface §7hvis beviset skal ligge under bakken. Skip og casino er obligatoriske hovedspor; julebjellene er valgfrie.\n"
-                + "§eMinecraft-rekvisitter: §fclockwork_note §7bruker komparator-/redstone-lampeikon. Bygg en synlig klokkemekanisme med repeater (3 ticks) og skjul dokumentet i en tønne bak veggklokken.\n"
-                + "§eoperator_ledger §7bruker navnelappikon. Legg en bok og fjærpenn + skrapt navnelapp i en tønne bak jernstenger i et låst teknisk rom.\n"
-                + "§eSjørøverskip §7bruker kartikon; §ecasino-regnskap §7bruker gullklumpikon. De ferdige dokumentene deles ut som lesbare bøker når riktig spiller undersøker riktig item frame."), false);
+                + "§eMinecraft-rekvisitter: §fclockwork_note §7viser komparator i item frame. Bygg en synlig mekanisme med komparator, repeater satt til tre ticks og redstone-lampe; skjul dokumentet i en tønne bak veggklokken.\n"
+                + "§eoperator_ledger §7viser navnelapp i item frame. Legg en bok og fjærpenn og en navnelapp kalt «R.K.» i en tønne bak jernstenger i et låst teknisk rom.\n"
+                + "§eSjørøverskip §7viser kartikon: plasser en tønne bak en løs planke i lasterommet. Manifestet sier at kassen fraktet HMS-navneplaten og R.K.-operatørnøkkelen.\n"
+                + "§eCasino §7viser gullklumpikon: skjul regnskapssiden i en tønne/skuff under disken. Delbetalingspostene må vise NORDLYS-17 og R.K.\n"
+                + "§eHMS-figuren §7kan bygges som en rustningsstand med HMS-rustning/hode eller en tilsvarende stillestående corpse-NPC. Det er et avledningsspor; ikke legg inn et skilt som avslører RockThatClock.\n"
+                + "§7Dokumentene deles ut som lesbare bøker når riktig spiller undersøker riktig item frame."), false);
         return 1;
     }
 
