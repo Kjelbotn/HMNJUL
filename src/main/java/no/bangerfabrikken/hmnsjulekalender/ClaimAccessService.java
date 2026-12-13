@@ -101,6 +101,15 @@ public final class ClaimAccessService {
         return player.getMainHandItem().is(net.minecraft.tags.ItemTags.SHOVELS);
     }
 
+    /** The exact set of cover blocks that the mystery can safely restore after digging. */
+    public static boolean isSupportedBuriedCover(BlockState state) {
+        return state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
+            || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT)
+            || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)
+            || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
+            || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
+    }
+
     private static boolean isAllowedMysteryDoor(ServerPlayer player, BlockPos pos, BlockState state) {
         if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.FENCE_GATES))) {
             return false;
@@ -176,16 +185,10 @@ public final class ClaimAccessService {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
-        boolean diggableGround = state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
-            || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT)
-            || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)
-            || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
-            || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
-
         // A buried clue is a single physical cover block. Breaking that exact block
         // reveals a player-specific chest marker in the hole; no arbitrary three-block search.
         String evidenceId = VirtualEvidenceService.findBuriedEvidenceNear(player, pos);
-        if (!isShovel(player) || !diggableGround || evidenceId == null) {
+        if (!isShovel(player) || !isSupportedBuriedCover(state) || evidenceId == null) {
             event.setCanceled(true);
             return;
         }
