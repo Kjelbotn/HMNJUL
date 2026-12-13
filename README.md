@@ -36,7 +36,15 @@ Hvert spørsmål kan stilles én gang. Når spilleren har valgt et spørsmål og
 
 Når spilleren kommer tilbake med et nytt dokument, får NPC-en en egen reaksjon på akkurat det funnet. Det er ikke bare den samme velkomstmeldingen på nytt.
 
-Proxmiozz er nøyaktig, tørr og litt oppgitt over NerdOmega. NerdOmega er mer spontan, skråsikker og småfrekk tilbake. De andre NPC-ene har også egne reaksjoner på sporene de blir vist.
+NPC-ene har tydelige, forskjellige syn på HMS og hverandre:
+
+- **Proxmiozz** er politimannen som vil løse saken, men innrømmer at han selv lot HMS sine inspeksjoner gå for langt. Han har også sendt raketter mot HMS sin base og er ikke helt ren i kantene. Han er tørr, direkte og mer opptatt av resultat enn av å framstå plettfri.
+- **NerdOmega** er konspiratorisk og paranoid. Han mener HMS misbrukte adminrettighetene sine gjennom inspeksjoner som føltes som tortur for spillerne. Han mistenker at logger og backups kan ha blitt manipulert, men spilleren må skille mellom mistanke og faktiske spor. Han og Proxmiozz har en småfrekk rivalisering.
+- **LFPSAS** prøver å være snill mot alle. Hun vil helst stelle hagen sin, unngå krangler og ikke se noen bli urettferdig anklaget. Hun forteller rolig hva hun selv observerte, og er ukomfortabel med HMS sine kontroller.
+- **Xapham** er serverens tekniske problemløser. Han tenker i konfigurasjoner, plugins, serverlogger, backups og nettverk. Han kan forklare hva de tekniske sporene faktisk viser – og hva de ikke kan bevise.
+- **RockThatClock er HMS.** Han avviser at inspeksjonene var admin abuse. Han mener de var nødvendige for å håndheve regler og holde serveren trygg og hyggelig for alle. Han erkjenner at de kunne være ubehagelige og langvarige, men mener folk forveksler streng moderering med maktmisbruk.
+
+Hver NPC reagerer særskilt når spilleren legger fram et nytt dokument. Samtalene er skrevet med deres egne interesser og skjeve perspektiver, ikke som nøytrale faktaark.
 
 ### Let etter spor
 
