@@ -268,7 +268,8 @@ public final class MysteryService {
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        int found = data.evidenceFor(player).size();
+        int found = (int) data.evidenceFor(player).stream()
+            .filter(id -> !id.startsWith("julebjelle_")).count();
         int interviews = data.interviewsFor(player).size();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
@@ -536,7 +537,8 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
         report.append("§7Dette er det materialet faktisk støtter. Skill mellom observasjoner og antakelser.\n");
-        report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).size())
+        report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).stream()
+                .filter(id -> !id.startsWith("julebjelle_")).count())
             .append("§7/§f").append(EvidenceCatalog.storyEvidence().size())
             .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
             .append("§7/§f").append(REQUIRED_DELIVERIES.length)
@@ -708,6 +710,39 @@ public final class MysteryService {
                 false);
         }
         return 1;
+    }
+
+    /** True only after all three optional bells have been found and handed back to LFPSAS. */
+    public static boolean isGardenQuestComplete(ServerPlayer player) {
+        if (player == null) return false;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        for (String id : List.of("julebjelle_1", "julebjelle_2", "julebjelle_3")) {
+            if (!data.hasEvidence(player, id) || !data.hasEvidenceDelivery(player, "lfpsas", id)) return false;
+        }
+        return true;
+    }
+
+    /** One-time seasonal reward for completing LFPSAS's optional garden quest. */
+    public static void grantGardenReward(ServerPlayer player) {
+        if (player == null) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!isGardenQuestComplete(player) || data.hasGardenRewardClaimed(player)) return;
+
+        net.minecraft.world.item.ItemStack cookies =
+            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COOKIE, 8);
+        cookies.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            Component.literal("§6LFPSAS' hjemmelagde pepperkaker"));
+        net.minecraft.world.item.ItemStack bell =
+            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BELL);
+        bell.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            Component.literal("§eLFPSAS' lille julebjelle"));
+
+        if (!player.getInventory().add(cookies.copy())) player.drop(cookies, false);
+        if (!player.getInventory().add(bell.copy())) player.drop(bell, false);
+        data.markGardenRewardClaimed(player);
+        player.displayClientMessage(Component.literal(
+            "§a§lLFPSAS' JULEOVERRASKELSE! §fDu får åtte hjemmelagde pepperkaker og en liten julebjelle. "
+                + "«Tusen takk for at du hjalp meg. Nå blir det ordentlig jul i hagen!»"), false);
     }
 
     /**
