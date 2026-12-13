@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -55,10 +56,14 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_can_be_presented");
     private static final ResourceLocation PRESENTED_EVIDENCE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_already_presented");
+    private static final ResourceLocation COORDINATE_HINT_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_coordinates_available");
     private static final ResourceLocation RECORD_INTERVIEW_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
     private static final ResourceLocation RECORD_EVIDENCE_DELIVERY_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_evidence_delivery");
+    private static final ResourceLocation SEND_CLUE_COORDINATES_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
 
     private EasyNpcIntegration() {}
 
@@ -87,6 +92,43 @@ public final class EasyNpcIntegration {
             String[] pair = condition.customData().split(":", 2);
             return pair.length == 2
                 && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
+        });
+        ConditionRegistry.register(COORDINATE_HINT_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData() || !JulModeService.isActive(player)) return false;
+            String evidenceId = condition.customData();
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            return !data.hasEvidence(player, evidenceId)
+                && data.evidencePlacement(evidenceId) != null
+                && VirtualEvidenceService.isAvailableFor(player, evidenceId);
+        });
+        ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
+            String evidenceId = arguments.get(0);
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
+            if (data.hasEvidence(player, evidenceId)
+                || placement == null
+                || !VirtualEvidenceService.isAvailableFor(player, evidenceId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Det sporet er ikke tilgjengelig for deg akkurat nå."), false);
+                return;
+            }
+
+            net.minecraft.core.BlockPos coordinates = placement.isBuried()
+                ? placement.anchor() : placement.displayPosition();
+            String title = EvidenceCatalog.get(evidenceId)
+                .map(EvidenceCatalog.Evidence::title).orElse("sporet");
+            String location = EvidenceCatalog.get(evidenceId)
+                .map(EvidenceCatalog.Evidence::location).orElse("området");
+            String searchNote = placement.isBuried()
+                ? "§7Dette er søkesenteret. Hold spaden og undersøk tre ulike blokker i et område på omtrent 7×7 blokker rundt punktet."
+                : "§7Se etter den virtuelle bokmarkøren ved koordinatene.";
+            player.displayClientMessage(Component.literal(
+                "§6§lKOORDINATER §8» §f" + title + " – " + location + "\n"
+                    + "§eX: " + coordinates.getX() + "  Y: " + coordinates.getY()
+                    + "  Z: " + coordinates.getZ() + "\n"
+                    + "§7Dimensjon: " + placement.dimension() + "\n"
+                    + searchNote), false);
         });
         ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.size() < 3) return;
@@ -463,6 +505,7 @@ public final class EasyNpcIntegration {
         String npcId;
         String greeting;
         String[][] topics;
+        Map<Integer, String> coordinateHintTopics = Map.of();
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
@@ -471,8 +514,11 @@ public final class EasyNpcIntegration {
                 {"Hva vet politiet sikkert om dødsfallet?", "HMS ble funnet død i hovedkvarteret. Vi vet ikke sikkert når hendelsen fant sted. Fire personer hadde grunn til å være i eller rundt bygget, men registreringene våre har hull. Ingen skal pekes ut før sporene kan kontrolleres."},
                 {"Hva kan vaktlisten fortelle om adgang?", "Den viser hvem som skulle ha tilgang, ikke nødvendigvis hvem som faktisk var der. Kopien vår har en endring som mangler initialer. Vi må finne ut om den endringen passer med andre registreringer."},
                 {"Hvordan bør jeg starte etterforskningen?", "Begynn her på politistasjonen. Finn kopien av vaktlisten og legg den fram for meg. Jeg sammenligner den med originalen. Først da sender jeg deg videre til HMS HQ for å lete etter vedlikeholdsloggen."},
-                {"Hva slags bevis trenger du for å gå videre?", "Et faktum som kan bekreftes fra to uavhengige kilder. En signatur kan kopieres. Et klokkeslett kan være feil. En person kan huske feil. Selv julelysene kan få et rom til å se annerledes ut enn det var. Men når flere spor peker samme vei, begynner vi å få en sak."}
+                {"Hva slags bevis trenger du for å gå videre?", "Et faktum som kan bekreftes fra to uavhengige kilder. En signatur kan kopieres. Et klokkeslett kan være feil. En person kan huske feil. Selv julelysene kan få et rom til å se annerledes ut enn det var. Men når flere spor peker samme vei, begynner vi å få en sak."},
+                {"Hva synes du egentlig om NerdOmega?", "Han er irriterende smart, og han har aldri møtt en flekk i kaffekoppen han ikke kunne lage en teori om. Men han ser detaljer andre overser. Bare ikke si at jeg sa det – sist jeg ga ham et kompliment, begynte han å føre statistikk over det."},
+                {"Hvor finner jeg vaktlisten helt konkret?", "Den siste kopien ble lagt til side her på stasjonen før juleavslutningen. Jeg har et ganske nøyaktig punkt, men jeg vil at du skal undersøke selv. Be meg sende koordinatene, så får du dem rett i chatten."}
             };
+            coordinateHintTopics = Map.of(5, "vaktliste");
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
             greeting = "Kom inn fra kulda! Jeg har satt på litt julemusikk og latt arbeidslampa stå på. Jeg prøver å sette opp tidslinjen, men dokumentene gir to forskjellige svar. Det betyr ikke at ett av dem er løgn. Det betyr at vi må finne ut hva klokkene faktisk målte.";
@@ -480,8 +526,11 @@ public final class EasyNpcIntegration {
                 {"Hva er det ved vedlikeholdsloggen som skurrer?", "Den automatiske tidslinjen sier når systemet registrerte en oppføring. Den sier ikke nødvendigvis når personen utførte handlingen. I tillegg er et notat ført med en annen type blekk. Vi må skille mellom hendelsen og tidspunktet den ble skrevet inn."},
                 {"Hva skiller de to mulige tidslinjene?", "Den første stoler på systemtiden i vedlikeholdsloggen. Den andre tar utgangspunkt i observasjonen fra området utenfor bygget. Begge kan passe med deler av materialet. Ingen av dem er gode nok alene."},
                 {"Hvilken uavhengig opplysning mangler vi?", "En uavhengig observasjon. Noen som så noe uten å lese loggen først. Vitnenotatet kan være den kilden, men vi må høre med personen som skrev det. Etterpå må vi se om skissen og adgangsregistreringene passer med tidslinjen."},
-                {"Hvordan vurderer du forklaringene til de andre?", "Jeg vil ikke rangere folk etter personlighet. Jeg vet hvem som hadde tilgang, men tilgang er ikke det samme som skyld. Se etter hvem sin forklaring som passer med dokumentene – også når dokumentene motsier hverandre."}
+                {"Hvordan vurderer du forklaringene til de andre?", "Jeg vil ikke rangere folk etter personlighet. Jeg vet hvem som hadde tilgang, men tilgang er ikke det samme som skyld. Se etter hvem sin forklaring som passer med dokumentene – også når dokumentene motsier hverandre."},
+                {"Hva synes du egentlig om Proxmiozz?", "Han er som en levende arkivskuff med puls. Hvis du flytter på én rapport, merker han det før du rekker å si god jul. Men han er grundig, og det er faktisk ganske nyttig når resten av oss prøver å tenke litt større enn en papirbunke. Ikke si at jeg sa det."},
+                {"Tror du HMS skjulte noe før han døde?", "HMS var jo jævlig glad i å ha kontroll på alt. Jeg skal ikke kalle ham korrupt uten bevis – da får Proxmiozz utslett – men det var ikke alltid rent mel i posen. Jeg tror det finnes et papirspor som noen helst ville latt bli liggende i snøen. Jeg husker omtrent hvor det ble observert. Be meg sende deg punktet, så får du koordinatene i chatten."}
             };
+            coordinateHintTopics = Map.of(5, "vitne_notat");
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
             greeting = "Det er godt å få litt ro fra vinden. Jeg har satt fram kakao, men den får vente til vi er ferdige. Jeg kan fortelle hva jeg så, men jeg vil ikke at noen skal gjøre det om til et sikkert klokkeslett eller et navn. Det var mørkt, og klokken i gangen oppførte seg ikke normalt.";
@@ -546,11 +595,18 @@ public final class EasyNpcIntegration {
             for (int i = firstTopic; i < lastTopic; i++) {
                 String answerLabel = "jul_topic_" + i;
                 String interviewId = npcId + "_topic_" + i;
-                questionMenu.setDialogButton(openDialogButton(
-                    topics[i][0], answerLabel, interviewId, null));
+                String coordinateEvidenceId = coordinateHintTopics.get(i);
+                DialogButtonEntry topicButton = coordinateEvidenceId == null
+                    ? openDialogButton(topics[i][0], answerLabel, interviewId, null)
+                    : openCoordinateHintDialogButton(
+                        topics[i][0], answerLabel, interviewId, coordinateEvidenceId);
+                questionMenu.setDialogButton(topicButton);
 
                 DialogDataEntry answer = createDialogEntry(
                     answerLabel, displayName, topics[i][1]);
+                if (coordinateEvidenceId != null) {
+                    addCoordinateRequestButton(answer, answerLabel, coordinateEvidenceId);
+                }
                 answer.setDialogButton(openDialogButton(
                     "Tilbake til oversikten over spørsmål", pageLabel, null, null));
                 answer.setDialogButton(new DialogButtonEntry(
@@ -701,6 +757,31 @@ public final class EasyNpcIntegration {
         revisit = revisit.withConditions(Set.of(
             new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
         evidenceMenu.setDialogButton(revisit);
+    }
+
+    private static DialogButtonEntry openCoordinateHintDialogButton(
+        String buttonText, String targetLabel, String interviewId, String evidenceId) {
+        ActionDataSet actions = new ActionDataSet();
+        if (interviewId != null) {
+            actions.add(new ActionDataEntry(ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
+        }
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
+        DialogButtonEntry button = new DialogButtonEntry(
+            buttonText, targetLabel + "_button", actions);
+        return button.withConditions(Set.of(
+            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId)));
+    }
+
+    private static void addCoordinateRequestButton(
+        DialogDataEntry answer, String targetLabel, String evidenceId) {
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(
+            ActionDataType.CUSTOM, SEND_CLUE_COORDINATES_ACTION + " " + evidenceId));
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
+        DialogButtonEntry button = new DialogButtonEntry(
+            "Send meg koordinatene i chatten", "jul_coordinates_" + evidenceId, actions);
+        answer.setDialogButton(button.withConditions(Set.of(
+            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId))));
     }
 
     private static DialogButtonEntry openDialogButton(
