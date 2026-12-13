@@ -33,6 +33,7 @@ public final class MysterySavedData extends SavedData {
         private final Set<String> interviews = new LinkedHashSet<>();
         private final Set<String> evidenceDeliveries = new LinkedHashSet<>();
         private String theory = "";
+        private String theoryExplanation = "";
         private boolean finalRewardClaimed;
     }
 
@@ -209,13 +210,24 @@ public final class MysterySavedData extends SavedData {
         }
     }
 
-    public void setTheory(ServerPlayer player, String theory) {
-        file(player.getUUID()).theory = theory;
+    public void setTheory(ServerPlayer player, String theory, String explanation) {
+        PlayerFile playerFile = file(player.getUUID());
+        playerFile.theory = theory;
+        playerFile.theoryExplanation = explanation == null ? "" : explanation.trim();
         setDirty();
+    }
+
+    /** Legacy overload retained for data/API compatibility. */
+    public void setTheory(ServerPlayer player, String theory) {
+        setTheory(player, theory, "");
     }
 
     public String theoryFor(ServerPlayer player) {
         return file(player.getUUID()).theory;
+    }
+
+    public String theoryExplanationFor(ServerPlayer player) {
+        return file(player.getUUID()).theoryExplanation;
     }
 
     public void configureFinale(String solutionName, String finaleText) {
@@ -269,6 +281,7 @@ public final class MysterySavedData extends SavedData {
                 readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
                 readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
                 file.theory = entry.getString("Theory");
+                file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
@@ -308,6 +321,7 @@ public final class MysterySavedData extends SavedData {
             entry.put("Interviews", stringList(file.interviews));
             entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
+            if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
             playerList.add(entry);
         });
