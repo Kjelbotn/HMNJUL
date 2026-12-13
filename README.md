@@ -131,6 +131,25 @@ En avbrutt melding advarer mot å stole på det første klokkeslettet. RockThatC
 
 Dette er forslag til fortellermessige steder, ikke tvungne koordinater. Administratoren velger selv hvor hvert bevis ligger og om det skal være synlig eller nedgravd.
 
+### Anbefalt plassering for denne historien
+
+For at NPC-enes oppgaver og spillernes søk skal stemme overens, anbefales denne fordelingen:
+
+| Bevis-ID | Plassering | Type | Hvorfor |
+|---|---|---|---|
+| `vaktliste` | Politistasjonen, ved vaktkontoret | `surface` | Proxmiozz ber spilleren finne kopien av vaktlisten. |
+| `hms_logg` | HMS HQ, i uteområdet eller ved inngangen til bygget | `buried` | Etter vaktlisten får spilleren beskjed om at vedlikeholdsloggen er gravd ned ved HMS HQ. |
+| `analyse` | NerdOmegas låve/base, ved arbeidsbordet | `surface` | Analysen skal ligge på arbeidsbordet. |
+| `vitne_notat` | Mellom LFPSAS sitt hus og NerdOmegas bygg | `buried` | Spilleren leter etter vitnenotatet i området mellom de to byggene. |
+| `inventar` | HMS HQ, ved lager-/inventarområdet | `surface` | LFPSAS ber spilleren undersøke inventarområdet. |
+| `skisse` | Xaphams base, på planleggingsbordet | `surface` | Skissen skal ligge på planleggingsbordet. |
+| `leveranse` | Varemottaket ved HMS HQ | `buried` | Kvitteringen er gjemt ved varemottaket. |
+| `melding` | Politistasjonen | `surface` | Den avbrutte meldingen ligger sammen med interne notater. |
+
+**LFPSAS sine tre julebjeller:** Plasser alle tre som `buried` i hagen hennes, men på tre separate steder: første i snøen, andre ved lyslykten og tredje ved det store grantreet. De blir tilgjengelige én etter én.
+
+Viktig: `buried`-ankeret er midtpunktet i søkeområdet, ikke en blokk der du skal plassere en kiste. Se på en egnet jord-/sand-/grus-/snøblokk på bakken og kjør kommandoen. Spilleren kan deretter grave i et område på omtrent 7×7 blokker rundt ankeret. Det er denne plasseringen som styrer teksten «Beviset er gravd ned ved …» i spillerens neste oppgave. Velger du `surface`, får spilleren i stedet beskjed om å lete etter den synlige markøren.
+
 ## De fem etterforskningsspørsmålene
 
 Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare svar i spillerens chat. Spilleren trenger ikke skrive noen koblingskommando.
