@@ -33,6 +33,7 @@ public final class MysterySavedData extends SavedData {
         private final Set<String> interviews = new LinkedHashSet<>();
         private final Set<String> evidenceDeliveries = new LinkedHashSet<>();
         private String theory = "";
+        private boolean finalRewardClaimed;
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
@@ -180,9 +181,30 @@ public final class MysterySavedData extends SavedData {
         };
     }
 
-    /** Clears only this player's investigation; clue placements and the global finale remain intact. */
+    /**
+     * Clears only this player's investigation; clue placements and the global finale remain intact.
+     * A finale keepsake already earned is preserved so an admin reset cannot be used to claim it twice.
+     */
     public void resetPlayerProgress(ServerPlayer player) {
-        if (player != null && players.remove(player.getUUID()) != null) {
+        if (player == null) return;
+        PlayerFile existing = players.get(player.getUUID());
+        if (existing == null) return;
+        boolean rewardClaimed = existing.finalRewardClaimed;
+        PlayerFile reset = new PlayerFile();
+        reset.finalRewardClaimed = rewardClaimed;
+        players.put(player.getUUID(), reset);
+        setDirty();
+    }
+
+    public boolean hasFinalRewardClaimed(ServerPlayer player) {
+        return player != null && file(player.getUUID()).finalRewardClaimed;
+    }
+
+    public void markFinalRewardClaimed(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.finalRewardClaimed) {
+            playerFile.finalRewardClaimed = true;
             setDirty();
         }
     }
@@ -247,6 +269,7 @@ public final class MysterySavedData extends SavedData {
                 readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
                 readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
                 file.theory = entry.getString("Theory");
+                file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
@@ -285,6 +308,7 @@ public final class MysterySavedData extends SavedData {
             entry.put("Interviews", stringList(file.interviews));
             entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
+            if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);
