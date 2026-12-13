@@ -627,7 +627,7 @@ public final class EasyNpcIntegration {
             repeatLabel, npcName,
             "Vi har allerede lagt fram dette dokumentet. " + answerText
                 + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon."
-                + "\\n\\nFor å se hva du bør gjøre videre nå, bruk /jul status.");
+                + "\n\nFor å se hva du bør gjøre videre nå, bruk /jul status.");
         repeat.setDialogButton(openDialogButton(
             "Tilbake til bevislisten", "jul_evidence", null, null));
         repeat.setDialogButton(new DialogButtonEntry(
