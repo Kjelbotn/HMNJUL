@@ -398,7 +398,10 @@ public final class EasyNpcIntegration {
     public static boolean isInvestigationComplete(ServerPlayer player) {
         if (player == null) return false;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        return (data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2"))
+
+        // All twelve main clues and their thirteen NPC hand-ins.
+        boolean allEvidenceAndDeliveries =
+            (data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2"))
             && data.hasEvidence(player, "vaktliste")
             && data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
             && data.hasEvidence(player, "hms_logg")
@@ -418,33 +421,32 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
             && data.hasEvidence(player, "casino_regnskap")
             && data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
-            && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
             && data.hasEvidence(player, "clockwork_note")
             && data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
             && data.hasEvidence(player, "operator_ledger")
             && data.hasEvidenceDelivery(player, "hms", "operator_ledger")
-            && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
-            && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
-            && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
-            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
-            && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
-            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
-            && data.hasEvidenceDelivery(player, "hms", "hms_logg")
-            && data.hasEvidenceConnection(player, "vaktliste", "hms_logg")
+            && data.hasEvidenceDelivery(player, "hms", "hms_logg");
+
+        // Exactly twelve required deductions: access, chronology, route, cargo,
+        // concealed payment, HMS's motive, clock calibration/signature,
+        // operator identity/alias, and the final timestamp warning.
+        boolean allDeductions =
+            data.hasEvidenceConnection(player, "vaktliste", "hms_logg")
             && data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
             && data.hasEvidenceConnection(player, "inventar", "skisse")
             && data.hasEvidenceConnection(player, "skisse", "leveranse")
             && data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
             && data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
             && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
-            && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+            && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
-            && data.hasEvidenceConnection(player, "hms_logg", "melding")
-            && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
+            && data.hasEvidenceConnection(player, "hms_logg", "melding");
+
+        return allEvidenceAndDeliveries && allDeductions;
     }
 
     /**
