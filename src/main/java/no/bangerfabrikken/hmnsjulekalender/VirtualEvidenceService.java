@@ -141,6 +141,12 @@ public final class VirtualEvidenceService {
                 data.hasEvidenceDelivery(player, "hms", "operator_ledger")
                     && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
                     && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
+            // Optional side documents are deliberately outside the twelve-clue main chain.
+            // They unlock in sequence after the corresponding main-city investigation.
+            case "bonus_sjopiratskip" ->
+                data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
+            case "bonus_casino_regnskap" ->
+                data.hasEvidence(player, "bonus_sjopiratskip");
             case "julebjelle_1" ->
                 data.hasInterview(player, "lfpsas_topic_5");
             case "julebjelle_2" ->
