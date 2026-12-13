@@ -536,7 +536,7 @@ public final class MysteryService {
                     "§6Din teori var §f" + theory + "§6: "
                         + (isCorrectTheory(theory, data) ? "§aDu hadde rett!" : "§cIkke helt riktig.")
                         + " §7Fasiten var §f" + data.solutionName() + "§7."
-                        + "\\n§7Din begrunnelse: §f" + data.theoryExplanationFor(online)),
+                        + "\n§7Din begrunnelse: §f" + data.theoryExplanationFor(online)),
                     false);
             }
             grantFinalReward(online);
