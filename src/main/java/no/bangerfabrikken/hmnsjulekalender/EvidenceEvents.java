@@ -78,7 +78,7 @@ public final class EvidenceEvents {
                 default -> "Du hører en hul lyd under overflaten. Et siste søk kan avsløre noe.";
             };
             player.displayClientMessage(Component.literal(
-                "§6§lDU UNDERSØKER BAKKEN §8(" + progress + "/" + DIGS_REQUIRED + ") §7" + hint), false);
+                "§6§lDU UNDERSØKER BAKKEN §8(" + progress + "/" + VirtualEvidenceService.BURIED_SEARCH_BLOCKS_REQUIRED + ") §7" + hint), false);
             return;
         }
 
