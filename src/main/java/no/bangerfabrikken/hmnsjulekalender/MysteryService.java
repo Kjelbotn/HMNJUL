@@ -813,6 +813,53 @@ public final class MysteryService {
                 || (theory.equalsIgnoreCase("RockThatClock") && solution.equalsIgnoreCase("HMS")));
     }
 
+
+    /** Admin allow-list for doors that form part of the mystery route. */
+    public static int adminMysteryDoor(CommandSourceStack source, boolean add) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("§cStå ved døren og bruk kommandoen som spiller."));
+            return 0;
+        }
+        HitResult hit = player.pick(6.0D, 1.0F, false);
+        if (!(hit instanceof BlockHitResult blockHit)) {
+            source.sendFailure(Component.literal("§cSe direkte på en dør innen seks blokker."));
+            return 0;
+        }
+        BlockPos pos = blockHit.getBlockPos();
+        var state = player.serverLevel().getBlockState(pos);
+        if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.FENCE_GATES))) {
+            source.sendFailure(Component.literal("§cBlokken du ser på er ikke en dør, falluke eller port."));
+            return 0;
+        }
+
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String dimension = player.serverLevel().dimension().location().toString();
+        boolean changed = false;
+        for (BlockPos candidate : List.of(pos, pos.above(), pos.below())) {
+            if (add) changed |= data.addMysteryDoor(dimension, candidate);
+            else changed |= data.removeMysteryDoor(dimension, candidate);
+        }
+
+        if (add) {
+            source.sendSuccess(() -> Component.literal(changed
+                ? "§aDøren er registrert som en del av julemysteriet. Den kan nå åpnes av spillere med /jul aktiv."
+                : "§7Denne døren er allerede registrert."), false);
+        } else {
+            source.sendSuccess(() -> Component.literal(changed
+                ? "§aDøren er fjernet fra mysteriets adgangsliste."
+                : "§7Døren var ikke registrert."), false);
+        }
+        return 1;
+    }
+
+    public static int adminMysteryDoorList(CommandSourceStack source) {
+        MysterySavedData data = MysterySavedData.get(source.getLevel());
+        source.sendSuccess(() -> Component.literal(
+            "§6Registrerte mysteriedører: §f" + data.mysteryDoorCount()
+                + "\n§7Bruk /jul admin door add eller /jul admin door remove mens du ser på en dør."), false);
+        return 1;
+    }
+
     public static int configureFinale(CommandSourceStack source, String suspect, String explanation) {
         String canonical = canonicalSuspect(suspect);
         if (canonical == null || explanation == null || explanation.isBlank()) {
