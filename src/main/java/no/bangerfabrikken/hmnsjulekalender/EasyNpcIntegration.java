@@ -374,6 +374,7 @@ public final class EasyNpcIntegration {
             || !data.hasEvidence(player, "casino_regnskap")
             || !data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
             || !data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
+            || !data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
             || !data.hasEvidence(player, "melding")
             || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
@@ -399,7 +400,7 @@ public final class EasyNpcIntegration {
         return switch (episode) {
             case 2 -> "En registrering dukker opp i en etasje som skulle være tom. Men hvem var der – og hvorfor er NerdOmega så redd for backupen sin?";
             case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
-            case 4 -> "NORDLYS-17 dukker opp på et skip og i et regnskap. Noen betalte for at en last skulle forsvinne fra protokollen – men hvem står bak forkortelsen?";
+            case 4 -> "NORDLYS-17 dukker opp i et skipsmanifest, et casinoregnskap og HMS sin egen logg. Han kan ha vært nær et svar – men hvem ønsket at han skulle slutte å lete?";
             case 5 -> "En siste melding snur tidslinjen på hodet. I morgen får du møte personen som kan forklare systemet – RockThatClock.";
             default -> "Saken tar en ny vending. Følg med i neste episode.";
         };
@@ -432,6 +433,7 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
             && data.hasEvidence(player, "casino_regnskap")
             && data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
+            && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
             && data.hasEvidenceDelivery(player, "hms", "hms_logg")
@@ -550,6 +552,9 @@ public final class EasyNpcIntegration {
         }
         if (!data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) {
             return "Ta regnskapssiden med til NerdOmega. Be ham kontrollere om betalingene kan knyttes til samme forsendelse.";
+        }
+        if (!data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")) {
+            return "Legg HMS sin vedlikeholdslogg ved siden av casino-regnskapet. Begge viser NORDLYS-17. Hva forteller det om hva HMS kan ha undersøkt?";
         }
         if (!data.hasEvidence(player, "melding")) {
             return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.");
@@ -943,7 +948,7 @@ public final class EasyNpcIntegration {
                     "Jeg fant analysen din.", "NerdOmega skyver stolen bakover. «Jeg har to tidslinjer, og begge gjør meg forbanna. Vi trenger vitnet før noen bestemmer seg for at dette bare er enda en av konspirasjonene mine. Få LFPSAS til å bekrefte hva hun faktisk så.»",
                     "konfronter_analyse");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "casino_regnskap",
-                    "Jeg fant regnskapssiden fra casinoet.", "NerdOmega sammenligner postene og trekker en strek mellom dem. «To delbetalinger, samme referanse. Noen har betalt for at lasten ikke skal finnes i det vanlige systemet. Men R.K. kan være en kontokode – ikke skriv navnet på noen i margen før vi har mer. Dette er et pengespor, ikke en tilståelse.»",
+                    "Jeg fant regnskapssiden fra casinoet.", "NerdOmega sammenligner postene og trekker en strek mellom dem. «To delbetalinger, samme referanse. Vent ... HMS skrev NORDLYS-17 i vedlikeholdsloggen også. Han ba meg kontrollere en avvikspost før juleavslutningen, men sa aldri hva han mistenkte. Han må ha fulgt denne lasten. Det kan forklare hvorfor noen ville stoppe undersøkelsen, men det forteller oss ikke hvem morderen er. R.K. er fremdeles bare en forkortelse.»",
                     "konfronter_casino_regnskap");
             }
             case "lfpsas" -> {
@@ -1006,7 +1011,7 @@ public final class EasyNpcIntegration {
             case "proximozz:sjopiratskip_manifest" ->
                 "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Det er sannsynligvis samme forsendelse. Men nå trenger vi å finne ut hvem som betalte for å skjule den. Sjekk casinoets interne regnskap.»";
             case "nerdomega:casino_regnskap" ->
-                "NerdOmega leser begge postene og blir stille. «De har delt beløpet i to, men referansen er den samme. Det er et spor etter en bevisst skjult betaling. R.K. er ikke et navn før vi kan bevise hva forkortelsen betyr. Nå må vi tilbake til den avbrutte meldingen – den kan fortelle hvorfor HMS begynte å grave i dette.»";
+                "NerdOmega leser begge postene og blir stille. «HMS skrev NORDLYS-17 i vedlikeholdsloggen også. Han må ha begynt å undersøke lasten før han døde. Det kan gi oss et mulig motiv, men vi må koble dokumentene før vi vet hvor sterkt sporet er. R.K. er fortsatt ikke et navn.»";
             case "hms:melding" ->
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
@@ -1047,7 +1052,7 @@ public final class EasyNpcIntegration {
             case "proximozz:sjopiratskip_manifest" ->
                 "Undersøk casinoet i sentrum. Let etter en løs side fra den interne kassaboken med referansen NORDLYS-17. Ta den med til NerdOmega.";
             case "nerdomega:casino_regnskap" ->
-                "Gå tilbake til politistasjonens arkiv og finn den avbrutte meldingen. Ta den med til RockThatClock i fjerde etasje på HMS HQ.";
+                "Sammenlign casino-regnskapet med HMS sin vedlikeholdslogg. Begge viser NORDLYS-17. Vurder hva dette forteller om HMS sin etterforskning før du går videre til den avbrutte meldingen.";
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
