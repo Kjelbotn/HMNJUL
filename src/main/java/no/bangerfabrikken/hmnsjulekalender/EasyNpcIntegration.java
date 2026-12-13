@@ -284,6 +284,14 @@ public final class EasyNpcIntegration {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int previousEpisode = data.unlockedEpisodeFor(player);
         int storyEpisode = storyChapterFor(player);
+
+        // Operators can playtest the complete mystery in one session. This bypasses
+        // only the real-world advent-calendar date gate; evidence and story conditions
+        // still determine which episode is actually available.
+        if (player.hasPermissions(2)) {
+            return storyEpisode;
+        }
+
         int availableEpisode = data.refreshUnlockedEpisode(
             player, storyEpisode, java.time.LocalDate.now(java.time.ZoneId.of("Europe/Oslo")));
         if (availableEpisode > previousEpisode) {
