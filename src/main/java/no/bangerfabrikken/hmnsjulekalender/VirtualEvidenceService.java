@@ -28,7 +28,7 @@ public final class VirtualEvidenceService {
     private static final BlockState MARKER_STATE =
         Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.HAS_BOOK, true);
 
-    private record Overlay(String dimension, BlockPos position) {}
+    private record Overlay(String dimension, BlockPos position, BlockState state) {}
 
     private static final Map<UUID, Set<Overlay>> SHOWN = new HashMap<>();
 
@@ -53,12 +53,16 @@ public final class VirtualEvidenceService {
 
             MysterySavedData.EvidencePlacement placement = entry.getValue();
             if (!dimension.equals(placement.dimension())) continue;
+            if (placement.isBuried() && !data.isBuriedCacheRevealed(player, evidenceId)) continue;
 
             BlockPos marker = placement.displayPosition();
             if (player.blockPosition().distSqr(marker) > SHOW_DISTANCE_SQR) continue;
             if (!level.hasChunkAt(marker) || !level.getBlockState(marker).isAir()) continue;
 
-            desired.add(new Overlay(dimension, marker.immutable()));
+            BlockState markerState = placement.isBuried()
+                ? Blocks.BARREL.defaultBlockState()
+                : MARKER_STATE;
+            desired.add(new Overlay(dimension, marker.immutable(), markerState));
         }
 
         Set<Overlay> shown = SHOWN.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>());
@@ -75,7 +79,7 @@ public final class VirtualEvidenceService {
         for (Overlay overlay : desired) {
             if (refresh || shown.add(overlay)) {
                 player.connection.send(new ClientboundBlockUpdatePacket(
-                    overlay.position(), MARKER_STATE));
+                    overlay.position(), overlay.state()));
                 shown.add(overlay);
             }
         }
@@ -116,6 +120,44 @@ public final class VirtualEvidenceService {
                 data.hasEvidenceDelivery(player, "xapham", "leveranse");
             default -> false;
         };
+    }
+
+    /**
+     * Resolves a shovel interaction to the nearest unlocked buried cache within its
+     * search radius. The admin chooses the centre by placing the clue on a block.
+     */
+    public static String findBuriedEvidenceNear(ServerPlayer player, BlockPos searchedBlock) {
+        if (player == null || !JulModeService.isActive(player)) return null;
+        String dimension = player.serverLevel().dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String bestId = null;
+        double bestDistance = Double.MAX_VALUE;
+
+        for (Map.Entry<String, MysterySavedData.EvidencePlacement> entry
+            : data.evidencePlacements().entrySet()) {
+            String evidenceId = entry.getKey();
+            MysterySavedData.EvidencePlacement placement = entry.getValue();
+            if (!placement.isBuried()
+                || !dimension.equals(placement.dimension())
+                || data.hasEvidence(player, evidenceId)
+                || data.isBuriedCacheRevealed(player, evidenceId)
+                || !isAvailableFor(player, evidenceId)) {
+                continue;
+            }
+
+            BlockPos centre = placement.anchor();
+            int dx = Math.abs(searchedBlock.getX() - centre.getX());
+            int dz = Math.abs(searchedBlock.getZ() - centre.getZ());
+            int dy = Math.abs(searchedBlock.getY() - centre.getY());
+            if (dx > 3 || dz > 3 || dy > 1) continue;
+
+            double distance = searchedBlock.distSqr(centre);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                bestId = evidenceId;
+            }
+        }
+        return bestId;
     }
 
     /** Called after an admin removes or moves a clue placement. */
