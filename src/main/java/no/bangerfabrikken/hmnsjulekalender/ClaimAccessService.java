@@ -8,13 +8,11 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,9 +27,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Narrow FTB Chunks compatibility for the opt-in mystery mode.
  *
  * FTB Chunks exposes a per-player protection bypass flag but no per-interaction
- * allow-list API. We temporarily enable that flag while /jul is active, then
- * enforce our own strict allow-list: registered mystery doors and designated
- * buried-evidence search areas only.
+ * allow-list API. We enable that flag only around a permitted door/search action,
+ * then immediately restore its previous value.
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ClaimAccessService {
@@ -143,6 +140,13 @@ public final class ClaimAccessService {
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && JulModeService.isActive(player)) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
