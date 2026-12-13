@@ -41,6 +41,7 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
             return 0;
         }
+        ensureInvestigationShovel(player);
         boolean newlyOpened = JulModeService.enter(player);
         if (newlyOpened) {
             VirtualEvidenceService.sync(player, true);
@@ -56,6 +57,30 @@ public final class MysteryService {
                 false);
         }
         return 1;
+    }
+
+    /** Supplies a basic field shovel when the player has no shovel in their inventory. */
+    private static void ensureInvestigationShovel(ServerPlayer player) {
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
+            if (isShovelItem(stack.getItem())) return;
+        }
+        net.minecraft.world.item.ItemStack shovel =
+            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL);
+        shovel.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            Component.literal("§6Etterforskerens spade"));
+        if (!player.getInventory().add(shovel.copy())) {
+            player.drop(shovel, false);
+        }
+    }
+
+    private static boolean isShovelItem(net.minecraft.world.item.Item item) {
+        return item == net.minecraft.world.item.Items.WOODEN_SHOVEL
+            || item == net.minecraft.world.item.Items.STONE_SHOVEL
+            || item == net.minecraft.world.item.Items.IRON_SHOVEL
+            || item == net.minecraft.world.item.Items.GOLDEN_SHOVEL
+            || item == net.minecraft.world.item.Items.DIAMOND_SHOVEL
+            || item == net.minecraft.world.item.Items.NETHERITE_SHOVEL;
     }
 
     public static int leave(CommandSourceStack source) {
