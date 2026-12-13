@@ -750,7 +750,7 @@ public final class EasyNpcIntegration {
             default -> null;
         };
         String openingText = sceneId == null ? greeting
-            : greeting + "\\n\\n" + sceneLine + "\\n\\n§eLukk samtalen når du er klar, så går jeg først. Følg etter meg.";
+            : greeting + "\n\n" + sceneLine + "\n\n§eLukk samtalen når du er klar, så går jeg først. Følg etter meg.";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
         DialogDataEntry evidenceMenu = createDialogEntry(
