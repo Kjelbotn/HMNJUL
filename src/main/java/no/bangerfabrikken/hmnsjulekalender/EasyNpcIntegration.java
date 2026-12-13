@@ -387,7 +387,7 @@ public final class EasyNpcIntegration {
             case 1 -> "Den endrede vaktlisten";
             case 2 -> "Den fjerde etasjen";
             case 3 -> "Vitnet i snøen";
-            case 4 -> "Den forseglede pakken";
+            case 4 -> "Lasten som forsvant";
             case 5 -> "Natten før julaften";
             default -> "Et nytt spor";
         };
@@ -397,7 +397,7 @@ public final class EasyNpcIntegration {
         return switch (episode) {
             case 2 -> "En registrering dukker opp i en etasje som skulle være tom. Men hvem var der – og hvorfor er NerdOmega så redd for backupen sin?";
             case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
-            case 4 -> "En forseglet pakke har skiftet plass. Xapham sverger på at han bare fulgte en beskjed. Hvem ga den?";
+            case 4 -> "NORDLYS-17 dukker opp på et skip og i et regnskap. Noen betalte for at en last skulle forsvinne fra protokollen – men hvem står bak forkortelsen?";
             case 5 -> "En siste melding snur tidslinjen på hodet. I morgen får du møte personen som kan forklare systemet – RockThatClock.";
             default -> "Saken tar en ny vending. Følg med i neste episode.";
         };
@@ -527,6 +527,27 @@ public final class EasyNpcIntegration {
         }
         if (!data.hasEvidenceDelivery(player, "xapham", "leveranse")) {
             return "Vis leveringskvitteringen til Xapham og spør hvem som ba ham flytte pakken.";
+        }
+        if (!data.hasInterview(player, "proximozz_city_lead")) {
+            return "Gå tilbake til Proxmiozz på politistasjonen. Vis ham leveringskvitteringen og spør hva patruljen fant ved sjørøverskipet.";
+        }
+        if (!data.hasEvidence(player, "sjopiratskip_manifest")) {
+            return clueSearchObjective(player, "sjopiratskip_manifest", "Undersøk lasterommet på sjørøverskipet i sentrum. Se etter et dokument som ikke hører til skipets vanlige papirer.");
+        }
+        if (!data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) {
+            return "Sammenlign vekten og emballasjesporene på leveringskvitteringen og skipsmanifestet. Velg den forklaringen som bevisene støtter.";
+        }
+        if (!data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) {
+            return "Ta manifestet tilbake til Proxmiozz. Han kan vurdere transportsporet før du følger pengene.";
+        }
+        if (!data.hasEvidence(player, "casino_regnskap")) {
+            return clueSearchObjective(player, "casino_regnskap", "Undersøk casinoets regnskapsområde i sentrum. Let etter en løs side eller en skjult kassabok med referansen NORDLYS-17.");
+        }
+        if (!data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) {
+            return "Sammenlign manifestet med casinoets regnskap. Finn ut hva NORDLYS-17 og de delte betalingene faktisk beviser – og hva de ikke beviser.";
+        }
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) {
+            return "Ta regnskapssiden med til NerdOmega. Be ham kontrollere om betalingene kan knyttes til samme forsendelse.";
         }
         if (!data.hasEvidence(player, "melding")) {
             return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.");
