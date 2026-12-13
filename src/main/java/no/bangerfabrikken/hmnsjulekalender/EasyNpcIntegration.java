@@ -346,7 +346,7 @@ public final class EasyNpcIntegration {
     /** Story progress before the once-per-day episode gate is applied. */
     private static int storyChapterFor(ServerPlayer player) {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if (!data.hasInterview(player, "proximozz_topic_2")
+        if ((!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2"))
             || !data.hasEvidence(player, "vaktliste")
             || !data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
             || !data.hasEvidence(player, "hms_logg")
@@ -365,6 +365,13 @@ public final class EasyNpcIntegration {
             || !data.hasEvidence(player, "leveranse")
             || !data.hasEvidenceConnection(player, "skisse", "leveranse")
             || !data.hasEvidenceDelivery(player, "xapham", "leveranse")
+            || !data.hasInterview(player, "proximozz_city_lead")
+            || !data.hasEvidence(player, "sjopiratskip_manifest")
+            || !data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
+            || !data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
+            || !data.hasEvidence(player, "casino_regnskap")
+            || !data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
+            || !data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
             || !data.hasEvidence(player, "melding")
             || !data.hasEvidenceConnection(player, "hms_logg", "melding")) return 4;
         return 5;
@@ -403,7 +410,7 @@ public final class EasyNpcIntegration {
     public static boolean isInvestigationComplete(ServerPlayer player) {
         if (player == null) return false;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        return data.hasInterview(player, "proximozz_topic_2")
+        return (data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2"))
             && data.hasEvidence(player, "vaktliste")
             && data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
             && data.hasEvidence(player, "hms_logg")
@@ -418,6 +425,11 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "xapham", "skisse")
             && data.hasEvidence(player, "leveranse")
             && data.hasEvidenceDelivery(player, "xapham", "leveranse")
+            && data.hasInterview(player, "proximozz_city_lead")
+            && data.hasEvidence(player, "sjopiratskip_manifest")
+            && data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
+            && data.hasEvidence(player, "casino_regnskap")
+            && data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
             && data.hasEvidenceDelivery(player, "hms", "hms_logg")
@@ -425,6 +437,8 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
             && data.hasEvidenceConnection(player, "inventar", "skisse")
             && data.hasEvidenceConnection(player, "skisse", "leveranse")
+            && data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
+            && data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
             && data.hasEvidenceConnection(player, "hms_logg", "melding");
     }
 
@@ -685,7 +699,6 @@ public final class EasyNpcIntegration {
                 {"Hva med rakettene du sendte mot HMS sin base?", "Så NerdOmega har begynt å snakke om det også? Ja, jeg sendte opp noen raketter mot basen hans. Han hadde nettopp gjennomført enda en av de forbanna inspeksjonene, og jeg var lei. Det var en markering, ikke et attentat. Jeg vet hvordan det ser ut, og jeg vet at jeg ikke akkurat har rent mel i posen. Men ikke bland mine raketter inn i en tidslinje før du har bevis."},
                 {"Hvorfor lot du HMS holde på med inspeksjonene?", "Fordi det var enklere å la ham gjøre jobben enn å ta kampen hver eneste kveld. Jeg er politimann her, men jeg er ikke helgen i uniform. Noen ganger så jeg en inspeksjon gå for langt og lot som jeg ikke så det. Det er min del av dritten. Men jeg vil fortsatt finne ut hvem som drepte ham."}
                 {"Hvorfor lot HMS holde på med inspeksjonene?", "Fordi det var enklere å la ham gjøre jobben enn å ta kampen hver eneste kveld. Jeg er politimann her, men jeg er ikke helgen i uniform. Noen ganger så jeg en inspeksjon gå for langt og lot som jeg ikke så det. Det er min del av dritten. Men jeg vil fortsatt finne ut hvem som drepte ham."},
-                {"Er det noe merkelig ved sjørøverskipet i sentrum?", "Faktisk, ja. En av patruljene nevnte at noen hadde vært om bord etter stengetid. Hvis du tar turen dit, ville jeg sett etter papirer eller lastemerking – ikke bare vanlige kister. Det kan være et sidespor, men jeg liker ikke tilfeldigheter."},
                 {"Hva med casinoet i sentrum?", "Det stedet fører sitt eget regnskap, og jeg har hørt rykter om utbetalinger som aldri kom med i den vanlige bokføringen. Hvis du finner noe, se etter en referanse eller et nummer som kan knytte det til en konkret leveranse. Og ikke anklag noen bare fordi initialene ser kjente ut."}
             };
             coordinateHintTopics = Map.of(4, "vaktliste");
@@ -775,6 +788,30 @@ public final class EasyNpcIntegration {
             "Jeg vil stille ett spørsmål", "jul_questions_1", null, null));
         main.setDialogButton(openDialogButton(
             "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
+        if ("proximozz".equals(npcId)) {
+            DialogDataEntry cityLead = createDialogEntry("jul_city_lead", displayName,
+                "Proxmiozz legger leveringskvitteringen ved siden av et patruljenotat. «Xapham flyttet pakken, men den forsvant ikke. En patrulje så aktivitet ved sjørøverskipet etter stengetid. Jeg vil at du undersøker lasterommet. Se etter manifest, vekt eller emballasje som kan knytte skipet til pakken. Ikke anta at den som var om bord, er den som drepte HMS.»\\n\\n«Når du har funnet manifestet, kommer du tilbake hit. Da følger vi pengesporet videre.»");
+            ActionDataSet cityRouteActions = new ActionDataSet();
+            cityRouteActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " proximozz_city"));
+            cityRouteActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+            DialogButtonEntry cityRoute = new DialogButtonEntry(
+                "Følg Proxmiozz til sentrum", "jul_city_route", cityRouteActions);
+            cityRoute = cityRoute.withConditions(Set.of(
+                new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData("proximozz_city")));
+            cityLead.setDialogButton(cityRoute);
+            cityLead.setDialogButton(new DialogButtonEntry("Jeg går selv til sjørøverskipet", DialogButtonType.CLOSE));
+            dialogs.addDialog(cityLead);
+
+            ActionDataSet leadActions = new ActionDataSet();
+            leadActions.add(new ActionDataEntry(ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " proximozz_city_lead"));
+            leadActions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, "jul_city_lead"));
+            DialogButtonEntry leadButton = new DialogButtonEntry(
+                "Jeg har levert kvitteringen. Hva fant patruljen i sentrum?", "jul_city_lead_button", leadActions);
+            leadButton = leadButton.withConditions(Set.of(
+                new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData("xapham:leveranse"),
+                new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData("proximozz_city_lead")));
+            main.setDialogButton(leadButton);
+        }
         if (sceneId != null) {
             ActionDataSet closeActions = new ActionDataSet();
             closeActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
@@ -869,9 +906,14 @@ public final class EasyNpcIntegration {
         evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
 
         switch (npcId) {
-            case "proximozz" -> addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vaktliste",
-                "Jeg fant vaktlisten.", "Proxmiozz legger kopien ved siden av originalen. Han peker på endringen i adgangsperioden. «Dette er ikke en skrivefeil. Noen har endret kopien etter at den ble skrevet ut. Men det forteller oss ikke hvem som gjorde det. Nå må vi se om loggen viser at noen faktisk var i fjerde etasje.»",
-                "konfronter_vaktliste");
+            case "proximozz" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vaktliste",
+                    "Jeg fant vaktlisten.", "Proxmiozz legger kopien ved siden av originalen. Han peker på endringen i adgangsperioden. «Dette er ikke en skrivefeil. Noen har endret kopien etter at den ble skrevet ut. Men det forteller oss ikke hvem som gjorde det. Nå må vi se om loggen viser at noen faktisk var i fjerde etasje.»",
+                    "konfronter_vaktliste");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "sjopiratskip_manifest",
+                    "Jeg fant manifestet fra sjørøverskipet.", "Proxmiozz legger manifestet ved siden av leveringskvitteringen. «17,4 kilo og den samme blå tauenden. Det er sannsynligvis samme kasse. Men mottakerfeltet er skåret bort, og NORDLYS-17 er bare en referanse. Nå må vi finne ut hvem som betalte for å holde den utenfor systemet. Casinoet fører sine egne bøker. Ta dette til NerdOmega når du har funnet regnskapssiden.»",
+                    "konfronter_sjopiratskip_manifest");
+            }
             case "nerdomega" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "NerdOmega leser linjen to ganger og slår opp i notatene sine. «Der er den jævla registreringen. HMS ba meg finne akkurat denne. Systemtiden er ikke nødvendigvis hendelsestiden, men den viser at noe ble registrert i fjerde etasje. Nå må vi finne ut hva han prøvde å skjule.»",
@@ -879,6 +921,9 @@ public final class EasyNpcIntegration {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "analyse",
                     "Jeg fant analysen din.", "NerdOmega skyver stolen bakover. «Jeg har to tidslinjer, og begge gjør meg forbanna. Vi trenger vitnet før noen bestemmer seg for at dette bare er enda en av konspirasjonene mine. Få LFPSAS til å bekrefte hva hun faktisk så.»",
                     "konfronter_analyse");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "casino_regnskap",
+                    "Jeg fant regnskapssiden fra casinoet.", "NerdOmega sammenligner postene og trekker en strek mellom dem. «To delbetalinger, samme referanse. Noen har betalt for at lasten ikke skal finnes i det vanlige systemet. Men R.K. kan være en kontokode – ikke skriv navnet på noen i margen før vi har mer. Dette er et pengespor, ikke en tilståelse.»",
+                    "konfronter_casino_regnskap");
             }
             case "lfpsas" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
@@ -936,7 +981,11 @@ public final class EasyNpcIntegration {
             case "xapham:skisse" ->
                 "Han finner fram en digital kopi på skjermen. «Se her. Den røde ruta finnes ikke i originalfila. Den er lagt til senere. Jeg kan vise deg forskjellen mellom versjonene.»";
             case "xapham:leveranse" ->
-                "Han åpner servernotatene sine. «Dette er pakken jeg flyttet. Jeg finner ingen vanlig mottakskvittering. Det betyr at noen ba meg gjøre jobben uten å etterlate den vanlige tekniske sporrekken.»";
+                "Han åpner servernotatene sine. «Dette er pakken jeg flyttet. Jeg finner ingen vanlig mottakskvittering. Det betyr at noen ba meg gjøre jobben uten å etterlate den vanlige tekniske sporrekken. Ta kvitteringen til Proxmiozz. En patrulje fant noe ved sjørøverskipet.»";
+            case "proximozz:sjopiratskip_manifest" ->
+                "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Det er sannsynligvis samme forsendelse. Men nå trenger vi å finne ut hvem som betalte for å skjule den. Sjekk casinoets interne regnskap.»";
+            case "nerdomega:casino_regnskap" ->
+                "NerdOmega leser begge postene og blir stille. «De har delt beløpet i to, men referansen er den samme. Det er et spor etter en bevisst skjult betaling. R.K. er ikke et navn før vi kan bevise hva forkortelsen betyr. Nå må vi tilbake til den avbrutte meldingen – den kan fortelle hvorfor HMS begynte å grave i dette.»";
             case "hms:melding" ->
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
@@ -973,7 +1022,11 @@ public final class EasyNpcIntegration {
             case "xapham:skisse" ->
                 "Finn leveringskvitteringen ved varemottaket på HMS HQ, og vis den til Xapham.";
             case "xapham:leveranse" ->
-                "Gå tilbake til politistasjonen og finn den avbrutte meldingen i arkivet. Den skal vises til RockThatClock.";
+                "Gå tilbake til Proxmiozz på politistasjonen. Vis ham kvitteringen og spør hva patruljen fant ved sjørøverskipet.";
+            case "proximozz:sjopiratskip_manifest" ->
+                "Undersøk casinoet i sentrum. Let etter en løs side fra den interne kassaboken med referansen NORDLYS-17. Ta den med til NerdOmega.";
+            case "nerdomega:casino_regnskap" ->
+                "Gå tilbake til politistasjonens arkiv og finn den avbrutte meldingen. Ta den med til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
