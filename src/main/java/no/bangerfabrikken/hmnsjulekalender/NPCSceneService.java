@@ -71,9 +71,16 @@ public final class NPCSceneService {
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         String storageId = pathStorageId(data, sceneId);
-        int next = data.scenePath(storageId).size() + 1;
-        if (!data.addScenePathPoint(storageId, player.serverLevel().dimension().location().toString(),
-            player.blockPosition())) {
+        List<MysterySavedData.ScenePathNode> existing = data.scenePath(storageId);
+        String dimension = player.serverLevel().dimension().location().toString();
+        if (!existing.isEmpty() && existing.stream().anyMatch(node -> !node.dimension().equals(dimension))) {
+            return fail(source, "Denne pathen inneholder allerede punkter i en annen dimensjon. Start pathen på nytt.");
+        }
+        if (!existing.isEmpty() && !existing.get(0).dimension().equals(dimension)) {
+            return fail(source, "Alle punktene i én NPC-path må være i samme dimensjon.");
+        }
+        int next = existing.size() + 1;
+        if (!data.addScenePathPoint(storageId, dimension, player.blockPosition())) {
             return fail(source, "Pathen har allerede 10 punkter. Fjern et punkt eller start pathen på nytt.");
         }
         source.sendSuccess(() -> Component.literal("§aLagt til punkt §f" + next + "/10 §afor §f" + sceneId
@@ -83,6 +90,7 @@ public final class NPCSceneService {
     }
 
     public static int setStop(net.minecraft.commands.CommandSourceStack source, String sceneId, int index, String instruction) {
+        if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         if (instruction.length() > 180) return fail(source, "Instruksjonen kan maks være 180 tegn.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         String storageId = pathStorageId(data, sceneId);
@@ -93,6 +101,7 @@ public final class NPCSceneService {
     }
 
     public static int removePathPoint(net.minecraft.commands.CommandSourceStack source, String sceneId, int index) {
+        if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         String storageId = pathStorageId(data, sceneId);
         if (!data.removeScenePathPoint(storageId, index))
@@ -102,6 +111,7 @@ public final class NPCSceneService {
     }
 
     public static int clearPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
+        if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         data.clearScenePath(sceneId);
         if ("proxmiozz_office".equals(sceneId)) data.clearScenePath("proximozz_office");
@@ -110,6 +120,7 @@ public final class NPCSceneService {
     }
 
     public static int listPath(net.minecraft.commands.CommandSourceStack source, String sceneId) {
+        if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         List<MysterySavedData.ScenePathNode> path = pathFor(data, sceneId);
         source.sendSuccess(() -> Component.literal("§6§lPATH " + sceneId + " §8(" + path.size() + "/10)"), false);
@@ -129,8 +140,13 @@ public final class NPCSceneService {
     public static int setWaypoint(net.minecraft.commands.CommandSourceStack source, String sceneId) {
         if (!(source.getEntity() instanceof ServerPlayer player))
             return fail(source, "Stå på stedet NPC-en skal gå til når du setter veipunktet.");
-        MysterySavedData.get(player.serverLevel()).setSceneWaypoint(
+        if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
+        boolean changed = MysterySavedData.get(player.serverLevel()).setSceneWaypoint(
             sceneId, player.serverLevel().dimension().location().toString(), player.blockPosition());
+        if (!changed) {
+            source.sendSuccess(() -> Component.literal("§7Veipunktet for §f" + sceneId + " §7var allerede lagret på dette stedet."), false);
+            return 1;
+        }
         source.sendSuccess(() -> Component.literal("§aEldre veipunkt lagret for §f" + sceneId + "§a."), false);
         return 1;
     }
@@ -169,9 +185,14 @@ public final class NPCSceneService {
             }
             path = List.of(new MysterySavedData.ScenePathNode(legacy.dimension(), legacy.position(), ""));
         }
-        if (!path.get(0).dimension().equals(npc.level().dimension().location().toString())
+        String pathDimension = path.get(0).dimension();
+        if (path.stream().anyMatch(node -> !node.dimension().equals(pathDimension))) {
+            player.displayClientMessage(Component.literal("§cAlle punktene i NPC-pathen må være i samme dimensjon. Be administrator rette ruten."), false);
+            return;
+        }
+        if (!pathDimension.equals(npc.level().dimension().location().toString())
             || !npc.level().dimension().equals(player.serverLevel().dimension())) {
-            player.displayClientMessage(Component.literal("§cNPC, spiller og første path-punkt må være i samme dimensjon."), false);
+            player.displayClientMessage(Component.literal("§cNPC, spiller og path må være i samme dimensjon."), false);
             return;
         }
         if (!moveTo(npc, player.serverLevel(), data, path.get(0))) {
@@ -221,9 +242,13 @@ public final class NPCSceneService {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
         ActiveScene scene = ACTIVE_BY_PLAYER.get(player.getUUID());
         if (scene == null) return;
-        Entity entity = player.serverLevel().getEntity(scene.npcId());
+        Entity entity = findEntity(player, scene.npcId());
         if (!(entity instanceof Mob npc) || !npc.isAlive()) {
             finish(player, scene, "§cNPC-en er ikke tilgjengelig. Scenen ble avbrutt.");
+            return;
+        }
+        if (!npc.level().dimension().equals(player.serverLevel().dimension())) {
+            finish(player, scene, "§eNPC-ruten ble avbrutt fordi du forlot dimensjonen.");
             return;
         }
         List<MysterySavedData.ScenePathNode> path =
@@ -316,9 +341,20 @@ public final class NPCSceneService {
         }
     }
 
+    private static Entity findEntity(ServerPlayer player, UUID entityId) {
+        if (player == null || player.getServer() == null) return null;
+        for (ServerLevel level : player.getServer().getAllLevels()) {
+            Entity entity = level.getEntity(entityId);
+            if (entity != null) return entity;
+        }
+        return null;
+    }
+
     private static void finish(ServerPlayer player, ActiveScene scene, String message) {
         ACTIVE_BY_PLAYER.remove(player.getUUID());
         OWNER_BY_NPC.remove(scene.npcId(), player.getUUID());
+        Entity entity = findEntity(player, scene.npcId());
+        if (entity instanceof Mob npc) npc.getNavigation().stop();
         player.displayClientMessage(Component.literal(message), false);
     }
 
@@ -327,7 +363,7 @@ public final class NPCSceneService {
         ActiveScene scene = ACTIVE_BY_PLAYER.remove(player.getUUID());
         if (scene == null) return;
         OWNER_BY_NPC.remove(scene.npcId(), player.getUUID());
-        Entity entity = player.serverLevel().getEntity(scene.npcId());
+        Entity entity = findEntity(player, scene.npcId());
         if (entity instanceof Mob npc) npc.getNavigation().stop();
     }
 
