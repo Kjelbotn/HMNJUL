@@ -180,6 +180,7 @@ public final class EvidenceCatalog {
 
     /** Main investigation evidence excludes optional seasonal collectibles. */
     public static List<Evidence> storyEvidence() {
-        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")\n            && !evidence.id().startsWith("bonus_")).toList();
+        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")
+            && !evidence.id().startsWith("bonus_")).toList();
     }
 }
