@@ -14,17 +14,16 @@ public final class JulCommands {
             .executes(c -> MysteryService.open(c.getSource()))
             .then(Commands.literal("leave").executes(c -> MysteryService.leave(c.getSource())))
             .then(Commands.literal("status").executes(c -> MysteryService.status(c.getSource())))
-            .then(Commands.literal("sak").executes(c -> MysteryService.showCaseSummary(c.getSource())))
+            .then(Commands.literal("sak")
+                .executes(c -> MysteryService.showCaseSummary(c.getSource()))
+                .then(Commands.literal("velg")
+                    .then(Commands.argument("deduksjon", StringArgumentType.word())
+                        .then(Commands.argument("valg", StringArgumentType.word())
+                            .executes(c -> MysteryService.answerDeduction(
+                                c.getSource(),
+                                StringArgumentType.getString(c, "deduksjon"),
+                                StringArgumentType.getString(c, "valg")))))))
             .then(Commands.literal("hjelp").executes(c -> MysteryService.help(c.getSource())));
-
-        var connect = Commands.literal("koble")
-            .then(Commands.argument("bevis1", StringArgumentType.word())
-                .then(Commands.argument("bevis2", StringArgumentType.word())
-                    .executes(c -> MysteryService.connectEvidence(
-                        c.getSource(),
-                        StringArgumentType.getString(c, "bevis1"),
-                        StringArgumentType.getString(c, "bevis2")))));
-        root.then(connect);
 
         var theory = Commands.literal("teori")
             .executes(c -> MysteryService.showTheory(c.getSource()))
