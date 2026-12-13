@@ -130,7 +130,7 @@ public final class EasyNpcIntegration {
             String dimension = player.serverLevel().dimension().location().toString();
             boolean hasPath = NPCSceneService.hasPathForScene(data, condition.customData(), dimension);
             if ("proximozz_city".equals(condition.customData())) {
-                return hasPath && data.scenePath("proximozz_city").size() >= 3;
+                return hasPath && data.scenePath("proximozz_city").size() >= 4;
             }
             return hasPath || (waypoint != null && waypoint.dimension().equals(dimension));
         });
