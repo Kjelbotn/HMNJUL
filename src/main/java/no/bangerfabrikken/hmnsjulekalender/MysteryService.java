@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -13,6 +14,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -563,8 +565,8 @@ public final class MysteryService {
     public static int adminRemoveEvidence(CommandSourceStack source, String id) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         UUID frameId = data.evidenceFrame(id);
-        if (frameId != null && source.getLevel() instanceof ServerLevel level) {
-            Entity entity = level.getEntity(frameId);
+        if (frameId != null) {
+            Entity entity = source.getLevel().getEntity(frameId);
             if (entity instanceof ItemFrame frame) {
                 frame.setItem(ItemStack.EMPTY, false);
                 frame.setFixed(false);
