@@ -287,16 +287,23 @@ public final class EasyNpcIntegration {
 
             VisibilityConditionSet current = displayData.getVisibilityConditionSet();
             List<ConditionDataEntry> conditions = new ArrayList<>(current.conditions());
-            boolean alreadyAdded = conditions.stream()
-                .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
-            if (!alreadyAdded) {
-                conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
-            }
-            String npcKey = npcKey(easyNPC.getEntity().getName().getString());
-            if (npcKey != null && conditions.stream().noneMatch(entry ->
-                CHAPTER_CONDITION.equals(entry.customConditionId())
-                    && entry.hasCustomData() && npcKey.equals(entry.customData()))) {
-                conditions.add(new ConditionDataEntry(CHAPTER_CONDITION).withCustomData(npcKey));
+            boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
+            if (sceneryCorpse) {
+                // The dead HMS prop is part of the physical crime scene, not a gated dialogue NPC.
+                conditions.removeIf(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId())
+                    || CHAPTER_CONDITION.equals(entry.customConditionId()));
+            } else {
+                boolean alreadyAdded = conditions.stream()
+                    .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
+                if (!alreadyAdded) {
+                    conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
+                }
+                String npcKey = npcKey(easyNPC.getEntity().getName().getString());
+                if (npcKey != null && conditions.stream().noneMatch(entry ->
+                    CHAPTER_CONDITION.equals(entry.customConditionId())
+                        && entry.hasCustomData() && npcKey.equals(entry.customData()))) {
+                    conditions.add(new ConditionDataEntry(CHAPTER_CONDITION).withCustomData(npcKey));
+                }
             }
             displayData.setVisibilityConditionSet(new VisibilityConditionSet(conditions));
         }
