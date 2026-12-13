@@ -118,32 +118,17 @@ public final class MysterySavedData extends SavedData {
     }
 
     /**
-     * Advances a player's advent episode by at most one chapter per Oslo calendar day.
-     * Completing an episode schedules the next one for the following local date.
+     * Legacy-compatible progress mirror. Chapters are evidence-driven and may all be
+     * completed in one session; the finale date is enforced separately by MysteryService.
      */
     public int refreshUnlockedEpisode(ServerPlayer player, int storyEpisode, LocalDate today) {
         if (player == null) return 1;
         PlayerFile playerFile = file(player.getUUID());
-        if (storyEpisode > playerFile.unlockedEpisode) {
-            if (playerFile.nextEpisodeDate.isBlank()) {
-                playerFile.nextEpisodeDate = today.plusDays(1).toString();
-                setDirty();
-            } else {
-                LocalDate unlockDate;
-                try {
-                    unlockDate = LocalDate.parse(playerFile.nextEpisodeDate);
-                } catch (RuntimeException invalidDate) {
-                    unlockDate = today.plusDays(1);
-                    playerFile.nextEpisodeDate = unlockDate.toString();
-                    setDirty();
-                }
-                if (!today.isBefore(unlockDate)) {
-                    playerFile.unlockedEpisode = Math.min(playerFile.unlockedEpisode + 1, storyEpisode);
-                    playerFile.nextEpisodeDate = playerFile.unlockedEpisode < storyEpisode
-                        ? today.plusDays(1).toString() : "";
-                    setDirty();
-                }
-            }
+        int unlocked = Math.max(1, Math.min(5, storyEpisode));
+        if (unlocked > playerFile.unlockedEpisode || !playerFile.nextEpisodeDate.isBlank()) {
+            playerFile.unlockedEpisode = Math.max(playerFile.unlockedEpisode, unlocked);
+            playerFile.nextEpisodeDate = "";
+            setDirty();
         }
         return playerFile.unlockedEpisode;
     }
