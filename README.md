@@ -184,7 +184,7 @@ Bind NPC-ene én og én mens du står tett på riktig figur:
 
 ## Plassering av bevis
 
-Alle åtte bevis må plasseres av administratoren. Se på en blokk som skal være anker, og kjør riktig kommando.
+Alle åtte bevis må plasseres av administratoren. For `surface` plasserer du først en item frame på veggen og står ved den. For `buried` ser du på en egnet blokk i bakken.
 
 Se status for alle plasseringer:
 
@@ -192,13 +192,15 @@ Se status for alle plasseringer:
 /jul admin evidence list
 ~~~
 
-Synlig bokmarkør:
+Synlig dokument i item frame (plasser rammen først, og stå nær den):
 
 ~~~mcfunction
 /jul admin evidence place vaktliste surface
 ~~~
 
-Nedgravd cache (ankeret må være en jord-, sand-, grus- eller snøblokk):
+Rammen viser et navngitt papirark. Spilleren høyreklikker rammen og får en skrevet bok med dokumentets fulle tekst. Rammen er låst mot å bli rotert eller ødelagt.
+
+Nedgravd cache (se på en jord-, sand-, grus- eller snøblokk):
 
 ~~~mcfunction
 /jul admin evidence place hms_logg buried
