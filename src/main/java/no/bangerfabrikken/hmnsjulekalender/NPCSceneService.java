@@ -190,7 +190,7 @@ public final class NPCSceneService {
         openRegisteredDoors(level, data, node.dimension(), npc.position(), node.blockPos().getCenter());
         npc.getNavigation().stop();
         return npc.getNavigation().moveTo(node.blockPos().getX() + 0.5D,
-            node.blockPos().getY(), node.blockPos().getZ() + 0.5D, 0.9D);
+            node.blockPos().getY(), node.blockPos().getZ() + 0.5D, 0.6D);
     }
 
     private static void openRegisteredDoors(ServerLevel level, MysterySavedData data,
