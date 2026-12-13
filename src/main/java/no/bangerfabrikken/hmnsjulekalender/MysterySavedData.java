@@ -23,15 +23,19 @@ public final class MysterySavedData extends SavedData {
         new Factory<>(MysterySavedData::new, MysterySavedData::load);
 
     /** The anchor is the real block the admin looks at; the virtual clue appears one block above it. */
-    public record EvidencePlacement(String dimension, long anchorPosition) {
+    public record EvidencePlacement(String dimension, long anchorPosition, String mode) {
         public BlockPos anchor() { return BlockPos.of(anchorPosition); }
         public BlockPos displayPosition() { return anchor().above(); }
+        public boolean isBuried() { return "buried".equalsIgnoreCase(mode); }
     }
 
     private static final class PlayerFile {
         private final Set<String> evidence = new LinkedHashSet<>();
         private final Set<String> interviews = new LinkedHashSet<>();
         private final Set<String> evidenceDeliveries = new LinkedHashSet<>();
+        private final Map<String, Set<Long>> buriedSearches = new HashMap<>();
+        private final Set<String> revealedBuriedCaches = new LinkedHashSet<>();
+        private final Set<String> evidenceConnections = new LinkedHashSet<>();
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
@@ -52,11 +56,77 @@ public final class MysterySavedData extends SavedData {
     }
 
     public boolean placeEvidence(String id, String dimension, BlockPos anchor) {
+        return placeEvidence(id, dimension, anchor, "surface");
+    }
+
+    public boolean placeEvidence(String id, String dimension, BlockPos anchor, String mode) {
         if (EvidenceCatalog.get(id).isEmpty()) return false;
-        EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong());
+        String normalizedMode = "buried".equalsIgnoreCase(mode) ? "buried" : "surface";
+        EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong(), normalizedMode);
         if (next.equals(placements.put(id, next))) return false;
         setDirty();
         return true;
+    }
+
+    public EvidencePlacement evidencePlacement(String id) {
+        return placements.get(id);
+    }
+
+    /** Records one unique shovel-search position for this player's buried cache hunt. */
+    public boolean recordBuriedSearch(ServerPlayer player, String evidenceId, BlockPos searchedBlock) {
+        if (player == null || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        EvidencePlacement placement = placements.get(evidenceId);
+        if (placement == null || !placement.isBuried()) return false;
+        Set<Long> searched = file(player.getUUID()).buriedSearches
+            .computeIfAbsent(evidenceId, ignored -> new LinkedHashSet<>());
+        boolean added = searched.add(searchedBlock.asLong());
+        if (added) setDirty();
+        return added;
+    }
+
+    public int buriedSearchCount(ServerPlayer player, String evidenceId) {
+        if (player == null) return 0;
+        return file(player.getUUID()).buriedSearches
+            .getOrDefault(evidenceId, Set.of()).size();
+    }
+
+    public boolean revealBuriedCache(ServerPlayer player, String evidenceId) {
+        if (player == null || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        EvidencePlacement placement = placements.get(evidenceId);
+        if (placement == null || !placement.isBuried()) return false;
+        boolean added = file(player.getUUID()).revealedBuriedCaches.add(evidenceId);
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean isBuriedCacheRevealed(ServerPlayer player, String evidenceId) {
+        return player != null && file(player.getUUID()).revealedBuriedCaches.contains(evidenceId);
+    }
+
+    /** Records a deduction connecting two clues the player has personally collected. */
+    public boolean recordEvidenceConnection(ServerPlayer player, String firstId, String secondId) {
+        if (player == null || EvidenceCatalog.get(firstId).isEmpty() || EvidenceCatalog.get(secondId).isEmpty()
+            || firstId.equals(secondId)) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.evidence.contains(firstId) || !playerFile.evidence.contains(secondId)) return false;
+        String key = connectionKey(firstId, secondId);
+        boolean added = playerFile.evidenceConnections.add(key);
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean hasEvidenceConnection(ServerPlayer player, String firstId, String secondId) {
+        return player != null && file(player.getUUID()).evidenceConnections.contains(connectionKey(firstId, secondId));
+    }
+
+    public Set<String> evidenceConnectionsFor(ServerPlayer player) {
+        return player == null ? Set.of() : Set.copyOf(file(player.getUUID()).evidenceConnections);
+    }
+
+    private static String connectionKey(String firstId, String secondId) {
+        return firstId.compareTo(secondId) < 0
+            ? firstId + ":" + secondId
+            : secondId + ":" + firstId;
     }
 
     public boolean removeEvidencePlacement(String id) {
@@ -263,8 +333,10 @@ public final class MysterySavedData extends SavedData {
             CompoundTag entry = placements.getCompound(i);
             String id = entry.getString("Id");
             if (EvidenceCatalog.get(id).isPresent()) {
+                String mode = entry.getString("Mode");
                 data.placements.put(id, new EvidencePlacement(
-                    entry.getString("Dimension"), entry.getLong("Position")));
+                    entry.getString("Dimension"), entry.getLong("Position"),
+                    mode.isBlank() ? "surface" : mode));
             }
         }
 
@@ -280,6 +352,20 @@ public final class MysterySavedData extends SavedData {
                 readStringSet(entry.getList("Evidence", Tag.TAG_STRING), file.evidence);
                 readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
                 readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
+                readStringSet(entry.getList("RevealedBuriedCaches", Tag.TAG_STRING), file.revealedBuriedCaches);
+                readStringSet(entry.getList("EvidenceConnections", Tag.TAG_STRING), file.evidenceConnections);
+                ListTag buriedSearches = entry.getList("BuriedSearches", Tag.TAG_COMPOUND);
+                for (int searchIndex = 0; searchIndex < buriedSearches.size(); searchIndex++) {
+                    CompoundTag search = buriedSearches.getCompound(searchIndex);
+                    String evidenceId = search.getString("Id");
+                    if (EvidenceCatalog.get(evidenceId).isEmpty()) continue;
+                    ListTag positions = search.getList("Positions", Tag.TAG_LONG);
+                    Set<Long> searched = new LinkedHashSet<>();
+                    for (int positionIndex = 0; positionIndex < positions.size(); positionIndex++) {
+                        searched.add(positions.getLong(positionIndex));
+                    }
+                    file.buriedSearches.put(evidenceId, searched);
+                }
                 file.theory = entry.getString("Theory");
                 file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
@@ -309,6 +395,7 @@ public final class MysterySavedData extends SavedData {
             entry.putString("Id", id);
             entry.putString("Dimension", placement.dimension());
             entry.putLong("Position", placement.anchorPosition());
+            entry.putString("Mode", placement.mode());
             placementList.add(entry);
         });
         tag.put("EvidencePlacements", placementList);
@@ -320,6 +407,19 @@ public final class MysterySavedData extends SavedData {
             entry.put("Evidence", stringList(file.evidence));
             entry.put("Interviews", stringList(file.interviews));
             entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
+            entry.put("RevealedBuriedCaches", stringList(file.revealedBuriedCaches));
+            entry.put("EvidenceConnections", stringList(file.evidenceConnections));
+            ListTag buriedSearches = new ListTag();
+            file.buriedSearches.forEach((evidenceId, searchedPositions) -> {
+                CompoundTag search = new CompoundTag();
+                search.putString("Id", evidenceId);
+                ListTag positions = new ListTag();
+                searchedPositions.stream().sorted()
+                    .forEach(position -> positions.add(net.minecraft.nbt.LongTag.valueOf(position)));
+                search.put("Positions", positions);
+                buriedSearches.add(search);
+            });
+            entry.put("BuriedSearches", buriedSearches);
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
