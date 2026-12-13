@@ -106,6 +106,9 @@ public final class EasyNpcIntegration {
             }
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
+            if (firstPresentation) {
+                notifyNextObjective(player);
+            }
         });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
@@ -317,7 +320,7 @@ public final class EasyNpcIntegration {
             return "Vis også vedlikeholdsloggen til RockThatClock i 4. etasje.";
         }
         return isInvestigationComplete(player)
-            ? "Etterforskningen er komplett. Les /jul sak, og lever den endelige anklagen med /jul teori <navn>. Svaret holdes hemmelig til fasiten åpnes."
+            ? "Etterforskningen er komplett. Les /jul sak, og lever den endelige anklagen med /jul teori <navn> <begrunnelse>. Svaret holdes hemmelig til fasiten åpnes."
             : "Gå gjennom etterforskningsmappen med /jul bevis og kontroller hva som fortsatt mangler.";
     }
 
@@ -356,6 +359,18 @@ public final class EasyNpcIntegration {
             case "hms" -> chapter >= 5;
             default -> true;
         };
+    }
+
+    /**
+     * Tells the player the next concrete action after an evidence hand-in, even when
+     * the hand-in does not itself advance the chapter number.
+     */
+    public static void notifyNextObjective(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return;
+        player.displayClientMessage(Component.literal(
+            "§6§lNESTE STEG §8» §f" + objectiveFor(player)
+                + " §8(Bruk /jul status for å se dette igjen.)"),
+            false);
     }
 
     public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
@@ -568,13 +583,40 @@ public final class EasyNpcIntegration {
         return dialog;
     }
 
+    private static String nextStepAfterDelivery(String npcId, String evidenceId) {
+        return switch (npcId + ":" + evidenceId) {
+            case "proximozz:vaktliste" ->
+                "Gå til HMS HQ og finn vedlikeholdsloggen. Ta den med til NerdOmega når du har funnet den.";
+            case "nerdomega:hms_logg" ->
+                "Finn NerdOmegas uferdige analyse på arbeidsbordet i låven, og legg den fram for ham.";
+            case "nerdomega:analyse" ->
+                "Finn det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg. Ta det med til LFPSAS.";
+            case "lfpsas:vitne_notat" ->
+                "Finn inventarlisten i lager-/inventarområdet på HMS HQ. Vis den til LFPSAS etterpå.";
+            case "lfpsas:inventar" ->
+                "Gå til Xapham sin base og finn skissen av HMS HQ på planleggingsbordet. Ta den med til Xapham.";
+            case "xapham:skisse" ->
+                "Finn leveringskvitteringen ved varemottaket på HMS HQ, og vis den til Xapham.";
+            case "xapham:leveranse" ->
+                "Gå tilbake til politistasjonen og finn den avbrutte meldingen i arkivet. Den skal vises til RockThatClock.";
+            case "hms:melding" ->
+                "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
+            case "hms:hms_logg" ->
+                "Etterforskningen er komplett. Bruk /jul sak for å gå gjennom sporene, og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
+            default ->
+                "Bruk /jul status for å se neste oppgave i etterforskningen.";
+        };
+    }
+
     private static void addEvidenceTopic(
         DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
         String evidenceId, String question, String answerText, String interviewSuffix) {
         String label = "jul_evidence_" + evidenceId;
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
 
-        DialogDataEntry answer = createDialogEntry(label, npcName, answerText);
+        String guidedAnswer = answerText + "\n\n<gold><bold>NESTE STEG</bold></gold>\n<dark_gray>"
+            + nextStepAfterDelivery(npcId, evidenceId);
+        DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
         answer.setDialogButton(openDialogButton(
             "Tilbake til listen over funn og dokumenter", "jul_evidence", null, null));
         answer.setDialogButton(new DialogButtonEntry(
@@ -584,7 +626,8 @@ public final class EasyNpcIntegration {
         DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
             "Vi har allerede lagt fram dette dokumentet. " + answerText
-                + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon.");
+                + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon."
+                + "\\n\\nFor å se hva du bør gjøre videre nå, bruk /jul status.");
         repeat.setDialogButton(openDialogButton(
             "Tilbake til bevislisten", "jul_evidence", null, null));
         repeat.setDialogButton(new DialogButtonEntry(
