@@ -433,6 +433,39 @@ public final class MysteryService {
         return 1;
     }
 
+    /**
+     * Gives a one-time keepsake to players who completed the investigation and submitted
+     * a reasoned theory. It is awarded only after the finale is officially revealed.
+     */
+    public static void grantFinalReward(ServerPlayer player) {
+        if (player == null) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        String theory = data.theoryFor(player);
+        String explanation = data.theoryExplanationFor(player);
+        if (!data.isFinaleRevealed()
+            || theory.isBlank()
+            || explanation.isBlank()
+            || !EasyNpcIntegration.isInvestigationComplete(player)
+            || data.hasFinalRewardClaimed(player)) {
+            return;
+        }
+
+        boolean correct = isCorrectTheory(theory, data);
+        net.minecraft.world.item.ItemStack medal =
+            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET);
+        medal.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            Component.literal(correct ? "§6Mesteretterforskermerket – HMS" : "§eEtterforskermerket – HMS"));
+        if (!player.getInventory().add(medal.copy())) {
+            player.drop(medal, false);
+        }
+        data.markFinalRewardClaimed(player);
+        player.displayClientMessage(Component.literal(
+            correct
+                ? "§aDu løste saken. Du har fått Mesteretterforskermerket som bevis på etterforskningen."
+                : "§6Du fullførte etterforskningen. Du har fått Etterforskermerket som minne om saken."),
+            false);
+    }
+
     private static String canonicalSuspect(String suspect) {
         if (suspect.equalsIgnoreCase("Proxmiozz")) return "Proxmiozz";
         if (suspect.equalsIgnoreCase("NerdOmega")) return "NerdOmega";
