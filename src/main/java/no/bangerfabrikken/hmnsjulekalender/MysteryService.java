@@ -634,10 +634,10 @@ public final class MysteryService {
             UUID previousFrameId = data.evidenceFrame(id);
             if (previousFrameId != null) clearEvidenceFrame(player, previousFrameId);
 
-            ItemStack paper = new ItemStack(Items.PAPER);
+            ItemStack displayItem = evidenceDisplayItem(id);
             String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
-            paper.set(DataComponents.CUSTOM_NAME, Component.literal("§6Dokument: §f" + title));
-            frame.setItem(paper, false);
+            displayItem.set(DataComponents.CUSTOM_NAME, Component.literal("§6Funn: §f" + title));
+            frame.setItem(displayItem, false);
             data.placeEvidence(id, dimension, frame.blockPosition(), "surface");
             data.setEvidenceFrame(id, frame.getUUID());
             VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
@@ -697,6 +697,22 @@ public final class MysteryService {
                 + (changed ? "" : " §7(Plasseringen var allerede registrert.)")),
             false);
         return 1;
+    }
+
+    /** Uses recognisable vanilla Minecraft items as clue props in the evidence frame. */
+    private static ItemStack evidenceDisplayItem(String evidenceId) {
+        return new ItemStack(switch (evidenceId) {
+            case "hms_logg", "melding" -> Items.CLOCK;
+            case "inventar" -> Items.TRIPWIRE_HOOK;
+            case "skisse", "sjopiratskip_manifest" -> Items.MAP;
+            case "leveranse" -> Items.BARREL;
+            case "casino_regnskap" -> Items.GOLD_NUGGET;
+            case "clockwork_note" -> Items.COMPARATOR;
+            case "operator_ledger" -> Items.NAME_TAG;
+            case "vitne_notat" -> Items.FEATHER;
+            case "analyse" -> Items.BOOK;
+            default -> Items.PAPER;
+        });
     }
 
     private static void clearEvidenceFrame(ServerPlayer player, UUID frameId) {
