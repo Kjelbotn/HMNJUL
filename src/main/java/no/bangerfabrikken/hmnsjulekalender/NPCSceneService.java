@@ -221,11 +221,22 @@ public final class NPCSceneService {
             MysterySavedData.ScenePathNode next = path.get(nextIndex);
             if (player.serverLevel().dimension().location().toString().equals(next.dimension())
                 && player.position().distanceToSqr(next.blockPos().getCenter()) <= PLAYER_CHECKPOINT_DISTANCE_SQR) {
-                if (!moveTo(npc, player.serverLevel(), MysterySavedData.get(player.serverLevel()), next)) {
-                    finish(player, scene, "§cNPC-en finner ikke neste del av pathen. Kontroller punkt " + (nextIndex + 1) + ".");
+                // The player has crossed a deliberate scene transition (for example an elevator).
+                // Reposition the escort at the far-side checkpoint, then resume ordinary pathfinding.
+                npc.getNavigation().stop();
+                npc.teleportTo(next.blockPos().getX() + 0.5D, next.blockPos().getY(),
+                    next.blockPos().getZ() + 0.5D);
+                int followingIndex = nextIndex + 1;
+                if (followingIndex >= path.size()) {
+                    finish(player, scene.advance(nextIndex, false),
+                        "§6" + npc.getName().getString() + " §8» §fDer er du. Vi fortsetter herfra.");
                     return;
                 }
-                ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(nextIndex, false));
+                if (!moveTo(npc, player.serverLevel(), MysterySavedData.get(player.serverLevel()), path.get(followingIndex))) {
+                    finish(player, scene, "§cNPC-en finner ikke neste del av pathen. Kontroller punkt " + (followingIndex + 1) + ".");
+                    return;
+                }
+                ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(followingIndex, false));
             }
             return;
         }
