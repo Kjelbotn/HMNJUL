@@ -351,7 +351,7 @@ public final class AdminBookService {
                 if (paragraphPage.length() > 0) paragraphPage.append(' ');
                 paragraphPage.append(word);
             }
-            if (!paragraphPage.isEmpty()) {
+            if (paragraphPage.length() > 0) {
                 if (page.length() > 0 && page.length() + paragraphPage.length() + 2 > MAX_PAGE_CHARS) {
                     pages.add(page.toString());
                     page.setLength(0);
