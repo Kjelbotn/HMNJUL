@@ -464,16 +464,16 @@ public final class EasyNpcIntegration {
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            greeting = "HMS ble funnet død i hovedkvarteret, men papirene forteller forskjellige historier. Fire personer må avhøres. Jeg vil ha fakta, ikke magefølelse. Og ja – jeg har telt dem fire ganger.";
+            greeting = "Det lukter kaffe og pepperkaker her inne, og snøen legger seg mot vinduene. Det skulle vært en rolig juleavslutning. I stedet ble HMS funnet død i hovedkvarteret. Fire personer må avhøres. Jeg vil ha fakta, ikke magefølelse. Og ja – jeg har telt dem fire ganger.";
             topics = new String[][] {
                 {"Hva vet politiet sikkert om dødsfallet?", "HMS ble funnet død i hovedkvarteret. Vi vet ikke sikkert når hendelsen fant sted. Fire personer hadde grunn til å være i eller rundt bygget, men registreringene våre har hull. Ingen skal pekes ut før sporene kan kontrolleres."},
                 {"Hva kan vaktlisten fortelle om adgang?", "Den viser hvem som skulle ha tilgang, ikke nødvendigvis hvem som faktisk var der. Kopien vår har en endring som mangler initialer. Vi må finne ut om den endringen passer med andre registreringer."},
                 {"Hvordan bør jeg starte etterforskningen?", "Begynn her på politistasjonen. Finn kopien av vaktlisten og legg den fram for meg. Jeg sammenligner den med originalen. Først da sender jeg deg videre til HMS HQ for å lete etter vedlikeholdsloggen."},
-                {"Hva slags bevis trenger du for å gå videre?", "Et faktum som kan bekreftes fra to uavhengige kilder. En signatur kan kopieres. Et klokkeslett kan være feil. En person kan huske feil. Men når flere forskjellige spor peker samme vei, begynner vi å få en sak."}
+                {"Hva slags bevis trenger du for å gå videre?", "Et faktum som kan bekreftes fra to uavhengige kilder. En signatur kan kopieres. Et klokkeslett kan være feil. En person kan huske feil. Selv julelysene kan få et rom til å se annerledes ut enn det var. Men når flere spor peker samme vei, begynner vi å få en sak."}
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            greeting = "Bra. Vi har endelig noe mer enn rykter. Jeg har forsøkt å sette opp tidslinjen, men dokumentene gir to forskjellige svar. Det betyr ikke at ett av dem er løgn. Det betyr at vi må finne ut hva klokkene faktisk målte.";
+            greeting = "Kom inn fra kulda! Jeg har satt på litt julemusikk og latt arbeidslampa stå på. Jeg prøver å sette opp tidslinjen, men dokumentene gir to forskjellige svar. Det betyr ikke at ett av dem er løgn. Det betyr at vi må finne ut hva klokkene faktisk målte.";
             topics = new String[][] {
                 {"Hva er det ved vedlikeholdsloggen som skurrer?", "Den automatiske tidslinjen sier når systemet registrerte en oppføring. Den sier ikke nødvendigvis når personen utførte handlingen. I tillegg er et notat ført med en annen type blekk. Vi må skille mellom hendelsen og tidspunktet den ble skrevet inn."},
                 {"Hva skiller de to mulige tidslinjene?", "Den første stoler på systemtiden i vedlikeholdsloggen. Den andre tar utgangspunkt i observasjonen fra området utenfor bygget. Begge kan passe med deler av materialet. Ingen av dem er gode nok alene."},
@@ -482,25 +482,25 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
-            greeting = "Jeg kan fortelle hva jeg så, men jeg vil ikke at noen skal gjøre det om til en sikker tidsangivelse eller et navn. Det var mørkt, og klokken i gangen oppførte seg ikke normalt.";
+            greeting = "Det er godt å få litt ro fra vinden. Jeg har satt fram kakao, men den får vente til vi er ferdige. Jeg kan fortelle hva jeg så, men jeg vil ikke at noen skal gjøre det om til et sikkert klokkeslett eller et navn. Det var mørkt, og klokken i gangen oppførte seg ikke normalt.";
             topics = new String[][] {
-                {"Hva observerte du utenfor HMS HQ den kvelden?", "Jeg så lys i fjerde etasje etter at HMS HQ skulle være tomt. Jeg så også en skikkelse ved servicegangen. Jeg kunne ikke se ansiktet. Jeg skrev det ned fordi det virket viktig, ikke fordi jeg visste hvem det var."},
+                {"Hva observerte du utenfor HMS HQ den kvelden?", "Jeg så et varmt lys i fjerde etasje etter at HMS HQ skulle være tomt. Julestjerna i vinduet lyste fremdeles. Jeg så også en skikkelse ved servicegangen, men kunne ikke se ansiktet. Jeg skrev det ned fordi det virket viktig, ikke fordi jeg visste hvem det var."},
                 {"Hvorfor kan vi ikke stole på klokkeslettet?", "Det var et strømblink, og klokken i gangen viste ikke det samme etterpå. Jeg vet ikke hvor mye den gikk feil. Jeg kan stå inne for at jeg så lyset, men ikke for at klokkeslettet på notatet er nøyaktig."},
                 {"Kunne du kjenne igjen personen ved trappen?", "Nei. Jeg vil ikke gjette. Høyde og klær er ikke nok til å identifisere noen, særlig ikke på avstand. Notatet mitt sier bare at det var en skikkelse ved trappen."},
                 {"Hva kan inventarlisten fortelle om adgangsbrikkene?", "Den kan vise om adgangsbrikkene ble ført riktig. Men hvis en brikke er ført tilbake uten signatur, vet vi ikke hvem som faktisk leverte den. Det er et hull i registreringen, ikke et navn på en mistenkt."}
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            greeting = "Jeg visste at noen kom til å spørre om HMS HQ før eller siden. Jeg kan forklare tegningene og det jeg faktisk gjorde. Men jeg kommer ikke til å ta ansvar for noe bare fordi navnet mitt står i nærheten av et dokument.";
+            greeting = "Verkstedet er fullt av julelys og halvferdig pynt. Jeg visste at noen kom til å spørre om HMS HQ før eller siden. Jeg kan forklare tegningene og det jeg faktisk gjorde. Men jeg kommer ikke til å ta ansvar for noe bare fordi navnet mitt står i nærheten av et dokument.";
             topics = new String[][] {
                 {"Hvorfor tegnet du plantegningen av HMS HQ?", "Jeg tegnet grunnskissen for å vise rommene og adkomsten. Den røde ruten er ikke min. Blyantlinjene er fra originalen; den røde markeringen er lagt til etterpå."},
-                {"Hva kan du fortelle om pakken ved varemottaket?", "Jeg hjalp til med å flytte en forseglet pakke fra varemottaket og inn i bygget. Jeg fikk beskjed om hvor den skulle settes, men jeg åpnet den ikke og skrev ikke under som mottaker. Jeg kan bekrefte at jeg flyttet den – ikke hva den inneholdt."},
+                {"Hva kan du fortelle om pakken ved varemottaket?", "Jeg hjalp til med å flytte en forseglet pakke fra varemottaket og inn i bygget. Det var juleforberedelser overalt, så jeg tenkte ikke at det var noe spesielt. Jeg fikk beskjed om hvor den skulle settes, men åpnet den ikke og skrev ikke under som mottaker. Jeg kan bekrefte at jeg flyttet den – ikke hva den inneholdt."},
                 {"Hvor oppholdt du deg mens pakken ble flyttet?", "Jeg var ved varemottaket i forbindelse med pakken. Jeg kan ikke gi deg et nøyaktig klokkeslett. Jeg brukte ikke hovedinngangen videre inn i bygget, men servicegangen."},
                 {"Hvorfor er servicegangen markert på skissen?", "Den er en praktisk rute når man flytter utstyr, fordi man slipper å dra det gjennom hovedområdet. Men at ruten er tegnet inn, beviser ikke at noen brukte den den kvelden. Kvitteringen og vitnenotatet må passe med den også."}
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Du har kommet langt. Nå har du spor om tilgang, klokkeslett og en pakke som ble flyttet inn i bygget. Ingen av dem peker alene på en gjerningsperson. Hvis du vil ha en forklaring som holder, må alle tre delene passe sammen.";
+            greeting = "Du har kommet langt. Jeg lot julestjerna i vinduet henge, selv etter at resten av bygget ble stille. Nå har du spor om adgang, klokkeslett og en pakke som ble flyttet inn. Ingen av dem peker alene på en gjerningsperson. Hvis du vil ha en forklaring som holder, må alle tre delene passe sammen.";
             topics = new String[][] {
                 {"Hvorfor kan vi ikke stole på klokkeslettene?", "Fordi systemloggen og klokken i gangen ikke nødvendigvis viste det samme etter strømblinket. En automatisk logg lagrer systemets tidspunkt. En person som leser av en veggklokke, registrerer noe annet. Hvis noen kopierte det ene klokkeslettet over i det andre dokumentet, kan hele tidslinjen se mer presis ut enn den er."},
                 {"Hvem kunne endre de ulike registreringene?", "Det kommer an på hvilken registrering du mener. Vaktlisten, inventarlisten og vedlikeholdsloggen følger ikke samme rutine. Du må finne ut hvem som hadde tilgang til hvert system, og om en endring kan dokumenteres. Ikke anta at én person kunne gjøre alt."},
