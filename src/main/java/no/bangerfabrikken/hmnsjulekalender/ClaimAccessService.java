@@ -81,6 +81,7 @@ public final class ClaimAccessService {
         String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
         MysterySavedData.get(player.serverLevel()).rememberTemporaryDoorState(
             dimension, pos, blockId, state.getValue(BlockStateProperties.OPEN));
+        JulModeService.markTemporaryDoorTouched(dimension, pos);
     }
 
     private static void restoreTemporaryBypass(ServerPlayer player) {
