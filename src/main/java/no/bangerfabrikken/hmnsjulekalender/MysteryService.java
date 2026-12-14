@@ -483,7 +483,7 @@ public final class MysteryService {
             return 0;
         }
 
-        BlockPos pos = placement.isBuried() ? placement.anchor() : placement.displayPosition();
+        BlockPos pos = placement.anchor();
         String method = placement.isBuried()
             ? "Grav opp akkurat denne dekkblokken med en spade. En personlig cache vises i hullet."
             : "Se etter den registrerte bevisrammen på dette punktet og høyreklikk den.";
