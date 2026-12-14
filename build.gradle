@@ -15,6 +15,19 @@ repositories {
     }
 }
 
+sourceSets {
+    // Game-dependent tests and their structure resources are development-only.
+    // They are bound to the mod for runGameTestServer, never to the release jar.
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gametestCompileOnly.extendsFrom compileOnly
+}
+
 dependencies {
     // Compile against Easy NPC's public API; it remains a separately installed mod.
     compileOnly "maven.modrinth:Epm6R3P2:${easy_npc_modrinth_version}"
@@ -29,11 +42,34 @@ tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
 
-// Generate a minimal empty GameTest structure under this mod's namespace.
-// Keeping the test template in the enabled namespace ensures NeoForge discovers
-// the test functions and their templates in the same GameTestServer run.
+// NeoForge supplies the Minecraft/NeoForge compile and runtime dependencies to
+// the dedicated GameTest source set as well as main.
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    runs {
+        client { client(); systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id }
+        server { server(); programArgument '--nogui'; systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id }
+        gameTestServer {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+// Generate a minimal empty GameTest template into the GameTest-only resources.
+// Minecraft 1.21.1 uses data/<namespace>/structure/<name>.nbt (singular).
 def gameTestResources = layout.buildDirectory.dir("generated/gameTestResources")
-sourceSets.main.resources.srcDir(gameTestResources)
+sourceSets.gametest.resources.srcDir(gameTestResources)
 
 tasks.register("generateGameTestStructure") {
     def structureFile = gameTestResources.map {
@@ -54,7 +90,7 @@ tasks.register("generateGameTestStructure") {
             output.writeByte(3)
             output.writeUTF("DataVersion")
             output.writeInt(3955)
-            // Size: 3 x 3 x 3
+            // Size: 3 x 3 x 3 (the GameTest helper uses an interior coordinate)
             output.writeByte(9)
             output.writeUTF("size")
             output.writeByte(3)
@@ -70,14 +106,14 @@ tasks.register("generateGameTestStructure") {
             output.writeUTF("Name")
             output.writeUTF("minecraft:air")
             output.writeByte(0)
-            // No blocks or entities are placed by the template.
+            // Empty lists are encoded with TAG_End as their element type.
             output.writeByte(9)
             output.writeUTF("blocks")
-            output.writeByte(10)
+            output.writeByte(0)
             output.writeInt(0)
             output.writeByte(9)
             output.writeUTF("entities")
-            output.writeByte(10)
+            output.writeByte(0)
             output.writeInt(0)
             // End root compound
             output.writeByte(0)
@@ -87,25 +123,30 @@ tasks.register("generateGameTestStructure") {
     }
 }
 
-tasks.named("processResources").configure {
+tasks.named("processGametestResources").configure {
     dependsOn("generateGameTestStructure")
 }
 
-neoForge {
-    version = project.neo_version
-    runs {
-        client { client(); systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id }
-        server { server(); programArgument '--nogui'; systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id }
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-    }
-    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
-}
 processResources {
-    def replaceProperties = [minecraft_version:minecraft_version, minecraft_version_range:minecraft_version_range, neo_version:neo_version, neo_version_range:neo_version_range, loader_version_range:loader_version_range, mod_id:mod_id, mod_name:mod_name, mod_license:mod_license, mod_version:mod_version]
+    def replaceProperties = [
+        minecraft_version: minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version: neo_version,
+        neo_version_range: neo_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_license: mod_license,
+        mod_version: mod_version
+    ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/neoforge.mods.toml']) { expand replaceProperties }
 }
+
+// Normal CI build compiles the development-only GameTest source set but never
+// adds its classes/resources to the production jar.
+tasks.named('check').configure {
+    dependsOn tasks.named('gametestClasses')
+}
+
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
