@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class MysteryPropService {
-    private static final double SHOW_DISTANCE_SQR = 64.0D * 64.0D;
+    private static final double SHOW_DISTANCE_SQR = 256.0D * 256.0D;
     private static final Map<UUID, Map<String, BlockState>> LAST_SENT = new HashMap<>();
 
     private MysteryPropService() {}
@@ -119,9 +119,10 @@ public final class MysteryPropService {
         Map<String, BlockState> desired = new HashMap<>();
 
         for (BlockPos pos : data.mysteryPropsIn(dimension)) {
-            // Hide/show every registered prop in the player's loaded chunks, not just nearby props.
-            // This prevents distant scenery from becoming visible again while still in render distance.
-            if (!level.hasChunkAt(pos)) continue;
+            // Keep the overlay within a generous client-view radius. Server-loaded chunks
+            // may belong to other players and should not generate packets for this player.
+            if (!level.hasChunkAt(pos)
+                || player.blockPosition().distSqr(pos) > SHOW_DISTANCE_SQR) continue;
             BlockState actual = level.getBlockState(pos);
             if (actual.isAir() || level.getBlockEntity(pos) != null
                 || !actual.getCollisionShape(level, pos).isEmpty()) continue;
@@ -134,9 +135,12 @@ public final class MysteryPropService {
             sendActualIfLoaded(player, oldKey);
             sent.remove(oldKey);
         }
+        // Chunk data can overwrite a client-only prop overlay when a chunk is reloaded.
+        // Reassert the correct state periodically, even when LAST_SENT still matches.
+        boolean refresh = force || player.tickCount % 40 == 0;
         for (Map.Entry<String, BlockState> entry : desired.entrySet()) {
             BlockState previous = sent.get(entry.getKey());
-            if (force || previous == null || !previous.equals(entry.getValue())) {
+            if (refresh || previous == null || !previous.equals(entry.getValue())) {
                 BlockPos pos = positionFromKey(entry.getKey());
                 player.connection.send(new ClientboundBlockUpdatePacket(pos, entry.getValue()));
                 sent.put(entry.getKey(), entry.getValue());
