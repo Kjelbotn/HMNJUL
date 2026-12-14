@@ -877,15 +877,32 @@ public final class EasyNpcIntegration {
         player.displayClientMessage(Component.literal(message), false);
 
         // These in-world chat interruptions are deliberate story beats, not a phone UI.
-        String interruption = switch (currentChapter) {
-            case 2 -> "§8[Ukjent bruker] §7Du undersøker klokkeslettene. Men hvem bestemte hvilken klokke alle skulle stole på?";
-            case 3 -> "§8[Ukjent bruker] §7En brikke kan være registrert som returnert uten å ha kommet tilbake. Sjekk hvem som lukket saken.";
-            case 4 -> "§8[Ukjent bruker] §7NORDLYS-17 er bare en etikett. Det interessante er hvem som hadde behov for at lasten forsvant.";
-            case 5 -> "§8[Ukjent bruker] §7Hvis veggklokken stoppet, hvorfor fortsatte serverloggen? Ikke bland sammen tid og hendelse.";
-            case 6 -> "§8[Ukjent bruker] §7Du har samlet navn, nøkler og alibier. Nå må du finne ut hvem som hadde mest å tape.";
-            default -> "";
+        // They add a second voice to the investigation without identifying the culprit.
+        List<String> interruptions = switch (currentChapter) {
+            case 2 -> List.of(
+                "§8[Ukjent bruker] §7Du har fått to klokkeslett. Det betyr ikke at du har fått to sannheter.",
+                "§8[Ukjent bruker] §7Spør Xapham hva systemet registrerte. Spør LFPSAS hva hun faktisk så. Ikke be dem svare på hverandres vegne."
+            );
+            case 3 -> List.of(
+                "§8[Ukjent bruker] §7En brikke kan være registrert som returnert uten å ha kommet tilbake.",
+                "§8[Ukjent bruker] §7Se på signaturen som mangler. Hvem hadde ansvaret for å kontrollere den – og hvem lot være?"
+            );
+            case 4 -> List.of(
+                "§8[Ukjent bruker] §7NORDLYS-17 er bare en etikett. En etikett kan følge en kasse uten å fortelle hvem som bar den.",
+                "§8[Ukjent bruker] §7Betalingen kom før flyttebeskjeden. Det betyr planlegging. Det betyr ennå ikke drap."
+            );
+            case 5 -> List.of(
+                "§8[Ukjent bruker] §7Hvis veggklokken stoppet, hvorfor fortsatte serverloggen?",
+                "§8[Ukjent bruker] §7Noen har blandet sammen klokketid, systemtid og tidspunktet et dokument ble skrevet. Skill dem før du anklager noen."
+            );
+            case 6 -> List.of(
+                "§8[Ukjent bruker] §7Du har en nøkkel, et gammelt kort og en melding som aldri ble sendt.",
+                "§8[Ukjent bruker] §7En delt tilgang kan skjule hvem som brukte den. Men den kan også skjule hvem som visste at den fortsatt virket.",
+                "§8[Ukjent bruker] §7Ikke la den siste samtalen bli en tilståelse du fant på selv. Be om en forklaring – og kontroller den."
+            );
+            default -> List.of();
         };
-        if (!interruption.isBlank()) {
+        for (String interruption : interruptions) {
             player.displayClientMessage(Component.literal(interruption), false);
         }
     }
