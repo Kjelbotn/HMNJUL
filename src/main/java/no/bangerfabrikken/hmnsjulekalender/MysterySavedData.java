@@ -1,0 +1,786 @@
+package no.bangerfabrikken.hmnsjulekalender;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** Persistent world-level state for clue placements and each player's investigation file. */
+public final class MysterySavedData extends SavedData {
+    private static final String DATA_NAME = "hmn_julemysteriet";
+    private static final Factory<MysterySavedData> FACTORY =
+        new Factory<>(MysterySavedData::new, MysterySavedData::load);
+
+    /** The anchor is the real block the admin looks at; the virtual clue appears one block above it. */
+    public record EvidencePlacement(String dimension, long anchorPosition, String mode) {
+        public BlockPos anchor() { return BlockPos.of(anchorPosition); }
+        public BlockPos displayPosition() { return isBuried() ? anchor() : anchor().above(); }
+        public boolean isBuried() { return "buried".equalsIgnoreCase(mode); }
+    }
+
+    private static final class PlayerFile {
+        private final Set<String> evidence = new LinkedHashSet<>();
+        private final Set<String> interviews = new LinkedHashSet<>();
+        private final Set<String> evidenceDeliveries = new LinkedHashSet<>();
+        private final Map<String, Set<Long>> buriedSearches = new HashMap<>();
+        private final Set<String> revealedBuriedCaches = new LinkedHashSet<>();
+        private final Set<String> evidenceConnections = new LinkedHashSet<>();
+        private String theory = "";
+        private String theoryExplanation = "";
+        private boolean finalRewardClaimed;
+        private int unlockedEpisode = 1;
+        private String nextEpisodeDate = "";
+        private int lastEpisodeTeaser;
+        private boolean gardenRewardClaimed;
+    }
+
+    private final Map<String, EvidencePlacement> placements = new HashMap<>();
+    private final Map<String, UUID> evidenceFrames = new HashMap<>();
+    private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
+    private final Set<String> mysteryPropPositions = new LinkedHashSet<>();
+    private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
+    private final Map<String, List<ScenePathNode>> scenePaths = new HashMap<>();
+
+    public record SceneWaypoint(String dimension, long position) {
+        public BlockPos blockPos() { return BlockPos.of(position); }
+    }
+    public record ScenePathNode(String dimension, long position, String instruction) {
+        public BlockPos blockPos() { return BlockPos.of(position); }
+    }
+
+    /** Registers a non-solid vanilla block as a player-scoped mystery scene prop. */
+    public boolean addMysteryProp(String dimension, BlockPos position) {
+        boolean changed = mysteryPropPositions.add(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean removeMysteryProp(String dimension, BlockPos position) {
+        boolean changed = mysteryPropPositions.remove(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public Set<BlockPos> mysteryPropsIn(String dimension) {
+        Set<BlockPos> result = new LinkedHashSet<>();
+        for (String key : mysteryPropPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0 || !key.substring(0, split).equals(dimension)) continue;
+            try { result.add(BlockPos.of(Long.parseLong(key.substring(split + 1)))); }
+            catch (NumberFormatException ignored) { }
+        }
+        return Set.copyOf(result);
+    }
+
+    public int mysteryPropCount() { return mysteryPropPositions.size(); }
+
+    public boolean clearScenePath(String sceneId) {
+        boolean changed = scenePaths.remove(sceneId) != null;
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean addScenePathPoint(String sceneId, String dimension, BlockPos position) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (current.size() >= 10) return false;
+        current.add(new ScenePathNode(dimension, position.asLong(), ""));
+        scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public boolean setScenePathInstruction(String sceneId, int oneBasedIndex, String instruction) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (oneBasedIndex < 1 || oneBasedIndex > current.size()) return false;
+        ScenePathNode old = current.get(oneBasedIndex - 1);
+        current.set(oneBasedIndex - 1, new ScenePathNode(
+            old.dimension(), old.position(), instruction == null ? "" : instruction));
+        scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public boolean removeScenePathPoint(String sceneId, int oneBasedIndex) {
+        List<ScenePathNode> current = new ArrayList<>(scenePaths.getOrDefault(sceneId, List.of()));
+        if (oneBasedIndex < 1 || oneBasedIndex > current.size()) return false;
+        current.remove(oneBasedIndex - 1);
+        if (current.isEmpty()) scenePaths.remove(sceneId);
+        else scenePaths.put(sceneId, current);
+        setDirty();
+        return true;
+    }
+
+    public List<ScenePathNode> scenePath(String sceneId) {
+        return List.copyOf(scenePaths.getOrDefault(sceneId, List.of()));
+    }
+
+    public Map<String, List<ScenePathNode>> scenePaths() {
+        Map<String, List<ScenePathNode>> copy = new HashMap<>();
+        scenePaths.forEach((id, nodes) -> copy.put(id, List.copyOf(nodes)));
+        return Map.copyOf(copy);
+    }
+    private final Map<UUID, PlayerFile> players = new HashMap<>();
+    private boolean finaleRevealed;
+    private String solutionName = "";
+    private String finaleText = "";
+
+    public static MysterySavedData get(ServerLevel level) {
+        return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+    }
+
+    private PlayerFile file(UUID playerId) {
+        return players.computeIfAbsent(playerId, ignored -> new PlayerFile());
+    }
+
+    /**
+     * Legacy-compatible progress mirror. Chapters are evidence-driven and may all be
+     * completed in one session; the finale date is enforced separately by MysteryService.
+     */
+    public int refreshUnlockedEpisode(ServerPlayer player, int storyEpisode, LocalDate today) {
+        if (player == null) return 1;
+        PlayerFile playerFile = file(player.getUUID());
+        int unlocked = Math.max(1, Math.min(5, storyEpisode));
+        if (unlocked > playerFile.unlockedEpisode || !playerFile.nextEpisodeDate.isBlank()) {
+            playerFile.unlockedEpisode = Math.max(playerFile.unlockedEpisode, unlocked);
+            playerFile.nextEpisodeDate = "";
+            setDirty();
+        }
+        return playerFile.unlockedEpisode;
+    }
+
+    public int unlockedEpisodeFor(ServerPlayer player) {
+        return player == null ? 1 : file(player.getUUID()).unlockedEpisode;
+    }
+
+    public String nextEpisodeDateFor(ServerPlayer player) {
+        return player == null ? "" : file(player.getUUID()).nextEpisodeDate;
+    }
+
+    public boolean markEpisodeTeaserShown(ServerPlayer player, int episode) {
+        if (player == null) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (episode <= playerFile.lastEpisodeTeaser) return false;
+        playerFile.lastEpisodeTeaser = episode;
+        setDirty();
+        return true;
+    }
+
+    public boolean hasGardenRewardClaimed(ServerPlayer player) {
+        return player != null && file(player.getUUID()).gardenRewardClaimed;
+    }
+
+    public void markGardenRewardClaimed(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.gardenRewardClaimed) {
+            playerFile.gardenRewardClaimed = true;
+            setDirty();
+        }
+    }
+
+    public boolean setEvidenceFrame(String evidenceId, UUID frameId) {
+        if (EvidenceCatalog.get(evidenceId).isEmpty() || frameId == null) return false;
+        UUID previous = evidenceFrames.put(evidenceId, frameId);
+        if (frameId.equals(previous)) return false;
+        setDirty();
+        return true;
+    }
+
+    public UUID evidenceFrame(String evidenceId) { return evidenceFrames.get(evidenceId); }
+
+    public String evidenceForFrame(UUID frameId) {
+        if (frameId == null) return null;
+        for (Map.Entry<String, UUID> entry : evidenceFrames.entrySet()) {
+            if (frameId.equals(entry.getValue())) return entry.getKey();
+        }
+        return null;
+    }
+
+    /** Stores a named NPC scene destination selected by an administrator. */
+    public boolean setSceneWaypoint(String sceneId, String dimension, BlockPos position) {
+        if (sceneId == null || !sceneId.matches("[a-z0-9_]{3,48}")) return false;
+        SceneWaypoint next = new SceneWaypoint(dimension, position.asLong());
+        if (next.equals(sceneWaypoints.put(sceneId, next))) return false;
+        setDirty();
+        return true;
+    }
+
+    public SceneWaypoint sceneWaypoint(String sceneId) {
+        return sceneWaypoints.get(sceneId);
+    }
+
+    public Map<String, SceneWaypoint> sceneWaypoints() {
+        return Map.copyOf(sceneWaypoints);
+    }
+
+    /** Returns the registered door positions in a dimension for NPC scene routing. */
+    public Set<BlockPos> mysteryDoorsIn(String dimension) {
+        Set<BlockPos> result = new LinkedHashSet<>();
+        for (String key : mysteryDoorPositions) {
+            int split = key.lastIndexOf("|");
+            if (split > 0 && key.substring(0, split).equals(dimension)) {
+                try { result.add(BlockPos.of(Long.parseLong(key.substring(split + 1)))); }
+                catch (NumberFormatException ignored) { }
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+    /** Registers a world door position as part of the mystery route. */
+    public boolean addMysteryDoor(String dimension, BlockPos position) {
+        boolean changed = mysteryDoorPositions.add(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean isMysteryDoor(String dimension, BlockPos position) {
+        return mysteryDoorPositions.contains(dimension + "|" + position.asLong());
+    }
+
+    public int mysteryDoorCount() { return mysteryDoorPositions.size(); }
+
+    public boolean removeMysteryDoor(String dimension, BlockPos position) {
+        boolean changed = false;
+        for (BlockPos candidate : List.of(position, position.above(), position.below())) {
+            changed |= mysteryDoorPositions.remove(dimension + "|" + candidate.asLong());
+        }
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean placeEvidence(String id, String dimension, BlockPos anchor) {
+        return placeEvidence(id, dimension, anchor, "surface");
+    }
+
+    public boolean placeEvidence(String id, String dimension, BlockPos anchor, String mode) {
+        if (EvidenceCatalog.get(id).isEmpty()) return false;
+        String normalizedMode = "buried".equalsIgnoreCase(mode) ? "buried" : "surface";
+        EvidencePlacement next = new EvidencePlacement(dimension, anchor.asLong(), normalizedMode);
+        if (next.equals(placements.get(id))) return false;
+        placements.put(id, next);
+        if (normalizedMode.equals("buried")) evidenceFrames.remove(id);
+        clearBuriedProgress(id);
+        setDirty();
+        return true;
+    }
+
+    private void clearBuriedProgress(String evidenceId) {
+        for (PlayerFile playerFile : players.values()) {
+            playerFile.buriedSearches.remove(evidenceId);
+            playerFile.revealedBuriedCaches.remove(evidenceId);
+        }
+    }
+
+    public EvidencePlacement evidencePlacement(String id) {
+        return placements.get(id);
+    }
+
+    /** Prevents two hidden cache search areas from competing for the same ground blocks. */
+    public boolean hasOverlappingBuriedSearchArea(String exceptId, String dimension, BlockPos centre) {
+        return placements.entrySet().stream().anyMatch(entry -> {
+            if (entry.getKey().equals(exceptId)) return false;
+            EvidencePlacement other = entry.getValue();
+            if (!other.isBuried() || !other.dimension().equals(dimension)) return false;
+            BlockPos otherCentre = other.anchor();
+            return Math.abs(centre.getX() - otherCentre.getX()) <= 6
+                && Math.abs(centre.getZ() - otherCentre.getZ()) <= 6
+                && Math.abs(centre.getY() - otherCentre.getY()) <= 2;
+        });
+    }
+
+    /** Records one unique shovel-search position for this player's buried cache hunt. */
+    public boolean recordBuriedSearch(ServerPlayer player, String evidenceId, BlockPos searchedBlock) {
+        if (player == null || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        EvidencePlacement placement = placements.get(evidenceId);
+        if (placement == null || !placement.isBuried()) return false;
+        Set<Long> searched = file(player.getUUID()).buriedSearches
+            .computeIfAbsent(evidenceId, ignored -> new LinkedHashSet<>());
+        boolean added = searched.add(searchedBlock.asLong());
+        if (added) setDirty();
+        return added;
+    }
+
+    public int buriedSearchCount(ServerPlayer player, String evidenceId) {
+        if (player == null) return 0;
+        return file(player.getUUID()).buriedSearches
+            .getOrDefault(evidenceId, Set.of()).size();
+    }
+
+    public boolean revealBuriedCache(ServerPlayer player, String evidenceId) {
+        if (player == null || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        EvidencePlacement placement = placements.get(evidenceId);
+        if (placement == null || !placement.isBuried()) return false;
+        boolean added = file(player.getUUID()).revealedBuriedCaches.add(evidenceId);
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean isBuriedCacheRevealed(ServerPlayer player, String evidenceId) {
+        return player != null && file(player.getUUID()).revealedBuriedCaches.contains(evidenceId);
+    }
+
+    /** Records a deduction connecting two clues the player has personally collected. */
+    public boolean recordEvidenceConnection(ServerPlayer player, String firstId, String secondId) {
+        if (player == null || EvidenceCatalog.get(firstId).isEmpty() || EvidenceCatalog.get(secondId).isEmpty()
+            || firstId.equals(secondId)) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.evidence.contains(firstId) || !playerFile.evidence.contains(secondId)) return false;
+        String key = connectionKey(firstId, secondId);
+        boolean added = playerFile.evidenceConnections.add(key);
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean hasEvidenceConnection(ServerPlayer player, String firstId, String secondId) {
+        return player != null && file(player.getUUID()).evidenceConnections.contains(connectionKey(firstId, secondId));
+    }
+
+    public Set<String> evidenceConnectionsFor(ServerPlayer player) {
+        return player == null ? Set.of() : Set.copyOf(file(player.getUUID()).evidenceConnections);
+    }
+
+    private static String connectionKey(String firstId, String secondId) {
+        return firstId.compareTo(secondId) < 0
+            ? firstId + ":" + secondId
+            : secondId + ":" + firstId;
+    }
+
+    public boolean removeEvidencePlacement(String id) {
+        if (placements.remove(id) == null) return false;
+        evidenceFrames.remove(id);
+        clearBuriedProgress(id);
+        setDirty();
+        return true;
+    }
+
+    public Set<String> placedEvidenceIds() {
+        return Set.copyOf(placements.keySet());
+    }
+
+    public Map<String, EvidencePlacement> evidencePlacements() {
+        return Map.copyOf(placements);
+    }
+
+    public boolean hasOtherEvidenceAtMarker(String exceptId, String dimension, BlockPos markerPosition) {
+        return placements.entrySet().stream().anyMatch(entry ->
+            !entry.getKey().equals(exceptId)
+                && entry.getValue().dimension().equals(dimension)
+                && entry.getValue().displayPosition().equals(markerPosition));
+    }
+
+    /** Resolves a click on the player-only lectern marker to its registered clue. */
+    public String findEvidenceAtMarker(String dimension, BlockPos markerPosition) {
+        for (Map.Entry<String, EvidencePlacement> entry : placements.entrySet()) {
+            EvidencePlacement placement = entry.getValue();
+            if (placement.dimension().equals(dimension)
+                && placement.displayPosition().equals(markerPosition)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+    public boolean collectEvidence(ServerPlayer player, String id) {
+        if (player == null || EvidenceCatalog.get(id).isEmpty()) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        boolean added = playerFile.evidence.add(id);
+        if (added) {
+            playerFile.buriedSearches.remove(id);
+            playerFile.revealedBuriedCaches.remove(id);
+            setDirty();
+        }
+        return added;
+    }
+
+    public boolean hasEvidence(ServerPlayer player, String id) {
+        return file(player.getUUID()).evidence.contains(id);
+    }
+
+    public Set<String> evidenceFor(ServerPlayer player) {
+        return Set.copyOf(file(player.getUUID()).evidence);
+    }
+
+    public boolean recordInterview(ServerPlayer player, String interviewId) {
+        if (interviewId == null || interviewId.isBlank()) return false;
+        boolean added = file(player.getUUID()).interviews.add(interviewId);
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean hasInterview(ServerPlayer player, String interviewId) {
+        return file(player.getUUID()).interviews.contains(interviewId);
+    }
+
+    public Set<String> interviewsFor(ServerPlayer player) {
+        return Set.copyOf(file(player.getUUID()).interviews);
+    }
+
+    /**
+     * Records that a player has explicitly presented a collected clue to a particular
+     * story NPC. A clue remains in the player's investigation file after presentation.
+     */
+    public boolean recordEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
+        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        boolean added = file(player.getUUID()).evidenceDeliveries.add(deliveryKey(npcId, evidenceId));
+        if (added) setDirty();
+        return added;
+    }
+
+    public boolean hasEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
+        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.evidenceDeliveries.contains(deliveryKey(npcId, evidenceId))) return true;
+
+        // Older builds only saved the conversation/interview ID. Recognize those IDs
+        // so existing player files do not lose already completed chapter progress.
+        String legacyInterview = legacyDeliveryInterview(npcId, evidenceId);
+        return legacyInterview != null && playerFile.interviews.contains(legacyInterview);
+    }
+
+    public Set<String> evidenceDeliveriesFor(ServerPlayer player) {
+        PlayerFile playerFile = file(player.getUUID());
+        Set<String> result = new LinkedHashSet<>(playerFile.evidenceDeliveries);
+        for (String npcId : List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms")) {
+            for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
+                String legacyInterview = legacyDeliveryInterview(npcId, evidence.id());
+                if (legacyInterview != null && playerFile.interviews.contains(legacyInterview)) {
+                    result.add(deliveryKey(npcId, evidence.id()));
+                }
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+    private static boolean isKnownNpc(String npcId) {
+        return List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms").contains(npcId);
+    }
+
+    private static String deliveryKey(String npcId, String evidenceId) {
+        return npcId + ":" + evidenceId;
+    }
+
+    private static String legacyDeliveryInterview(String npcId, String evidenceId) {
+        return switch (deliveryKey(npcId, evidenceId)) {
+            case "proximozz:vaktliste" -> "proximozz_konfronter_vaktliste";
+            case "proximozz:leveranse" -> "proximozz_konfronter_leveranse";
+            case "nerdomega:hms_logg" -> "nerdomega_konfronter_logg";
+            case "nerdomega:analyse" -> "nerdomega_konfronter_analyse";
+            case "lfpsas:vitne_notat" -> "lfpsas_konfronter_notat";
+            case "lfpsas:inventar" -> "lfpsas_konfronter_inventar";
+            case "xapham:skisse" -> "xapham_konfronter_skisse";
+            case "xapham:leveranse" -> "xapham_konfronter_leveranse";
+            case "hms:melding" -> "hms_konfronter_melding";
+            case "hms:hms_logg" -> "hms_konfronter_logg";
+            default -> null;
+        };
+    }
+
+    /**
+     * Clears only this player's investigation; clue placements and the global finale remain intact.
+     * A finale keepsake already earned is preserved so an admin reset cannot be used to claim it twice.
+     */
+    public void resetPlayerProgress(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile existing = players.get(player.getUUID());
+        if (existing == null) return;
+        boolean rewardClaimed = existing.finalRewardClaimed;
+        boolean gardenRewardClaimed = existing.gardenRewardClaimed;
+        PlayerFile reset = new PlayerFile();
+        reset.finalRewardClaimed = rewardClaimed;
+        reset.gardenRewardClaimed = gardenRewardClaimed;
+        players.put(player.getUUID(), reset);
+        setDirty();
+    }
+
+    public boolean hasFinalRewardClaimed(ServerPlayer player) {
+        return player != null && file(player.getUUID()).finalRewardClaimed;
+    }
+
+    public void markFinalRewardClaimed(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (!playerFile.finalRewardClaimed) {
+            playerFile.finalRewardClaimed = true;
+            setDirty();
+        }
+    }
+
+    public void setTheory(ServerPlayer player, String theory, String explanation) {
+        PlayerFile playerFile = file(player.getUUID());
+        playerFile.theory = theory;
+        playerFile.theoryExplanation = explanation == null ? "" : explanation.trim();
+        setDirty();
+    }
+
+    /** Legacy overload retained for data/API compatibility. */
+    public void setTheory(ServerPlayer player, String theory) {
+        setTheory(player, theory, "");
+    }
+
+    public String theoryFor(ServerPlayer player) {
+        return file(player.getUUID()).theory;
+    }
+
+    public String theoryExplanationFor(ServerPlayer player) {
+        return file(player.getUUID()).theoryExplanation;
+    }
+
+    public void configureFinale(String solutionName, String finaleText) {
+        this.solutionName = solutionName;
+        this.finaleText = finaleText;
+        setDirty();
+    }
+
+    public boolean isFinaleReady() {
+        return !solutionName.isBlank() && !finaleText.isBlank();
+    }
+
+    public String solutionName() { return solutionName; }
+
+    public String finaleText() { return finaleText; }
+
+    public boolean isFinaleRevealed() {
+        return finaleRevealed;
+    }
+
+    public void revealFinale() {
+        if (!finaleRevealed) {
+            finaleRevealed = true;
+            setDirty();
+        }
+    }
+
+    public static MysterySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
+        MysterySavedData data = new MysterySavedData();
+
+        ListTag placements = tag.getList("EvidencePlacements", Tag.TAG_COMPOUND);
+        for (int i = 0; i < placements.size(); i++) {
+            CompoundTag entry = placements.getCompound(i);
+            String id = entry.getString("Id");
+            if (EvidenceCatalog.get(id).isPresent()) {
+                String mode = entry.getString("Mode");
+                data.placements.put(id, new EvidencePlacement(
+                    entry.getString("Dimension"), entry.getLong("Position"),
+                    mode.isBlank() ? "surface" : mode));
+            }
+        }
+
+        ListTag evidenceFrameList = tag.getList("EvidenceFrames", Tag.TAG_COMPOUND);
+        for (int i = 0; i < evidenceFrameList.size(); i++) {
+            CompoundTag entry = evidenceFrameList.getCompound(i);
+            String evidenceId = entry.getString("Id");
+            try {
+                if (EvidenceCatalog.get(evidenceId).isPresent()) {
+                    data.evidenceFrames.put(evidenceId, UUID.fromString(entry.getString("Frame")));
+                }
+            } catch (IllegalArgumentException ignored) { }
+        }
+
+        ListTag sceneWaypointList = tag.getList("SceneWaypoints", Tag.TAG_COMPOUND);
+        for (int i = 0; i < sceneWaypointList.size(); i++) {
+            CompoundTag entry = sceneWaypointList.getCompound(i);
+            String sceneId = entry.getString("Id");
+            if (sceneId.matches("[a-z0-9_]{3,48}")) {
+                data.sceneWaypoints.put(sceneId, new SceneWaypoint(
+                    entry.getString("Dimension"), entry.getLong("Position")));
+            }
+        }
+
+        ListTag scenePathList = tag.getList("ScenePaths", Tag.TAG_COMPOUND);
+        for (int i = 0; i < scenePathList.size(); i++) {
+            CompoundTag entry = scenePathList.getCompound(i);
+            String sceneId = entry.getString("Id");
+            if (!sceneId.matches("[a-z0-9_]{3,48}")) continue;
+            ListTag nodes = entry.getList("Nodes", Tag.TAG_COMPOUND);
+            List<ScenePathNode> path = new ArrayList<>();
+            for (int n = 0; n < nodes.size() && n < 10; n++) {
+                CompoundTag node = nodes.getCompound(n);
+                path.add(new ScenePathNode(
+                    node.getString("Dimension"), node.getLong("Position"), node.getString("Instruction")));
+            }
+            if (!path.isEmpty()) data.scenePaths.put(sceneId, path);
+        }
+
+        ListTag mysteryDoors = tag.getList("MysteryDoors", Tag.TAG_COMPOUND);
+        for (int i = 0; i < mysteryDoors.size(); i++) {
+            CompoundTag entry = mysteryDoors.getCompound(i);
+            data.mysteryDoorPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
+        }
+
+        ListTag mysteryProps = tag.getList("MysteryProps", Tag.TAG_COMPOUND);
+        for (int i = 0; i < mysteryProps.size(); i++) {
+            CompoundTag entry = mysteryProps.getCompound(i);
+            data.mysteryPropPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
+        }
+
+        data.finaleRevealed = tag.getBoolean("FinaleRevealed");
+        data.solutionName = tag.getString("SolutionName");
+        data.finaleText = tag.getString("FinaleText");
+        ListTag playerFiles = tag.getList("PlayerFiles", Tag.TAG_COMPOUND);
+        for (int i = 0; i < playerFiles.size(); i++) {
+            CompoundTag entry = playerFiles.getCompound(i);
+            try {
+                UUID id = UUID.fromString(entry.getString("Player"));
+                PlayerFile file = new PlayerFile();
+                readStringSet(entry.getList("Evidence", Tag.TAG_STRING), file.evidence);
+                readStringSet(entry.getList("Interviews", Tag.TAG_STRING), file.interviews);
+                readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
+                readStringSet(entry.getList("RevealedBuriedCaches", Tag.TAG_STRING), file.revealedBuriedCaches);
+                readStringSet(entry.getList("EvidenceConnections", Tag.TAG_STRING), file.evidenceConnections);
+                ListTag buriedSearches = entry.getList("BuriedSearches", Tag.TAG_COMPOUND);
+                for (int searchIndex = 0; searchIndex < buriedSearches.size(); searchIndex++) {
+                    CompoundTag search = buriedSearches.getCompound(searchIndex);
+                    String evidenceId = search.getString("Id");
+                    if (EvidenceCatalog.get(evidenceId).isEmpty()) continue;
+                    ListTag positions = search.getList("Positions", Tag.TAG_LONG);
+                    Set<Long> searched = new LinkedHashSet<>();
+                    for (int positionIndex = 0; positionIndex < positions.size(); positionIndex++) {
+                        searched.add(((net.minecraft.nbt.LongTag) positions.get(positionIndex)).getAsLong());
+                    }
+                    file.buriedSearches.put(evidenceId, searched);
+                }
+                file.theory = entry.getString("Theory");
+                file.theoryExplanation = entry.getString("TheoryExplanation");
+                file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
+                int unlockedEpisode = entry.getInt("UnlockedEpisode");
+                file.unlockedEpisode = unlockedEpisode <= 0 ? 1 : Math.min(unlockedEpisode, 5);
+                file.nextEpisodeDate = entry.getString("NextEpisodeDate");
+                file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
+                file.gardenRewardClaimed = entry.getBoolean("GardenRewardClaimed");
+                data.players.put(id, file);
+            } catch (IllegalArgumentException ignored) {
+                // Ignore malformed player records rather than preventing the world from loading.
+            }
+        }
+        return data;
+    }
+
+    private static void readStringSet(ListTag list, Set<String> target) {
+        for (int i = 0; i < list.size(); i++) target.add(list.getString(i));
+    }
+
+    private static ListTag stringList(Set<String> values) {
+        ListTag list = new ListTag();
+        values.stream().sorted().forEach(value -> list.add(net.minecraft.nbt.StringTag.valueOf(value)));
+        return list;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        ListTag placementList = new ListTag();
+        placements.forEach((id, placement) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            entry.putString("Dimension", placement.dimension());
+            entry.putLong("Position", placement.anchorPosition());
+            entry.putString("Mode", placement.mode());
+            placementList.add(entry);
+        });
+        tag.put("EvidencePlacements", placementList);
+
+        ListTag mysteryDoorList = new ListTag();
+        for (String key : mysteryDoorPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0) continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", key.substring(0, split));
+            entry.putLong("Position", Long.parseLong(key.substring(split + 1)));
+            mysteryDoorList.add(entry);
+        }
+        tag.put("MysteryDoors", mysteryDoorList);
+
+        ListTag mysteryPropList = new ListTag();
+        for (String key : mysteryPropPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0) continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", key.substring(0, split));
+            entry.putLong("Position", Long.parseLong(key.substring(split + 1)));
+            mysteryPropList.add(entry);
+        }
+        tag.put("MysteryProps", mysteryPropList);
+
+        ListTag evidenceFrameList = new ListTag();
+        evidenceFrames.forEach((id, frameId) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            entry.putString("Frame", frameId.toString());
+            evidenceFrameList.add(entry);
+        });
+        tag.put("EvidenceFrames", evidenceFrameList);
+
+        ListTag sceneWaypointList = new ListTag();
+        sceneWaypoints.forEach((id, waypoint) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            entry.putString("Dimension", waypoint.dimension());
+            entry.putLong("Position", waypoint.position());
+            sceneWaypointList.add(entry);
+        });
+        tag.put("SceneWaypoints", sceneWaypointList);
+
+        ListTag scenePathList = new ListTag();
+        scenePaths.forEach((id, path) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Id", id);
+            ListTag nodes = new ListTag();
+            for (ScenePathNode node : path) {
+                CompoundTag savedNode = new CompoundTag();
+                savedNode.putString("Dimension", node.dimension());
+                savedNode.putLong("Position", node.position());
+                savedNode.putString("Instruction", node.instruction());
+                nodes.add(savedNode);
+            }
+            entry.put("Nodes", nodes);
+            scenePathList.add(entry);
+        });
+        tag.put("ScenePaths", scenePathList);
+
+        ListTag playerList = new ListTag();
+        players.forEach((id, file) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Player", id.toString());
+            entry.put("Evidence", stringList(file.evidence));
+            entry.put("Interviews", stringList(file.interviews));
+            entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
+            entry.put("RevealedBuriedCaches", stringList(file.revealedBuriedCaches));
+            entry.put("EvidenceConnections", stringList(file.evidenceConnections));
+            ListTag buriedSearches = new ListTag();
+            file.buriedSearches.forEach((evidenceId, searchedPositions) -> {
+                CompoundTag search = new CompoundTag();
+                search.putString("Id", evidenceId);
+                ListTag positions = new ListTag();
+                searchedPositions.stream().sorted()
+                    .forEach(position -> positions.add(net.minecraft.nbt.LongTag.valueOf(position)));
+                search.put("Positions", positions);
+                buriedSearches.add(search);
+            });
+            entry.put("BuriedSearches", buriedSearches);
+            if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
+            if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
+            if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
+            if (file.unlockedEpisode > 1) entry.putInt("UnlockedEpisode", file.unlockedEpisode);
+            if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
+            if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
+            if (file.gardenRewardClaimed) entry.putBoolean("GardenRewardClaimed", true);
+            playerList.add(entry);
+        });
+        tag.put("PlayerFiles", playerList);
+        tag.putBoolean("FinaleRevealed", finaleRevealed);
+        if (!solutionName.isBlank()) tag.putString("SolutionName", solutionName);
+        if (!finaleText.isBlank()) tag.putString("FinaleText", finaleText);
+        return tag;
+    }
+}
