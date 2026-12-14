@@ -347,7 +347,7 @@ public final class EasyNpcIntegration {
         ensureOpeningDialog(easyNPC);
     }
 
-    /** All five story chapters are evidence-driven and can be completed in one session. */
+    /** All six story chapters are evidence-driven and can be completed in one session. */
     public static int chapterFor(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return 0;
         return storyChapterFor(player);
@@ -390,7 +390,15 @@ public final class EasyNpcIntegration {
             || !data.hasEvidence(player, "operator_ledger")
             || !data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             || !data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return 4;
-        return 5;
+
+        // Chapter 6 is the integrated follow-up investigation. It only unlocks
+        // after the original case is fully examined and every core hand-in is complete.
+        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")
+            || !data.hasEvidence(player, "melding")
+            || !data.hasEvidenceConnection(player, "hms_logg", "melding")
+            || !data.hasEvidenceDelivery(player, "hms", "melding")
+            || !data.hasEvidenceDelivery(player, "hms", "hms_logg")) return 5;
+        return 6;
     }
 
     /** Retained for compatibility; story chapters are no longer calendar-gated. */
@@ -405,6 +413,7 @@ public final class EasyNpcIntegration {
             case 3 -> "Vitnet i snøen";
             case 4 -> "Lasten som forsvant";
             case 5 -> "Klokken og den gamle operatøren";
+            case 6 -> "Den siste kontrollkjeden";
             default -> "Et nytt spor";
         };
     }
@@ -415,6 +424,7 @@ public final class EasyNpcIntegration {
             case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
             case 4 -> "NORDLYS-17 dukker opp i et skipsmanifest, et casinoregnskap og HMS sin egen logg. Han kan ha vært nær et svar – men hvem ønsket at han skulle slutte å lete?";
             case 5 -> "En gammel operatørnøkkel dukker opp under to visningsnavn. RockThatClock har en forklaring – men svarene hans skaper flere spørsmål.";
+            case 6 -> "De første sporene peker mot en gammel operatørnøkkel. Nå må du teste forklaringen på tvers av politistasjonen, laboratoriet, reaktoren, museet, bryggeriet, puben og BlockParty-lobbyene.";
             default -> "Saken tar en ny vending. Følg med i neste episode.";
         };
     }
@@ -427,7 +437,7 @@ public final class EasyNpcIntegration {
         if (player == null) return false;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
 
-        // All twelve main clues and their thirteen NPC hand-ins.
+        // All twenty main clues and their twenty-one NPC hand-ins.
         boolean allEvidenceAndDeliveries =
             (data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2"))
             && data.hasEvidence(player, "vaktliste")
@@ -465,9 +475,8 @@ public final class EasyNpcIntegration {
             && data.hasEvidence(player, "xmas_symbol") && data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
             && data.hasEvidence(player, "classic_token") && data.hasEvidenceDelivery(player, "nerdomega", "classic_token");
 
-        // Exactly twelve required deductions: access, chronology, route, cargo,
-        // concealed payment, HMS's motive, clock calibration/signature,
-        // operator identity/alias, and the final timestamp warning.
+        // Twenty required deductions connect the original evidence with the eight
+        // follow-up locations. Every answer is grounded in the documents, not a guess.
         boolean allDeductions =
             data.hasEvidenceConnection(player, "vaktliste", "hms_logg")
             && data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
@@ -745,6 +754,25 @@ public final class EasyNpcIntegration {
     }
 
     /**
+     * Returns the next uncollected main clue that the player is currently allowed to find.
+     * The explicit order mirrors objectiveFor() and avoids alphabetical clue ordering.
+     */
+    public static String nextEvidenceIdFor(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return null;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        for (String id : List.of(
+            "vaktliste", "hms_logg", "analyse", "vitne_notat", "inventar", "skisse",
+            "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note",
+            "operator_ledger", "melding", "cell_report", "lab_samples", "reactor_report",
+            "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token")) {
+            if (!data.hasEvidence(player, id) && VirtualEvidenceService.isAvailableFor(player, id)) {
+                return id;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Tells the player the next concrete action after an evidence hand-in, even when
      * the hand-in does not itself advance the chapter number.
      */
@@ -764,6 +792,7 @@ public final class EasyNpcIntegration {
             case 3 -> "§aKAPITTEL 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
             case 4 -> "§aKAPITTEL 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder til sjørøverskipet og casinoet. NORDLYS-17 binder transporten til et skjult pengespor. Følg dokumentene – men ikke gjør «R.K.» om til et navn ennå.";
             case 5 -> "§aKAPITTEL 5 – KLOKKEN OG OPERATØREN §8» §fEn redstone-krets kan forklare tidsforskjellen. En gammel operatørnøkkel finnes under to visningsnavn. Finn ut hvem som hadde kontroll over den, og hvorfor den aldri ble trukket tilbake.";
+            case 6 -> "§aKAPITTEL 6 – DEN SISTE KONTROLLKJEDEN §8» §fDen første delen av saken er ferdig, men den gamle nøkkelen dukker opp flere steder. Nå skal du kontrollere den mot avhørsnotatet, laboratoriet, reaktoren, museet, bryggeriet, puben og BlockParty-arkivene. Hvert nytt funn skal leveres og kobles til et tidligere bevis.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
