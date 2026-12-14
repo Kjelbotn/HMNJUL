@@ -102,7 +102,7 @@ public final class EvidenceCatalog {
         Map.entry("sjopiratskip_manifest", new Evidence(
             "sjopiratskip_manifest",
             "Det skjulte skipsmanifestet",
-            "Sjørøverskipet i sentrum",
+            "Sjørøverskipet like utenfor sentrum",
             "Proxmiozz",
             "Bak en løs planke i lasterommet ligger et manifest som ikke hører hjemme blant skipets vanlige papirer. Det beskriver en forseglet kasse på 17,4 kilo. Mottakerfeltet er skåret bort. På kanten sitter en kort stump mørkeblått tau – samme type som henger igjen på leveringskvitteringen fra HMS HQ. Under varelinjen står det en pakkemerknad: «1 eldre navneplate: HMS. 1 operatørnøkkel: R.K.». Referansen er skrevet med hard hånd: NORDLYS-17. Nederst står det: «Ikke før dette i vanlig varemottak.»",
             "Manifestet knytter en kasse med samme vekt og emballasjespor til en transport videre fra HMS HQ til sentrum. Referansen NORDLYS-17 gir oss et søkbart spor.",
@@ -234,13 +234,13 @@ public final class EvidenceCatalog {
         Map.entry("pub_note", new Evidence(
             "pub_note",
             "Den usendte advarselen",
-            "NerdOmegas pub",
+            "Ye Old Bitch",
             "NerdOmega",
             "I en notatbok bak disken ligger et karbonpapir av en melding til HMS: «Ikke gå alene gjennom servicegangen. NORDLYS-17 er ikke bare en pakke. Sjekk nøkkelsporet før du møter noen.» Meldingen er ikke signert som sendt. På neste side har NerdOmega skrevet: «Jeg skulle ha fortalt ham det ansikt til ansikt.» Det er en ring av tørket kakao over datoen.",
             "NerdOmega hadde informasjon om både NORDLYS-17 og nøkkelsporet før HMS døde. Han forsøkte å advare HMS, eller vurderte i det minste å gjøre det.",
             "Karbonkopien beviser ikke at meldingen ble sendt eller lest. Den beviser heller ikke at NerdOmega visste at noen planla et drap.",
             "Sammenlign med NerdOmegas uferdige analyse. Den kan vise hva han faktisk visste, og hva han bare mistenkte.",
-            "Oppsøk NerdOmega på puben. Spør hvorfor advarselen aldri ble en del av den offisielle etterforskningen."
+            "Oppsøk NerdOmega på Ye Old Bitch. Spør hvorfor advarselen aldri ble en del av den offisielle etterforskningen."
         )),
         Map.entry("xmas_symbol", new Evidence(
             "xmas_symbol",

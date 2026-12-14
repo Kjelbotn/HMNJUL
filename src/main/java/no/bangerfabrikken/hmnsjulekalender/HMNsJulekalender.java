@@ -26,6 +26,7 @@ public final class HMNsJulekalender {
         @SubscribeEvent
         public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
+                JulModeService.recoverInventory(player);
                 MysteryService.grantFinalReward(player);
                 VirtualEvidenceService.sync(player, true);
                 MysteryPropService.sync(player, true);

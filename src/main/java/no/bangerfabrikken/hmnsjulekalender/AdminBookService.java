@@ -89,7 +89,7 @@ public final class AdminBookService {
         NerdOmegas base: arbeidsbord og lab med tre teststasjoner.
         LFPSAS sitt hus: hage og snøsti mellom huset og NerdOmegas bygg.
         Xaphams base: planleggingsbord og heis ned til reaktorkontrollrom.
-        Sentrum: sjørøverskip med lasterom, casino med regnskapsområde, Militærmuseum med kataloghylle, Proxmiozz bryggeri med jetpack-kjeller og NerdOmegas pub.
+        Sentrum: sjørøverskip med lasterom, casino med regnskapsområde, Militærmuseum med kataloghylle, Proxmiozz bryggeri med jetpack-kjeller og Ye Old Bitch.
         BlockParty: XMAS-lobby med stor gran; CLASSIC-lobby med arkivterminal.
         Test at alle rom er tilgjengelige. Test heis, jetpack, dører og /bp før arrangementet.
 
@@ -99,7 +99,7 @@ public final class AdminBookService {
         NerdOmega – basen.
         LFPSAS – huset/hagen.
         Xapham – serverbasen.
-        RockThatClock – HMS HQ, fjerde etasje.
+        RockThatClock – HMS HQ, kjelleren ved veggklokken og redstone-mekanismen.
         Stå ved hver figur og kjør /jul admin npc bind-nearest.
         NPC-dialoger opprettes automatisk hvis figuren ikke har en egen samtale. Kontroller at moddens spørsmål og «Legg fram dokument»-meny vises.
         Anbefalte kopier for å redusere løping: Proxmiozz ved skip, museum og bryggeri; NerdOmega i lab, casino og pub; Xapham i reaktorkontrollrommet. Kopier med samme navn deler spillerens fremdrift. Bind hver kopi.
@@ -111,7 +111,7 @@ public final class AdminBookService {
         nerdomega_bunker – NerdOmegas base.
         lfpsas_garden – LFPSAS sin hage/notatsted.
         xapham_serverroom – Xaphams serverrom.
-        rockthatclock_fourth_floor – RockThatClock i fjerde etasje.
+        rockthatclock_basement – RockThatClock i kjelleren ved veggklokken.
         proximozz_city – Proxmiozz sin rute til sentrum og sjørøverskipet.
         Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
         En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
@@ -175,7 +175,7 @@ public final class AdminBookService {
 
         10. TEST PROP-SYNLIGHET
         Bruk to kontoer. Konto A skriver /jul. Konto B står utenfor /jul.
-        • Konto A skal se HMS-kroppen, Easy NPC-props, registrerte blokkprops og tilgjengelige virtuelle beviskister.
+        • Konto A skal se HMS-kroppen, Easy NPC-props, registrerte blokkprops og tilgjengelige beviskister.
         • Konto B skal ikke se registrerte props eller virtuelle bevismarkører.
         • Når A skriver /jul leave, skal props forsvinne igjen.
         • Når A logger ut, skal /jul-modus ikke bli hengende.

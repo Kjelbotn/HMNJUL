@@ -44,6 +44,7 @@ public final class MysterySavedData extends SavedData {
         private String nextEpisodeDate = "";
         private int lastEpisodeTeaser;
         private boolean gardenRewardClaimed;
+        private ListTag originalInventory;
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
@@ -516,6 +517,31 @@ public final class MysterySavedData extends SavedData {
         setDirty();
     }
 
+    public boolean storeOriginalInventory(ServerPlayer player, ListTag inventory) {
+        if (player == null || inventory == null) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.originalInventory != null) return false;
+        playerFile.originalInventory = inventory.copy();
+        setDirty();
+        return true;
+    }
+
+    public ListTag originalInventory(ServerPlayer player) {
+        if (player == null) return null;
+        ListTag snapshot = file(player.getUUID()).originalInventory;
+        return snapshot == null ? null : snapshot.copy();
+    }
+
+    public void clearOriginalInventory(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.originalInventory != null) { playerFile.originalInventory = null; setDirty(); }
+    }
+
+    public boolean hasOriginalInventory(ServerPlayer player) {
+        return player != null && file(player.getUUID()).originalInventory != null;
+    }
+
     public boolean hasFinalRewardClaimed(ServerPlayer player) {
         return player != null && file(player.getUUID()).finalRewardClaimed;
     }
@@ -671,6 +697,7 @@ public final class MysterySavedData extends SavedData {
                 file.nextEpisodeDate = entry.getString("NextEpisodeDate");
                 file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
                 file.gardenRewardClaimed = entry.getBoolean("GardenRewardClaimed");
+                if (entry.contains("OriginalInventory", Tag.TAG_LIST)) file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
@@ -787,6 +814,7 @@ public final class MysterySavedData extends SavedData {
             if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
             if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
             if (file.gardenRewardClaimed) entry.putBoolean("GardenRewardClaimed", true);
+            if (file.originalInventory != null) entry.put("OriginalInventory", file.originalInventory.copy());
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);

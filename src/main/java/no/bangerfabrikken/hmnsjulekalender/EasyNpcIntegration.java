@@ -709,7 +709,7 @@ public final class EasyNpcIntegration {
         if (!d.hasInterview(player, "proximozz_city_lead"))
             return "Gå tilbake til Proxmiozz på politistasjonen. Spør hva patruljen observerte ved sjørøverskipet etter stengetid.";
         if (!d.hasEvidence(player, "sjopiratskip_manifest"))
-            return clueSearchObjective(player, "sjopiratskip_manifest", "Gå til sjørøverskipet i sentrum. Undersøk lasterommet og se etter manifestet som er gjemt bak en løs planke.");
+            return clueSearchObjective(player, "sjopiratskip_manifest", "Gå til sjørøverskipet like utenfor sentrum. Undersøk lasterommet og se etter manifestet som er gjemt bak en løs planke.");
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest"))
             return "Sammenlign vekten og den mørkeblå tauenden på kvitteringen med skipsmanifestet. Er dette samme forsendelse?";
         if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest"))
@@ -735,7 +735,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceDelivery(player, "proximozz", "museum_catalog"))
             return "Vis katalogsiden til Proxmiozz. Be ham finne ut om R.K. var en person, en gruppe eller en gammel kode.";
         if (!d.hasEvidence(player, "pub_note"))
-            return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub. Finn notatboken som ligger gjemt bak disken.");
+            return clueSearchObjective(player, "pub_note", "Gå til Ye Old Bitch. Finn notatboken som ligger gjemt bak disken.");
         if (!d.hasEvidenceConnection(player, "pub_note", "analyse"))
             return "Sammenlign pubnotatet med NerdOmegas uferdige analyse. Hva advarte han HMS om, og hva vet vi ikke om meldingen?";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "pub_note"))
@@ -763,7 +763,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger"))
             return "Sammenlign R.K.-merket på kalibreringslappen med nøkkelen i operatørprotokollen. Hva sier det om den gamle profilen?";
         if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger"))
-            return "Legg operatørprotokollen fram for RockThatClock i fjerde etasje. Spør hvorfor den gamle nøkkelen fortsatt var aktiv.";
+            return "Legg operatørprotokollen fram for RockThatClock i kjelleren ved veggklokken. Spør hvorfor den gamle nøkkelen fortsatt var aktiv.";
         if (!hasChoice(player, "hms_operator"))
             return "Åpne RockThatClock sin samtale på nytt. Velg om du vil spørre rolig om nøkkelen eller konfrontere ham med navnefragmentet.";
         if (!d.hasEvidence(player, "classic_token"))
@@ -777,7 +777,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceConnection(player, "hms_logg", "melding"))
             return "Sammenlign advarselen i meldingen med systemloggen. Hvem ville at du skulle kontrollere klokkeslettet – og hvorfor er avsenderen borte?";
         if (!d.hasEvidenceDelivery(player, "hms", "melding"))
-            return "Gå til RockThatClock i fjerde etasje og vis ham den avbrutte meldingen. Be ham svare på hvorfor han advarte mot tidsstempelet.";
+            return "Gå til RockThatClock i kjelleren ved veggklokken og vis ham den avbrutte meldingen. Be ham svare på hvorfor han advarte mot tidsstempelet.";
         if (!hasChoice(player, "hms_defence"))
             return "Åpne RockThatClock sin samtale på nytt. Velg om du vil konfrontere ham med loggene eller la ham forklare inspeksjonene.";
         if (!d.hasEvidenceDelivery(player, "hms", "hms_logg"))
@@ -1038,7 +1038,7 @@ public final class EasyNpcIntegration {
             case "nerdomega" -> "nerdomega_bunker";
             case "lfpsas" -> "lfpsas_garden";
             case "xapham" -> "xapham_serverroom";
-            case "hms" -> "rockthatclock_fourth_floor";
+            case "hms" -> "rockthatclock_basement";
             default -> null;
         };
         String sceneLine = switch (npcId) {
