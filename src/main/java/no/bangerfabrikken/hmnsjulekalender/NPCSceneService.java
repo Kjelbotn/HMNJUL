@@ -204,7 +204,7 @@ public final class NPCSceneService {
             player.displayClientMessage(Component.literal("§cNPC, spiller og path må være i samme dimensjon."), false);
             return;
         }
-        if (!moveTo(npc, player.serverLevel(), data, path.get(0))) {
+        if (!moveTo(npc, player, data, path.get(0))) {
             player.displayClientMessage(Component.literal("§cNPC-en fant ingen rute til første path-punkt. Kontroller at punktet er tilgjengelig."), false);
             return;
         }
@@ -214,16 +214,17 @@ public final class NPCSceneService {
             + " §8» §fKom, følg etter meg."), false);
     }
 
-    private static boolean moveTo(Mob npc, ServerLevel level, MysterySavedData data,
+    private static boolean moveTo(Mob npc, ServerPlayer player, MysterySavedData data,
         MysterySavedData.ScenePathNode node) {
+        ServerLevel level = player.serverLevel();
         if (!node.dimension().equals(level.dimension().location().toString())) return false;
-        openRegisteredDoors(level, data, node.dimension(), npc.position(), node.blockPos().getCenter());
+        openRegisteredDoors(player, data, node.dimension(), npc.position(), node.blockPos().getCenter());
         npc.getNavigation().stop();
         return npc.getNavigation().moveTo(node.blockPos().getX() + 0.5D,
             node.blockPos().getY(), node.blockPos().getZ() + 0.5D, 0.6D);
     }
 
-    private static void openRegisteredDoors(ServerLevel level, MysterySavedData data,
+    private static void openRegisteredDoors(ServerPlayer player, MysterySavedData data,
         String dimension, Vec3 routeStart, Vec3 routeEnd) {
         Vec3 route = routeEnd.subtract(routeStart);
         double lengthSqr = route.lengthSqr();
@@ -235,17 +236,7 @@ public final class NPCSceneService {
             boolean nearDestination = point.distanceToSqr(routeEnd) <= 25.0D;
             boolean nearRouteCorridor = point.distanceToSqr(routeStart.add(route.scale(progress))) <= 36.0D;
             if (!nearCurrentNpc && !nearDestination && !nearRouteCorridor) continue;
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof DoorBlock door && state.hasProperty(DoorBlock.OPEN)
-                && !state.getValue(DoorBlock.OPEN)) {
-                door.setOpen(null, level, state, pos, true);
-            } else if (state.getBlock() instanceof TrapDoorBlock && state.hasProperty(TrapDoorBlock.OPEN)
-                && !state.getValue(TrapDoorBlock.OPEN)) {
-                level.setBlock(pos, state.setValue(TrapDoorBlock.OPEN, true), 3);
-            } else if (state.getBlock() instanceof FenceGateBlock && state.hasProperty(FenceGateBlock.OPEN)
-                && !state.getValue(FenceGateBlock.OPEN)) {
-                level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), 3);
-            }
+            ClaimAccessService.openRegisteredDoorForNpc(player, pos);
         }
     }
 
@@ -306,7 +297,7 @@ public final class NPCSceneService {
                         "§6" + npc.getName().getString() + " §8» §fDer er du. Vi fortsetter herfra.");
                     return;
                 }
-                if (!moveTo(npc, player.serverLevel(), MysterySavedData.get(player.serverLevel()), path.get(followingIndex))) {
+                if (!moveTo(npc, player, MysterySavedData.get(player.serverLevel()), path.get(followingIndex))) {
                     finish(player, scene, "§cNPC-en finner ikke neste del av pathen. Kontroller punkt " + (followingIndex + 1) + ".");
                     return;
                 }
@@ -317,7 +308,7 @@ public final class NPCSceneService {
 
         // Keep registered doors open while the NPC is travelling. A door can be outside
         // the initial straight-line corridor when navigation adjusts around walls or corners.
-        openRegisteredDoors(player.serverLevel(), MysterySavedData.get(player.serverLevel()),
+        openRegisteredDoors(player, MysterySavedData.get(player.serverLevel()),
             current.dimension(), npc.position(), current.blockPos().getCenter());
 
         if (npc.blockPosition().distSqr(current.blockPos()) <= ARRIVAL_DISTANCE_SQR) {
@@ -335,7 +326,7 @@ public final class NPCSceneService {
                     + " §8» §fHer er vi. Se deg rundt – det er dette jeg ville vise deg.");
                 return;
             }
-            if (!moveTo(npc, player.serverLevel(), MysterySavedData.get(player.serverLevel()), path.get(nextIndex))) {
+            if (!moveTo(npc, player, MysterySavedData.get(player.serverLevel()), path.get(nextIndex))) {
                 finish(player, scene, "§cNPC-en finner ikke neste del av pathen. Kontroller punkt " + (nextIndex + 1) + ".");
                 return;
             }
@@ -348,7 +339,7 @@ public final class NPCSceneService {
             finish(player, scene, "§cNPC-en kom seg ikke fram. Sjekk path-punkt " + (scene.nodeIndex() + 1)
                 + " og at ruten er fri.");
         } else if (npc.getNavigation().isDone() && updated.ticks() > 60) {
-            moveTo(npc, player.serverLevel(), MysterySavedData.get(player.serverLevel()), current);
+            moveTo(npc, player, MysterySavedData.get(player.serverLevel()), current);
             ACTIVE_BY_PLAYER.put(player.getUUID(), updated);
         } else {
             ACTIVE_BY_PLAYER.put(player.getUUID(), updated);
