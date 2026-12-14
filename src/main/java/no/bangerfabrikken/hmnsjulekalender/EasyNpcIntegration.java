@@ -455,7 +455,15 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "hms", "operator_ledger")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
-            && data.hasEvidenceDelivery(player, "hms", "hms_logg");
+            && data.hasEvidenceDelivery(player, "hms", "hms_logg")
+            && data.hasEvidence(player, "cell_report") && data.hasEvidenceDelivery(player, "proximozz", "cell_report")
+            && data.hasEvidence(player, "lab_samples") && data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
+            && data.hasEvidence(player, "reactor_report") && data.hasEvidenceDelivery(player, "xapham", "reactor_report")
+            && data.hasEvidence(player, "museum_catalog") && data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")
+            && data.hasEvidence(player, "brewery_ledger") && data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
+            && data.hasEvidence(player, "pub_note") && data.hasEvidenceDelivery(player, "nerdomega", "pub_note")
+            && data.hasEvidence(player, "xmas_symbol") && data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
+            && data.hasEvidence(player, "classic_token") && data.hasEvidenceDelivery(player, "nerdomega", "classic_token");
 
         // Exactly twelve required deductions: access, chronology, route, cargo,
         // concealed payment, HMS's motive, clock calibration/signature,
@@ -472,7 +480,15 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
-            && data.hasEvidenceConnection(player, "hms_logg", "melding");
+            && data.hasEvidenceConnection(player, "hms_logg", "melding")
+            && data.hasEvidenceConnection(player, "cell_report", "inventar")
+            && data.hasEvidenceConnection(player, "lab_samples", "hms_logg")
+            && data.hasEvidenceConnection(player, "reactor_report", "clockwork_note")
+            && data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap")
+            && data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest")
+            && data.hasEvidenceConnection(player, "pub_note", "analyse")
+            && data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")
+            && data.hasEvidenceConnection(player, "classic_token", "operator_ledger");
 
         return allEvidenceAndDeliveries && allDeductions;
     }
@@ -617,6 +633,22 @@ public final class EasyNpcIntegration {
         if (!data.hasEvidenceDelivery(player, "hms", "hms_logg")) {
             return "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje.";
         }
+        if (!data.hasEvidence(player, "cell_report")) return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje på politistasjonen. Se under benken i celle to.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Legg avhørsnotatet fra cellene fram for Proxmiozz.";
+        if (!data.hasEvidence(player, "lab_samples")) return clueSearchObjective(player, "lab_samples", "Gå til NerdOmegas lab og finn arket fra de tre teststasjonene.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")) return "Ta laboratoriets sammenligningsark med til NerdOmega.";
+        if (!data.hasEvidence(player, "reactor_report")) return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.");
+        if (!data.hasEvidenceDelivery(player, "xapham", "reactor_report")) return "Vis strøm- og heisrapporten til Xapham.";
+        if (!data.hasEvidence(player, "museum_catalog")) return clueSearchObjective(player, "museum_catalog", "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")) return "Ta museumskatalogen med til Proxmiozz.";
+        if (!data.hasEvidence(player, "brewery_ledger")) return clueSearchObjective(player, "brewery_ledger", "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn den gamle fraktboken.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")) return "Vis fraktboken fra bryggeriet til Proxmiozz.";
+        if (!data.hasEvidence(player, "pub_note")) return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub og finn notatet han skrev før HMS døde.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "pub_note")) return "Ta notatet med til NerdOmega på puben.";
+        if (!data.hasEvidence(player, "xmas_symbol")) return clueSearchObjective(player, "xmas_symbol", "Undersøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return "Ta symbolkortet med til NerdOmega.";
+        if (!data.hasEvidence(player, "classic_token")) return clueSearchObjective(player, "classic_token", "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Ta operatørkortet fra CLASSIC-lobbyen med til NerdOmega.";
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
             : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
@@ -782,6 +814,9 @@ public final class EasyNpcIntegration {
                 {"Hva synes du om NerdOmega?", "Han er en paranoid skrue. Hvis en fakkel blafrer, tror han HMS har installert overvåking i redstone-nettet. Men han er skarpere enn han ser ut. Han legger merke til små detaljer. Bare ikke gi ham kaffe etter midnatt; da får du en tre timers forelesning om skjulte command blocks."},
                 {"Hvor finner jeg vaktlisten?", "Den siste kopien ble lagt til side her på stasjonen før juleavslutningen. Jeg kan sende deg punktet. Velg koordinatspørsmålet, så får du stedet i chatten. Og prøv å ikke rote bort denne også – jeg har allerede nok papirarbeid."},
                 {"Hva med rakettene du sendte mot HMS sin base?", "Så NerdOmega har begynt å snakke om det også? Ja, jeg sendte opp noen raketter mot basen hans. Han hadde nettopp gjennomført enda en av de forbanna inspeksjonene, og jeg var lei. Det var en markering, ikke et attentat. Jeg vet hvordan det ser ut, og jeg vet at jeg ikke akkurat har rent mel i posen. Men ikke bland mine raketter inn i en tidslinje før du har bevis."},
+                {"Hva lå i fengselscellene?", "En gammel internrapport. Den viser at en adgangsbrikke ble meldt savnet, men saken ble lukket uten at noen så brikken fysisk. Det er pinlig. Jeg signerte på rutiner jeg burde ha kontrollert bedre."},
+                {"Hvorfor har du et militærmuseum?", "R.K. var en gammel operatørkode i kontrollsystemet, ikke et vanlig navn. Flere personer kunne bruke samme kode. Ikke arrester alfabetet, for faen."},
+                {"Hva skjuler du i bryggeriet?", "Gamle fraktbøker og dårlig samvittighet. Du trenger jetpack for å komme ned. Hvis du finner en bok der, les den før du kommer og kaller meg korrupt. Jeg har gjort dumme ting, men det betyr ikke at jeg drepte HMS."},
                 {"Hvorfor lot HMS holde på med inspeksjonene?", "Fordi det var enklere å la ham gjøre jobben enn å ta kampen hver eneste kveld. Jeg er politimann her, men jeg er ikke helgen i uniform. Noen ganger så jeg en inspeksjon gå for langt og lot som jeg ikke så det. Det er min del av dritten. Men jeg vil fortsatt finne ut hvem som drepte ham."},
             };
             coordinateHintTopics = Map.of(4, "vaktliste");
@@ -795,6 +830,9 @@ public final class EasyNpcIntegration {
                 {"Stoler du egentlig på Proxmiozz?", "Stoler på ham? Han er politiet, og han sender raketter mot HMS sin base når han blir sur. Han har mer enn én hemmelighet i uniformslomma. Men han har tilgang til originalene og kjenner rutinene. Jeg tror han vet mer enn han sier. Jeg tror også han er redd for at noen skal spørre hvorfor han lot HMS holde på."},
                 {"Hvor finner jeg vitnenotatet?", "LFPSAS skrev ned det hun så. Hun er den eneste som ikke begynte med en teori før hun hadde sett noe. Notatet skal ligge mellom huset hennes og låven min. Jeg kan sende søkepunktet. Velg koordinatspørsmålet – og ikke stol blindt på kompasset. Jeg har en teori om kompass også."},
                 {"Hva tror du egentlig skjedde med HMS?", "Jeg tror han fant ut at noen hadde brukt systemet hans til å skjule en bevegelse gjennom bygget. Kanskje pakken, kanskje adgangsbrikken, kanskje begge. Så begynte han å rydde i loggene. Eller noen ryddet for ham. Jeg har tegnet opp seks mulige scenarier og tre av dem involverer en falsk backup. Ikke spør hvorfor. Jeg har dokumentasjon. Mesteparten."},
+                {"Hva testet du i laboratoriet?", "Tråden, symbolet og tidsstemplene. Tråden matcher tauet godt nok til at jeg vil følge transportsporet, symbolet dukker opp flere steder, og klokkene må behandles som to forskjellige kilder. Det er faktisk vitenskap, for faen."},
+                {"Hvorfor skrev du til HMS?", "Jeg advarte ham om NORDLYS-17 og servicegangen. Jeg trodde han kom til å vente til vi hadde kontroll på nøkkelsporet. Så sluttet han å svare. Jeg burde ha gått til politiet, men orket ikke en ny runde med inspeksjoner."},
+                {"Hva vet du om BlockParty-lobbyene?", "XMAS-kortet og Classic-kortet er gamle arkivbiter. Ikke spill en hel jævla runde for å finne et papir. Finn item-framen, ta med kortet og kom tilbake. Hvis lobbyen starter kamp, bruk reservekopien jeg har lagt i labben."},
                 {"Hvorfor er du så sikker på at noen følger med?", "Fordi hver gang jeg nevner inspeksjonene, forsvinner en logglinje eller noen spør hvorfor jeg fortsatt har gamle serverkopier. Kan det være vanlig opprydding? Selvfølgelig. Kan det være HMS sitt gamle system som fortsatt kjører en skjult jobb? Også mulig. Jeg sier ikke at jeg har bevis. Jeg sier at jeg ikke sletter backupene mine."}
             };
             coordinateHintTopics = Map.of(4, "vitne_notat");
@@ -807,6 +845,8 @@ public final class EasyNpcIntegration {
                 {"Hva syntes du om HMS sine inspeksjoner?", "Jeg prøvde alltid å være hyggelig. Jeg tilbød ham te og viste ham hagen, men han begynte å kontrollere alt mulig – til og med om blomsterbedet mitt var plassert riktig og om jeg hadde satt en benk for nær gangveien. Han sa det var regler. Jeg syntes det var litt skummelt å si imot. Jeg ville bare passe plantene mine."},
                 {"Hvorfor sa du ikke fra tidligere?", "Jeg liker ikke bråk. Når folk begynner å rope om regler og rettigheter, blir jeg bare stille. Jeg tenkte at hvis jeg var grei, så ville de la meg være i fred. Men jeg skulle kanskje ha sagt fra da jeg så lyset. Jeg er lei meg for at jeg ikke gjorde det."},
                 {"Hva kan inventarlisten fortelle?", "Jeg forstår ikke alle numrene, men jeg kan se at én adgangsbrikke ikke har noen signatur ved retur. Det betyr vel at ingen skrev under? Jeg håper bare ikke noen blir beskyldt uten at vi vet sikkert. Det har vært nok uvennskap allerede."},
+                {"Hva bar skikkelsen ved servicegangen?", "Jeg tror det var noe langt og mørkt over skulderen. Kanskje en sekk eller et sammenrullet teppe. Jeg så bare ryggen, og det var dårlig lys. Jeg vil ikke at dere skal skrive at jeg så en bestemt person."},
+                {"Hørte du noe etter lysglimtet?", "Ja, en metallport smalt. Det var en tydelig lyd, men jeg vet ikke om den kom fra servicegangen eller fra heisen. Jeg var redd for å gå nærmere."},
                 {"Kan jeg hjelpe deg med litt julepynt?", "Å, hadde du gjort det? Jeg mistet tre små bjeller fra julelenken min da jeg ryddet i hagen før snøen kom. Jeg tror de ligger et sted mellom blomsterbedet, lyslykten og grantreet. Jeg vil så gjerne henge dem opp før julaften. Hvis du finner alle tre, har jeg en liten overraskelse til deg. Bare pass på de glatte steinene!"}
             };
         } else if (normalized.contains("xapham")) {
@@ -818,17 +858,21 @@ public final class EasyNpcIntegration {
                 {"Kan serverloggene fortelle hvem som ga beskjeden?", "Kanskje. Jeg har tilgang til tekniske logger, men de er ikke en magisk sannhetsmaskin. En logg kan vise hvilken konto som sendte en kommando, ikke nødvendigvis hvem som satt bak tastaturet. Jeg kan lete etter tidsstempler, backupspor og endringer i konfigurasjonen. Men jeg trenger et konkret tidsrom."},
                 {"Hadde HMS tilgang til å endre loggene?", "HMS hadde rettigheter til å administrere serveren. Det betyr ikke automatisk at han endret noe, men det betyr at han kunne. Jeg har sett inspeksjoner bli gjennomført med kommandoer som vanlige spillere aldri ville hatt tilgang til. Jeg holdt meg stort sett til drift og feilsøking. Stort sett."},
                 {"Hva vet du om Proxmiozz sine raketter?", "Jeg så spor etter rakettoppskyting ved HMS sin base. Det er mulig å finne igjen i enkelte logger hvis hendelsen ikke er overskrevet. Proxmiozz kaller det sikkert fyrverkeri. Serveren kaller det en hendelse som må loggføres."},
+                {"Hva skjedde i kontrollrommet ved reaktoren?", "Det var et kort spenningsfall og en heistur. Reaktorsikkerheten holdt. Heisloggen mangler brukerfelt, så den forteller oss at noen reiste – ikke hvem. Ta heisen ned og finn rapporten selv."},
+                {"Hvorfor krevde du ikke en signatur?", "Fordi beskjeden så ut til å komme fra en konto jeg stolte på. Jeg tenkte at det var en intern hastejobb. Det var dumt. Jeg har ikke tenkt å gjenta den feilen, og jeg tar ikke ansvar for noe jeg ikke faktisk gjorde."},
                 {"Hva er det viktigste vi bør undersøke teknisk?", "Rekkefølgen. Ikke bare hvem som hadde OP, men når en konto var aktiv, når en logg ble skrevet, når pakken ble flyttet og når backupen ble tatt. Hvis noen har ryddet opp etterpå, kan en backup fra før endringen avsløre det. Jeg skal sjekke hva som er mulig uten å ødelegge produksjonsserveren."}
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Så det er meg du vil snakke med. Jeg vet hva folk sier: admin abuse, maktsyke inspeksjoner, tortur med inventarvindu og teleportering. Jeg skal ikke late som alle inspeksjonene var hyggelige. Noen gikk for langt, og jeg burde ha avsluttet dem tidligere. Men serveren var ofte et kaos, og noen måtte ta ansvar. Jeg vil gjerne hjelpe deg med å finne ut hva som skjedde den kvelden. Bare én ting: ikke bestem deg for en skyldig før du har lest alt. Jeg har sett hvor fort folk gjør rykter om til dommer.";
+            greeting = "Så det er meg du vil snakke med. Før vi begynner: Jeg er lei av at folk kaller meg HMS, korrupt eller admin-abuser fordi de har funnet et gammelt navnefragment. Jeg er ikke HMS. Jeg har ikke byttet navn for å slippe unna noe. Jeg vet at de gamle inspeksjonene gikk for langt, men ikke stå her og kall meg en maktmisbruker og forvent at jeg skal smile. Legg fram bevisene, så svarer jeg. Rykter får du ikke en tilståelse ut av.";
             topics = new String[][] {
                 {"Hvorfor gjennomførte du så mange inspeksjoner?", "Fordi reglene ikke håndhever seg selv. Folk bygde ting som ødela områder, misbrukte rettigheter eller skapte problemer for andre. Jeg sjekket det som måtte sjekkes. Kunne jeg vært mer diplomatisk? Ja. Men alternativet var at serveren ble et sted der de høyeste ropte høyest og gjorde som de ville."},
                 {"Brukte du adminrettighetene mot spillere?", "Jeg brukte adminverktøy for å undersøke rapporter og kontrollere at serveren fungerte. Noen opplevde det som maktmisbruk fordi de ble teleportert eller måtte vente mens jeg sjekket inventaret deres. Jeg skjønner at det føltes ubehagelig. Men jeg prøvde å håndheve reglene, ikke å plage folk. Det er en forskjell, selv om jeg ikke alltid traff riktig."},
                 {"Var inspeksjonene egentlig tortur?", "Det ordet er voldsomt. Jeg ba folk vente, svarte på spørsmål og gikk gjennom det som var relevant. Jeg kan ikke nekte for at noen inspeksjoner dro ut altfor lenge. Men jeg gjorde det fordi jeg ville beskytte serveren. Jeg skulle ønske folk husket hvor mange problemer som aldri nådde dem fordi noen tok jobben."},
                 {"Hva sier du til anklagen om admin abuse?", "At jeg ikke alltid var perfekt, men at det ikke er det samme som at alt jeg gjorde var abuse. Jeg hadde ansvar for serveren. Jeg tok avgjørelser som folk mislikte. Hvis jeg gjorde feil, burde de dokumenteres. Ikke gjør rykter om til bevis bare fordi mange gjentar dem."},
                 {"Hvorfor var du opptatt av leveransen og loggene?", "Fordi serveren var et bra sted bare hvis ting fungerte og folk kunne stole på systemene. Jeg så en leveranse som ikke var ført riktig, og en aktivitet i fjerde etasje som ikke passet med vaktlisten. Jeg ba Proxmiozz og NerdOmega undersøke det. Jeg ville finne ut hva som hadde skjedd før det ble et nytt rykte om meg."},
+                {"Er du egentlig HMS under et nytt navn?", "Nei. Og jeg er lei av å bli spurt som om et navnefragment er en dom. Jeg er ikke en korrupt admin som har byttet navn for å slippe unna. En gammel nøkkel kan bli overført uten at et menneske blir det. Hvis du vil anklage meg, kom med mer enn en jævla likhet i en protokoll."},
+                {"Hva gjør du hvis noen kaller deg admin-abuser?", "Da ber jeg dem dokumentere det. Jeg nekter ikke for at HMS sine inspeksjoner gikk for langt. Men jeg er ikke HMS, og jeg er ikke ansvarlig for alt han gjorde. Ikke stå her og kall meg korrupt fordi du har bestemt deg på forhånd."},
                 {"Og Proxmiozz sine raketter mot basen din?", "Ja, jeg vet om dem. Han kaller det en spøk. Jeg kaller det en hendelse som skulle vært rapportert. Jeg lot det ligge fordi jeg ikke ønsket enda en konflikt. Kanskje det var dumt. Men rakettene beviser ikke at han gjorde noe med leveransen eller dødsfallet."}
             };
         } else {
@@ -998,6 +1042,12 @@ public final class EasyNpcIntegration {
 
         switch (npcId) {
             case "proximozz" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "cell_report",
+                    "Jeg fant avhørsnotatet fra cellene.", "Proxmiozz banner lavt. «Faen. Denne saken ble lukket uten at brikka ble levert inn. Det var en administrativ snarvei, og jeg lot det passere. Det betyr at noen kan ha hatt tilgang lenger enn vi trodde.»", "cell_report");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "museum_catalog",
+                    "Jeg fant R.K.-katalogen på militærmuseet.", "Proxmiozz nikker. «R.K. er en gammel operatørkode, ikke et jævla navn. Flere kunne bruke den. Vi må følge nøkkelen, ikke arrestere alfabetet.»", "museum_catalog");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "brewery_ledger",
+                    "Jeg fant fraktboken i bryggerikjelleren.", "Proxmiozz blir stille. «Betalingen kom før Xapham flyttet kassa. Noen hadde planlagt transporten. Det betyr ikke at jeg bestilte den.»", "brewery_ledger");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vaktliste",
                     "Jeg fant vaktlisten.", "Proxmiozz legger kopien ved siden av originalen. Han peker på endringen i adgangsperioden. «Dette er ikke en skrivefeil. Noen har endret kopien etter at den ble skrevet ut. Men det forteller oss ikke hvem som gjorde det. Nå må vi se om loggen viser at noen faktisk var i fjerde etasje.»",
                     "konfronter_vaktliste");
@@ -1006,6 +1056,14 @@ public final class EasyNpcIntegration {
                     "konfronter_sjopiratskip_manifest");
             }
             case "nerdomega" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "lab_samples",
+                    "Jeg fant laboratoriets sammenligningsark.", "NerdOmega peker på arket. «Tråd, symbol og tid. Tre tester, samme jævla mønster. Det er ikke et ansikt, men det er mer enn en magefølelse.»", "lab_samples");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "pub_note",
+                    "Jeg fant notatet fra puben.", "NerdOmega ser ned i koppen. «Ja, jeg advarte HMS. Jeg sa at han ikke skulle gå alene gjennom servicegangen før vi hadde kontroll på nøkkelsporet. Jeg burde ha fortalt dere det før.»", "pub_note");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "xmas_symbol",
+                    "Jeg fant symbolkortet i XMAS-lobbyen.", "NerdOmega snur kortet. «Samme tre streker. Merket er eldre enn overføringen.»", "xmas_symbol");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "classic_token",
+                    "Jeg fant operatørkortet i CLASSIC-lobbyen.", "NerdOmega sammenligner serienummeret. «Samme legacy-nøkkel. Men det er nøkkelen vi følger – ikke et menneske.»", "classic_token");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "NerdOmega leser linjen to ganger og slår opp i notatene sine. «Der er den jævla registreringen. HMS ba meg finne akkurat denne. Systemtiden er ikke nødvendigvis hendelsestiden, men den viser at noe ble registrert i fjerde etasje. Nå må vi finne ut hva han prøvde å skjule.»",
                     "konfronter_logg");
@@ -1037,6 +1095,8 @@ public final class EasyNpcIntegration {
                     "julebjelle_3");
             }
             case "xapham" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "reactor_report",
+                    "Jeg fant strøm- og heisrapporten.", "Xapham leser rapporten. «Strømfallet var kort. Reaktorsikkerheten holdt. Veggklokka og heisen kan ha blitt påvirket, men rapporten identifiserer ingen.»", "reactor_report");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
                     "Jeg fant skissen.", "Xapham peker på den røde linjen. «Den der tegnet jeg ikke. Jeg har sammenlignet med den lagrede originalen – den røde ruta er lagt til etterpå. Den viser en mulig vei fra varemottaket gjennom servicegangen. Jeg kan sjekke filhistorikken, men jeg trenger et tidsrom.»",
                     "konfronter_skisse");
@@ -1135,7 +1195,15 @@ public final class EasyNpcIntegration {
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
-                "Etterforskningen er komplett. Bruk /jul sak for å gå gjennom sporene, og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
+                "Nå begynner den utvidede delen: finn avhørsnotatet i fengselscellene i første etasje på politistasjonen, og ta det med til Proxmiozz.";
+            case "proximozz:cell_report" -> "Gå til NerdOmegas lab og finn sammenligningsarket fra de tre teststasjonene.";
+            case "nerdomega:lab_samples" -> "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.";
+            case "xapham:reactor_report" -> "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.";
+            case "proximozz:museum_catalog" -> "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn fraktboken.";
+            case "proximozz:brewery_ledger" -> "Gå til NerdOmegas pub og finn notatet han skrev til HMS før hendelsen.";
+            case "nerdomega:pub_note" -> "Besøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.";
+            case "nerdomega:xmas_symbol" -> "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.";
+            case "nerdomega:classic_token" -> "Den utvidede etterforskningen er komplett. Bruk /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
             case "lfpsas:julebjelle_1" ->
                 "Se etter den andre bjellen ved lyslykten i LFPSAS sin hage.";
             case "lfpsas:julebjelle_2" ->
