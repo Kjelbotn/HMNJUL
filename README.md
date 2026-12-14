@@ -104,6 +104,7 @@ Minecraft har ingen standard julekule-item. Bruk for eksempel red dye, green dye
 
 ### Prop-kommandoer
 
+Start selv `/jul` før du legger til eller fjerner props, ellers skjules de også for deg.
 - `/jul admin prop add` – registrer blokken du ser på som skjult prop.
 - `/jul admin prop remove` – fjern registreringen.
 - `/jul admin prop list` – oversikt over registrerte props.
