@@ -41,6 +41,7 @@ public final class EvidenceEvents {
                 VirtualEvidenceService.sync(player, true);
                 player.displayClientMessage(Component.literal(
                     "§7Dette sporet er ikke tilgjengelig ennå. Følg neste steg i etterforskningen."), true);
+                ClaimAccessService.restoreTemporaryBypassAfterAction(player);
                 return;
             }
 
@@ -48,10 +49,12 @@ public final class EvidenceEvents {
                 && !data.isBuriedCacheRevealed(player, markerId)) {
                 player.displayClientMessage(Component.literal(
                     "§7Denne cachen er fremdeles skjult. Let i bakken rundt området med en spade."), true);
+                ClaimAccessService.restoreTemporaryBypassAfterAction(player);
                 return;
             }
 
             collectEvidence(player, data, markerId, placement != null && placement.isBuried());
+            ClaimAccessService.restoreTemporaryBypassAfterAction(player);
             return;
         }
 
