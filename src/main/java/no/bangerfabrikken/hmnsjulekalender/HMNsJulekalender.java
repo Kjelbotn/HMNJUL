@@ -36,6 +36,13 @@ public final class HMNsJulekalender {
         }
 
         @SubscribeEvent
+        public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                JulModeService.onRespawn(player);
+            }
+        }
+
+        @SubscribeEvent
         public static void recoverPendingWorldChanges(PlayerTickEvent.Post event) {
             if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
             // Also retry entries left in chunks that were unloaded when the previous
