@@ -209,6 +209,7 @@ public final class EasyNpcIntegration {
             if (firstPresentation) {
                 notifyNextObjective(player);
             }
+            notifyDeductionReactions(player);
         });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
@@ -391,6 +392,42 @@ public final class EasyNpcIntegration {
             return;
         }
         ensureOpeningDialog(easyNPC);
+    }
+
+    /**
+     * Notifies the player once when a solved comparison becomes useful in a specific
+     * NPC conversation. Notification state is separate from the response-unlock state.
+     */
+    public static void notifyDeductionReactions(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        notifyDeductionReaction(player, data, "proximozz", "missing_brick", "cell_report",
+            "cell_report", "inventar", "Proxmiozz");
+        notifyDeductionReaction(player, data, "nerdomega", "timestamp_pattern", "lab_samples",
+            "lab_samples", "hms_logg", "NerdOmega");
+        notifyDeductionReaction(player, data, "lfpsas", "witness_timing", "vitne_notat",
+            "hms_logg", "vitne_notat", "LFPSAS");
+        notifyDeductionReaction(player, data, "xapham", "route_and_package", "leveranse",
+            "skisse", "leveranse", "Xapham");
+    }
+
+    private static void notifyDeductionReaction(
+        ServerPlayer player,
+        MysterySavedData data,
+        String npcId,
+        String reactionId,
+        String presentedEvidence,
+        String firstEvidence,
+        String secondEvidence,
+        String npcName) {
+        if (!data.hasEvidenceDelivery(player, npcId, presentedEvidence)
+            || !data.hasEvidenceConnection(player, firstEvidence, secondEvidence)) return;
+        String notificationId = "deduction_reaction_notified_" + npcId + "_" + reactionId;
+        if (data.hasInterview(player, notificationId)) return;
+        data.recordInterview(player, notificationId);
+        player.displayClientMessage(Component.literal(
+            "§6§lNY SAMMENHENG §8» §fDu bør oppsøke " + npcName
+                + ". Personen har noe å si etter at du koblet sporene sammen."), false);
     }
 
     /** All six story chapters are evidence-driven and can be completed in one session. */
