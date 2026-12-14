@@ -18,6 +18,10 @@ public final class JulCommands {
             .then(Commands.literal("luke").executes(c -> MysteryService.showEpisode(c.getSource())))
             .then(Commands.literal("koordinater").executes(c -> MysteryService.showNextCoordinates(c.getSource())))
             .then(Commands.literal("tips").executes(c -> MysteryService.tips(c.getSource())))
+            .then(Commands.literal("back").executes(c -> ArenaTravelService.back(c.getSource())))
+            .then(Commands.literal("bp")
+                .then(Commands.literal("classic").executes(c -> ArenaTravelService.travel(c.getSource(), "classic")))
+                .then(Commands.literal("xmas").executes(c -> ArenaTravelService.travel(c.getSource(), "xmas"))))
             .then(Commands.literal("sak")
                 .executes(c -> MysteryService.showCaseSummary(c.getSource()))
                 .then(Commands.literal("velg")
@@ -143,8 +147,14 @@ public final class JulCommands {
             .then(Commands.literal("handling").executes(c -> AdminBookService.giveStory(c.getSource())))
             .then(Commands.literal("oppsett").executes(c -> AdminBookService.giveSetup(c.getSource())));
 
+        var adminBp = Commands.literal("bp")
+            .then(Commands.literal("set")
+                .then(Commands.literal("classic").executes(c -> ArenaTravelService.setArena(c.getSource(), "classic")))
+                .then(Commands.literal("xmas").executes(c -> ArenaTravelService.setArena(c.getSource(), "xmas"))));
+
         var admin = Commands.literal("admin").requires(s -> s.hasPermission(2))
             .then(adminBooks)
+            .then(adminBp)
             .then(npc)
             .then(adminEvidence)
             .then(props)
