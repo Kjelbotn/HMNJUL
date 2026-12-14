@@ -46,7 +46,6 @@ public final class HMNsJulekalender {
         @SubscribeEvent
         public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
-                NPCSceneService.onDisconnect(player);
                 JulModeService.disconnect(player);
                 VirtualEvidenceService.forget(player);
                 MysteryPropService.forget(player);
