@@ -135,7 +135,7 @@ De fem nødvendige samtaleidentitetene er:
 - **Xapham** – serverbasen.
 - **RockThatClock** – fjerde etasje på HMS HQ.
 
-NPC-er kan ha flere kopier med samme navn ved relevante steder. Alle kopiene bruker den samme personlige fremdriften for spilleren. Ekstra kopier er praktiske, men ikke påkrevd; spilleren kan alltid returnere til hoved-NPC-en. Ikke bind lik-propen som en samtale-NPC. En taus HMS-figur kan stå ved åstedet som dekorasjon.
+NPC-er kan ha flere kopier med samme navn ved relevante steder. Alle kopiene bruker den samme personlige fremdriften for spilleren. For minst mulig unødvendig reising anbefales Proxmiozz-kopier på sjørøverskipet, militærmuseet og bryggeriet; NerdOmega-kopier ved casinoet, i labben og på puben; og en Xapham-kopi i reaktorkontrollrommet. La gjerne labben være returpunkt etter BlockParty-lobbyene. Kopier er valgfrie, men gjør leveringsløpet mer naturlig. NPC-ruter er valgfrie; en kopi som står langt fra hovedrutas startpunkt, skal brukes stasjonært. Ikke bind lik-propen som en samtale-NPC. En taus HMS-figur kan stå ved åstedet som dekorasjon.
 
 ## Administratoroppsett
 
