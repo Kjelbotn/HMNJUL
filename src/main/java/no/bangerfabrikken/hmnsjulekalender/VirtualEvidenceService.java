@@ -52,13 +52,14 @@ public final class VirtualEvidenceService {
 
             MysterySavedData.EvidencePlacement placement = entry.getValue();
             if (!dimension.equals(placement.dimension())) continue;
-            // Surface markers appear as a temporary chest above their support block.
-            // Buried markers appear at the cover block only after this player digs it up.
+            // Surface markers replace air above the support block. A buried marker replaces
+            // the cover block only in this player's client after the player searches it.
             if (placement.isBuried() && !data.isBuriedCacheRevealed(player, evidenceId)) continue;
 
             BlockPos marker = placement.displayPosition();
             if (player.blockPosition().distSqr(marker) > SHOW_DISTANCE_SQR) continue;
-            if (!level.hasChunkAt(marker) || !level.getBlockState(marker).isAir()) continue;
+            if (!level.hasChunkAt(marker)) continue;
+            if (!placement.isBuried() && !level.getBlockState(marker).isAir()) continue;
 
             BlockState markerState = Blocks.CHEST.defaultBlockState();
             desired.add(new Overlay(dimension, marker.immutable(), markerState));
