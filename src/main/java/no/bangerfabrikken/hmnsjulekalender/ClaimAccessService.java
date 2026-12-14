@@ -23,6 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Narrow FTB Chunks compatibility for the opt-in mystery mode.
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ClaimAccessService {
     private static final Map<UUID, Boolean> EVENT_BYPASS = new HashMap<>();
+    private static final Map<UUID, Integer> BYPASS_EXPIRY_TICK = new HashMap<>();
 
     private ClaimAccessService() {}
 
@@ -75,6 +77,7 @@ public final class ClaimAccessService {
         if (original == null) return;
         // Preserve the first value when multiple handlers touch the same action.
         EVENT_BYPASS.putIfAbsent(player.getUUID(), original);
+        BYPASS_EXPIRY_TICK.put(player.getUUID(), player.tickCount + 40);
         setFtbBypass(player, true);
     }
 
@@ -92,6 +95,7 @@ public final class ClaimAccessService {
     }
 
     private static void restoreTemporaryBypass(ServerPlayer player) {
+        BYPASS_EXPIRY_TICK.remove(player.getUUID());
         Boolean original = EVENT_BYPASS.remove(player.getUUID());
         if (original != null) setFtbBypass(player, original);
     }
@@ -183,20 +187,24 @@ public final class ClaimAccessService {
     }
 
     /** Allow conversations with explicitly bound story NPCs inside claims, for this click only. */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onInteractMysteryNpc(PlayerInteractEvent.EntityInteract event) {
         if (event.getEntity() instanceof ServerPlayer player
             && JulModeService.isActive(player) && isBoundMysteryNpc(event.getTarget())) {
             temporarilyEnableFtbBypass(player);
+            // If FTB's same-priority protection listener ran first, only this explicitly
+            // bound story NPC interaction is allowed to continue.
+            event.setCanceled(false);
         }
     }
 
     /** NeoForge may dispatch the hand-specific interaction path separately. */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onInteractMysteryNpcSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
         if (event.getEntity() instanceof ServerPlayer player
             && JulModeService.isActive(player) && isBoundMysteryNpc(event.getTarget())) {
             temporarilyEnableFtbBypass(player);
+            event.setCanceled(false);
         }
     }
 
@@ -210,7 +218,7 @@ public final class ClaimAccessService {
         if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
@@ -256,6 +264,7 @@ public final class ClaimAccessService {
             && data.isBuriedCacheRevealed(player, marker);
         if (marker != null && (state.isAir() || revealedBuried)) {
             temporarilyEnableFtbBypass(player);
+            event.setCanceled(false);
             return;
         }
 
@@ -263,11 +272,35 @@ public final class ClaimAccessService {
             && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
             && isBuriedSearchBlock(player, pos)) {
             temporarilyEnableFtbBypass(player);
+            event.setCanceled(false);
             return;
         }
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+    }
+
+    /**
+     * FTB checks block-breaking protection when mining starts as well as when the
+     * block-break callback runs. Keep the narrowly-scoped bypass alive until the
+     * virtual evidence handler consumes the break event, or expire it after 40 ticks.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    public static void onLeftClickBuriedEvidence(PlayerInteractEvent.LeftClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
+        BlockPos pos = event.getPos();
+        BlockState state = player.serverLevel().getBlockState(pos);
+        if (!isShovel(player) || !isSupportedBuriedCover(state)
+            || !isBuriedSearchBlock(player, pos)) return;
+        temporarilyEnableFtbBypass(player);
+        event.setCanceled(false);
+    }
+
+    @SubscribeEvent
+    public static void expireAbandonedBreakBypass(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        Integer expiresAt = BYPASS_EXPIRY_TICK.get(player.getUUID());
+        if (expiresAt != null && player.tickCount >= expiresAt) restoreTemporaryBypass(player);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -277,7 +310,7 @@ public final class ClaimAccessService {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onBreakBlock(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
@@ -288,11 +321,9 @@ public final class ClaimAccessService {
             return;
         }
 
-        // FTB Chunks checks protection during the break event, not the earlier
-        // right-click event. Temporarily enable the player's existing bypass here
-        // so a valid buried clue can be searched inside a claimed area. The
-        // LOWEST-priority handler restores the original value after this event.
-        temporarilyEnableFtbBypass(player);
+        // The short-lived bypass was enabled when the player began mining. FTB's
+        // protection listener has therefore already accepted this specific action.
+        // We still cancel the real block break below: the world cover is never removed.
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.revealBuriedCache(player, evidenceId)) {
