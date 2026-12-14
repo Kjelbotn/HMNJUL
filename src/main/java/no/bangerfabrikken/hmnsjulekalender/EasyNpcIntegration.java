@@ -63,6 +63,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_can_be_presented");
     private static final ResourceLocation PRESENTED_EVIDENCE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_already_presented");
+    private static final ResourceLocation EVIDENCE_CONNECTION_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_connection_recorded");
     private static final ResourceLocation COORDINATE_HINT_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_coordinates_available");
     private static final ResourceLocation RECORD_INTERVIEW_ACTION =
@@ -116,6 +118,14 @@ public final class EasyNpcIntegration {
             String[] pair = condition.customData().split(":", 2);
             return pair.length == 2
                 && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
+        });
+        ConditionRegistry.register(EVIDENCE_CONNECTION_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] parts = condition.customData().split(":", 4);
+            if (parts.length != 4) return false;
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            return data.hasEvidenceDelivery(player, parts[0], parts[1])
+                && data.hasEvidenceConnection(player, parts[2], parts[3]);
         });
         ConditionRegistry.register(COORDINATE_HINT_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData() || !JulModeService.isActive(player)) return false;
@@ -1313,6 +1323,27 @@ public final class EasyNpcIntegration {
             default -> { }
         }
 
+        // NPCs respond to deductions the player has actually made, not merely to collected items.
+        switch (npcId) {
+            case "proximozz" -> addDeductionReaction(dialogs, main, displayName, npcId,
+                "missing_brick", "cell_report", "cell_report", "inventar",
+                "Vis ham sammenhengen mellom avhørsnotatet og inventarlisten",
+                "Proxmiozz legger de to dokumentene ved siden av hverandre. «Da er det ikke lenger bare en dårlig utfylt retur. Samme brikke, samme manglende signatur, og en sak som ble lukket på muntlig beskjed. Jeg godkjente at den ble liggende. Det var min jobb å kreve en fysisk kontroll. Jeg skal ikke late som det var en bagatell.»");
+            case "nerdomega" -> addDeductionReaction(dialogs, main, displayName, npcId,
+                "timestamp_pattern", "lab_samples", "lab_samples", "hms_logg",
+                "Vis ham hva laboratoriet og vedlikeholdsloggen beviser sammen",
+                "NerdOmega trekker fram den rå tidsutskriften. «Nå har vi to uavhengige dokumenter som peker på det samme avviket. Det betyr at tidsforskjellen er reell – ikke at vi vet hvilken klokke som viser sannheten. Jeg skal merke begge tidslinjene som usikre. Endelig kan vi slutte å late som ett tall løser hele saken.»");
+            case "lfpsas" -> addDeductionReaction(dialogs, main, displayName, npcId,
+                "witness_timing", "vitne_notat", "hms_logg", "vitne_notat",
+                "Vis henne at notatet og loggen beskriver samme tidsrom",
+                "LFPSAS leser de to dokumentene langsomt. «Da var lyset jeg så, i hvert fall i samme del av kvelden som registreringen. Men det gjør ikke synet mitt tydeligere. Jeg så en skikkelse, ikke et ansikt. Jeg vil heller at dere skriver akkurat det enn at dere gjør meg til et vitne som vet mer enn jeg gjør.»");
+            case "xapham" -> addDeductionReaction(dialogs, main, displayName, npcId,
+                "route_and_package", "leveranse", "skisse", "leveranse",
+                "Vis ham at den endrede ruta passer med pakkeflyttingen",
+                "Xapham sammenligner skissen med kvitteringen. «Den røde ruta ble lagt til etter at grunnskissen var lagret, og pakken ble flyttet uten vanlig mottak. Sammen gir det oss en planlagt rute og et hull i kontrollkjeden. Men ruta viser hvor noen kunne gå – ikke hvem som faktisk gikk der. Jeg kan stå inne for den forskjellen.»");
+            default -> { }
+        }
+
         dialogs.addDialog(evidenceMenu);
         dialogs.addDialog(main);
         return dialogs;
@@ -1479,6 +1510,42 @@ public final class EasyNpcIntegration {
             dialogId + "_button", actions);
         main.setDialogButton(followUp.withConditions(Set.of(
             new ConditionDataEntry(INTERVIEW_CONDITION).withCustomData(interviewId))));
+    }
+
+    /**
+     * Unlocks a one-time NPC response after the player has personally solved a specific
+     * evidence connection and presented the relevant document to that NPC.
+     */
+    private static void addDeductionReaction(
+        DialogDataSet dialogs,
+        DialogDataEntry main,
+        String npcName,
+        String npcId,
+        String reactionId,
+        String presentedEvidence,
+        String firstEvidence,
+        String secondEvidence,
+        String buttonText,
+        String responseText) {
+        String interviewId = "deduction_reaction_" + npcId + "_" + reactionId;
+        String dialogId = "jul_deduction_reaction_" + npcId + "_" + reactionId;
+        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
+            + "\\n\\n<dark_gray>Du har ikke bare funnet dokumentene – du har vist at de hører sammen.</dark_gray>");
+        response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
+        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        dialogs.addDialog(response);
+
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(
+            ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
+        DialogButtonEntry followUp = new DialogButtonEntry(
+            buttonText, dialogId + "_button", actions);
+        followUp = followUp.withConditions(Set.of(
+            new ConditionDataEntry(EVIDENCE_CONNECTION_CONDITION)
+                .withCustomData(npcId + ":" + presentedEvidence + ":" + firstEvidence + ":" + secondEvidence),
+            new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId)));
+        main.setDialogButton(followUp);
     }
 
     private static void addInterrogationChoice(
