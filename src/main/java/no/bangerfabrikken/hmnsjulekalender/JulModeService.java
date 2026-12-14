@@ -86,6 +86,23 @@ public final class JulModeService {
         }
     }
 
+    /** Reissues the temporary investigation tool after vanilla respawn. */
+    public static void onRespawn(ServerPlayer player) {
+        if (player == null || !isActive(player)) return;
+
+        boolean hasShovel = player.getInventory().items.stream()
+            .anyMatch(stack -> stack.is(Items.IRON_SHOVEL));
+        if (!hasShovel) {
+            ItemStack shovel = new ItemStack(Items.IRON_SHOVEL);
+            shovel.set(DataComponents.CUSTOM_NAME, Component.literal("§6Etterforskerens spade"));
+            if (!player.getInventory().add(shovel)) player.drop(shovel, false);
+        }
+
+        player.getInventory().setChanged();
+        VirtualEvidenceService.sync(player, true);
+        MysteryPropService.sync(player, true);
+    }
+
     public static void recoverInventory(ServerPlayer player) {
         if (player != null && MysterySavedData.get(player.serverLevel()).hasOriginalInventory(player)) {
             restoreInventory(player);
