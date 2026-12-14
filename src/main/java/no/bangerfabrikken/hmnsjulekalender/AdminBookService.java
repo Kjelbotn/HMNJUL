@@ -181,8 +181,8 @@ public final class AdminBookService {
         Modden er laget for Minecraft 1.21.1 og NeoForge 21.1.265. Java 21 kreves. Easy NPC Core 7.22.2 og Easy NPC Config UI 7.22.2 skal være installert på server og klienter. FTB Chunks er valgfritt. Ta backup av verden før du bygger ut åsted og bevis.
 
         KORTVERSJON – DET SOM MÅ GJØRES
-        1. Opprett fem Easy NPC-er med riktige navn og bind dem.
-        2. Plasser de tolv hovedbevisene.
+        1. Opprett og bind samtale-NPC-ene Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
+        2. Plasser alle tjue hovedbevisene. Ekstra NPC-kopier med samme navn kan brukes ved de nye stedene.
         3. Kjør /jul admin setup og rett eventuelle MANGLER.
         Alt annet – NPC-ruter, dører, sidespor og julebjeller – er valgfritt.
 
@@ -201,8 +201,8 @@ public final class AdminBookService {
         Gjenta for alle fem. Kommandoen hopper over vanlige mobs og andre entiteter. Sjekk at riktig figur ble valgt. Modden lager dialogene automatisk dersom NPC-en ikke allerede har en egen samtale. Ikke fyll Dialog-fanen manuelt først.
         Hvis en feil NPC ble valgt, stå nær riktig figur og bind den. Andre Easy NPC-er blir ikke endret med mindre du binder dem.
 
-        DE TOLV HOVEDBEVISENE
-        Alle tolv må plasseres. Du velger selv koordinater og om hvert bevis skal være synlig eller nedgravd. Bruk /jul admin evidence list for oversikt.
+        DE TJUE HOVEDBEVISENE
+        Alle tjue må plasseres. Du velger selv koordinater og om hvert bevis skal være synlig eller nedgravd. Bruk /jul admin evidence list for oversikt.
         1. vaktliste – politistasjonen, vaktkontoret. Anbefalt surface.
         2. hms_logg – HMS HQ, ved inngangen/uteområdet. Anbefalt buried.
         3. analyse – NerdOmegas arbeidsbord i låven. Anbefalt surface.
@@ -214,7 +214,15 @@ public final class AdminBookService {
         9. casino_regnskap – casinoets interne regnskapsområde. Anbefalt surface.
         10. clockwork_note – bak veggklokken i fjerde etasje. Anbefalt buried.
         11. operator_ledger – teknisk rom ved fjerde etasje. Anbefalt buried.
-        12. melding – politistasjonens arkiv. Anbefalt surface.
+        12. melding – politistasjonens arkiv.
+        13. cell_report – fengselscellene i første etasje på politistasjonen.
+        14. lab_samples – NerdOmegas lab.
+        15. reactor_report – Xaphams kontrollrom ved reaktoren (heis).
+        16. museum_catalog – Proxmiozz Militærmuseum.
+        17. brewery_ledger – Proxmiozz bryggeri, kjelleren (jetpack).
+        18. pub_note – NerdOmegas pub.
+        19. xmas_symbol – BlockParty XMAS-lobbyen.
+        20. classic_token – BlockParty CLASSIC-lobbyen. Anbefalt surface.
 
         SURFACE – ITEM FRAME
         1. Plasser en tom item frame på veggen.

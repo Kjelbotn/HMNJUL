@@ -107,7 +107,6 @@ public final class VirtualEvidenceService {
             case "skisse" -> 3;
             case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note", "operator_ledger", "melding" -> 4;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
-            case "cell_report", "lab_samples", "reactor_report", "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token" -> 5;
             default -> 1;
         };
         if (episode < requiredEpisode) return false;
@@ -154,14 +153,6 @@ public final class VirtualEvidenceService {
                 data.hasEvidence(player, "julebjelle_1");
             case "julebjelle_3" ->
                 data.hasEvidence(player, "julebjelle_2");
-            case "cell_report" -> data.hasEvidenceDelivery(player, "hms", "hms_logg");
-            case "lab_samples" -> data.hasEvidenceDelivery(player, "proximozz", "cell_report");
-            case "reactor_report" -> data.hasEvidenceDelivery(player, "nerdomega", "lab_samples");
-            case "museum_catalog" -> data.hasEvidenceDelivery(player, "xapham", "reactor_report");
-            case "brewery_ledger" -> data.hasEvidenceDelivery(player, "proximozz", "museum_catalog");
-            case "pub_note" -> data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger");
-            case "xmas_symbol" -> data.hasEvidenceDelivery(player, "nerdomega", "pub_note");
-            case "classic_token" -> data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol");
             default -> false;
         };
     }

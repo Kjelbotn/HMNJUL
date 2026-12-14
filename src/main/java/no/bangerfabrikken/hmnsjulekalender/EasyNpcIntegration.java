@@ -1183,7 +1183,15 @@ public final class EasyNpcIntegration {
             case "hms:melding" ->
                 "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
             case "hms:hms_logg" ->
-                "Etterforskningen er komplett. Bruk /jul sak for å gå gjennom sporene, og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
+                "Nå begynner den utvidede delen: finn avhørsnotatet i fengselscellene i første etasje på politistasjonen, og ta det med til Proxmiozz.";
+            case "proximozz:cell_report" -> "Gå til NerdOmegas lab og finn sammenligningsarket fra de tre teststasjonene.";
+            case "nerdomega:lab_samples" -> "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.";
+            case "xapham:reactor_report" -> "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.";
+            case "proximozz:museum_catalog" -> "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn fraktboken.";
+            case "proximozz:brewery_ledger" -> "Gå til NerdOmegas pub og finn notatet han skrev til HMS før hendelsen.";
+            case "nerdomega:pub_note" -> "Besøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.";
+            case "nerdomega:xmas_symbol" -> "Åpne BlockParty med /bp, gå til CLASSIC-lobbyen og hent operatørkortet fra item frame. Ikke start en match for å finne det.";
+            case "nerdomega:classic_token" -> "Den utvidede etterforskningen er komplett. Bruk /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
             case "lfpsas:julebjelle_1" ->
                 "Se etter den andre bjellen ved lyslykten i LFPSAS sin hage.";
             case "lfpsas:julebjelle_2" ->
