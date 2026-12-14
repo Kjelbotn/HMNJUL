@@ -108,6 +108,11 @@ public final class JulCommands {
                     .executes(c -> MysteryService.adminRemoveEvidence(c.getSource(),
                         StringArgumentType.getString(c, "id")))));
 
+        var props = Commands.literal("prop")
+            .then(Commands.literal("add").executes(c -> MysteryPropService.add(c.getSource())))
+            .then(Commands.literal("remove").executes(c -> MysteryPropService.remove(c.getSource())))
+            .then(Commands.literal("list").executes(c -> MysteryPropService.list(c.getSource())));
+
         var doors = Commands.literal("door")
             .then(Commands.literal("add").executes(c -> MysteryService.adminMysteryDoor(c.getSource(), true)))
             .then(Commands.literal("remove").executes(c -> MysteryService.adminMysteryDoor(c.getSource(), false)))
@@ -137,6 +142,7 @@ public final class JulCommands {
             .then(adminBooks)
             .then(npc)
             .then(adminEvidence)
+            .then(props)
             .then(doors)
             .then(reset)
             .then(finale)
