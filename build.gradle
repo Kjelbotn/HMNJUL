@@ -37,7 +37,7 @@ sourceSets.main.resources.srcDir(gameTestResources)
 
 tasks.register("generateGameTestStructure") {
     def structureFile = gameTestResources.map {
-        it.file("data/${mod_id}/structures/empty.nbt")
+        it.file("data/${mod_id}/structure/empty.nbt")
     }
     outputs.file(structureFile)
     doLast {
