@@ -744,7 +744,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceDelivery(player, "nerdomega", "pub_note"))
             return "Legg pubnotatet fram for NerdOmega. Spør hvorfor han ikke fortalte om advarselen tidligere.";
         if (!d.hasEvidence(player, "clockwork_note"))
-            return clueSearchObjective(player, "clockwork_note", "Gå tilbake til fjerde etasje på HMS HQ. Undersøk veggklokken og redstone-mekanismen bak den.");
+            return clueSearchObjective(player, "clockwork_note", "Gå ned i kjelleren på HMS HQ. Undersøk veggklokken og redstone-mekanismen bak den.");
         if (!d.hasEvidenceConnection(player, "hms_logg", "clockwork_note"))
             return "Sammenlign tre-strek-merket i vedlikeholdsloggen med kalibreringslappen. Kan veggklokken ha vist en annen tid enn serveren?";
         if (!d.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note"))
