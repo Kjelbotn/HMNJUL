@@ -119,7 +119,9 @@ public final class MysteryPropService {
         Map<String, BlockState> desired = new HashMap<>();
 
         for (BlockPos pos : data.mysteryPropsIn(dimension)) {
-            if (player.blockPosition().distSqr(pos) > SHOW_DISTANCE_SQR || !level.hasChunkAt(pos)) continue;
+            // Hide/show every registered prop in the player's loaded chunks, not just nearby props.
+            // This prevents distant scenery from becoming visible again while still in render distance.
+            if (!level.hasChunkAt(pos)) continue;
             BlockState actual = level.getBlockState(pos);
             if (actual.isAir()) continue;
             desired.put(key(dimension, pos), active ? actual : Blocks.AIR.defaultBlockState());
