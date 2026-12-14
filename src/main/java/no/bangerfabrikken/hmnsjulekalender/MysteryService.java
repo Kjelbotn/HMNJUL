@@ -180,7 +180,7 @@ public final class MysteryService {
             "Kortet sier når merket fantes, ikke hvem som brukte det."),
         new EvidenceLink("classic_key", "classic_token", "operator_ledger", "Hva knytter Classic-kortet til protokollen?",
             "Kortet og protokollen har samme serienummer. Hva er konklusjonen?",
-            "En eldre profil brukte samme tekniske nøkkel, men serienummeret sier ikke hvem som bar kortet.",
+            "CLASSIC-kortet er en arkivkopi med samme serienummer og begrenset lesetilgang. Det knytter arkivtilgangen til den gamle nøkkelen, men beviser ikke hvem som bar kortet eller hadde aktiv operatørtilgang.",
             "Alle Classic-spillere hadde adgang til HMS HQ.",
             "NerdOmega flyttet pakken.", "a",
             "Riktig. Serienummeret binder systemene sammen, ikke en bestemt person.",
@@ -917,7 +917,7 @@ public final class MysteryService {
         if (data.hasEvidence(player, "operator_ledger"))
             report.append("§f• Operatørprotokollen knytter nøkkel 04-17 til HMS og en senere profiloverføring før den planlagte etterkontrollen av gamle inspeksjoner.\n");
         if (data.hasEvidence(player, "classic_token"))
-            report.append("§f• CLASSIC-kortet viser at nøkkel 04-17 beholdt lesetilgang til eldre logger etter overføringen.\n");
+            report.append("§f• CLASSIC-kortet er en arkivkopi med serienummer 04-17 og begrenset lesetilgang til eldre logger – ikke den aktive operatørnøkkelen.\n");
         if (data.hasEvidence(player, "operator_ledger"))
             report.append("§f• Etterkontrollen kunne ha avdekket hvordan gamle operatørrettigheter var brukt. Tidspunktet for profiloverføringen gir derfor et mulig motiv for å skjule identiteten – men navngir ikke den som utførte den.\n");
         report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\n");
