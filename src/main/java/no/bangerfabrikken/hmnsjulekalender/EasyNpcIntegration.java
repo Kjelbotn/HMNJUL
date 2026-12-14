@@ -455,7 +455,15 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceDelivery(player, "hms", "operator_ledger")
             && data.hasEvidence(player, "melding")
             && data.hasEvidenceDelivery(player, "hms", "melding")
-            && data.hasEvidenceDelivery(player, "hms", "hms_logg");
+            && data.hasEvidenceDelivery(player, "hms", "hms_logg")
+            && data.hasEvidence(player, "cell_report") && data.hasEvidenceDelivery(player, "proximozz", "cell_report")
+            && data.hasEvidence(player, "lab_samples") && data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
+            && data.hasEvidence(player, "reactor_report") && data.hasEvidenceDelivery(player, "xapham", "reactor_report")
+            && data.hasEvidence(player, "museum_catalog") && data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")
+            && data.hasEvidence(player, "brewery_ledger") && data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
+            && data.hasEvidence(player, "pub_note") && data.hasEvidenceDelivery(player, "nerdomega", "pub_note")
+            && data.hasEvidence(player, "xmas_symbol") && data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
+            && data.hasEvidence(player, "classic_token") && data.hasEvidenceDelivery(player, "nerdomega", "classic_token");
 
         // Exactly twelve required deductions: access, chronology, route, cargo,
         // concealed payment, HMS's motive, clock calibration/signature,
@@ -472,7 +480,15 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
             && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
             && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
-            && data.hasEvidenceConnection(player, "hms_logg", "melding");
+            && data.hasEvidenceConnection(player, "hms_logg", "melding")
+            && data.hasEvidenceConnection(player, "cell_report", "inventar")
+            && data.hasEvidenceConnection(player, "lab_samples", "hms_logg")
+            && data.hasEvidenceConnection(player, "reactor_report", "clockwork_note")
+            && data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap")
+            && data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest")
+            && data.hasEvidenceConnection(player, "pub_note", "analyse")
+            && data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")
+            && data.hasEvidenceConnection(player, "classic_token", "operator_ledger");
 
         return allEvidenceAndDeliveries && allDeductions;
     }
@@ -617,6 +633,22 @@ public final class EasyNpcIntegration {
         if (!data.hasEvidenceDelivery(player, "hms", "hms_logg")) {
             return "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje.";
         }
+        if (!data.hasEvidence(player, "cell_report")) return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje på politistasjonen. Se under benken i celle to.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Legg avhørsnotatet fra cellene fram for Proxmiozz.";
+        if (!data.hasEvidence(player, "lab_samples")) return clueSearchObjective(player, "lab_samples", "Gå til NerdOmegas lab og finn arket fra de tre teststasjonene.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")) return "Ta laboratoriets sammenligningsark med til NerdOmega.";
+        if (!data.hasEvidence(player, "reactor_report")) return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.");
+        if (!data.hasEvidenceDelivery(player, "xapham", "reactor_report")) return "Vis strøm- og heisrapporten til Xapham.";
+        if (!data.hasEvidence(player, "museum_catalog")) return clueSearchObjective(player, "museum_catalog", "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")) return "Ta museumskatalogen med til Proxmiozz.";
+        if (!data.hasEvidence(player, "brewery_ledger")) return clueSearchObjective(player, "brewery_ledger", "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn den gamle fraktboken.");
+        if (!data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")) return "Vis fraktboken fra bryggeriet til Proxmiozz.";
+        if (!data.hasEvidence(player, "pub_note")) return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub og finn notatet han skrev før HMS døde.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "pub_note")) return "Ta notatet med til NerdOmega på puben.";
+        if (!data.hasEvidence(player, "xmas_symbol")) return clueSearchObjective(player, "xmas_symbol", "Undersøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return "Ta symbolkortet med til NerdOmega.";
+        if (!data.hasEvidence(player, "classic_token")) return clueSearchObjective(player, "classic_token", "Åpne BlockParty med /bp, gå til CLASSIC-lobbyen og hent operatørkortet fra item frame. Ikke start en match for å finne det.");
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Ta operatørkortet fra CLASSIC-lobbyen med til NerdOmega.";
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
             : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
@@ -822,7 +854,7 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Så det er meg du vil snakke med. Jeg vet hva folk sier: admin abuse, maktsyke inspeksjoner, tortur med inventarvindu og teleportering. Jeg skal ikke late som alle inspeksjonene var hyggelige. Noen gikk for langt, og jeg burde ha avsluttet dem tidligere. Men serveren var ofte et kaos, og noen måtte ta ansvar. Jeg vil gjerne hjelpe deg med å finne ut hva som skjedde den kvelden. Bare én ting: ikke bestem deg for en skyldig før du har lest alt. Jeg har sett hvor fort folk gjør rykter om til dommer.";
+            greeting = "Så det er meg du vil snakke med. Før vi begynner: Jeg er lei av at folk kaller meg HMS, korrupt eller admin-abuser fordi de har funnet et gammelt navnefragment. Jeg er ikke HMS. Jeg har ikke byttet navn for å slippe unna noe. Jeg vet at de gamle inspeksjonene gikk for langt, men ikke stå her og kall meg en maktmisbruker og forvent at jeg skal smile. Legg fram bevisene, så svarer jeg. Rykter får du ikke en tilståelse ut av.";
             topics = new String[][] {
                 {"Hvorfor gjennomførte du så mange inspeksjoner?", "Fordi reglene ikke håndhever seg selv. Folk bygde ting som ødela områder, misbrukte rettigheter eller skapte problemer for andre. Jeg sjekket det som måtte sjekkes. Kunne jeg vært mer diplomatisk? Ja. Men alternativet var at serveren ble et sted der de høyeste ropte høyest og gjorde som de ville."},
                 {"Brukte du adminrettighetene mot spillere?", "Jeg brukte adminverktøy for å undersøke rapporter og kontrollere at serveren fungerte. Noen opplevde det som maktmisbruk fordi de ble teleportert eller måtte vente mens jeg sjekket inventaret deres. Jeg skjønner at det føltes ubehagelig. Men jeg prøvde å håndheve reglene, ikke å plage folk. Det er en forskjell, selv om jeg ikke alltid traff riktig."},
@@ -998,6 +1030,12 @@ public final class EasyNpcIntegration {
 
         switch (npcId) {
             case "proximozz" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "cell_report",
+                    "Jeg fant avhørsnotatet fra cellene.", "Proxmiozz banner lavt. «Faen. Denne saken ble lukket uten at brikka ble levert inn. Det var en administrativ snarvei, og jeg lot det passere. Det betyr at noen kan ha hatt tilgang lenger enn vi trodde.»", "cell_report");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "museum_catalog",
+                    "Jeg fant R.K.-katalogen på militærmuseet.", "Proxmiozz nikker. «R.K. er en gammel operatørkode, ikke et jævla navn. Flere kunne bruke den. Vi må følge nøkkelen, ikke arrestere alfabetet.»", "museum_catalog");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "brewery_ledger",
+                    "Jeg fant fraktboken i bryggerikjelleren.", "Proxmiozz blir stille. «Betalingen kom før Xapham flyttet kassa. Noen hadde planlagt transporten. Det betyr ikke at jeg bestilte den.»", "brewery_ledger");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vaktliste",
                     "Jeg fant vaktlisten.", "Proxmiozz legger kopien ved siden av originalen. Han peker på endringen i adgangsperioden. «Dette er ikke en skrivefeil. Noen har endret kopien etter at den ble skrevet ut. Men det forteller oss ikke hvem som gjorde det. Nå må vi se om loggen viser at noen faktisk var i fjerde etasje.»",
                     "konfronter_vaktliste");
@@ -1037,6 +1075,8 @@ public final class EasyNpcIntegration {
                     "julebjelle_3");
             }
             case "xapham" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "reactor_report",
+                    "Jeg fant strøm- og heisrapporten.", "Xapham leser rapporten. «Strømfallet var kort. Reaktorsikkerheten holdt. Veggklokka og heisen kan ha blitt påvirket, men rapporten identifiserer ingen.»", "reactor_report");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
                     "Jeg fant skissen.", "Xapham peker på den røde linjen. «Den der tegnet jeg ikke. Jeg har sammenlignet med den lagrede originalen – den røde ruta er lagt til etterpå. Den viser en mulig vei fra varemottaket gjennom servicegangen. Jeg kan sjekke filhistorikken, men jeg trenger et tidsrom.»",
                     "konfronter_skisse");
@@ -1051,7 +1091,15 @@ public final class EasyNpcIntegration {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
                     "Jeg fant den avbrutte meldingen.", "RockThatClock leser meldingen og blir alvorlig. «Den advarer om klokkeslett, ikke om at noen har misbrukt adminrettighetene. Jeg skjønner at folk blander det sammen når de allerede er sinte på meg. Men vi må undersøke hva meldingen faktisk sier.»",
                     "konfronter_melding");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "lab_samples",
+                    "Jeg fant laboratoriets sammenligningsark.", "NerdOmega peker på arket. «Tråd, symbol og tid. Tre tester, samme jævla mønster. Det er ikke et ansikt, men det er mer enn en magefølelse.»", "lab_samples");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "pub_note",
+                    "Jeg fant notatet fra puben.", "NerdOmega ser ned i koppen. «Ja, jeg advarte HMS. Jeg sa at han ikke skulle gå alene gjennom servicegangen før vi hadde kontroll på nøkkelsporet. Jeg burde ha fortalt dere det før.»", "pub_note");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "xmas_symbol",
+                    "Jeg fant symbolkortet i XMAS-lobbyen.", "NerdOmega snur kortet. «Samme tre streker. Merket er eldre enn overføringen.»", "xmas_symbol");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "classic_token",
+                    "Jeg fant operatørkortet i CLASSIC-lobbyen.", "NerdOmega sammenligner serienummeret. «Samme legacy-nøkkel. Men det er nøkkelen vi følger – ikke et menneske.»", "classic_token");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "RockThatClock peker på registreringsfeltet. «Dette er når systemet lagret linjen, ikke nødvendigvis når noen sto i rommet. Jeg har prøvd å forklare den forskjellen lenge. Det betyr ikke at jeg har redigert loggen.»",
                     "konfronter_logg");
             }
