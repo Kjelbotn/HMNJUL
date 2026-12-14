@@ -617,11 +617,11 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceConnection(player, "vaktliste", "hms_logg"))
             return "Sammenlign vaktlisten med vedlikeholdsloggen. Hva viser faktisk aktivitet – og hva sier ingen av dokumentene om hvem som var der?";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg"))
-            return "Oppsøk NerdOmega ved låven/basen og legg fram vedlikeholdsloggen. Be ham skille systemtid fra faktisk hendelsestid.";
+            return "Oppsøk NerdOmega ved basen og legg fram vedlikeholdsloggen. Be ham skille systemtid fra faktisk hendelsestid.";
         if (!hasChoice(player, "nerdomega_method"))
             return "Åpne NerdOmegas samtale på nytt. Velg om du vil kreve rådata eller be ham vise backupkopien.";
         if (!d.hasEvidence(player, "analyse"))
-            return clueSearchObjective(player, "analyse", "Finn NerdOmegas uferdige tidslinje på arbeidsbordet i låven/basen.");
+            return clueSearchObjective(player, "analyse", "Finn NerdOmegas uferdige tidslinje på arbeidsbordet i basen.");
         if (!d.hasEvidenceDelivery(player, "nerdomega", "analyse"))
             return "Legg den uferdige analysen fram for NerdOmega. Spør hvilken uavhengig måling han mangler.";
         if (!d.hasEvidence(player, "lab_samples"))
@@ -936,7 +936,7 @@ public final class EasyNpcIntegration {
                 {"Hvorfor tror du HMS drev med admin abuse?", "Fordi jeg så det. Han kalte det inspeksjoner: teleporterte folk inn, sjekket kister og inventar, krevde at de forklarte seg og truet med å stenge tilgangen hvis de ikke samarbeidet. Folk sto der i evigheter mens han lette etter regelbrudd ingen andre hadde sett. Det var ikke moderering. Det var maktdemonstrasjon med OP."},
                 {"Hva var så spesielt med vedlikeholdsloggen?", "Den viser en aktivitet i fjerde etasje mens vaktlisten sier at etasjen skulle være tom. Men pass på: systemet kan lagre tidspunktet en linje ble skrevet, ikke når handlingen faktisk skjedde. Jeg har to tidslinjer på veggen. Begge kan være feil. Det er derfor jeg trenger deg."},
                 {"Stoler du egentlig på Proxmiozz?", "Stoler på ham? Han er politiet, og han sender raketter mot HMS sin base når han blir sur. Han har mer enn én hemmelighet i uniformslomma. Men han har tilgang til originalene og kjenner rutinene. Jeg tror han vet mer enn han sier. Jeg tror også han er redd for at noen skal spørre hvorfor han lot HMS holde på."},
-                {"Hvor finner jeg vitnenotatet?", "LFPSAS skrev ned det hun så. Hun er den eneste som ikke begynte med en teori før hun hadde sett noe. Notatet skal ligge mellom huset hennes og låven min. Jeg kan sende søkepunktet. Velg koordinatspørsmålet – og ikke stol blindt på kompasset. Jeg har en teori om kompass også."},
+                {"Hvor finner jeg vitnenotatet?", "LFPSAS skrev ned det hun så. Hun er den eneste som ikke begynte med en teori før hun hadde sett noe. Notatet skal ligge mellom huset hennes og basen min. Jeg kan sende søkepunktet. Velg koordinatspørsmålet – og ikke stol blindt på kompasset. Jeg har en teori om kompass også."},
                 {"Hva tror du egentlig skjedde med HMS?", "Jeg tror han fant ut at noen hadde brukt systemet hans til å skjule en bevegelse gjennom bygget. Kanskje pakken, kanskje adgangsbrikken, kanskje begge. Så begynte han å rydde i loggene. Eller noen ryddet for ham. Jeg har tegnet opp seks mulige scenarier og tre av dem involverer en falsk backup. Ikke spør hvorfor. Jeg har dokumentasjon. Mesteparten."},
                 {"Hva testet du i laboratoriet?", "Tråden, symbolet og tidsstemplene. Tråden matcher tauet godt nok til at jeg vil følge transportsporet, symbolet dukker opp flere steder, og klokkene må behandles som to forskjellige kilder. Det er faktisk vitenskap, for faen."},
                 {"Hvorfor skrev du til HMS?", "Jeg advarte ham om NORDLYS-17 og servicegangen. Jeg trodde han kom til å vente til vi hadde kontroll på nøkkelsporet. Så sluttet han å svare. Jeg burde ha gått til politiet, men orket ikke en ny runde med inspeksjoner."},
@@ -1002,7 +1002,7 @@ public final class EasyNpcIntegration {
         };
         String sceneLine = switch (npcId) {
             case "proximozz" -> "Proxmiozz nikker mot døra. «Hvis du vil, kan vi ta papirene på kontoret. Jeg liker ikke å ha dem liggende framme her.»";
-            case "nerdomega" -> "NerdOmega senker stemmen. «Jeg kan vise deg backupene i bunkeren. De ligger tryggere der inne – og nei, jeg overdriver ikke.»";
+            case "nerdomega" -> "NerdOmega senker stemmen. «Jeg kan vise deg backupene i basen. De ligger tryggere der inne – og nei, jeg overdriver ikke.»";
             case "lfpsas" -> "LFPSAS smiler forsiktig. «Jeg kan vise deg hvor jeg fant notatet. Bare pass på isen ved trappa.»";
             case "xapham" -> "Xapham peker mot basen. «Jeg kan vise deg originalfila på serverrommet hvis du vil.»";
             case "hms" -> "RockThatClock ser mot trappa. «Vi kan ta dette i fjerde etasje. Det er på tide at du ser stedet selv.»";
