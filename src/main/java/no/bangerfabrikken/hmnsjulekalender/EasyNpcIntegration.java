@@ -168,7 +168,7 @@ public final class EasyNpcIntegration {
                 .map(EvidenceCatalog.Evidence::location).orElse("området");
             String searchNote = placement.isBuried()
                 ? "§7Dette er den nøyaktige dekkblokken. Grav den opp med en spade for å avdekke kisten."
-                : "§7Se etter dokumentet i item frame ved koordinatene.";
+                : "§7Se etter den midlertidige kisten ved koordinatene. Den vises bare i /jul.";
             player.displayClientMessage(Component.literal(
                 "§6§lKOORDINATER §8» §f" + title + " – " + location + "\n"
                     + "§eX: " + coordinates.getX() + "  Y: " + coordinates.getY()
