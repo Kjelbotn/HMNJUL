@@ -5,6 +5,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
@@ -33,14 +36,14 @@ public final class VirtualEvidenceService {
 
     public static void sync(ServerPlayer player, boolean force) {
         if (player == null) return;
+        ServerLevel level = player.serverLevel();
+        String dimension = level.dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(level);
+        hideLegacyFrames(player, data);
         if (!JulModeService.isActive(player)) {
             clear(player);
             return;
         }
-
-        ServerLevel level = player.serverLevel();
-        String dimension = level.dimension().location().toString();
-        MysterySavedData data = MysterySavedData.get(level);
         Set<Overlay> desired = new HashSet<>();
 
         for (Map.Entry<String, MysterySavedData.EvidencePlacement> entry
@@ -49,10 +52,9 @@ public final class VirtualEvidenceService {
             if (data.hasEvidence(player, evidenceId) || !isAvailableFor(player, evidenceId)) continue;
 
             MysterySavedData.EvidencePlacement placement = entry.getValue();
-            // Surface clues now use real item frames; only revealed buried caches need
-            // a player-only block overlay.
-            if (!placement.isBuried()) continue;
             if (!dimension.equals(placement.dimension())) continue;
+            // Surface markers appear as a temporary chest above their support block.
+            // Buried markers appear at the cover block only after this player digs it up.
             if (placement.isBuried() && !data.isBuriedCacheRevealed(player, evidenceId)) continue;
 
             BlockPos marker = placement.displayPosition();
@@ -213,6 +215,28 @@ public final class VirtualEvidenceService {
         return bestId;
     }
 
+    /**
+     * Old versions used permanent item frames. Clear and hide those frames once their
+     * saved placement is encountered; current clues are virtual block overlays instead.
+     */
+    private static void hideLegacyFrames(ServerPlayer player, MysterySavedData data) {
+        for (String evidenceId : data.placedEvidenceIds()) {
+            java.util.UUID frameId = data.evidenceFrame(evidenceId);
+            if (frameId == null) continue;
+            boolean cleared = false;
+            for (ServerLevel level : player.getServer().getAllLevels()) {
+                Entity entity = level.getEntity(frameId);
+                if (entity instanceof ItemFrame frame) {
+                    frame.setItem(ItemStack.EMPTY, false);
+                    frame.setInvisible(true);
+                    cleared = true;
+                    break;
+                }
+            }
+            if (cleared) data.clearEvidenceFrame(evidenceId);
+        }
+    }
+
     /** Called after an admin removes or moves a clue placement. */
     public static void refreshAll(Iterable<ServerPlayer> players) {
         for (ServerPlayer player : players) {
@@ -238,6 +262,6 @@ public final class VirtualEvidenceService {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (player.tickCount % 10 != 0) return;
-        if (JulModeService.isActive(player)) sync(player, false);
+        sync(player, false);
     }
 }
