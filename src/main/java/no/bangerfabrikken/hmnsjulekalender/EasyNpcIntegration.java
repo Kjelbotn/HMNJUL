@@ -1170,7 +1170,7 @@ public final class EasyNpcIntegration {
         switch (npcId) {
             case "proximozz" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "cell_report",
-                    "Jeg fant avhørsnotatet fra cellene.", "Proxmiozz banner lavt. «Faen. Denne saken ble lukket uten at brikka ble levert inn. Det var en administrativ snarvei, og jeg lot det passere. Det betyr at noen kan ha hatt tilgang lenger enn vi trodde.»", "cell_report");
+                    "Jeg fant avhørsnotatet fra cellene.", "Proxmiozz banner lavt. «Faen. Brikke 04-17 ble meldt tilbake, men ingen signerte mottaket. Likevel ble saken lukket. Det var en administrativ snarvei, og jeg lot det passere. Vi vet fortsatt ikke hvem som faktisk hadde brikka etterpå.»", "cell_report");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "museum_catalog",
                     "Jeg fant R.K.-katalogen på militærmuseet.", "Proxmiozz nikker. «R.K. er en gammel operatørkode, ikke et jævla navn. Flere kunne bruke den. Vi må følge nøkkelen, ikke arrestere alfabetet.»", "museum_catalog");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "brewery_ledger",
@@ -1279,7 +1279,7 @@ public final class EasyNpcIntegration {
             case "hms:hms_logg" ->
                 "Han peker på tidsstempelet. «Dette er når systemet skrev linjen. Jeg har sagt det før: en logg er ikke et øye som ser alt. Men det betyr ikke at jeg manipulerte den.»";
             case "proximozz:cell_report" ->
-                "Proxmiozz blir rød i ansiktet. «Den saken skulle aldri vært lukket på en muntlig beskjed. Jeg signerte ikke selv, men jeg lot papirene passere. Nå vet vi at brikken kan ha vært ute i omløp hele tiden. Finn inventarlisten – jeg vil se om nummeret dukker opp der også.»";
+                "Proxmiozz blir rød i ansiktet. «Den saken skulle aldri vært lukket på en muntlig beskjed. Brikke 04-17 ble meldt tilbake, men mottaket ble aldri signert. Jeg lot papirene passere. Finn inventarlisten – jeg vil se om det samme nummeret dukker opp der også.»";
             case "nerdomega:lab_samples" ->
                 "NerdOmega legger tre prøver på rekke. «Se på det her. Blå tråd, tre streker og tre minutter. Det er et mønster, ikke et fingeravtrykk. Jeg nekter å la noen gjøre en laboratorietest om til en tilståelse.»";
             case "xapham:reactor_report" ->
