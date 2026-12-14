@@ -123,7 +123,8 @@ public final class MysteryPropService {
             // This prevents distant scenery from becoming visible again while still in render distance.
             if (!level.hasChunkAt(pos)) continue;
             BlockState actual = level.getBlockState(pos);
-            if (actual.isAir()) continue;
+            if (actual.isAir() || level.getBlockEntity(pos) != null
+                || !actual.getCollisionShape(level, pos).isEmpty()) continue;
             desired.put(key(dimension, pos), active ? actual : Blocks.AIR.defaultBlockState());
         }
 
