@@ -758,7 +758,9 @@ public final class MysteryService {
             return 0;
         }
         if (mode.equals("surface")) {
-            if (level.getBlockState(anchor).isAir() || !level.getBlockState(marker).isAir()) {
+            if (level.getBlockState(anchor).isAir()
+                || level.getBlockState(anchor).getCollisionShape(level, anchor).isEmpty()
+                || !level.getBlockState(marker).isAir()) {
                 source.sendFailure(Component.literal(
                     "§cFor surface: se på en eksisterende støtteblokk med luft rett over. "
                         + "Den virtuelle funnkisten vises i luftblokken over støtten."));
