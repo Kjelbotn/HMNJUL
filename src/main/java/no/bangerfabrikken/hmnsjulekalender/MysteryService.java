@@ -416,7 +416,7 @@ public final class MysteryService {
             .count();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
-        String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
+        String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eKlar når etterforskningen er fullført";
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
                 + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
@@ -736,7 +736,7 @@ public final class MysteryService {
             + "§7Viktig: Spillere i /jul kan bare åpne dører/falluker/porter som er registrert med §f/jul admin door add§7. Registrer alle dører som trengs for å utforske historien, også når NPC-rutene er slått av. NPC-rutene bruker den samme listen og åpner registrerte dører automatisk. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
             + "§7De tre julebjellene hos LFPSAS er valgfrie. De påvirker ikke hovedhistorien.\n\n"
             + "§6FASITEN\n"
-            + "§7Løsningen er allerede konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 fungerer først 24. desember 2026 (Europe/Oslo), også for OP.\n"
+            + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
             + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TJUE HOVEDBEVISENE"), false);
@@ -962,7 +962,7 @@ public final class MysteryService {
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
             report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort, alle tjue deduksjoner er løst og alle seks avhørsvalg er tatt.\n");
             report.append("§fDu har rekonstruert adgang, tidslinje, transport, betaling, tekniske spor og identitetsoverføring. Nå må du selv vurdere hvilken forklaring som best passer helheten.\n");
-            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Fasiten er fortsatt låst til julaften.");
+            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Fasiten kan avsløres når som helst.");
         } else {
             report.append("§7Neste konkrete handling: §f").append(EasyNpcIntegration.objectiveFor(player));
             report.append("\n§7Hvis du gikk glipp av et spørsmål, åpne §f/jul sak §7på nytt. Bruk §f/jul koordinater §7når du skal finne neste dokument.");
@@ -1053,7 +1053,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§aDen endelige teorien din er registrert: §f" + canonical
                     + "\n§7Begrunnelsen er lagret i etterforskningsmappen."
-                    + "\n§7Du får ikke vite om teorien er riktig før fasiten åpnes på julaften. Du kan endre både mistenkt og begrunnelse fram til da."),
+                    + "\n§7Du får vite om teorien er riktig når administratoren avslører fasiten. Du kan endre både mistenkt og begrunnelse fram til avsløringen."),
                 false);
         }
         return 1;
