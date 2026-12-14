@@ -6,7 +6,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Bangerfabrikken / FTB: HMN"
-description='''En koselig julekalender med personlige skattejakter, ledetråder og julelydeffekter.'''
+description='''Et spillerbasert julekrim-mysterium for FTB: HMN, med Easy NPC-dialoger og personlig progresjon.'''
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
@@ -18,4 +18,10 @@ modId="minecraft"
 type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="easy_npc"
+type="required"
+versionRange="[7.22.2,)"
+ordering="AFTER"
 side="BOTH"

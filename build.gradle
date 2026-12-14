@@ -6,6 +6,20 @@ version = mod_version
 group = mod_group_id
 base { archivesName = "${mod_id}-${mod_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+}
+
+dependencies {
+    // Compile against Easy NPC's public API; it remains a separately installed mod.
+    compileOnly "maven.modrinth:Epm6R3P2:${easy_npc_modrinth_version}"
+    runtimeOnly "maven.modrinth:Epm6R3P2:${easy_npc_modrinth_version}"
+}
+
 neoForge {
     version = project.neo_version
     runs {

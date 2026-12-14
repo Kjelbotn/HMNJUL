@@ -1,21 +1,42 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 @Mod(HMNsJulekalender.MOD_ID)
 public final class HMNsJulekalender {
     public static final String MOD_ID = "hmns_julekalender";
-    public HMNsJulekalender(IEventBus modBus) {}
+
+    public HMNsJulekalender(IEventBus modBus) {
+        EasyNpcIntegration.register();
+    }
 
     @EventBusSubscriber(modid = MOD_ID)
     public static final class Events {
         @SubscribeEvent
         public static void registerCommands(RegisterCommandsEvent event) {
             JulCommands.register(event.getDispatcher());
+        }
+
+        @SubscribeEvent
+        public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                MysteryService.grantFinalReward(player);
+            }
+        }
+
+        @SubscribeEvent
+        public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                NPCSceneService.onDisconnect(player);
+                JulModeService.leave(player);
+                VirtualEvidenceService.forget(player);
+            }
         }
     }
 }
