@@ -29,6 +29,68 @@ tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
 
+// Generate a minimal empty GameTest structure under this mod's namespace.
+// Keeping the test template in the enabled namespace ensures NeoForge discovers
+// the test functions and their templates in the same GameTestServer run.
+def gameTestResources = layout.buildDirectory.dir("generated/gameTestResources")
+sourceSets.main.resources.srcDir(gameTestResources)
+
+tasks.register("generateGameTestStructure") {
+    def structureFile = gameTestResources.map {
+        it.file("data/${mod_id}/structures/empty.nbt")
+    }
+    outputs.file(structureFile)
+    doLast {
+        def target = structureFile.get().asFile
+        target.parentFile.mkdirs()
+        def output = new DataOutputStream(new java.util.zip.GZIPOutputStream(
+            new FileOutputStream(target)
+        ))
+        try {
+            // Root compound
+            output.writeByte(10)
+            output.writeUTF("")
+            // DataVersion: Minecraft 1.21.1
+            output.writeByte(3)
+            output.writeUTF("DataVersion")
+            output.writeInt(3955)
+            // Size: 3 x 3 x 3
+            output.writeByte(9)
+            output.writeUTF("size")
+            output.writeByte(3)
+            output.writeInt(3)
+            output.writeInt(3)
+            output.writeInt(3)
+            // Palette with one air block state
+            output.writeByte(9)
+            output.writeUTF("palette")
+            output.writeByte(10)
+            output.writeInt(1)
+            output.writeByte(8)
+            output.writeUTF("Name")
+            output.writeUTF("minecraft:air")
+            output.writeByte(0)
+            // No blocks or entities are placed by the template.
+            output.writeByte(9)
+            output.writeUTF("blocks")
+            output.writeByte(10)
+            output.writeInt(0)
+            output.writeByte(9)
+            output.writeUTF("entities")
+            output.writeByte(10)
+            output.writeInt(0)
+            // End root compound
+            output.writeByte(0)
+        } finally {
+            output.close()
+        }
+    }
+}
+
+tasks.named("processResources").configure {
+    dependsOn("generateGameTestStructure")
+}
+
 neoForge {
     version = project.neo_version
     runs {
