@@ -178,47 +178,47 @@ public final class EvidenceCatalog {
         )),
         Map.entry("cell_report", new Evidence(
             "cell_report",
-            "Avhørsnotatet fra cellene",
-            "Politistasjonen – fengselscellene",
+            "Avhørsnotatet fra celle to",
+            "Politistasjonen – fengselscellene, første etasje",
             "Proxmiozz",
-            "Et avhørsnotat sier at en adgangsbrikke ble meldt savnet. Saken ble lukket administrativt, men brikken ble aldri fysisk levert tilbake.",
-            "En brikke forsvant fra kontrollkjeden.",
-            "Notatet identifiserer ikke hvem som tok brikken eller lukket saken.",
-            "Sammenlign med inventarlisten.",
-            "Legg notatet fram for Proxmiozz."
+            "Mellom to gamle saksmapper i celle to ligger et avhørsnotat fra en nattvakt. En ansatt meldte at adgangsbrikke 04-17 var levert tilbake, men vakten som skulle signere mottaket var aldri til stede. Nederst står det «sak lukket etter muntlig beskjed». Ved siden av er det tegnet tre korte streker. Notatet er datert to dager før HMS døde.",
+            "En konkret adgangsbrikke ble meldt tilbake uten fysisk kontroll. Saken ble lukket på muntlig beskjed, ikke med en signert overlevering.",
+            "Notatet navngir ikke personen som hadde brikken, den som ga beskjeden eller hvem som lukket saken. Det viser heller ikke at brikken faktisk ble brukt på åstedet.",
+            "Sammenlign brikkenummeret og den manglende signaturen med inventarlisten fra HMS HQ. Se etter om kontrollkjeden har samme hull.",
+            "Ta notatet til Proxmiozz. Be ham åpne den gamle saken på nytt og forklare hvem som godkjente at den ble lukket."
         )),
         Map.entry("lab_samples", new Evidence(
             "lab_samples",
             "Laboratoriets sammenligningsark",
             "NerdOmegas lab",
             "NerdOmega",
-            "Tre tester sammenligner mørkeblå tråd, tre-strek-symbolet og to tidskilder. Tråden ligner tauet fra transportkassen. Symbolet finnes i både loggen og på en kontrollmodul.",
-            "Flere detaljer peker mot samme transport- og klokkespor.",
-            "Analysen identifiserer ikke personen som håndterte kassen eller kretsen.",
-            "Sammenlign med leveringskvitteringen og kalibreringslappen.",
-            "Ta arket med til NerdOmega."
+            "På tre teststasjoner har NerdOmega lagt fram prøver fra HMS HQ: en mørkeblå trådfiber, et avtrykk av tre-strek-merket og to utskrifter av samme tidsrom. Fiberens tvinn og farge samsvarer med tauet på leveringskvitteringen. Merket er stemplet med samme ujevne hakk som i vedlikeholdsloggen. De to tidsutskriftene avviker med nøyaktig tre minutter. I margen står det: «Ikke bland likhet med identitet.»",
+            "Laboratoriet støtter at tauet, merket og tidsavviket hører til de samme undersøkelsessporene som dukker opp i HMS sin logg.",
+            "Testene identifiserer ikke hvem som håndterte tauet eller brukte klokkemekanismen. Tre minutters avvik sier heller ikke alene hvilken tidskilde som er riktig.",
+            "Koble laboratoriearket til vedlikeholdsloggen. Senere kan trådfunnet sammenlignes med leveringskvitteringen, og tidsavviket med reaktorrapporten og kalibreringslappen.",
+            "Ta arket med til NerdOmega. Be ham forklare hvorfor han først nå viser fram prøvene."
         )),
         Map.entry("reactor_report", new Evidence(
             "reactor_report",
             "Strøm- og heisrapporten",
-            "Xaphams kontrollrom ved reaktoren",
+            "Xaphams kontrollrom ved reaktoren – via heisen",
             "Xapham",
-            "Rapporten viser et kort spenningsfall og én heistur. Heisen registrerte bevegelsen, men brukerfeltet er tomt. Reaktorsikkerheten ble ikke brutt.",
-            "Det var et kort strømavvik og en heistur uten registrert bruker.",
-            "Rapporten beviser ikke reaktorsabotasje eller identifiserer personen.",
-            "Sammenlign med kalibreringslappen.",
-            "Legg rapporten fram for Xapham."
+            "I kontrollrommets utskrevne hendelseslogg står et kort spenningsfall registrert samme kveld som HMS døde. Heisen gikk én tur mellom basen og kontrollrommet, men brukerfeltet er blankt. En separat sikkerhetslinje bekrefter at reaktoren aldri var i fare. Nederst har Xapham skrevet: «Jeg var på vakt. Jeg så bevegelsen på panelet, men ikke hvem som tok heisen.»",
+            "Et strømavvik og en heistur fant sted i det relevante tidsrommet. Det kan forklare hvorfor noen tidskilder spriker, og hvorfor en tur ikke har en navngitt bruker.",
+            "Rapporten beviser ikke at reaktoren ble sabotert, at heisen ble brukt til å nå HMS HQ, eller hvem som var om bord.",
+            "Sammenlign tidsrommet med kalibreringslappen bak veggklokken. Se om et strømblink kan forklare deler av avviket, eller om kretsen viser en separat manuell metode.",
+            "Ta rapporten med til Xapham i kontrollrommet. Be ham vise originalen på panelet og forklare hvorfor brukerfeltet mangler."
         )),
         Map.entry("museum_catalog", new Evidence(
             "museum_catalog",
             "Katalogen over gamle operatørmerker",
             "Proxmiozz Militærmuseum",
             "Proxmiozz",
-            "Museets katalog beskriver R.K. som en eldre operatørkode brukt av flere personer i en liten teknisk gruppe.",
-            "R.K. er en kode, ikke nødvendigvis et personnavn.",
-            "Katalogen viser ikke hvem som brukte nøkkelen den aktuelle kvelden.",
-            "Sammenlign med casino-regnskapet og operatørprotokollen.",
-            "Vis katalogsiden til Proxmiozz."
+            "Bak en monter med gamle servermerker ligger en katalogside fra den første tekniske vaktgruppen. R.K. er oppført som en «roterende kontrollkode» brukt av flere operatører på ulike skift. Ved siden av står serienummer 04-17, men katalogen presiserer at serienummeret fulgte nøkkelbrikken – ikke personen. En liten julegran er tegnet i margen ved en senere arkivoverføring.",
+            "R.K. var en teknisk kode som kunne brukes av flere. Serienummer 04-17 identifiserer en nøkkelbrikke, ikke automatisk den som bar den.",
+            "Katalogen forteller ikke hvem som brukte brikken den aktuelle kvelden, hvem som hadde den sist eller hvem som godkjente overføringen.",
+            "Sammenlign koden med casino-regnskapet og serienummeret med den gamle operatørprotokollen. Ikke gjør en felles kode om til en personidentitet.",
+            "Vis katalogsiden til Proxmiozz. Be ham forklare hvorfor museet har registrert en arkivoverføring på samme dato som HMS sin sak ble lukket."
         )),
         Map.entry("brewery_ledger", new Evidence(
             "brewery_ledger",
