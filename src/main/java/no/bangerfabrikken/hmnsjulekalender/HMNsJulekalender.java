@@ -38,9 +38,9 @@ public final class HMNsJulekalender {
         @SubscribeEvent
         public static void recoverPendingWorldChanges(PlayerTickEvent.Post event) {
             if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
-            if (!JulModeService.isActive(player)) {
-                JulModeService.recoverTemporaryWorldChanges(player.getServer());
-            }
+            // Also retry entries left in chunks that were unloaded when the previous
+            // session ended. JulModeService skips doors already touched this session.
+            JulModeService.recoverTemporaryWorldChanges(player.getServer());
         }
 
         @SubscribeEvent
