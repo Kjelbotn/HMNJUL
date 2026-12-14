@@ -115,7 +115,7 @@ public final class AdminBookService {
         Gode vanilla-blokker å bruke: redstone dust, torch, redstone torch, soul torch, glow lichen, vine, short grass, fern, dead bush og små blomster.
         Bruk dem til små scenedetaljer: redstoneledning ved kontrollpanelet, lysmarkør ved servicegangen eller vegetasjon ved skjulte søkepunkter.
         Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props.
-        Se på blokken og kjør /jul admin prop add. For å fjerne: /jul admin prop remove. Oversikt: /jul admin prop list.
+        Start selv /jul før du registrerer eller fjerner props, ellers skjules de også for deg. Se på blokken og kjør /jul admin prop add. For å fjerne: se på blokken i /jul og kjør /jul admin prop remove. Oversikt: /jul admin prop list.
         Verden endres ikke permanent. Uten /jul sender modden luft til klienten; med /jul sendes den virkelige blokkstaten.
 
         7. PLASSER DE TJUE BEVISENE
