@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -68,8 +70,17 @@ public final class ClaimAccessService {
     private static void temporarilyEnableFtbBypass(ServerPlayer player) {
         Boolean original = getFtbBypass(player);
         if (original == null) return;
-        EVENT_BYPASS.put(player.getUUID(), original);
+        // Preserve the first value when multiple handlers touch the same action.
+        EVENT_BYPASS.putIfAbsent(player.getUUID(), original);
         setFtbBypass(player, true);
+    }
+
+    private static void rememberTemporaryOpenState(ServerPlayer player, BlockPos pos, BlockState state) {
+        if (player == null || state == null || !state.hasProperty(BlockStateProperties.OPEN)) return;
+        String dimension = player.serverLevel().dimension().location().toString();
+        String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        MysterySavedData.get(player.serverLevel()).rememberTemporaryDoorState(
+            dimension, pos, blockId, state.getValue(BlockStateProperties.OPEN));
     }
 
     private static void restoreTemporaryBypass(ServerPlayer player) {
@@ -133,18 +144,27 @@ public final class ClaimAccessService {
             if (state.getBlock() instanceof DoorBlock door) {
                 event.setCanceled(true);
                 event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                rememberTemporaryOpenState(player, pos, state);
+                // A door has two block positions. Journal both halves so a later rollback
+                // restores the complete door, even if the interacted half was the upper one.
+                BlockState above = level.getBlockState(pos.above());
+                BlockState below = level.getBlockState(pos.below());
+                if (above.getBlock() == state.getBlock()) rememberTemporaryOpenState(player, pos.above(), above);
+                if (below.getBlock() == state.getBlock()) rememberTemporaryOpenState(player, pos.below(), below);
                 door.setOpen(player, level, state, pos, !door.isOpen(state));
                 return;
             }
             if (state.getBlock() instanceof TrapDoorBlock && state.hasProperty(TrapDoorBlock.OPEN)) {
                 event.setCanceled(true);
                 event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                rememberTemporaryOpenState(player, pos, state);
                 level.setBlock(pos, state.setValue(TrapDoorBlock.OPEN, !state.getValue(TrapDoorBlock.OPEN)), 3);
                 return;
             }
             if (state.getBlock() instanceof FenceGateBlock && state.hasProperty(FenceGateBlock.OPEN)) {
                 event.setCanceled(true);
                 event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                rememberTemporaryOpenState(player, pos, state);
                 level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, !state.getValue(FenceGateBlock.OPEN)), 3);
                 return;
             }
