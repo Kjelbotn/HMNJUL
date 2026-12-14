@@ -173,6 +173,12 @@ public final class MysterySavedData extends SavedData {
 
     public UUID evidenceFrame(String evidenceId) { return evidenceFrames.get(evidenceId); }
 
+    public boolean clearEvidenceFrame(String evidenceId) {
+        boolean changed = evidenceFrames.remove(evidenceId) != null;
+        if (changed) setDirty();
+        return changed;
+    }
+
     public String evidenceForFrame(UUID frameId) {
         if (frameId == null) return null;
         for (Map.Entry<String, UUID> entry : evidenceFrames.entrySet()) {
