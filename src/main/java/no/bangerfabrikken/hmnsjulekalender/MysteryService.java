@@ -844,7 +844,7 @@ public final class MysteryService {
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
-        report.append("§7Dette er en samlet rekonstruksjon av én hendelse. De åtte nye stedene er flettet inn i samme tidslinje – ikke en ekstra sak.\n");
+        report.append("§7Dette er én samlet rekonstruksjon av én hendelse. Spor fra alle stedene inngår i samme tidslinje.\n");
         report.append("§7Funn: §f").append(data.evidenceFor(player).stream()
                 .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count())
             .append("§7/§f20 §8| §7Leveringer: §f").append(completedDeliveryCount(data, player))
