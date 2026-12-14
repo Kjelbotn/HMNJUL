@@ -61,9 +61,9 @@ public final class EvidenceCatalog {
             "Området mellom LFPSAS og NerdOmegas bygg",
             "LFPSAS",
             "Notatet beskriver et varmt, gyllent lys i fjerde etasje etter at HMS HQ skulle ha vært tomt. I vinduet hang fortsatt en papir-stjerne fra julepynten. Forfatteren så også en skikkelse ved trappen, nær servicegangen. Den sto helt urørlig gjennom et lysblink; på avstand var det vanskelig å avgjøre om det var en person eller en utstillingsfigur. Nederst står det at klokken i gangen ikke virket riktig etter et strømblink. Ansiktet kunne ikke sees, og personen er ikke navngitt.",
-            "En person kan ha vært i nærheten av fjerde etasje etter at bygget skulle være tomt. Observasjonen støtter at det var aktivitet der.",
-            "Vitnet kunne ikke identifisere skikkelsen. Tidspunktet er usikkert fordi gangklokken kan ha vist feil.",
-            "Sammenlign med vedlikeholdsloggen og skissen av servicegangen. De kan støtte eller svekke tolkningen av observasjonen.",
+            "Et varmt lys og en urørlig skikkelse ble observert ved fjerde etasje etter at bygget skulle være tomt. Det kan ha vært en person eller en utstillingsfigur; notatet beviser ikke at noen faktisk sto der.",
+            "Vitnet kunne verken se ansiktet eller avgjøre om skikkelsen var levende eller en figur. Tidspunktet er usikkert fordi gangklokken kan ha vist feil.",
+            "Sammenlign med vedlikeholdsloggen og skissen av servicegangen. De kan vise om lys, rute og registrert aktivitet passer sammen, men ikke gjøre skikkelsen om til en identifisert person.",
             "Oppsøk LFPSAS utenfor huset hennes. Hun kan bekrefte hva hun faktisk så, og hva hun ikke kunne vite."
         )),
         Map.entry("inventar", new Evidence(
