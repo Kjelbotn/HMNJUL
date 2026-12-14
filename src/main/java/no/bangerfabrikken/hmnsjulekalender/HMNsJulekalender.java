@@ -27,6 +27,7 @@ public final class HMNsJulekalender {
         public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
                 MysteryService.grantFinalReward(player);
+                MysteryPropService.sync(player, true);
             }
         }
 
@@ -36,6 +37,7 @@ public final class HMNsJulekalender {
                 NPCSceneService.onDisconnect(player);
                 JulModeService.leave(player);
                 VirtualEvidenceService.forget(player);
+                MysteryPropService.forget(player);
             }
         }
     }
