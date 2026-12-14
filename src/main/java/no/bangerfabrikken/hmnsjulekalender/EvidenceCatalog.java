@@ -176,6 +176,94 @@ public final class EvidenceCatalog {
             "Sammenlign referansen med skipsmanifestet. Ikke trekk en konklusjon om «R.K.» før andre bevis støtter den.",
             "Behold regnskapssiden som et sidespor. Den viser en mulig forbindelse mellom leveransen og casinoet, ikke hvem som drepte HMS."
         )),
+        Map.entry("cell_report", new Evidence(
+            "cell_report",
+            "Avhørsnotatet fra cellene",
+            "Politistasjonen – fengselscellene",
+            "Proxmiozz",
+            "Et avhørsnotat sier at en adgangsbrikke ble meldt savnet. Saken ble lukket administrativt, men brikken ble aldri fysisk levert tilbake.",
+            "En brikke forsvant fra kontrollkjeden.",
+            "Notatet identifiserer ikke hvem som tok brikken eller lukket saken.",
+            "Sammenlign med inventarlisten.",
+            "Legg notatet fram for Proxmiozz."
+        )),
+        Map.entry("lab_samples", new Evidence(
+            "lab_samples",
+            "Laboratoriets sammenligningsark",
+            "NerdOmegas lab",
+            "NerdOmega",
+            "Tre tester sammenligner mørkeblå tråd, tre-strek-symbolet og to tidskilder. Tråden ligner tauet fra transportkassen. Symbolet finnes i både loggen og på en kontrollmodul.",
+            "Flere detaljer peker mot samme transport- og klokkespor.",
+            "Analysen identifiserer ikke personen som håndterte kassen eller kretsen.",
+            "Sammenlign med leveringskvitteringen og kalibreringslappen.",
+            "Ta arket med til NerdOmega."
+        )),
+        Map.entry("reactor_report", new Evidence(
+            "reactor_report",
+            "Strøm- og heisrapporten",
+            "Xaphams kontrollrom ved reaktoren",
+            "Xapham",
+            "Rapporten viser et kort spenningsfall og én heistur. Heisen registrerte bevegelsen, men brukerfeltet er tomt. Reaktorsikkerheten ble ikke brutt.",
+            "Det var et kort strømavvik og en heistur uten registrert bruker.",
+            "Rapporten beviser ikke reaktorsabotasje eller identifiserer personen.",
+            "Sammenlign med kalibreringslappen.",
+            "Legg rapporten fram for Xapham."
+        )),
+        Map.entry("museum_catalog", new Evidence(
+            "museum_catalog",
+            "Katalogen over gamle operatørmerker",
+            "Proxmiozz Militærmuseum",
+            "Proxmiozz",
+            "Museets katalog beskriver R.K. som en eldre operatørkode brukt av flere personer i en liten teknisk gruppe.",
+            "R.K. er en kode, ikke nødvendigvis et personnavn.",
+            "Katalogen viser ikke hvem som brukte nøkkelen den aktuelle kvelden.",
+            "Sammenlign med casino-regnskapet og operatørprotokollen.",
+            "Vis katalogsiden til Proxmiozz."
+        )),
+        Map.entry("brewery_ledger", new Evidence(
+            "brewery_ledger",
+            "Fraktboken fra bryggerikjelleren",
+            "Proxmiozz bryggeri – kjelleren",
+            "Proxmiozz",
+            "En gammel fraktbok viser en kontant betaling ført som «vedlikehold». Datoen ligger før Xapham flyttet NORDLYS-17. Vekten 17,4 kg står igjen i margen.",
+            "Transporten kan ha vært planlagt før den offisielle flyttingen.",
+            "Fraktboken viser ikke hvem som betalte eller mottok lasten.",
+            "Sammenlign med skipsmanifestet.",
+            "Ta fraktboken med til Proxmiozz."
+        )),
+        Map.entry("pub_note", new Evidence(
+            "pub_note",
+            "NerdOmegas notat fra puben",
+            "NerdOmegas pub",
+            "NerdOmega",
+            "En notatbok inneholder en kopi av en melding NerdOmega skrev til HMS: «Ikke gå alene gjennom servicegangen før vi har kontroll på NORDLYS-17 og nøkkelsporet.»",
+            "NerdOmega advarte HMS før hendelsen.",
+            "Notatet beviser ikke at HMS leste meldingen.",
+            "Sammenlign med HMS-loggen og vitnenotatet.",
+            "Oppsøk NerdOmega på puben."
+        )),
+        Map.entry("xmas_symbol", new Evidence(
+            "xmas_symbol",
+            "Symbolkortet fra XMAS-lobbyen",
+            "BlockParty XMAS-lobbyen",
+            "NerdOmega",
+            "Et kort blant juledekorasjonene viser tre korte streker med et hakk i midten. På baksiden står «arkivert før overføringen».",
+            "Symbolet var i bruk før operatørprofilen ble overført.",
+            "Kortet identifiserer ikke hvem som brukte symbolet.",
+            "Sammenlign med kalibreringslappen.",
+            "Ta kortet med til NerdOmega."
+        )),
+        Map.entry("classic_token", new Evidence(
+            "classic_token",
+            "Det gamle operatørkortet",
+            "BlockParty CLASSIC-lobbyen",
+            "NerdOmega",
+            "Et gammelt adgangskort i en item frame har samme serienummer som nøkkelen i operatørprotokollen. Profilnavnet er slitt bort. På kanten står «legacy / read-only».",
+            "Classic-lobbyen brukte en eldre profil med samme serienummer.",
+            "Kortet viser ikke hvem som brukte nøkkelen.",
+            "Sammenlign med operatørprotokollen.",
+            "Ta kortet med tilbake til NerdOmega."
+        )),
         Map.entry("julebjelle_1", new Evidence(
             "julebjelle_1",
             "Den første julebjellen",
