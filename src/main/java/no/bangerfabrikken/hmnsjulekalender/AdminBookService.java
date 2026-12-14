@@ -52,7 +52,7 @@ public final class AdminBookService {
 
         KAPITTEL 5 – JULELYS OG GAMLE NAVN
         Finn karbonkopien av NerdOmegas advarsel bak disken i puben. Den advarer HMS mot servicegangen og NORDLYS-17, men beviser ikke at meldingen ble sendt. Koble den til analysen og lever den til NerdOmega. Han innrømmer at han holdt opplysningen tilbake.
-        På HMS HQ finner du kalibreringslappen bak veggklokken. Redstone-kretsen kunne stoppe veggklokken mens serverloggen fortsatte. Koble den til HMS-loggen, casino-regnskapet og reaktorrapporten. Lever den til NerdOmega.
+        Gå ned i kjelleren på HMS HQ. Bak veggklokken finner du kalibreringslappen og redstone-mekanismen som kan forklare avviket i gangklokken. Redstone-kretsen kunne stoppe veggklokken mens serverloggen fortsatte. Koble den til HMS-loggen, casino-regnskapet og reaktorrapporten. Lever den til NerdOmega.
         Finn arkivkortet bak julegrana i BlockParty XMAS-lobbyen. Tre-strek-merket var arkivert før profiloverføringen. Koble kortet til kalibreringslappen og lever det til NerdOmega.
 
         KAPITTEL 6 – DEN SISTE GJESTEN
@@ -85,7 +85,7 @@ public final class AdminBookService {
 
         3. BYGG ALLE STEDENE
         Politistasjon: vaktkontor, fengselsceller i første etasje (celle to), arkivskap.
-        HMS HQ: åsted i fjerde etasje, varemottak, lager/inventarområde, veggklokke med redstone-krets, låst teknisk rom.
+        HMS HQ: HMS sitt kontor og åsted i fjerde etasje, varemottak, lager/inventarområde, kjeller med veggklokke og redstone-krets, samt låst teknisk rom ved fjerde etasje.
         NerdOmegas base: arbeidsbord og lab med tre teststasjoner.
         LFPSAS sitt hus: hage og snøsti mellom huset og NerdOmegas bygg.
         Xaphams base: planleggingsbord og heis ned til reaktorkontrollrom.
@@ -119,16 +119,16 @@ public final class AdminBookService {
         Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
 
         5. LAG HMS-KROPPEN OG NPC-PROPS
-        Kroppen: opprett en Easy NPC med navnet HMS, velg en humanoid modell og sovende/liggende pose, slå av AI og utstyr. Bind den med /jul admin npc bind <targets>. HMS blir en taus kropp-prop, ikke en samtale-NPC.
+        Kroppen: opprett en Easy NPC med det nøyaktige navnet HMS. Velg en humanoid modell og sovende/liggende pose. Plasser kroppen i kontoret i fjerde etasje, slå av AI og bind den med /jul admin npc bind <targets>. Kommandoen setter automatisk sovepose, slår av AI og gjør figuren taus. Legg gjerne en paper- eller written_book-rekvisitt på skrivebordet eller ved kroppen. Dette er ren scenografi; det faktiske hovedbeviset er den virtuelle hms_logg-kisten i nærheten. Ikke kall kroppen RockThatClock.
         Andre figurer/props: opprett Easy NPC-modeller, gi dem utstyr fra faktiske Minecraft-items og kjør /jul admin npc bind-prop <targets>. De får ingen dialog og vises bare i /jul.
         Gode items som rekvisitter: bell, paper, book, clock, map, compass, redstone, tripwire hook, string, blue dye, red dye, gold nugget og glow berries.
         Minecraft har ingen standard julekule-item. Bruk red dye, green dye eller gold nugget som symbolsk pynt på en Easy NPC-prop. Bruk spruce leaves/logs og snø som permanent juletre/omgivelser.
 
         6. BLOKKPROPS SOM KAN SKJULES TRYGT
         Kommandoen /jul admin prop add registrerer blokken du ser på som skjult prop. Blokken må være gjennomtrengelig, uten kollisjon og uten block entity. Dette hindrer usynlige vegger.
-        Gode vanilla-blokker å bruke: redstone dust, torch, redstone torch, soul torch, glow lichen, vine, short grass, fern, dead bush og små blomster.
+        Gode vanilla-blokker å bruke: redstone dust, torch, redstone torch, soul torch, glow lichen, vine, short grass, fern, dead bush og små blomster. De må være uten kollisjon og uten block entity. En plassert bell-blokk kan ikke skjules, men bell-itemet kan brukes som utstyrsrekvisitt på en Easy NPC.
         Bruk dem til små scenedetaljer: redstoneledning ved kontrollpanelet, lysmarkør ved servicegangen eller vegetasjon ved skjulte søkepunkter.
-        Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props.
+        Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props. I /jul er vanlige blokkinteraksjoner sperret, bortsett fra beviskister og registrerte dører/falluker/porter. Ikke bygg nødvendige oppgaver rundt knapper eller spaker.
         Start selv /jul før du registrerer eller fjerner props, ellers skjules de også for deg. Se på blokken og kjør /jul admin prop add. For å fjerne: se på blokken i /jul og kjør /jul admin prop remove. Oversikt: /jul admin prop list.
         Verden endres ikke permanent. Uten /jul sender modden luft til klienten; med /jul sendes den virkelige blokkstaten.
 
@@ -139,7 +139,7 @@ public final class AdminBookService {
         Plasser:
         vaktliste – politistasjonens vaktkontor, surface.
         cell_report – celle to, under benken, buried.
-        hms_logg – HMS HQ, driftsområdet, buried.
+        hms_logg – HMS HQ, kontoret i fjerde etasje ved åstedet/skrivebordet, surface eller buried.
         analyse – NerdOmegas arbeidsbord, surface.
         lab_samples – NerdOmegas lab, ved teststasjonene, surface.
         vitne_notat – snøen mellom LFPSAS sitt hus og NerdOmegas bygg, buried.
@@ -152,7 +152,7 @@ public final class AdminBookService {
         casino_regnskap – casinoets regnskapsområde, surface.
         museum_catalog – Militærmuseets kataloghylle, surface.
         pub_note – NerdOmegas pub, bak disken, buried.
-        clockwork_note – bak veggklokken på HMS HQ, buried.
+        clockwork_note – bak veggklokken i kjelleren på HMS HQ, buried.
         xmas_symbol – XMAS-lobbyen bak julegrana, surface.
         operator_ledger – HMS HQ, teknisk rom, buried.
         classic_token – CLASSIC-lobbyen ved arkivterminalen, surface.
@@ -211,7 +211,9 @@ public final class AdminBookService {
         /jul admin setup – kontroller oppsett.
         /jul admin reset <spiller> – nullstill én spiller.
         /jul admin fasit – privat fasitstatus.
-        /jul admin fasit reveal – publiser fasiten når spillerne er klare.
+        /jul admin fasit reveal – publiser den globale fasiten når spillerne er klare.
+        /jul admin fasit set <morder> <forklaring> – konfigurer fasiten manuelt hvis du må overstyre standardoppsettet.
+        /jul admin guide – vis den korte oppsettsguiden i chat.
         /jul admin door add/remove/list – dører spillere og NPC-er kan åpne i /jul.
         /jul admin npc path ... – valgfrie NPC-ruter.
 
