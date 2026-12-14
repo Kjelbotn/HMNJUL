@@ -79,8 +79,12 @@ public final class ClaimAccessService {
         if (player == null || state == null || !state.hasProperty(BlockStateProperties.OPEN)) return;
         String dimension = player.serverLevel().dimension().location().toString();
         String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-        MysterySavedData.get(player.serverLevel()).rememberTemporaryDoorState(
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        boolean newlyJournaled = data.rememberTemporaryDoorState(
             dimension, pos, blockId, state.getValue(BlockStateProperties.OPEN));
+        // Persist the original state before toggling the real world block. This makes
+        // rollback crash-safe even if the server stops immediately after the click.
+        if (newlyJournaled) player.getServer().overworld().getDataStorage().save();
         JulModeService.markTemporaryDoorTouched(dimension, pos);
     }
 
