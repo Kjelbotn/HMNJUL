@@ -3,6 +3,10 @@ package no.bangerfabrikken.hmnsjulekalender;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -134,4 +138,77 @@ public final class MysteryHardeningGameTests {
         }
         helper.succeed();
     }
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "mystery_inventory")
+    public static void restoresInventoryAndSelectedSlotAfterReconnect(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.getInventory().clearContent();
+        player.getInventory().setItem(0, new ItemStack(Items.DIAMOND_SWORD));
+        player.getInventory().armor.set(0, new ItemStack(Items.DIAMOND_HELMET));
+        player.getInventory().offhand.set(0, new ItemStack(Items.SHIELD));
+        player.getInventory().selected = 6;
+
+        if (!JulModeService.enter(player)) {
+            throw new AssertionError("Could not enter mystery mode for inventory recovery test.");
+        }
+        if (!player.getInventory().getItem(0).is(Items.IRON_SHOVEL)) {
+            throw new AssertionError("Investigation kit was not installed after the inventory snapshot.");
+        }
+        if (!MysterySavedData.get(player.serverLevel()).hasOriginalInventory(player)) {
+            throw new AssertionError("Inventory recovery snapshot was not retained.");
+        }
+
+        // Simulate logout while the temporary kit is active. The snapshot must remain until login.
+        JulModeService.disconnect(player);
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasOriginalInventory(player)) {
+            throw new AssertionError("Disconnect deleted the inventory recovery snapshot.");
+        }
+
+        // Simulate the login recovery hook using the same server player fixture.
+        JulModeService.recoverInventory(player);
+        if (!player.getInventory().getItem(0).is(Items.DIAMOND_SWORD)
+            || !player.getInventory().armor.get(0).is(Items.DIAMOND_HELMET)
+            || !player.getInventory().offhand.get(0).is(Items.SHIELD)) {
+            throw new AssertionError("Original main inventory, armor, or offhand was not restored.");
+        }
+        if (player.getInventory().selected != 6) {
+            throw new AssertionError("The selected hotbar slot was not restored.");
+        }
+        if (data.hasOriginalInventory(player)) {
+            throw new AssertionError("Recovered inventory snapshot was not cleared.");
+        }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "mystery_inventory")
+    public static void fullInventoryCanStillTakeEvidenceFromChest(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        for (int slot = 0; slot < player.getInventory().items.size(); slot++) {
+            player.getInventory().items.set(slot, new ItemStack(Items.DIAMOND_SWORD));
+        }
+
+        AtomicInteger pickupCount = new AtomicInteger();
+        SimpleContainer contents = EvidenceChestService.createContents(
+            new ItemStack(Items.WRITTEN_BOOK), pickupCount::incrementAndGet);
+        ChestMenu menu = new ChestMenu(MenuType.GENERIC_9x1, 1, player.getInventory(), contents, 1);
+
+        ItemStack shiftClickResult = menu.quickMoveStack(player, 4);
+        if (!shiftClickResult.isEmpty() || contents.getItem(4).isEmpty() || pickupCount.get() != 0) {
+            throw new AssertionError("A full inventory must not consume evidence during a failed shift-click.");
+        }
+
+        // A normal click can place the document on the cursor even when all inventory slots are occupied.
+        menu.clicked(4, 0, ClickType.PICKUP, player);
+        if (menu.getCarried().isEmpty() || !menu.getCarried().is(Items.WRITTEN_BOOK)) {
+            throw new AssertionError("The evidence document was not transferred to the cursor.");
+        }
+        if (pickupCount.get() != 1) {
+            throw new AssertionError("Taking the evidence from the chest did not trigger exactly one pickup.");
+        }
+        helper.succeed();
+    }
+
 }
