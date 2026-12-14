@@ -206,6 +206,10 @@ Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hoved
 3. Spilleren må grave opp akkurat denne blokken med en spade.
 4. En virtuell kiste vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
 
+### Åpne en personlig beviskiste
+
+Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book) eller julebjellen. Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
+
 Støttede dekkblokker: grass block, dirt, coarse dirt, rooted dirt, podzol, mycelium, sand, red sand, gravel, snow og snow block. Det må være luft rett over dekkblokken. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
 
 ### Plasseringsliste
