@@ -86,7 +86,7 @@ public final class AdminBookService {
         3. BYGG ALLE STEDENE
         Politistasjon: vaktkontor, fengselsceller i første etasje (celle to), arkivskap.
         HMS HQ: åsted i fjerde etasje, varemottak, lager/inventarområde, veggklokke med redstone-krets, låst teknisk rom.
-        NerdOmegas låve/base: arbeidsbord og lab med tre teststasjoner.
+        NerdOmegas base: arbeidsbord og lab med tre teststasjoner.
         LFPSAS sitt hus: hage og snøsti mellom huset og NerdOmegas bygg.
         Xaphams base: planleggingsbord og heis ned til reaktorkontrollrom.
         Sentrum: sjørøverskip med lasterom, casino med regnskapsområde, Militærmuseum med kataloghylle, Proxmiozz bryggeri med jetpack-kjeller og NerdOmegas pub.
