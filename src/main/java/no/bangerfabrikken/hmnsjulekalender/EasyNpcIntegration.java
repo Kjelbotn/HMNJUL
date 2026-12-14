@@ -196,11 +196,8 @@ public final class EasyNpcIntegration {
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
             data.recordInterview(player, interviewId);
-            if (firstPresentation) {
-                player.displayClientMessage(Component.literal(
-                    "§6" + npcDisplayName(npcId) + " §8» §f" + evidenceReaction(npcId, evidenceId)),
-                    false);
-            }
+            // The Easy NPC dialogue already contains the full reaction. Avoid posting
+            // the same paragraph a second time in chat when the evidence is presented.
             if ("lfpsas".equals(npcId) && MysteryService.isGardenQuestComplete(player)) {
                 MysteryService.grantGardenReward(player);
             }
@@ -902,56 +899,22 @@ public final class EasyNpcIntegration {
      * Tells the player the next concrete action after an evidence hand-in, even when
      * the hand-in does not itself advance the chapter number.
      */
+    /** Posts a short, persistent reminder. Full instructions stay in /jul luke. */
     public static void notifyNextObjective(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return;
         player.displayClientMessage(Component.literal(
-            "§6§lNESTE STEG §8» §f" + objectiveFor(player)
-                + " §8| /jul tips"),
-            true);
+            "§6JULEMYSTERIET §8» §fNeste oppgave: §e/jul luke §8| §fSøkepunkt: §e/jul koordinater"),
+            false);
     }
 
+    /** Chapter changes are announced in one short line; detailed guidance is on demand. */
     public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
         int currentChapter = chapterFor(player);
         if (currentChapter <= previousChapter) return;
-        String message = switch (currentChapter) {
-            case 2 -> "§aKAPITTEL 2 – LYS I SNØVÆRET §8» §fHMS-loggen og NerdOmegas tidslinje peker mot et avvik. Nå skal du kontrollere det i labben og høre vitnets egen versjon. Hvilke detaljer er målbare – og hva så LFPSAS faktisk?";
-            case 3 -> "§aKAPITTEL 3 – DEN GLEMTE BRIKKEN §8» §fAvhørsnotatet, inventarlisten og skissen viser et hull i adgangskontrollen. Finn ut hvordan pakken kunne flyttes, og kontroller strøm- og heisrapporten hos Xapham.";
-            case 4 -> "§aKAPITTEL 4 – NORDLYS-17 §8» §fNå følger du pakken ut av HMS HQ: sjørøverskipet, bryggerikjelleren, casinoet og militærmuseet. Vekt, dato og betaling henger sammen. R.K. er fortsatt ikke et navn.";
-            case 5 -> "§aKAPITTEL 5 – JULELYS OG GAMLE NAVN §8» §fNerdOmegas usendte advarsel, veggklokken og XMAS-arkivet peker mot samme tre-strek-merke. Finn ut hvordan tidslinjen kunne manipuleres, uten å hoppe til en personkonklusjon.";
-            case 6 -> "§aKAPITTEL 6 – DEN SISTE GJESTEN §8» §fDen gamle operatørprotokollen må kontrolleres mot CLASSIC-kortet og den avbrutte meldingen. Konfronter RockThatClock med dokumentene, ta dine siste avhørsvalg og lever en begrunnet teori.";
-            default -> "§aDu har kommet videre i etterforskningen.";
-        };
-        player.displayClientMessage(Component.literal(message), false);
-
-        // These in-world chat interruptions are deliberate story beats, not a phone UI.
-        // They add a second voice to the investigation without identifying the culprit.
-        List<String> interruptions = switch (currentChapter) {
-            case 2 -> List.of(
-                "§8[Ukjent bruker] §7Du har fått to klokkeslett. Det betyr ikke at du har fått to sannheter.",
-                "§8[Ukjent bruker] §7Spør Xapham hva systemet registrerte. Spør LFPSAS hva hun faktisk så. Ikke be dem svare på hverandres vegne."
-            );
-            case 3 -> List.of(
-                "§8[Ukjent bruker] §7En brikke kan være registrert som returnert uten å ha kommet tilbake.",
-                "§8[Ukjent bruker] §7Se på signaturen som mangler. Hvem hadde ansvaret for å kontrollere den – og hvem lot være?"
-            );
-            case 4 -> List.of(
-                "§8[Ukjent bruker] §7NORDLYS-17 er bare en etikett. En etikett kan følge en kasse uten å fortelle hvem som bar den.",
-                "§8[Ukjent bruker] §7Betalingen kom før flyttebeskjeden. Det betyr planlegging. Det betyr ennå ikke drap."
-            );
-            case 5 -> List.of(
-                "§8[Ukjent bruker] §7Hvis veggklokken stoppet, hvorfor fortsatte serverloggen?",
-                "§8[Ukjent bruker] §7Noen har blandet sammen klokketid, systemtid og tidspunktet et dokument ble skrevet. Skill dem før du anklager noen."
-            );
-            case 6 -> List.of(
-                "§8[Ukjent bruker] §7Du har en nøkkel, et gammelt kort og en melding som aldri ble sendt.",
-                "§8[Ukjent bruker] §7En delt tilgang kan skjule hvem som brukte den. Men den kan også skjule hvem som visste at den fortsatt virket.",
-                "§8[Ukjent bruker] §7Ikke la den siste samtalen bli en tilståelse du fant på selv. Be om en forklaring – og kontroller den."
-            );
-            default -> List.of();
-        };
-        for (String interruption : interruptions) {
-            player.displayClientMessage(Component.literal(interruption), false);
-        }
+        player.displayClientMessage(Component.literal(
+            "§aNytt kapittel: §f" + episodeTitle(currentChapter)
+                + " §8| §7Skriv /jul luke for neste oppgave."),
+            false);
     }
 
     private static void ensureOpeningDialog(EasyNPC<?> easyNPC) {
