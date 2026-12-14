@@ -875,6 +875,19 @@ public final class EasyNpcIntegration {
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
+
+        // These in-world chat interruptions are deliberate story beats, not a phone UI.
+        String interruption = switch (currentChapter) {
+            case 2 -> "§8[Ukjent bruker] §7Du undersøker klokkeslettene. Men hvem bestemte hvilken klokke alle skulle stole på?";
+            case 3 -> "§8[Ukjent bruker] §7En brikke kan være registrert som returnert uten å ha kommet tilbake. Sjekk hvem som lukket saken.";
+            case 4 -> "§8[Ukjent bruker] §7NORDLYS-17 er bare en etikett. Det interessante er hvem som hadde behov for at lasten forsvant.";
+            case 5 -> "§8[Ukjent bruker] §7Hvis veggklokken stoppet, hvorfor fortsatte serverloggen? Ikke bland sammen tid og hendelse.";
+            case 6 -> "§8[Ukjent bruker] §7Du har samlet navn, nøkler og alibier. Nå må du finne ut hvem som hadde mest å tape.";
+            default -> "";
+        };
+        if (!interruption.isBlank()) {
+            player.displayClientMessage(Component.literal(interruption), false);
+        }
     }
 
     private static void ensureOpeningDialog(EasyNPC<?> easyNPC) {
