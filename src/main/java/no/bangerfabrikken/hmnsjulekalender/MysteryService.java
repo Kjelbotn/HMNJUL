@@ -807,6 +807,7 @@ public final class MysteryService {
             Entity entity = level.getEntity(frameId);
             if (entity instanceof ItemFrame frame) {
                 frame.setItem(ItemStack.EMPTY, false);
+                frame.setInvisible(true);
                 return;
             }
         }
