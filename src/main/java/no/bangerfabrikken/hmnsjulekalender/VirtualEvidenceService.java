@@ -30,6 +30,7 @@ public final class VirtualEvidenceService {
     private record Overlay(String dimension, BlockPos position, BlockState state) {}
 
     private static final Map<UUID, Set<Overlay>> SHOWN = new HashMap<>();
+    private static final Set<UUID> FORCE_REFRESH = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private VirtualEvidenceService() {}
 
@@ -89,6 +90,7 @@ public final class VirtualEvidenceService {
 
     public static void clear(ServerPlayer player) {
         if (player == null) return;
+        FORCE_REFRESH.remove(player.getUUID());
         Set<Overlay> shown = SHOWN.remove(player.getUUID());
         if (shown == null) return;
         for (Overlay overlay : shown) restore(player, overlay);
@@ -263,7 +265,10 @@ public final class VirtualEvidenceService {
 
     /** A disconnect resets session mode; the client is leaving, so no restoration packet is needed. */
     public static void forget(ServerPlayer player) {
-        if (player != null) SHOWN.remove(player.getUUID());
+        if (player != null) {
+            SHOWN.remove(player.getUUID());
+            FORCE_REFRESH.remove(player.getUUID());
+        }
     }
 
     private static void restore(ServerPlayer player, Overlay overlay) {
