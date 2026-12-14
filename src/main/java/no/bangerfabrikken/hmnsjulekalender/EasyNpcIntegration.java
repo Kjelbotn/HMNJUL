@@ -790,11 +790,10 @@ public final class EasyNpcIntegration {
         // NPCs must therefore unlock at the START of the chapter that needs them,
         // not after that chapter has already been completed.
         return switch (npcId) {
-            case "proximozz" -> chapter >= 1;
-            case "nerdomega" -> chapter >= 1;
+            case "proximozz", "nerdomega" -> chapter >= 1;
             case "lfpsas" -> chapter >= 2;
             case "xapham" -> chapter >= 3;
-            case "hms" -> chapter >= 4;
+            case "hms" -> chapter >= 5;
             default -> true;
         };
     }
@@ -807,10 +806,10 @@ public final class EasyNpcIntegration {
         if (player == null || !JulModeService.isActive(player)) return null;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         for (String id : List.of(
-            "vaktliste", "hms_logg", "analyse", "vitne_notat", "inventar", "skisse",
-            "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note",
-            "operator_ledger", "melding", "cell_report", "lab_samples", "reactor_report",
-            "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token")) {
+            "vaktliste", "cell_report", "hms_logg", "analyse", "lab_samples", "vitne_notat",
+            "inventar", "skisse", "leveranse", "reactor_report", "sjopiratskip_manifest",
+            "brewery_ledger", "casino_regnskap", "museum_catalog", "pub_note", "clockwork_note",
+            "xmas_symbol", "operator_ledger", "classic_token", "melding")) {
             if (!data.hasEvidence(player, id) && VirtualEvidenceService.isAvailableFor(player, id)) {
                 return id;
             }
