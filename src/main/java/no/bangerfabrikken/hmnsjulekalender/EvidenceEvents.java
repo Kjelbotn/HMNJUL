@@ -53,7 +53,7 @@ public final class EvidenceEvents {
                 return;
             }
 
-            collectEvidence(player, data, markerId, placement != null && placement.isBuried());
+            EvidenceChestService.open(player, data, markerId);
             ClaimAccessService.restoreTemporaryBypassAfterAction(player);
             return;
         }
@@ -62,15 +62,21 @@ public final class EvidenceEvents {
     }
 
     static void collectEvidence(
-        ServerPlayer player, MysterySavedData data, String id, boolean buried) {
+        ServerPlayer player, MysterySavedData data, String id, boolean issueSeparateBook) {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
-                EvidenceBookService.give(player, id);
+                if (issueSeparateBook && !id.startsWith("julebjelle_")) {
+                    EvidenceBookService.give(player, id);
+                }
                 if (id.startsWith("julebjelle_")) {
                     player.displayClientMessage(Component.literal(
-                        "§dJulebjelle funnet: §f" + evidence.title() + " §8| §7Bruk /jul status for oversikt."),
+                        "§dJulebjelle sikret: §f" + evidence.title() + " §8| §7Bruk /jul status for oversikt."),
                         false);
+                } else if (!issueSeparateBook) {
+                    player.displayClientMessage(Component.literal(
+                        "§6§lBEVIS SIKRET §8» §f" + evidence.title()
+                            + " §7er registrert i din personlige etterforskningsmappe."), false);
                 }
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
