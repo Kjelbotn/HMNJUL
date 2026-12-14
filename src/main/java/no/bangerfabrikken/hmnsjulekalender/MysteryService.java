@@ -392,6 +392,7 @@ public final class MysteryService {
 
         int previousChapter = EasyNpcIntegration.chapterFor(player);
         data.recordEvidenceConnection(player, link.first(), link.second());
+        EasyNpcIntegration.notifyDeductionReactions(player);
         player.displayClientMessage(Component.literal(
             "§a§lDU HAR AVDEKKET EN SAMMENHENG"
                 + "\n§f" + link.title()
