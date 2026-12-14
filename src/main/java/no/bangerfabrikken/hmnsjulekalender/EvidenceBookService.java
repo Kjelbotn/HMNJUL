@@ -26,7 +26,9 @@ public final class EvidenceBookService {
                 "HVA FUNNET VISER\n\n" + evidence.finding(),
                 "BEGRENSNINGER\n\n" + evidence.limitation(),
                 "KRYSSJEKK\n\n" + evidence.crossCheck()
-                    + "\n\nNESTE STEG\n\n" + evidence.nextStep());
+                    + "\n\nNESTE STEG\n\n" + evidence.nextStep()
+                    + "\n\nTrenger du nøyaktig søkepunkt? Bruk /jul koordinater. "
+                    + "Bruk /jul luke for å se hele neste oppgave.");
             List<Filterable<Component>> pages = new ArrayList<>();
             for (String section : sections) {
                 for (String pageText : splitPages(section)) {
