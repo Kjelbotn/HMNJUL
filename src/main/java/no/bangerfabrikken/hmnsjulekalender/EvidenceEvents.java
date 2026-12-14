@@ -69,25 +69,13 @@ public final class EvidenceEvents {
                 EvidenceBookService.give(player, id);
                 if (id.startsWith("julebjelle_")) {
                     player.displayClientMessage(Component.literal(
-                        "§6§lJULEBJELLE FUNNET! §f" + evidence.title()
-                            + "\n§7" + evidence.finding()
-                            + "\n§e" + evidence.nextStep()),
-                        false);
-                } else {
-                    player.displayClientMessage(Component.literal(
-                        (buried ? "§6§lCACHE ÅPNET: §f" : "§6§lBEVIS FUNNET: §f")
-                            + evidence.title()
-                            + "\n§7Du har lagt funnet i etterforskningsmappen. Skriv §f/jul bevis§7 for å lese dokumentet."),
+                        "§dJulebjelle funnet: §f" + evidence.title() + " §8| §7Bruk /jul status for oversikt."),
                         false);
                 }
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 MysteryService.notifyAvailableDeductions(player);
-                if (id.startsWith("julebjelle_")) {
-                    player.displayClientMessage(Component.literal(
-                        "§dValgfritt juleoppdrag §8» §fSkriv §e/jul status §ffor å se hvor mange bjeller du har funnet."),
-                        false);
-                } else {
+                if (!id.startsWith("julebjelle_")) {
                     EasyNpcIntegration.notifyNextObjective(player);
                 }
             } else {
