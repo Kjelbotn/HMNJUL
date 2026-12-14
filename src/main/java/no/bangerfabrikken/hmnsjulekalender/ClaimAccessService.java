@@ -11,10 +11,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
@@ -115,6 +113,15 @@ public final class ClaimAccessService {
         return VirtualEvidenceService.findBuriedEvidenceNear(player, pos) != null;
     }
 
+    /** Prevent buckets, flint-and-steel, food and other held-item actions while investigating. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (event.getEntity() instanceof ServerPlayer player && JulModeService.isActive(player)) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
@@ -122,11 +129,6 @@ public final class ClaimAccessService {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof ButtonBlock || state.getBlock() instanceof LeverBlock) {
-            temporarilyEnableFtbBypass(player);
-            return;
-        }
-
         if (isAllowedMysteryDoor(player, pos, state)) {
             if (state.getBlock() instanceof DoorBlock door) {
                 event.setCanceled(true);
