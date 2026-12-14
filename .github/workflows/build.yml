@@ -17,8 +17,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Build mod
-        run: gradle build --no-daemon
+      - name: Run unit tests and build mod
+        run: gradle clean build --no-daemon
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
