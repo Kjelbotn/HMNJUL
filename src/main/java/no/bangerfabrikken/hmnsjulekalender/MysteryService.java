@@ -28,7 +28,16 @@ public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
     private static final String CANONICAL_SOLUTION = "RockThatClock";
-    private static final String DEFAULT_FINALE_TEXT = "Det var ingen ukjent person som drepte HMS. RockThatClock var HMS hele tiden, og det påståtte dødsfallet var iscenesatt. Han fikk den gamle HMS-avataren fjernet gjennom en administrativ overføring og lot en HMS-liknende figur bli stående som avledningsspor. Deretter fortsatte han under visningsnavnet RockThatClock, mens operatørnøkkelen 04-17 og de gamle rettighetene fortsatt var aktive. NORDLYS-17 var en kasse som fraktet HMS-navneplaten og operatørnøkkelen ut av HMS HQ. Casinoet delte betalingen for å holde transporten utenfor den vanlige protokollen, og Xapham ble brukt som uvitende mellomledd da han flyttet pakken. Redstone-kretsen kunne stanse veggklokken ved midnatt mens serverloggen fortsatte, og skapte dermed et falskt tidsbilde. Operatørprotokollen viser at HMS og R.K. brukte samme nøkkel, mens CLASSIC-kortet bekrefter at den gamle nøkkelen fortsatt kunne lese historiske logger. R.K. var en operatørkode, ikke navnet på en annen morder. RockThatClock var både personen bak HMS-identiteten og den som planla den iscenesatte døden for å skjule identiteten sin.";
+    private static final String DEFAULT_FINALE_TEXT =
+        "Det var ingen ukjent person som sto bak det påståtte drapet på HMS. RockThatClock var HMS hele tiden. "
+            + "Han fikk den gamle HMS-profilen fjernet gjennom en administrativ overføring og lot en urørlig, HMS-liknende stedfortreder bli stående i fjerde etasje. "
+            + "Vitnet så aldri et ansikt, og serveruttrekket inneholder ingen vanlig spiller-dødshendelse: det som så ut som et dødsfall, var iscenesatt. "
+            + "Den avgjørende grunnen var en varslet etterkontroll av HMS sine gamle inspeksjonskommandoer. Han risikerte å miste rettighetene og bli holdt ansvarlig for hvordan han hadde brukt dem. "
+            + "Ved å avslutte HMS-navnet og fortsette som RockThatClock kunne han skjule forbindelsen, samtidig som nøkkel 04-17 og de gamle operatørrettighetene forble aktive. "
+            + "NORDLYS-17 var kassen som fraktet HMS-navneplaten og nøkkelsporet ut av HMS HQ. Casinoet delte betalingen for å holde transporten utenfor vanlig protokoll, og Xapham ble brukt som et uvitende mellomledd. "
+            + "Redstone-kretsen stanset veggklokken ved midnatt mens serverloggen fortsatte, og skapte et falskt tidsbilde. Operatørprotokollen viser at HMS og R.K. brukte samme nøkkel. "
+            + "CLASSIC-kortet var en arkivkopi med lesetilgang til historiske logger, ikke den aktive operatørnøkkelen. R.K. var en roterende operatørkode, ikke navnet på en annen morder. "
+            + "RockThatClock var personen bak HMS-identiteten og den som planla iscenesettelsen for å unnslippe etterkontrollen og beholde tilgangen.";
 
     private record EvidenceLink(
         String id, String first, String second, String title, String question,
@@ -99,13 +108,13 @@ public final class MysteryService {
             "Casinoet eide klokkesystemet.", "b",
             "Riktig. Du har en forbindelse mellom pengesporet og klokkejusteringen. Men R.K. er fortsatt en kode – ikke et bevist navn.",
             "Se etter den samme merkingen i begge dokumentene. En lik kode viser en forbindelse, ikke automatisk hvem som brukte den."),
-        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Hva skjedde med HMS-identiteten?",
-            "Vedlikeholdsloggen ender med en administrativ overføring. Operatørprotokollen viser samme nøkkel ved «HMS» og «R.K.», og et nyere visningsnavn er delvis bevart som «Rock…Clock». Hva er den best støttede konklusjonen?",
-            "Det beviser at RockThatClock drepte HMS.",
-            "HMS-profilen kan ha blitt avviklet mens samme operatørnøkkel fortsatte under et nyere visningsnavn som kan være RockThatClock. Det peker mot en mulig iscenesatt identitetsendring, men beviser ikke hvem som utførte den.",
-            "HMS døde garantert på vanlig måte, og nøkkelen ble slettet.", "b",
-            "Riktig. Den gamle HMS-identiteten ser ut til å ha blitt overført til en ny profil. Det er et sterkt spor mot RockThatClock, men det identifiserer ikke alene hvem som utførte handlingene den kvelden.",
-            "Se både på avslutningen i serverloggen og den avrevne navnelinjen i protokollen. De kan peke mot et nytt visningsnavn, men de beviser ikke i seg selv et drap."),
+        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Hvorfor ble HMS-profilen overført før etterkontrollen?",
+            "Vedlikeholdsloggen og operatørprotokollen viser en overføring før den varslede gjennomgangen av gamle inspeksjonskommandoer. Begge dokumentene knytter nøkkel 04-17 til HMS og R.K. Hva er den best støttede konklusjonen?",
+            "Det beviser at RockThatClock drepte HMS og utførte hver eneste inspeksjon.",
+            "HMS-profilen kan ha blitt flyttet til en ny visningsidentitet før kontrollen. Det gir et mulig motiv for å skjule hvem som sto bak gamle rettigheter, men nøkkelen alene identifiserer ikke personen.",
+            "HMS døde garantert på vanlig måte, og nøkkel 04-17 ble trukket tilbake.", "b",
+            "Riktig. Tidspunktet for overføringen gir et mulig motiv: å unngå ansvar for gamle inspeksjoner og beholde tilgang under en annen identitet. Det er et viktig spor, men ikke alene et bevis på hvem som utførte overføringen.",
+            "Se på rekkefølgen: etterkontrollen var planlagt, men profiloverføringen ble registrert før den var signert. Hva kunne noen ha ønsket å unngå?"),
         new EvidenceLink("identity_alias", "clockwork_note", "operator_ledger", "Hvilket visningsnavn kan ha overtatt R.K.-nøkkelen?",
             "Kalibreringslappen bruker R.K.-merket. Operatørprotokollen har samme merke ved en nøkkel som tidligere sto under HMS, og den avrevne navnelinjen viser «Rock…Clock». Hvilken forklaring passer best?",
             "Navnelinjen beviser at RockThatClock drepte HMS.",
@@ -192,7 +201,7 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
-                    + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
+                    + "§fKvelden før juleavslutningen kom det en melding om at HMS var funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller om meldingen beskriver det som faktisk skjedde.\n"
                     + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble pakken flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Sporene går fra politistasjonen og HMS HQ via NerdOmegas base, labben, servicegangen, reaktoren, sjørøverskipet, bryggeriet, casinoet, museet, puben og BlockParty-arkivene. Hvert sted er en del av samme hendelse. Start hos Proxmiozz på politistasjonen."
                     + "\n\n§6§lSEKS KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
                     + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, gjør 21 nødvendige dokumentleveringer, løs 20 deduksjoner og ta seks avhørsvalg. Hvert nytt sted åpnes av det forrige funnet – ingen steder er sideoppdrag."
@@ -873,7 +882,7 @@ public final class MysteryService {
         if (data.hasEvidence(player, "lab_samples"))
             report.append("§f• Laboratoriet fant samme trådtype, tre-strek-merke og et avvik på tre minutter.\n");
         if (data.hasEvidence(player, "vitne_notat"))
-            report.append("§f• LFPSAS så lys og en skikkelse ved servicegangen, men ikke ansiktet.\n");
+            report.append("§f• LFPSAS så lys og en urørlig skikkelse ved servicegangen, men kunne ikke avgjøre om det var en person eller en utstillingsfigur.\\n");
         if (data.hasEvidence(player, "reactor_report"))
             report.append("§f• Reaktoren hadde et kort spenningsfall, og heisen tok en tur uten registrert bruker.\n");
         if (data.hasEvidence(player, "pub_note"))
@@ -906,10 +915,12 @@ public final class MysteryService {
         if (data.hasEvidence(player, "clockwork_note"))
             report.append("§f• Kalibreringslappen viser en redstone-krets som kan stoppe veggklokken mens serverloggen fortsetter.\n");
         if (data.hasEvidence(player, "operator_ledger"))
-            report.append("§f• Operatørprotokollen knytter en eldre nøkkel til HMS og en senere profiloverføring.\n");
+            report.append("§f• Operatørprotokollen knytter nøkkel 04-17 til HMS og en senere profiloverføring før den planlagte etterkontrollen av gamle inspeksjoner.\\n");
         if (data.hasEvidence(player, "classic_token"))
             report.append("§f• CLASSIC-kortet viser at nøkkel 04-17 beholdt lesetilgang til eldre logger etter overføringen.\n");
-        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\n");
+        if (data.hasEvidence(player, "operator_ledger"))
+            report.append("§f• Etterkontrollen kunne ha avdekket hvordan gamle operatørrettigheter var brukt. Tidspunktet for profiloverføringen gir derfor et mulig motiv for å skjule identiteten – men navngir ikke den som utførte den.\\n");
+        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\\n");
 
         report.append("\n§e§lETTERFORSKNINGSBRETT – 20 DEDUKSJONER\n");
         for (EvidenceLink link : REQUIRED_LINKS) {
