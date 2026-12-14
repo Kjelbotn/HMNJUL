@@ -18,12 +18,17 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Tracks mystery sessions and protects player inventory and temporary world changes. */
 public final class JulModeService {
     private static final Set<UUID> ACTIVE_PLAYERS = ConcurrentHashMap.newKeySet();
+    private static final Set<String> SESSION_DOOR_KEYS = ConcurrentHashMap.newKeySet();
 
     private JulModeService() {}
 
     public static boolean enter(ServerPlayer player) {
         if (player == null || ACTIVE_PLAYERS.contains(player.getUUID())) return false;
 
+        if (ACTIVE_PLAYERS.isEmpty()) {
+            SESSION_DOOR_KEYS.clear();
+            recoverTemporaryWorldChanges(player.getServer());
+        }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
 
         // Recover a leftover snapshot before starting a new session. Never clear an
@@ -35,6 +40,8 @@ public final class JulModeService {
 
         ListTag snapshot = player.getInventory().save(new ListTag());
         if (!data.storeOriginalInventory(player, snapshot)) return false;
+        // Flush the recovery record before replacing the live inventory.
+        player.getServer().overworld().getDataStorage().save();
 
         ACTIVE_PLAYERS.add(player.getUUID());
         player.getInventory().clearContent();
@@ -56,7 +63,10 @@ public final class JulModeService {
         // Mystery doors are the only registered world objects whose real block state
         // changes during play. Restore their original open/closed state after the last
         // investigator leaves; the journal survives a crash and is retried on login.
-        if (ACTIVE_PLAYERS.isEmpty()) recoverTemporaryWorldChanges(player.getServer());
+        if (ACTIVE_PLAYERS.isEmpty()) {
+            SESSION_DOOR_KEYS.clear();
+            recoverTemporaryWorldChanges(player.getServer());
+        }
         return wasActive;
     }
 
@@ -75,19 +85,30 @@ public final class JulModeService {
         player.getInventory().clearContent();
         player.getInventory().load(snapshot);
         player.getInventory().setChanged();
+        // Persist the restored player inventory before deleting its recovery snapshot.
+        player.getServer().getPlayerList().saveAll();
         data.clearOriginalInventory(player);
+        player.getServer().overworld().getDataStorage().save();
     }
 
     /**
      * Restores saved mystery-door states only in already loaded chunks. Unloaded
      * locations remain journaled and are retried during later idle player ticks.
      */
+    public static void markTemporaryDoorTouched(String dimension, net.minecraft.core.BlockPos position) {
+        if (dimension != null && position != null) {
+            SESSION_DOOR_KEYS.add(dimension + "|" + position.asLong());
+        }
+    }
+
     public static int recoverTemporaryWorldChanges(MinecraftServer server) {
-        if (server == null || !ACTIVE_PLAYERS.isEmpty()) return 0;
+        if (server == null) return 0;
         MysterySavedData data = MysterySavedData.get(server.overworld());
         int restored = 0;
 
         for (MysterySavedData.TemporaryDoorState saved : data.temporaryDoorStates().values()) {
+            String stateKey = saved.dimension() + "|" + saved.position();
+            if (SESSION_DOOR_KEYS.contains(stateKey)) continue;
             ServerLevel matchingLevel = null;
             for (ServerLevel level : server.getAllLevels()) {
                 if (level.dimension().location().toString().equals(saved.dimension())) {
@@ -122,5 +143,6 @@ public final class JulModeService {
 
     public static void clear() {
         ACTIVE_PLAYERS.clear();
+        SESSION_DOOR_KEYS.clear();
     }
 }
