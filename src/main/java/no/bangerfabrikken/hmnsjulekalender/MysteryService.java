@@ -200,9 +200,9 @@ public final class MysteryService {
         if (newlyOpened) {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
-                "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\\n"
-                    + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\\n"
-                    + "§eStart hos Proxmiozz på politistasjonen.\\n"
+                "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\n"
+                    + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\n"
+                    + "§eStart hos Proxmiozz på politistasjonen.\n"
                     + "§7Skriv /jul luke for oppgaven eller /jul hjelp for kommandoer."),
                 false);
         } else {
@@ -411,17 +411,16 @@ public final class MysteryService {
             .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
-        String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eKlar når etterforskningen er fullført";
         int bells = gardenBellCount(data, player);
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
-                + "\\n§7Bevis: §f" + found + "§7/" + total
+                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
+                + "\n§7Bevis: §f" + found + "§7/" + total
                 + " §8| §7Leveringer: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
-                + "\\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
+                + "\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
                 + " §8| §7Avhørsvalg: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f6"
-                + (bells > 0 ? "\\n§dValgfrie julebjeller: §f" + bells + "§7/§f3" : "")
-                + "\\n§7Skriv §f/jul luke §7for neste oppgave eller §f/jul sak §7for saksoversikten."),
+                + (bells > 0 ? "\n§dValgfrie julebjeller: §f" + bells + "§7/§f3" : "")
+                + "\n§7Skriv §f/jul luke §7for neste oppgave eller §f/jul sak §7for saksoversikten."),
             false);
         return 1;
     }
