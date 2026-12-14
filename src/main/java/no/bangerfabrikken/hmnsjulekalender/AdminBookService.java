@@ -129,8 +129,14 @@ public final class AdminBookService {
         Gode vanilla-blokker å bruke: redstone dust, torch, redstone torch, soul torch, glow lichen, vine, short grass, fern, dead bush og små blomster. De må være uten kollisjon og uten block entity. En plassert bell-blokk kan ikke skjules, men bell-itemet kan brukes som utstyrsrekvisitt på en Easy NPC.
         Bruk dem til små scenedetaljer: redstoneledning ved kontrollpanelet, lysmarkør ved servicegangen eller vegetasjon ved skjulte søkepunkter.
         Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props. I /jul er vanlige blokkinteraksjoner sperret, bortsett fra beviskister og registrerte dører/falluker/porter. Ikke bygg nødvendige oppgaver rundt knapper eller spaker.
-        Start selv /jul før du registrerer eller fjerner props, ellers skjules de også for deg. Se på blokken og kjør /jul admin prop add. For å fjerne: se på blokken i /jul og kjør /jul admin prop remove. Oversikt: /jul admin prop list.
-        Verden endres ikke permanent. Uten /jul sender modden luft til klienten; med /jul sendes den virkelige blokkstaten.
+        VIKTIG – BYGG FØRST, REGISTRER ETTERPÅ:
+        Du kan IKKE bygge eller plassere blokker mens /jul er aktiv. Modden sperrer vanlig blokkplassering og blokkbrudd for å beskytte mysteriet.
+        1) La /jul være AV. Bygg ferdig dekorblokken i verden på vanlig måte.
+        2) Skriv /jul for å gå inn i mysteriet. Den ferdigbygde, uregistrerte blokken skal fortsatt være synlig for deg.
+        3) Se direkte på dekorblokken og kjør /jul admin prop add. Da skjules den for spillere som ikke er i /jul, mens du fortsatt ser den.
+        4) Ikke skriv /jul leave hvis du vil kontrollere prop-en; utenfor mysteriet skal den være skjult også for deg.
+        Hvis du vil ENDRE en registrert prop: gå inn i /jul, se på den og bruk /jul admin prop remove. Skriv /jul leave, bygg om blokken, gå inn i /jul igjen og registrer den på nytt med /jul admin prop add.
+        Oversikt: /jul admin prop list. Modden sletter aldri den ekte blokkposisjonen; den sender bare en spiller-spesifikk visning: luft utenfor /jul og den ekte blokken i /jul.
 
         7. PLASSER DE TJUE BEVISENE
         Surface: se på en solid støtteblokk med luft rett over. Kjør /jul admin evidence place <id> surface. En virtuell kiste vises i luftblokken over støtten når sporet låses opp.
