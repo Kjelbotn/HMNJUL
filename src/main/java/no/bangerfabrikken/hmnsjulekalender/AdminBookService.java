@@ -32,7 +32,7 @@ public final class AdminBookService {
         KAPITTEL 1 – EN LISTE MED HULL
         Start hos Proxmiozz på politistasjonen. Finn vaktlisten i vaktkontoret og legg den fram for ham. Velg én oppfølging: konfronter ham med at han lot HMS sine inspeksjoner fortsette, eller spør om rakettene han sendte mot HMS sin base.
         Finn deretter avhørsnotatet i celle to. Det viser at adgangsbrikke 04-17 ble meldt tilbake uten fysisk signatur. Lever notatet til Proxmiozz.
-        Nå åpnes vedlikeholdsloggen på HMS HQ. Koble den til vaktlisten: loggen viser aktivitet, men ikke hvem som var i rommet. Lever den til NerdOmega ved låven/basen.
+        Nå åpnes vedlikeholdsloggen på HMS HQ. Koble den til vaktlisten: loggen viser aktivitet, men ikke hvem som var i rommet. Lever den til NerdOmega ved basen.
 
         KAPITTEL 2 – LYS I SNØVÆRET
         NerdOmega ber deg velge mellom å kreve rådata eller å få se den eldre backupkopien. Finn den uferdige analysen på arbeidsbordet og lever den til ham. Gå så til labben. Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-merket og to tidskilder. Koble laboratoriearket til HMS-loggen og lever det til NerdOmega.
@@ -96,7 +96,7 @@ public final class AdminBookService {
         4. OPPRETT DE FEM SAMTALE-NPC-ENE
         Opprett Easy NPC-er med nøyaktige navn:
         Proxmiozz – politistasjonen.
-        NerdOmega – låven/basen.
+        NerdOmega – basen.
         LFPSAS – huset/hagen.
         Xapham – serverbasen.
         RockThatClock – HMS HQ, fjerde etasje.
@@ -169,7 +169,7 @@ public final class AdminBookService {
         Test alle tjue deduksjoner. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
         Test /jul koordinater på surface og buried. Test at markøren bare vises for spilleren som har låst opp beviset.
         Test heisen, jetpack, BlockParty XMAS og CLASSIC-reserven.
-        Test at RockThatClock ikke vises før kapittel 5. Test at alle props skjules utenfor /jul.
+        Test at RockThatClock ikke vises før kapittel 6. Test at alle props skjules utenfor /jul.
         Teori skal først kunne leveres etter 20 funn, 21 leveringer, 20 deduksjoner og 6 avhørsvalg.
 
         12. SPILLERKOMMANDOER
