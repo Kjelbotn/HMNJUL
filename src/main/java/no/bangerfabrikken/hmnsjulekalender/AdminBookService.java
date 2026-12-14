@@ -224,8 +224,8 @@ public final class AdminBookService {
         Ikke slett SavedData for å løse en enkelt spillerfeil. Bruk /jul admin reset <spiller>.
 
         15. FASIT
-        Hele historien kan testes og spilles samme dag. Den globale fasiten er låst til 24. desember 2026, Europe/Oslo.
-        /jul admin fasit viser status. /jul admin fasit reveal fungerer først på datoen.
+        Hele historien, inkludert fasiten, kan testes og spilles samme dag.
+        /jul admin fasit viser status. /jul admin fasit reveal publiserer fasiten når etterforskningen er ferdig.
         Ikke legg fasiten i spillerbøker, NPC-dialog, skilt eller props før avsløringen.
         """;
 
