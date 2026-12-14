@@ -132,11 +132,35 @@ public final class NPCSceneService {
             int pointNumber = i + 1;
             String stop = node.instruction().isBlank() ? "§7automatisk videre"
                 : "§eSTOPP: §f" + node.instruction();
-            source.sendSuccess(() -> Component.literal("§a" + pointNumber + ". §f"
-                + node.blockPos().getX() + " " + node.blockPos().getY() + " " + node.blockPos().getZ()
-                + " §8(" + node.dimension() + ") §7" + stop), false);
+            String validation = validateWaypoint(source, node);
+            source.sendSuccess(() -> Component.literal((validation == null ? "§a" : "§c")
+                + pointNumber + ". §f" + node.blockPos().getX() + " " + node.blockPos().getY()
+                + " " + node.blockPos().getZ() + " §8(" + node.dimension() + ") §7"
+                + stop + (validation == null ? " §a[OK]" : " §c[" + validation + "]")), false);
         }
         return 1;
+    }
+
+    /** Checks whether a saved NPC destination is loaded and has usable standing clearance. */
+    private static String validateWaypoint(
+        net.minecraft.commands.CommandSourceStack source, MysterySavedData.ScenePathNode node) {
+        ServerLevel targetLevel = null;
+        for (ServerLevel candidate : source.getServer().getAllLevels()) {
+            if (candidate.dimension().location().toString().equals(node.dimension())) {
+                targetLevel = candidate;
+                break;
+            }
+        }
+        if (targetLevel == null) return "dimensjonen mangler";
+        BlockPos pos = node.blockPos();
+        if (!targetLevel.hasChunkAt(pos) || !targetLevel.hasChunkAt(pos.above())) {
+            return "chunk ikke lastet – reis dit og kjør path list igjen";
+        }
+        if (!targetLevel.getBlockState(pos).getCollisionShape(targetLevel, pos).isEmpty()
+            || !targetLevel.getBlockState(pos.above()).getCollisionShape(targetLevel, pos.above()).isEmpty()) {
+            return "blokkert ståplass eller takhøyde";
+        }
+        return null;
     }
 
     /** Legacy one-point waypoint remains available for existing worlds. */
