@@ -35,7 +35,7 @@ Fremdrift er personlig per spiller. NPC-kopier med samme navn deler samme progre
 2. **Lys i snøværet:** NerdOmegas analyse og lab, LFPSAS sitt vitnenotat og vitneavhør.
 3. **Den glemte brikken:** Inventarliste, skisse, leveringskvittering og strøm-/heisrapport fra reaktorkontrollrommet.
 4. **NORDLYS-17:** Sjørøverskipets manifest, bryggerikjellerens fraktbok, casino-regnskap og Militærmuseets katalog.
-5. **Julelys og gamle navn:** NerdOmegas usendte advarsel, kalibreringslappen bak veggklokken og arkivkortet i BlockParty XMAS.
+5. **Julelys og gamle navn:** NerdOmegas usendte advarsel, kalibreringslappen bak veggklokken i kjelleren på HMS HQ og arkivkortet i BlockParty XMAS.
 6. **Den siste gjesten:** Operatørprotokollen, CLASSIC-arkivkortet med read-only-tilgang, avbrutt melding og siste avhør med RockThatClock.
 
 Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser. Saken dreier seg også om en mulig identitetsoverføring; den endelige forklaringen skal spillerne selv sette sammen.
@@ -46,7 +46,7 @@ Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert d
 |---|---|---|
 | `vaktliste` | Politistasjonens vaktkontor | Proxmiozz |
 | `cell_report` | Fengselscelle to | Proxmiozz |
-| `hms_logg` | HMS HQ | NerdOmega og senere RockThatClock |
+| `hms_logg` | HMS HQ, kontoret i fjerde etasje ved åstedet | NerdOmega og senere RockThatClock |
 | `analyse` | NerdOmegas arbeidsbord | NerdOmega |
 | `lab_samples` | NerdOmegas lab | NerdOmega |
 | `vitne_notat` | Snøsti mellom LFPSAS og NerdOmega | LFPSAS |
@@ -59,7 +59,7 @@ Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert d
 | `casino_regnskap` | Casinoets regnskapsområde | NerdOmega |
 | `museum_catalog` | Proxmiozz Militærmuseum | Proxmiozz |
 | `pub_note` | NerdOmegas pub | NerdOmega |
-| `clockwork_note` | Bak veggklokken på HMS HQ | NerdOmega |
+| `clockwork_note` | Bak veggklokken i kjelleren på HMS HQ | NerdOmega |
 | `xmas_symbol` | BlockParty XMAS-lobby | NerdOmega |
 | `operator_ledger` | HMS HQ, teknisk rom | RockThatClock |
 | `classic_token` | BlockParty CLASSIC eller reserve i lab | NerdOmega |
@@ -102,7 +102,7 @@ Gode vanilla-eksempler:
 - vine
 - short grass, fern, dead bush og små blomster
 
-Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell, iron bars, glass, fences, stairs eller andre blokker med kollisjon/block entity. De kan brukes som permanent bygg, ikke skjult prop.
+Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fences, stairs eller andre blokker med kollisjon/block entity. De kan brukes som permanent bygg, ikke skjult prop. En bell-item kan likevel brukes som utstyrsrekvisitt på en Easy NPC; det er bare den plasserte bell-blokken som ikke kan skjules.
 
 Minecraft har ingen standard julekule-item. Bruk for eksempel red dye, green dye, gold nugget, bell eller glow berries som utstyr på en Easy NPC-prop. Spruce leaves/logs og snø kan brukes til permanent juletre og vintermiljø.
 
@@ -129,8 +129,8 @@ Ta backup av verden først.
 
 1. Installer kravene over og start serveren.
 2. Bygg stedene: politistasjon, HMS HQ, NerdOmegas base/lab/pub, LFPSAS sitt hus, Xaphams base/reaktor, skip, casino, museum, bryggeri og begge BlockParty-lobbyene.
-3. Opprett og bind de fem NPC-identitetene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
-4. Plasser HMS-kroppen som Easy NPC med sovende/liggende pose og bind den som HMS.
+3. Opprett og bind de fem samtale-NPC-identitetene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
+4. Plasser HMS-kroppen som Easy NPC i kontoret i fjerde etasje på HMS HQ, med sovende/liggende pose, og bind den som HMS. Legg gjerne paper eller written_book ved kroppen som ren scenografi; plasser den virtuelle hms_logg-kisten i nærheten. Kjelleren brukes til veggklokken, redstone-mekanismen og clockwork_note.
 5. Opprett eventuelle andre Easy NPC-props og bind dem med `/jul admin npc bind-prop <targets>`.
 6. Registrer gjennomtrengelige dekorblokker med `/jul admin prop add`.
 7. Plasser alle 20 bevisene med surface eller buried.
