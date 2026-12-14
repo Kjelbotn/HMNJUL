@@ -643,20 +643,28 @@ public final class EasyNpcIntegration {
             return "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje.";
         }
         if (!data.hasEvidence(player, "cell_report")) return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje på politistasjonen. Se under benken i celle to.");
+        if (!data.hasEvidenceConnection(player, "cell_report", "inventar")) return "Sammenlign avhørsnotatet fra cellene med inventarlisten. Hva viser manglende signert retur – og hva beviser det ikke? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Legg avhørsnotatet fra cellene fram for Proxmiozz.";
         if (!data.hasEvidence(player, "lab_samples")) return clueSearchObjective(player, "lab_samples", "Gå til NerdOmegas lab og finn arket fra de tre teststasjonene.");
+        if (!data.hasEvidenceConnection(player, "lab_samples", "hms_logg")) return "Sammenlign laboratoriets tester med vedlikeholdsloggen. Hva støtter tråd-, symbol- og tidslikhetene – og hva kan de ikke identifisere? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")) return "Ta laboratoriets sammenligningsark med til NerdOmega.";
         if (!data.hasEvidence(player, "reactor_report")) return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.");
+        if (!data.hasEvidenceConnection(player, "reactor_report", "clockwork_note")) return "Sammenlign strøm- og heisrapporten med kalibreringslappen. Hva forklarer strømfallet, og hva viser den manuelle kretsen? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "xapham", "reactor_report")) return "Vis strøm- og heisrapporten til Xapham.";
         if (!data.hasEvidence(player, "museum_catalog")) return clueSearchObjective(player, "museum_catalog", "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.");
+        if (!data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap")) return "Sammenlign museets forklaring av R.K.-koden med casino-regnskapet. Hvorfor er initialene ikke nok til å identifisere mottakeren? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")) return "Ta museumskatalogen med til Proxmiozz.";
         if (!data.hasEvidence(player, "brewery_ledger")) return clueSearchObjective(player, "brewery_ledger", "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn den gamle fraktboken.");
+        if (!data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest")) return "Sammenlign fraktbokens dato og vekt med skipsmanifestet. Hva støtter at transporten var planlagt – og hva vet vi fortsatt ikke? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")) return "Vis fraktboken fra bryggeriet til Proxmiozz.";
         if (!data.hasEvidence(player, "pub_note")) return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub og finn notatet han skrev før HMS døde.");
+        if (!data.hasEvidenceConnection(player, "pub_note", "analyse")) return "Sammenlign NerdOmegas advarsel fra puben med den uferdige analysen. Hva vet han, og hva vet vi ikke om meldingen? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "nerdomega", "pub_note")) return "Ta notatet med til NerdOmega på puben.";
         if (!data.hasEvidence(player, "xmas_symbol")) return clueSearchObjective(player, "xmas_symbol", "Undersøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.");
+        if (!data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")) return "Sammenlign XMAS-kortets dato med tre-strek-merket på kalibreringslappen. Hva kan kortet datere – og hva kan det ikke bevise? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return "Ta symbolkortet med til NerdOmega.";
         if (!data.hasEvidence(player, "classic_token")) return clueSearchObjective(player, "classic_token", "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.");
+        if (!data.hasEvidenceConnection(player, "classic_token", "operator_ledger")) return "Sammenlign serienummeret på CLASSIC-kortet med operatørprotokollen. Hva følger nøkkelen – og hva identifiserer den ikke? Svar på spørsmålet i chatten.";
         if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Legg operatørkortet fram for NerdOmega. Hvis du brukte reservekopien, leverer du det i labben.";
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
