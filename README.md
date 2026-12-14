@@ -77,7 +77,7 @@ De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Pl
 
 ### Let etter spor
 
-Alle tjue hovedbevis legges ut av administratoren på selvvalgte koordinater. For BlockParty CLASSIC må du teste /bp-flyten før start. Hvis spilleren ikke kan forlate lobbyen med funnet, bruk reserveplasseringen i NerdOmegas lab. De åtte nye funnene bruker fengselscellene, NerdOmegas lab og pub, Xaphams reaktorkontrollrom, Proxmiozz Militærmuseum og bryggeri, samt BlockParty XMAS- og CLASSIC-lobbyene. I tillegg finnes to valgfrie sidespor og tre julebjeller. Spilleren får bare se spor som er låst opp i riktig del av historien.
+Alle tolv hovedbevis legges ut av administratoren på selvvalgte koordinater. I tillegg finnes to valgfrie sidespor og tre julebjeller. Spilleren får bare se spor som er låst opp i riktig del av historien.
 
 - **surface:** Administratoren plasserer en vanlig item frame på veggen og binder beviset til den. Den viser et navngitt papirark. Høyreklikk rammen for å hente dokumentet når historien har låst det opp. Spilleren får en ferdig skrevet bok med hele dokumentet.
 - **buried:** Administratoren velger én bestemt jord-, sand-, grus- eller snøblokk som dekker cachen. Spilleren må grave akkurat denne blokken med en spade. Da dukker en kiste opp i hullet – bare i spillerens egen visning. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet, skrivebeskyttet bok. Ingen tre-blokkers søkemekanikk. Hullet fylles tilbake med den opprinnelige blokken når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
@@ -118,7 +118,7 @@ Spilleren må deretter finne meldingen, legge fram både meldingen og vedlikehol
 
 **Spørsmålet spilleren skal besvare:** Hvem hadde både mulighet, motiv og kontroll over sporene – og hvilke deler av tidslinjen kan faktisk bevises?
 
-## De tjue hovedbevisene
+## De tolv hovedbevisene
 
 | ID | Bevis | Foreslått område | Legges fram for |
 |---|---|---|---|
@@ -134,14 +134,6 @@ Spilleren må deretter finne meldingen, legge fram både meldingen og vedlikehol
 | casino_regnskap | Den doble regnskapsføringen | Casinoet i sentrum | NerdOmega |
 | clockwork_note | Kalibreringslappen | Klokkemekanismen i fjerde etasje | NerdOmega |
 | operator_ledger | Den gamle operatørprotokollen | Teknisk rom ved fjerde etasje | RockThatClock |
-| cell_report | Avhørsnotatet fra cellene | Politistasjonens fengselsceller | Proxmiozz |
-| lab_samples | Laboratoriets sammenligningsark | NerdOmegas lab | NerdOmega |
-| reactor_report | Strøm- og heisrapporten | Xaphams kontrollrom ved reaktoren | Xapham |
-| museum_catalog | Katalogen over gamle operatørmerker | Proxmiozz Militærmuseum | Proxmiozz |
-| brewery_ledger | Fraktboken fra bryggerikjelleren | Proxmiozz bryggeri | Proxmiozz |
-| pub_note | NerdOmegas notat fra puben | NerdOmegas pub | NerdOmega |
-| xmas_symbol | Symbolkortet fra XMAS-lobbyen | BlockParty XMAS | NerdOmega |
-| classic_token | Det gamle operatørkortet | BlockParty CLASSIC | NerdOmega |
 
 Dette er forslag til fortellermessige steder, ikke tvungne koordinater. Administratoren velger selv hvor hvert bevis ligger og om det skal være synlig eller nedgravd.
 

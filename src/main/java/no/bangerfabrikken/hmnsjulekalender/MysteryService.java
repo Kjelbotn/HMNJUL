@@ -194,8 +194,8 @@ public final class MysteryService {
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
                     + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg papirsporet fra HMS HQ til sjørøverskipet og casinoet. Ikke forveksle et spor med en identifikasjon. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
-                    + "\n\n§6§lFEM KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
-                    + "\n§7Alle kapitlene kan gjennomføres i én og samme dag. Du kan samle bevis, snakke med alle NPC-ene, løse deduksjonene og levere teorien når saken er komplett."
+                    + "\n\n§6§lFEM KAPITLER + ÅTTE EKSTRA OPPDRAG"
+                    + "\n§7Alle kapitlene og de åtte ekstra oppdragene kan gjennomføres samme dag. Du må finne tjue hovedbevis, levere dem til riktige NPC-er og løse tjue deduksjoner før du kan levere teorien."
                     + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."
                     + "\n§7Skriv §f/jul luke §7for å se neste konkrete oppgave."),
                 false);
@@ -646,8 +646,8 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
             + "§eOBLIGATORISK – 3 STEG\n"
             + "§e1. §fOpprett og bind samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Stå ved én NPC om gangen og bruk §7/jul admin npc bind-nearest\n"
-            + "§e2. §fPlasser de tolv hovedbevisene. Stå ved en tom item frame for §7surface§f, eller se på en egnet jord-/snøblokk for §7buried§f. Bruk §7/jul admin evidence place <id> surface§f.\n"
-            + "§e3. §fKjør §7/jul admin setup§f. Alle tolv hovedbevis skal vise §a[OK]§f. Ferdig – spillerne kan starte med §7/jul§f.\n\n"
+            + "§e2. §fPlasser de tjue hovedbevisene. Stå ved en tom item frame for §7surface§f, eller se på en egnet jord-/snøblokk for §7buried§f. Bruk §7/jul admin evidence place <id> surface§f.\n"
+            + "§e3. §fKjør §7/jul admin setup§f. Alle tjue hovedbevis skal vise §a[OK]§f. Ferdig – spillerne kan starte med §7/jul§f.\n\n"
             + "§6VALGFRITT – MER LIV I VERDENEN\n"
             + "§7NPC-ruter er bare en visuell bonus. Hvis du vil at NPC-ene skal gå foran spillerne, bruk §f/jul admin npc path start <scene>§7, stå på hvert punkt og bruk §f/jul admin npc path add <scene>§7. Hopp over dette hvis du vil ha enklest mulig oppsett.\n"
             + "§7Registrer bare dører med §f/jul admin door add§7 hvis en valgfri NPC-rute faktisk må åpne dem. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
@@ -656,7 +656,7 @@ public final class MysteryService {
             + "§7Løsningen er allerede konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 fungerer først 24. desember 2026 (Europe/Oslo), også for OP.\n"
             + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: surface binder nærmeste tomme item frame og overskriver aldri dekor. Buried er én eksakt dekkblokk som spilleren må grave opp med spade."), false);
-        source.sendSuccess(() -> Component.literal("§6§lDE TOLV HOVEDBEVISENE"), false);
+        source.sendSuccess(() -> Component.literal("§6§lDE TJUE HOVEDBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
                 + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
@@ -951,8 +951,8 @@ public final class MysteryService {
 
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle tolv hovedbevis er funnet, alle tretten leveringer er gjort og alle tolv sammenhenger er vurdert.\n");
-            report.append("§fDu har nå fem spor å veie mot hverandre: tilgang, tid, bevegelse, pengesporet og den gamle operatøridentiteten.\n");
+            report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort og alle tjue sammenhenger er vurdert.\n");
+            report.append("§fDu har nå flere sporlinjer å veie mot hverandre: adgang, tid, transport, betaling, operatøridentitet, strømavvik, advarsler og eldre arkivspor.\n");
             report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
         } else {
             report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
@@ -1026,7 +1026,7 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
-                "§cDu er ikke ferdig med etterforskningen. Alle tolv hovedbevis må finnes, alle tretten nødvendige leveringer må gjøres, og alle tolv sammenhenger må vurderes før du kan levere en endelig teori."));
+                "§cDu er ikke ferdig med etterforskningen. Alle tjue hovedbevis må finnes, alle tjueen nødvendige leveringer må gjøres, og alle tjue sammenhenger må vurderes før du kan levere en endelig teori."));
             source.sendSuccess(() -> Component.literal(
                 "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                     + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
