@@ -120,7 +120,7 @@ public final class AdminBookService {
 
         7. PLASSER DE TJUE BEVISENE
         Surface: se på en solid støtteblokk med luft rett over. Kjør /jul admin evidence place <id> surface. En virtuell kiste vises i luftblokken over støtten når sporet låses opp.
-        Buried: se på en dekkblokk og kjør /jul admin evidence place <id> buried. Spilleren graver opp akkurat den blokken med spade. En virtuell kiste vises i hullet bare for spilleren.
+        Buried: se på en dekkblokk og kjør /jul admin evidence place <id> buried. Spilleren bruker spade på akkurat den blokken. Klienten viser en virtuell kiste på stedet bare for den spilleren; den delte verdensblokken brytes ikke, så andre spillere ser ingen hull.
         Dekkblokker: gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus, snø eller snøblokk. Sørg for luft over ankeret. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
         Plasser:
         vaktliste – politistasjonens vaktkontor, surface.
