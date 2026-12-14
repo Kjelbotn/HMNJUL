@@ -660,7 +660,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report"))
             return "Ta avhørsnotatet fra celle to til Proxmiozz. Spør hvorfor saken om den savnede adgangsbrikken ble lukket uten fysisk retur.";
         if (!d.hasEvidence(player, "hms_logg"))
-            return clueSearchObjective(player, "hms_logg", "Gå til HMS HQ og finn vedlikeholdsloggen fra kvelden julelysene ble tent.");
+            return clueSearchObjective(player, "hms_logg", "Gå til kontoret i fjerde etasje på HMS HQ. Finn vedlikeholdsloggen ved skrivebordet/åstedet.");
         if (!d.hasEvidenceConnection(player, "vaktliste", "hms_logg"))
             return "Sammenlign vaktlisten med vedlikeholdsloggen. Hva viser faktisk aktivitet – og hva sier ingen av dokumentene om hvem som var der?";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg"))
