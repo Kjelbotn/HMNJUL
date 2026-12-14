@@ -160,5 +160,9 @@ GitHub Actions bygger modden og pakker JAR-filen. Et grønt bygg bekrefter kompi
 - NPC-kopier og riktig kapitteltilgang
 - jetpack, reaktorheis, BlockParty CLASSIC-reserve
 - teori sperret til alle 20 bevis, 21 leveringer, 20 deduksjoner og 6 avhørsvalg er fullført
+- NPC-svar kan leses på nytt fra samtalemenyen uten at samme spørsmål registreres flere ganger
+- FTB Chunks-bypass brukes bare midlertidig for tillatte handlinger og gjenopprettes også etter avbrutte hendelser
+- skjulte blokkprops synkroniseres på nytt etter chunk-reload, slik at de ikke blir stående synlige utenfor /jul
+- Proxmiozz sitt rakettspor kan kontrolleres hos Xapham og skilles fra bevisene om dødsfallet
 
 Fasiten åpnes først 24. desember 2026, Europe/Oslo.
