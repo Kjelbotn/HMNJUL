@@ -490,7 +490,7 @@ public final class MysteryService {
         BlockPos pos = placement.anchor();
         String method = placement.isBuried()
             ? "Grav opp akkurat denne dekkblokken med en spade. En personlig cache vises i hullet."
-            : "Se etter den registrerte bevisrammen på dette punktet og høyreklikk den.";
+            : "Se etter den midlertidige kisten over ankerblokken. Den vises bare i /jul; høyreklikk den.";
         source.sendSuccess(() -> Component.literal(
             "§6§lNESTE SØKEPUNKT §8» §f" + evidence.title()
                 + "\n§7Sted: §f" + evidence.location()
@@ -609,10 +609,10 @@ public final class MysteryService {
                 false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7For §fsurface§7: stå innen 2,5 blokker fra en tom item frame og bruk §f/jul admin evidence place <id> surface§7. "
-                + "Systemet velger nærmeste tomme frame og overskriver aldri en dekorativ gjenstand. "
-                + "For §fburied§7: se direkte på den nøyaktige dekkblokken og bruk §f/jul admin evidence place <id> buried§7. "
-                + "Spilleren må grave opp akkurat den blokken med spade. En personlig kiste vises i hullet; ingen permanent kiste plasseres."),
+            "§7For §fsurface§7: se på en solid støtteblokk med luft rett over og bruk §f/jul admin evidence place <id> surface§7. "
+                + "En midlertidig kiste vises over støtten for spillere som har låst opp sporet. "
+                + "For §fburied§7: se på en egnet jord-/sand-/snøblokk og bruk §f/jul admin evidence place <id> buried§7. "
+                + "Spilleren graver opp akkurat denne blokken med spade; en personlig kiste vises i hullet. Ingen permanent beviskiste eller item frame plasseres."),
             false);
         return 1;
     }
@@ -686,6 +686,8 @@ public final class MysteryService {
             + (shipStopReady ? " §a| stopp ved skip OK" : " §c| mangler stopptekst på punkt 1")
             + (casinoStopReady ? " §a| stopp ved casino OK" : " §c| mangler stopptekst på punkt 3")
             + (cityPathSameDimension ? "" : " §c| punktene er i ulike dimensjoner")), false);
+        source.sendSuccess(() -> Component.literal("§6Registrerte mysteriprops: §f" + data.mysteryPropCount()
+            + " §8| §7skjules for spillere uten /jul. Bruk /jul admin prop list for oversikt."), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
@@ -695,10 +697,11 @@ public final class MysteryService {
     /** Prints the recommended administrator setup sequence and route IDs. */
     public static int adminSetupGuide(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
-            + "§eOBLIGATORISK – 3 STEG\n"
-            + "§e1. §fOpprett og bind samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Stå ved én NPC om gangen og bruk §7/jul admin npc bind-nearest\n"
-            + "§e2. §fPlasser de tjue hovedbevisene. Stå ved en tom item frame for §7surface§f, eller se på en egnet jord-/snøblokk for §7buried§f. Bruk §7/jul admin evidence place <id> surface§f.\n"
-            + "§e3. §fKjør §7/jul admin setup§f. Alle tjue hovedbevis skal vise §a[OK]§f. Ferdig – spillerne kan starte med §7/jul§f.\n\n"
+            + "§eOBLIGATORISK – 4 STEG\n"
+            + "§e1. §fOpprett og bind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f.\n"
+            + "§e2. §fPlasser alle tjue bevis som virtuelle funn. Se på en støtteblokk og bruk §7/jul admin evidence place <id> surface§f, eller velg en egnet jord-/sandblokk for §7buried§f. Ingen permanente item frames eller beviskister skal brukes.\n"
+            + "§e3. §fBygg scenedekor av gjennomtrengelige Minecraft-blokker og registrer dem med §7/jul admin prop add§f. Bind stille Easy NPC-modeller med §7/jul admin npc bind-prop <targets>§f.\n"
+            + "§e4. §fKjør §7/jul admin setup§f og test hele historien med en vanlig spillerkonto før arrangementet.\n\n"
             + "§6VALGFRITT – MER LIV I VERDENEN\n"
             + "§7NPC-ruter er bare en visuell bonus. Hvis du vil at NPC-ene skal gå foran spillerne, bruk §f/jul admin npc path start <scene>§7, stå på hvert punkt og bruk §f/jul admin npc path add <scene>§7. Hopp over dette hvis du vil ha enklest mulig oppsett.\n"
             + "§7Registrer bare dører med §f/jul admin door add§7 hvis en valgfri NPC-rute faktisk må åpne dem. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
@@ -706,7 +709,7 @@ public final class MysteryService {
             + "§6FASITEN\n"
             + "§7Løsningen er allerede konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 fungerer først 24. desember 2026 (Europe/Oslo), også for OP.\n"
             + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
-            + "§8Viktig: surface binder nærmeste tomme item frame og overskriver aldri dekor. Buried er én eksakt dekkblokk som spilleren må grave opp med spade."), false);
+            + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TJUE HOVEDBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
