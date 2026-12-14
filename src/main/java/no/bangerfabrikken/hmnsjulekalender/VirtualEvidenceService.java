@@ -7,7 +7,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
@@ -239,8 +238,7 @@ public final class VirtualEvidenceService {
             for (ServerLevel level : player.getServer().getAllLevels()) {
                 Entity entity = level.getEntity(frameId);
                 if (entity instanceof ItemFrame frame) {
-                    frame.setItem(ItemStack.EMPTY, false);
-                    frame.setInvisible(true);
+                    frame.discard();
                     cleared = true;
                     break;
                 }
