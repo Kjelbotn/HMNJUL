@@ -104,6 +104,20 @@ public final class AdminBookService {
         NPC-dialoger opprettes automatisk hvis figuren ikke har en egen samtale. Kontroller at moddens spørsmål og «Legg fram dokument»-meny vises.
         Anbefalte kopier for å redusere løping: Proxmiozz ved skip, museum og bryggeri; NerdOmega i lab, casino og pub; Xapham i reaktorkontrollrommet. Kopier med samme navn deler spillerens fremdrift. Bind hver kopi.
 
+        VALGFRIE FØLGE-RUTER FOR NPC-ER
+        Dialogknappen «Følg meg langs den oppsatte ruten» vises først når den aktuelle NPC-en har en gyldig rute. Rutene er valgfrie; spillerne kan alltid gå til stedene selv.
+        Scene-ID-er som dialogene bruker:
+        proximozz_office – Proxmiozz sitt kontor.
+        nerdomega_bunker – NerdOmegas base.
+        lfpsas_garden – LFPSAS sin hage/notatsted.
+        xapham_serverroom – Xaphams serverrom.
+        rockthatclock_fourth_floor – RockThatClock i fjerde etasje.
+        proximozz_city – Proxmiozz sin rute til sentrum og sjørøverskipet.
+        Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
+        En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
+        Spesialkrav for proximozz_city: minst fire punkter i samme dimensjon, med ventetekst på punkt 1 og punkt 3. Uten dette vises ikke by-ruteknappen i dialogen.
+        Dører som NPC-en skal kunne passere, registreres separat: se på hver dør/falluke/port og bruk /jul admin door add. Registrer bare dører i selve ruten. De åpnes automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
+
         5. LAG HMS-KROPPEN OG NPC-PROPS
         Kroppen: opprett en Easy NPC med navnet HMS, velg en humanoid modell og sovende/liggende pose, slå av AI og utstyr. Bind den med /jul admin npc bind <targets>. HMS blir en taus kropp-prop, ikke en samtale-NPC.
         Andre figurer/props: opprett Easy NPC-modeller, gi dem utstyr fra faktiske Minecraft-items og kjør /jul admin npc bind-prop <targets>. De får ingen dialog og vises bare i /jul.
