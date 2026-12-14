@@ -71,8 +71,8 @@ public final class EvidenceCatalog {
             "Inventarlisten",
             "HMS HQ",
             "LFPSAS",
-            "Inventarlisten viser en adgangsbrikke som er ført tilbake uten signatur. I en senere kopi er samme brikkenummer ført opp to ganger. Ved siden av nummeret ligger en liten rød tråd, som om noen har brukt arket som underlag da de pakket inn noe. Det finnes ingen merknad som forklarer om dette er en dobbeltføring eller om en brikke manglet.",
-            "Registreringen av adgangsbrikker er ikke til å stole fullt på. Det er mulig at en brikke ikke ble fulgt opp slik rutinene krevde.",
+            "Inventarlisten viser adgangsbrikke 04-17 som tilbakeført uten signatur. I en senere kopi er det samme nummeret ført opp to ganger. Ved siden av nummeret ligger en liten rød tråd, som om noen har brukt arket som underlag da de pakket inn noe. Det finnes ingen merknad som forklarer om dette er en dobbeltføring eller om en brikke manglet.",
+            "Registreringen av adgangsbrikke 04-17 kan ikke stoles fullt på. Nummeret er ført tilbake uten signatur og gjentatt i en senere kopi, så kontrollkjeden er ufullstendig.",
             "Listen viser ikke hvem som hadde brikken, om den ble brukt, eller om dobbeltføringen bare skyldes en gammel kopi.",
             "Sammenlign med vaktlisten for å se hvem som skulle ha tilgang. Skissen kan vise hvilke deler av bygget en brikke kunne gi adgang til.",
             "Oppsøk LFPSAS utenfor huset hennes. Spør hva hun vet om brikkene og rutinene for å levere dem tilbake."
