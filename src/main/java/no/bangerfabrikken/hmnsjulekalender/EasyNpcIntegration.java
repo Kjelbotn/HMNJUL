@@ -46,6 +46,7 @@ import net.minecraft.world.entity.Entity;
  */
 public final class EasyNpcIntegration {
     public static final String NPC_TAG = "hmns_julekalender_npc";
+    public static final String PROP_TAG = "hmns_julekalender_prop";
     private static final ResourceLocation JUL_ACTIVE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "jul_active");
     private static final ResourceLocation EVIDENCE_CONDITION =
@@ -270,6 +271,39 @@ public final class EasyNpcIntegration {
         return configured;
     }
 
+    /** Binds selected Easy NPC models as silent scenery props visible only during /jul. */
+    public static int bindProps(CommandSourceStack source, Collection<? extends Entity> targets) {
+        if (!(source.getEntity() instanceof ServerPlayer)) {
+            source.sendFailure(Component.literal("Denne kommandoen må brukes av en spiller."));
+            return 0;
+        }
+        int bound = 0;
+        int skipped = 0;
+        for (Entity entity : targets) {
+            if (entity instanceof EasyNPC<?> easyNPC) {
+                entity.addTag(PROP_TAG);
+                if (entity instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
+                entity.setSilent(true);
+                entity.setCustomNameVisible(true);
+                configure(easyNPC);
+                bound++;
+            } else {
+                skipped++;
+            }
+        }
+        final int configured = bound;
+        final int ignored = skipped;
+        if (configured > 0) {
+            source.sendSuccess(() -> Component.literal(
+                "§aKoblet " + configured + " Easy NPC-prop(er). De vises bare for spillere med aktiv /jul-modus, "
+                    + "og har ingen samtale eller oppdragslogikk."), false);
+        }
+        if (ignored > 0 || configured == 0) {
+            source.sendFailure(Component.literal("§e" + ignored + " valgte entitet(er) ble hoppet over. Velg Easy NPC-figurer."));
+        }
+        return configured;
+    }
+
     /** Binds only the nearest Easy NPC, avoiding accidental selection of a nearby mob or item. */
     public static int bindNearest(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
@@ -318,16 +352,16 @@ public final class EasyNpcIntegration {
             VisibilityConditionSet current = displayData.getVisibilityConditionSet();
             List<ConditionDataEntry> conditions = new ArrayList<>(current.conditions());
             boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
-            if (sceneryCorpse) {
-                // The dead HMS prop is part of the physical crime scene, not a gated dialogue NPC.
+            boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
+            if (sceneryProp) {
+                // All scene props, including the HMS body, are strictly session-visible.
                 conditions.removeIf(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId())
                     || CHAPTER_CONDITION.equals(entry.customConditionId()));
+                conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
             } else {
                 boolean alreadyAdded = conditions.stream()
                     .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
-                if (!alreadyAdded) {
-                    conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
-                }
+                if (!alreadyAdded) conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
                 String npcKey = npcKey(easyNPC.getEntity().getName().getString());
                 if (npcKey != null && conditions.stream().noneMatch(entry ->
                     CHAPTER_CONDITION.equals(entry.customConditionId())
@@ -338,7 +372,8 @@ public final class EasyNpcIntegration {
             displayData.setVisibilityConditionSet(new VisibilityConditionSet(conditions));
         }
 
-        if (easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms")) {
+        if (easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms")
+            || easyNPC.getEntity().getTags().contains(PROP_TAG)) {
             if (easyNPC.getEasyNPCDialogData() != null) {
                 easyNPC.getEasyNPCDialogData().setDialogDataSet(new DialogDataSet());
             }
