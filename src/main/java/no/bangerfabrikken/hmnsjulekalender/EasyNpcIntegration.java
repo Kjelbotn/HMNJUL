@@ -859,8 +859,8 @@ public final class EasyNpcIntegration {
         if (player == null || !JulModeService.isActive(player)) return;
         player.displayClientMessage(Component.literal(
             "§6§lNESTE STEG §8» §f" + objectiveFor(player)
-                + " §8(Bruk /jul status for å se dette igjen.)"),
-            false);
+                + " §8| /jul tips"),
+            true);
     }
 
     public static void notifyChapterAdvance(ServerPlayer player, int previousChapter) {
