@@ -188,6 +188,12 @@ public final class NPCSceneService {
             }
             path = List.of(new MysterySavedData.ScenePathNode(legacy.dimension(), legacy.position(), ""));
         }
+        // A same-name NPC copy at a remote story location must not accidentally
+        // start the primary NPC's route from the wrong end of the world.
+        if (npc.blockPosition().distSqr(path.get(0).blockPos()) > 64.0D) {
+            player.displayClientMessage(Component.literal("§7Denne NPC-kopien står ikke ved starten av følge-ruten. Fortsett etterforskningen her, eller bruk /jul luke for neste oppgave."), false);
+            return;
+        }
         String pathDimension = path.get(0).dimension();
         if (path.stream().anyMatch(node -> !node.dimension().equals(pathDimension))) {
             player.displayClientMessage(Component.literal("§cAlle punktene i NPC-pathen må være i samme dimensjon. Be administrator rette ruten."), false);
