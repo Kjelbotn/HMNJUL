@@ -622,9 +622,13 @@ public final class MysteryService {
     /** Returns a setup warning when a saved clue placement is no longer usable. */
     private static String evidencePlacementProblem(
         CommandSourceStack source, MysterySavedData data, MysterySavedData.EvidencePlacement placement) {
-        ServerLevel targetLevel = source.getServer().getAllLevels().stream()
-            .filter(candidate -> candidate.dimension().location().toString().equals(placement.dimension()))
-            .findFirst().orElse(null);
+        ServerLevel targetLevel = null;
+        for (ServerLevel candidate : source.getServer().getAllLevels()) {
+            if (candidate.dimension().location().toString().equals(placement.dimension())) {
+                targetLevel = candidate;
+                break;
+            }
+        }
         if (targetLevel == null) return "dimensjonen er ikke tilgjengelig";
         BlockPos anchor = placement.anchor();
         BlockPos marker = placement.displayPosition();
