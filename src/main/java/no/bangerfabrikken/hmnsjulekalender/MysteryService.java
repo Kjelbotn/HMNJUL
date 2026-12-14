@@ -901,10 +901,10 @@ public final class MysteryService {
         if (data.hasEvidence(player, "leveranse"))
             report.append("§f• Xapham flyttet en forseglet pakke uten vanlig mottakskvittering.\n");
         if (data.hasEvidence(player, "sjopiratskip_manifest"))
-            report.append("§f• Skipsmanifestet viser en 17,4 kilos kasse med referansen NORDLYS-17 og avskåret mottakerfelt.\n");
+            report.append("§f• Skipsmanifestet viser en 17,4 kilos NORDLYS-17-kasse med HMS-navneplate og R.K.-operatørnøkkel. Mottakerfeltet er skåret bort.\n");
         if (data.hasEvidence(player, "brewery_ledger"))
             report.append("§f• Bryggeriets fraktbok viser en betaling og samme vekt før den offisielle flyttingen.\n");
-        report.append("§7Betydning: Sporene støtter en planlagt rute fra HMS HQ via et mellomledd til sentrum. Innhold og mottaker er ikke bevist.\n");
+        report.append("§7Betydning: Sporene støtter en planlagt rute fra HMS HQ via et mellomledd til sentrum. Kassens oppførte innhold er kjent, men mottaker og formålet med navneplaten og nøkkelen er fortsatt åpne spørsmål.\n");
 
         report.append("\n§e§l4. PENGESPOR OG GAMLE MERKER\n");
         if (data.hasEvidence(player, "casino_regnskap"))
