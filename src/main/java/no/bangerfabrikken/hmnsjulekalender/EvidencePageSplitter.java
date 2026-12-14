@@ -55,7 +55,7 @@ final class EvidencePageSplitter {
             pages.add(currentPage.toString());
             currentPage.setLength(0);
         }
-        if (currentPage.length() > 0) currentPage.append("\\n\\n");
+        if (currentPage.length() > 0) currentPage.append("\n\n");
         currentPage.append(paragraphPage);
     }
 
@@ -64,7 +64,7 @@ final class EvidencePageSplitter {
             pages.add(currentPage.toString());
             currentPage.setLength(0);
         }
-        if (currentPage.length() > 0) currentPage.append('\\n');
+        if (currentPage.length() > 0) currentPage.append('\n');
         currentPage.append(text);
     }
 }
