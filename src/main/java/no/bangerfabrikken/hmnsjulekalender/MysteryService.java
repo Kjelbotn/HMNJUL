@@ -873,7 +873,7 @@ public final class MysteryService {
         return 0;
     }
 
-    /** Shows the player's current interpretation of the three independent evidence tracks. */
+    /** Shows the player's current interpretation of all evidence tracks and cross-checks. */
     public static int showCaseSummary(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Etterforskningsbildet kan bare åpnes av en spiller."));
@@ -996,6 +996,37 @@ public final class MysteryService {
             report.append("§8Ikke undersøkt ennå.\n");
         }
 
+        boolean followUpFound = data.hasEvidence(player, "cell_report")
+            || data.hasEvidence(player, "lab_samples")
+            || data.hasEvidence(player, "reactor_report")
+            || data.hasEvidence(player, "museum_catalog")
+            || data.hasEvidence(player, "brewery_ledger")
+            || data.hasEvidence(player, "pub_note")
+            || data.hasEvidence(player, "xmas_symbol")
+            || data.hasEvidence(player, "classic_token");
+        report.append("\n§e§l6. DEN SISTE KONTROLLKJEDEN\n");
+        if (followUpFound) {
+            if (data.hasEvidence(player, "cell_report"))
+                report.append("§f• Avhørsnotatet viser at adgangsbrikken ble meldt savnet, men aldri fysisk levert tilbake.\n");
+            if (data.hasEvidence(player, "lab_samples"))
+                report.append("§f• Laboratoriet fant sammenfall mellom tråd, symbol og tidskilder, men ingen personidentifikasjon.\n");
+            if (data.hasEvidence(player, "reactor_report"))
+                report.append("§f• Strøm- og heisrapporten viser et kort avvik og en tur uten registrert bruker.\n");
+            if (data.hasEvidence(player, "museum_catalog"))
+                report.append("§f• Militærmuseet viser at R.K. var en eldre operatørkode brukt av flere.\n");
+            if (data.hasEvidence(player, "brewery_ledger"))
+                report.append("§f• Fraktboken viser at transporten kan ha vært planlagt før den offisielle flyttingen.\n");
+            if (data.hasEvidence(player, "pub_note"))
+                report.append("§f• NerdOmega skrev en advarsel til HMS, men det er ikke bekreftet at den ble lest.\n");
+            if (data.hasEvidence(player, "xmas_symbol"))
+                report.append("§f• XMAS-kortet viser at tre-strek-symbolet var i bruk før overføringen.\n");
+            if (data.hasEvidence(player, "classic_token"))
+                report.append("§f• CLASSIC-kortet deler serienummer med den gamle operatørnøkkelen, men sier ikke hvem som bar det.\n");
+            report.append("§7Foreløpig betydning: De siste stedene tester de samme sporene uavhengig. De styrker eller avgrenser hypoteser, men ingen av dem er en tilståelse.\n");
+        } else {
+            report.append("§8Ikke undersøkt ennå. Når den opprinnelige saken er ferdig, åpnes disse åtte kontrollstedene i rekkefølge.\n");
+        }
+
         report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
             report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort og alle tjue sammenhenger er vurdert.\n");
@@ -1063,11 +1094,9 @@ public final class MysteryService {
             source.sendFailure(Component.literal("§cStart etterforskningen med /jul før du leverer teorien."));
             return 0;
         }
-        if (EasyNpcIntegration.chapterFor(player) < 5) {
-            String nextDate = MysterySavedData.get(player.serverLevel()).nextEpisodeDateFor(player);
+        if (EasyNpcIntegration.chapterFor(player) < 6) {
             source.sendFailure(Component.literal(
-                "§cKapittel 5 er ikke åpnet ennå. Fullfør de foregående sporene i rekkefølge. "
-                    + (nextDate.isBlank() ? "Fortsett etterforskningen først." : "Neste episode åpner " + nextDate + ".")));
+                "§cKapittel 6 – den siste kontrollkjeden – er ikke åpnet ennå. Fullfør den opprinnelige saken, inkludert leveringen av vedlikeholdsloggen og meldingen til RockThatClock."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
