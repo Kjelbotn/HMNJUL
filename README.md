@@ -2,7 +2,7 @@
 
 **Versjon 1.0.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
-Et spillerbasert julekrim-mysterium for FTB: HMN. Spillerne rekonstruerer én hendelse gjennom 20 hovedbevis, 21 dokumentleveringer, 20 deduksjoner og seks avhørsvalg. Alle seks kapitler kan spilles samme dag. Den endelige fasiten er låst til **24. desember 2026, Europe/Oslo**.
+Et spillerbasert julekrim-mysterium for FTB: HMN. Spillerne rekonstruerer én hendelse gjennom 20 hovedbevis, 21 dokumentleveringer, 20 deduksjoner og seks avhørsvalg. Alle seks kapitler og den endelige fasiten kan gjennomføres samme dag. Det finnes ingen kalender- eller datolås.
 
 De åtte tidligere tilleggsstedene er nå flettet inn i hovedhistorien: politistasjonens celler, NerdOmegas lab og pub, Xaphams reaktorkontrollrom, Proxmiozz Militærmuseum og bryggeri, samt BlockParty XMAS- og CLASSIC-lobbyene.
 
@@ -25,7 +25,7 @@ Byggfil: `hmns_julekalender-1.0.0.jar`.
 4. Når to relevante dokumenter er funnet, vises en deduksjon med tre svar. Feil svar gir hint og nytt forsøk.
 5. Seks NPC-avhør krever at spilleren velger én av to oppfølgingsretninger. Valget lagres.
 6. Neste sted åpnes først når nødvendige funn, deduksjoner, leveringer og avhørsvalg er registrert.
-7. Når alle krav er fullført, leverer spilleren en egen teori. Fasiten forblir låst til julaften.
+7. Når alle krav er fullført, leverer spilleren en egen teori. Fasiten kan åpnes umiddelbart etter at teorien er levert.
 
 Fremdrift er personlig per spiller. NPC-kopier med samme navn deler samme progresjon. En spiller kan derfor se en bevismarkør som en annen spiller ennå ikke har låst opp.
 
@@ -76,6 +76,10 @@ Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert d
 - `/jul sak` – samlet saksoversikt og deduksjoner.
 - `/jul teori` – vis egen teori.
 - `/jul teori <navn> <begrunnelse>` – lever teori når alle krav er oppfylt.
+- `/jul tips` – få et kontekstuelt hint om neste steg.
+- `/jul bp classic` – reis til den konfigurerte BlockParty CLASSIC-destinasjonen.
+- `/jul bp xmas` – reis til den konfigurerte BlockParty XMAS-destinasjonen.
+- `/jul back` – returner til stedet du sto på før siste arena-teleport.
 - `/jul leave` – avslutt aktiv modus. Fremdriften beholdes.
 
 ## Scenografi og props
@@ -150,7 +154,13 @@ Test `/bp` før arrangementet. Hvis spilleren blir tvunget inn i en kamp eller i
 - `/jul admin prop add/remove/list` – administrer blokkprops.
 - `/jul admin reset <spiller>` – nullstill én spiller.
 - `/jul admin fasit` – privat fasitstatus.
-- `/jul admin fasit reveal` – åpne fasiten når datoen tillater det.
+- `/jul admin fasit reveal` – publiser fasiten når etterforskningen er ferdig.
+- `/jul admin bp set classic` – lagre CLASSIC-destinasjonen der du står.
+- `/jul admin bp set xmas` – lagre XMAS-destinasjonen der du står.
+
+## BlockParty-reiser
+
+Administrator må stå på ønsket ankomstpunkt i samme dimensjon som spillerne bruker, og kjøre `/jul admin bp set classic` eller `/jul admin bp set xmas`. Spilleren må ha aktiv `/jul`-modus for å bruke reisekommandoene. `/jul back` returnerer spilleren til posisjonen som ble lagret før siste arena-reise. Destinasjonene må settes på nytt i hver verden.
 
 ## Testing
 
@@ -166,4 +176,4 @@ GitHub Actions bygger modden og pakker JAR-filen. Et grønt bygg bekrefter kompi
 - skjulte blokkprops synkroniseres på nytt etter chunk-reload, slik at de ikke blir stående synlige utenfor /jul
 - Proxmiozz sitt rakettspor kan kontrolleres hos Xapham og skilles fra bevisene om dødsfallet
 
-Fasiten åpnes først 24. desember 2026, Europe/Oslo.
+Fasiten kan åpnes når som helst etter at etterforskningen er ferdig. Det er ingen datolås.
