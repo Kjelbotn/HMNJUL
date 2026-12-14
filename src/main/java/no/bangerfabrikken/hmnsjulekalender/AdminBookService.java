@@ -31,7 +31,7 @@ public final class AdminBookService {
         3. Hvor kom pakken fra, hvor ble den flyttet, og hvem hadde kontroll over sporene?
 
         Spillflyt
-        Alle fem kapitler kan gjennomføres samme dag. Hvert funn gir en skrevet bok. Spilleren må lese, levere dokumentet til riktig NPC og svare på deduksjonsspørsmål når to relevante dokumenter er funnet. Feil svar gir hint og nytt forsøk. Ingen manuell koblingskommando brukes.
+        Alle seks kapitler kan gjennomføres samme dag. Hvert funn gir en skrevet bok. Spilleren må lese, levere dokumentet til riktig NPC og svare på deduksjonsspørsmål når to relevante dokumenter er funnet. Feil svar gir hint og nytt forsøk. Ingen manuell koblingskommando brukes.
 
         SCENE 1 – POLITISTASJONEN
         Spilleren starter hos Proxmiozz.
@@ -150,7 +150,7 @@ public final class AdminBookService {
         RockThatClock – vedlikeholdsloggen
         «Dette er når systemet lagret linjen, ikke nødvendigvis når noen sto i rommet. Jeg har prøvd å forklare den forskjellen lenge. Det betyr ikke at jeg har redigert loggen.»
 
-        Spilleren må levere både meldingen og vedlikeholdsloggen til RockThatClock. Deretter er saken komplett når alle tolv deduksjoner og alle nødvendige leveringer er registrert.
+        Spilleren må levere både meldingen og vedlikeholdsloggen til RockThatClock. Deretter går saken inn i kapittel 6. De åtte siste hovedbevisene må også finnes, leveres og kobles før spilleren kan levere teori.
 
         DE TJUE DEDUKSJONENE
         1. Vaktliste + logg: faktisk aktivitet, men ingen navngitt person.
@@ -167,7 +167,7 @@ public final class AdminBookService {
         12. Logg + melding: noen advarte om tidsavvik; avsender og hensikt er ukjent.
 
         UTVIDET ETTERFORSKNING – ÅTTE NYE STEDER
-        Etter at de opprinnelige tolv sporene er levert til RockThatClock, fortsetter saken. Spilleren får åtte nye, personlige mål. Hvert funn er et hovedbevis, skal leveres til riktig NPC og kobles til et tidligere dokument før teorien kan leveres.
+        Når de tolv første hovedsporene er ferdig behandlet, åpnes kapittel 6 – den siste kontrollkjeden. De åtte nye stedene er obligatoriske deler av samme hovedhistorie, ikke valgfrie ekstramål. Hvert funn skal leveres til riktig NPC og kobles til et tidligere dokument før teorien kan leveres.
 
         13. Fengselscellene: Avhørsnotatet viser at en adgangsbrikke ble meldt savnet, men aldri fysisk levert tilbake. Proxmiozz innrømmer at saken ble lukket for lett.
         14. NerdOmegas lab: Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-symbolet og tidskildene. NerdOmega krever at spillerne skiller teknisk sammenheng fra identifikasjon.
@@ -255,14 +255,14 @@ public final class AdminBookService {
         VALGFRIE SIDESPOR
         bonus_sjopiratskip – anbefalt i kapteinens lugar på sjørøverskipet. Låses opp etter at hovedmanifestet er levert til Proxmiozz.
         bonus_casino_regnskap – anbefalt bak spillebordene/i casinoets bakrom. Låses opp etter at bonusmanifestet er funnet.
-        Disse to dokumentene er valgfrie og teller ikke i hovedsakens tolv bevis eller deduksjoner.
+        Disse to dokumentene er valgfrie og teller ikke i hovedsakens tjue bevis eller tjue deduksjoner.
         LFPSAS sine julebjeller: julebjelle_1, julebjelle_2 og julebjelle_3. Plasser dem i hagen: først i snøen, deretter ved lyslykten, til slutt ved grantreet. De låses opp i rekkefølge etter at LFPSAS har fortalt om dem. Alle tre leveres tilbake til LFPSAS for en engangsbelønning.
 
         KONTROLLER OPPSETTET
         Kjør:
         /jul admin setup
-        Du skal se 12/12 hovedbevis og 5/5 samtale-NPC-er. NPC-kontrollen ser bare entiteter i innlastede chunks. Hvis en NPC vises som MANGLER, reis til eller last inn området der den står og kjør kontrollen på nytt før du binder den på nytt. Hvis et bevis mangler, plasser det. /jul admin evidence list viser alle bevis, inkludert valgfrie.
-        Oppsettet krever ikke pathfinding eller dørregistrering.
+        Du skal se 20/20 hovedbevis og 5/5 samtale-NPC-er. NPC-kontrollen ser bare entiteter i innlastede chunks. Hvis en NPC vises som MANGLER, reis til eller last inn området der den står og kjør kontrollen på nytt før du binder den på nytt. Hvis et bevis mangler, plasser det. /jul admin evidence list viser alle bevis, inkludert valgfrie.
+        Oppsettet krever ikke pathfinding eller dørregistrering. Sørg for jetpack før bryggerikjelleren og test /bp før du bestemmer om CLASSIC-beviset skal ligge i lobbyen eller i labben.
 
         VALGFRITT – NPC-RUTER
         NPC-ene kan gå foran spilleren. Dette er bare ekstra animasjon og er ikke nødvendig for historien.
@@ -286,16 +286,16 @@ public final class AdminBookService {
         2. Testspilleren skriver /jul.
         3. Start hos Proxmiozz, finn vaktlisten, lever den og fortsett etter /jul status og /jul luke.
         4. Test at hver NPC åpnes i riktig kapittel, og at riktig dokument kan leveres.
-        5. Test alle tolv deduksjoner. Feil svar skal gi hint og la spilleren prøve igjen.
+        5. Test alle tjue deduksjoner. Feil svar skal gi hint og la spilleren prøve igjen.
         6. Test minst én surface-frame og én buried-cache med en vanlig spiller i claim.
         7. Test at cacheblokken gjenopprettes når spilleren går unna eller bruker /jul leave.
         8. Test RockThatClock sine to avhørsvalg, og at bare ett av alternativene kan velges.
-        9. Lever melding og vedlikeholdslogg til RockThatClock. Spilleren skal da kunne levere teori.
+        9. Fullfør deretter kapittel 6: cellene, labben, reaktoren, militærmuseet, bryggerikjelleren, puben, XMAS-lobbyen og CLASSIC-lobbyen. Hvert dokument skal leveres og kobles. Først etter alle tjue hovedbevis, tjueen leveringer og tjue deduksjoner kan spilleren levere teori.
 
         SPILLERKOMMANDOER
         /jul – start/gjenoppta etterforskningen.
         /jul status – fremdrift, kapittel og neste steg.
-        /jul luke – aktivt kapittel og oppgave.
+        /jul luke – aktivt kapittel og oppgave.\n        /jul koordinater – nøyaktig plassering av neste tilgjengelige hovedbevis.
         /jul bevis – liste funn.
         /jul bevis <id> – les et dokument.
         /jul sak – samlet etterforskningsmappe.
