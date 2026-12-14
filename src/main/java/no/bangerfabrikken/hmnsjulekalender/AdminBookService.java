@@ -27,7 +27,7 @@ public final class AdminBookService {
 
         SPILLERROLLEN
         Spillerne skal rekonstruere hendelsesforløpet. De må lete i verden, lese dokumenter, levere dem til riktige personer, velge seks avhørsretninger og løse tjue deduksjoner. NPC-ene gir informasjon, men de skal ikke fortelle spillerne hva de skal mene.
-        Ikke bekreft eller avkreft teorier før julaften. Ikke la en kode, et serienummer eller et adgangsspor bli omtalt som bevis på en bestemt person.
+        Ikke bekreft eller avkreft teorier før spillerne har levert en fullstendig begrunnet anklage og administratoren har valgt å avsløre fasiten. Ikke la en kode, et serienummer eller et adgangsspor bli omtalt som bevis på en bestemt person.
 
         KAPITTEL 1 – EN LISTE MED HULL
         Start hos Proxmiozz på politistasjonen. Finn vaktlisten i vaktkontoret og legg den fram for ham. Velg én oppfølging: konfronter ham med at han lot HMS sine inspeksjoner fortsette, eller spør om rakettene han sendte mot HMS sin base.
@@ -63,7 +63,7 @@ public final class AdminBookService {
 
         AVSLUTNING
         Spilleren åpner /jul sak. Alle tjue hovedbevis må være funnet, tjueen dokumentleveringer gjort, tjue deduksjoner løst og seks avhørsvalg tatt. Deretter leverer spilleren en begrunnet teori med /jul teori <navn> <begrunnelse>.
-        Fasiten er låst til 24. desember 2026, Europe/Oslo. Ikke skriv morderens navn i spillerbøker, NPC-dialog, skilt eller props.
+        Fasiten kan avsløres når etterforskningen er ferdig. Ikke skriv morderens navn i spillerbøker, NPC-dialog, skilt eller props.
 
         VALGFRITT
         LFPSAS kan be om tre messingbjeller i hagen. De gir en liten belønning, men er ikke del av drapssaken.
@@ -211,7 +211,7 @@ public final class AdminBookService {
         /jul admin setup – kontroller oppsett.
         /jul admin reset <spiller> – nullstill én spiller.
         /jul admin fasit – privat fasitstatus.
-        /jul admin fasit reveal – åpne fasiten når datoen tillater det.
+        /jul admin fasit reveal – publiser fasiten når spillerne er klare.
         /jul admin door add/remove/list – dører spillere og NPC-er kan åpne i /jul.
         /jul admin npc path ... – valgfrie NPC-ruter.
 
