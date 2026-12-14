@@ -510,7 +510,7 @@ public final class MysteryService {
                 + "\n§f/jul luke §7viser hvilket kapittel du er på og neste oppgave"
                 + "\n§f/jul koordinater §7viser nøyaktig plassering av neste tilgjengelige hovedbevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
-                + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer."
+                + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer. Hvis du gikk glipp av spørsmålet, bruk §f/jul sak §7for å få det vist på nytt."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
                 + "\n§f/jul leave §7avslutter modusen og fjerner dine midlertidige spor (mappen beholdes)"),
