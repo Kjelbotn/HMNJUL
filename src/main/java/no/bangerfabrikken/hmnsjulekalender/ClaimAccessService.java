@@ -79,6 +79,11 @@ public final class ClaimAccessService {
         if (original != null) setFtbBypass(player, original);
     }
 
+    /** Called by the evidence handler after it consumes a right-click event. */
+    public static void restoreTemporaryBypassAfterAction(ServerPlayer player) {
+        if (player != null) restoreTemporaryBypass(player);
+    }
+
     private static Object ftbManager() throws ReflectiveOperationException {
         Class<?> apiClass = Class.forName("dev.ftb.mods.ftbchunks.api.FTBChunksAPI");
         Object api = apiClass.getMethod("api").invoke(null);
@@ -195,7 +200,6 @@ public final class ClaimAccessService {
         // Do not break the shared world block. VirtualEvidenceService replaces it with
         // a chest packet for this player only; everyone else keeps seeing the original cover.
         event.setCanceled(true);
-        temporarilyEnableFtbBypass(player);
         player.displayClientMessage(Component.literal(
             "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig kiste kommer til syne bare for deg. "
                 + "Høyreklikk kisten for å undersøke innholdet."), false);
