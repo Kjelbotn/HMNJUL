@@ -204,6 +204,10 @@ public final class MysteryService {
                 "§7Etterforskningen er allerede aktiv. Skriv §f/jul bevis §7for å åpne mappen din."),
                 false);
         }
+        // Re-show the current task and any unanswered deduction prompts whenever
+        // the player opens /jul again, including after reconnecting or missing chat.
+        EasyNpcIntegration.notifyNextObjective(player);
+        notifyAvailableDeductions(player);
         return 1;
     }
 
