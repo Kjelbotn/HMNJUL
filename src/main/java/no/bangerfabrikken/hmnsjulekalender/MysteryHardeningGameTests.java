@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MysteryHardeningGameTests {
     private MysteryHardeningGameTests() {}
 
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_hardening")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "rollback_restore")
     public static void restoresTemporaryTrapdoorState(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -54,7 +54,7 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_hardening")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "rollback_replace")
     public static void doesNotOverwriteAnAdministratorReplacement(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -76,7 +76,7 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_hardening")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "rollback_serialization")
     public static void temporaryDoorJournalSurvivesSavedDataRoundTrip(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -95,7 +95,7 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_hardening")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "evidence_isolation")
     public static void evidenceContainersAreIndependentAndPickupOnly(GameTestHelper helper) {
         AtomicInteger firstPickup = new AtomicInteger();
         AtomicInteger secondPickup = new AtomicInteger();
@@ -126,7 +126,7 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_hardening")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "evidence_close")
     public static void closingWithoutTakingDoesNotCollectEvidence(GameTestHelper helper) {
         AtomicInteger pickupCount = new AtomicInteger();
         SimpleContainer contents = EvidenceChestService.createContents(
@@ -140,7 +140,7 @@ public final class MysteryHardeningGameTests {
     }
 
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_inventory")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "inventory_reconnect")
     public static void restoresInventoryAndSelectedSlotAfterReconnect(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         player.getInventory().clearContent();
@@ -183,7 +183,7 @@ public final class MysteryHardeningGameTests {
     }
 
     @SuppressWarnings("removal")
-    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "mystery_inventory")
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100, batch = "inventory_full")
     public static void fullInventoryCanStillTakeEvidenceFromChest(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         for (int slot = 0; slot < player.getInventory().items.size(); slot++) {
