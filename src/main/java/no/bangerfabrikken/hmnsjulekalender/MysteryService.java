@@ -844,16 +844,71 @@ public final class MysteryService {
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
-        report.append("§7Dette er det materialet faktisk støtter. Skill mellom observasjoner og antakelser.\n");
-        report.append("§7Bevis funnet: §f").append(data.evidenceFor(player).stream()
+        report.append("§7Dette er en samlet rekonstruksjon av én hendelse. De åtte nye stedene er flettet inn i samme tidslinje – ikke en ekstra sak.\n");
+        report.append("§7Funn: §f").append(data.evidenceFor(player).stream()
                 .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count())
-            .append("§7/§f").append(EvidenceCatalog.storyEvidence().size())
-            .append(" §8| §7Bevis lagt fram: §f").append(completedDeliveryCount(data, player))
+            .append("§7/§f20 §8| §7Leveringer: §f").append(completedDeliveryCount(data, player))
             .append("§7/§f").append(REQUIRED_DELIVERIES.length)
-            .append(" §8| §7Sammenhenger: §f").append(completedLinkCount(data, player))
-            .append("§7/§f").append(REQUIRED_LINKS.size()).append("\n\n");
+            .append(" §8| §7Deduksjoner: §f").append(completedLinkCount(data, player))
+            .append("§7/§f20 §8| §7Avhørsvalg: §f").append(EasyNpcIntegration.interrogationChoiceNotes(player).size())
+            .append("§7/§f6\n\n");
 
-        report.append("§e§lETTERFORSKNINGSBRETT\n");
+        report.append("§e§l1. ADGANG OG KONTROLLKJEDE\n");
+        if (data.hasEvidence(player, "vaktliste"))
+            report.append("§f• Vaktlisten ble endret etter utskrift, uten initialer.\n");
+        if (data.hasEvidence(player, "cell_report"))
+            report.append("§f• Avhørsnotatet viser at brikke 04-17 ble meldt tilbake uten fysisk signatur.\n");
+        if (data.hasEvidence(player, "inventar"))
+            report.append("§f• Inventarlisten viser at brikken ble lukket administrativt, ikke dokumentert fysisk levert.\n");
+        report.append("§7Betydning: Noen kan ha hatt tilgang lenger enn papirene tilsier. Ingen av dokumentene navngir brukeren.\n");
+
+        report.append("\n§e§l2. TID, VITNER OG TEKNISKE MÅLINGER\n");
+        if (data.hasEvidence(player, "hms_logg"))
+            report.append("§f• Vedlikeholdsloggen registrerer aktivitet i fjerde etasje etter planlagt stengetid.\n");
+        if (data.hasEvidence(player, "analyse"))
+            report.append("§f• NerdOmegas tidslinje har to mulige klokkesett og mangler en uavhengig bekreftelse.\n");
+        if (data.hasEvidence(player, "lab_samples"))
+            report.append("§f• Laboratoriet fant samme trådtype, tre-strek-merke og et avvik på tre minutter.\n");
+        if (data.hasEvidence(player, "vitne_notat"))
+            report.append("§f• LFPSAS så lys og en skikkelse ved servicegangen, men ikke ansiktet.\n");
+        if (data.hasEvidence(player, "reactor_report"))
+            report.append("§f• Reaktoren hadde et kort spenningsfall, og heisen tok en tur uten registrert bruker.\n");
+        if (data.hasEvidence(player, "pub_note"))
+            report.append("§f• NerdOmega skrev en advarsel til HMS, men kan ikke bevise at den ble sendt eller lest.\n");
+        if (data.hasEvidence(player, "melding"))
+            report.append("§f• Den avbrutte meldingen ber etterforskeren kontrollere det første klokkeslettet.\n");
+        report.append("§7Betydning: Serverlogg, veggklokke, strømrapport og menneskelig observasjon må vurderes hver for seg.\n");
+
+        report.append("\n§e§l3. RUTE OG FORFLYTNING AV PAKKEN\n");
+        if (data.hasEvidence(player, "skisse"))
+            report.append("§f• En rød rute er lagt til i en senere versjon av HMS HQ-skissen.\n");
+        if (data.hasEvidence(player, "leveranse"))
+            report.append("§f• Xapham flyttet en forseglet pakke uten vanlig mottakskvittering.\n");
+        if (data.hasEvidence(player, "sjopiratskip_manifest"))
+            report.append("§f• Skipsmanifestet viser en 17,4 kilos kasse med referansen NORDLYS-17 og avskåret mottakerfelt.\n");
+        if (data.hasEvidence(player, "brewery_ledger"))
+            report.append("§f• Bryggeriets fraktbok viser en betaling og samme vekt før den offisielle flyttingen.\n");
+        report.append("§7Betydning: Sporene støtter en planlagt rute fra HMS HQ via et mellomledd til sentrum. Innhold og mottaker er ikke bevist.\n");
+
+        report.append("\n§e§l4. PENGESPOR OG GAMLE MERKER\n");
+        if (data.hasEvidence(player, "casino_regnskap"))
+            report.append("§f• Casinoet delte en betaling i to poster for å holde NORDLYS-17 ute av protokollen.\n");
+        if (data.hasEvidence(player, "museum_catalog"))
+            report.append("§f• Museet viser at R.K. var en roterende kontrollkode brukt av flere, ikke et sikkert navn.\n");
+        if (data.hasEvidence(player, "xmas_symbol"))
+            report.append("§f• XMAS-arkivet viser at tre-strek-merket eksisterte før profiloverføringen.\n");
+        report.append("§7Betydning: Koder og serienummer kan knytte dokumenter sammen, men må ikke forveksles med en bestemt person.\n");
+
+        report.append("\n§e§l5. KLOKKEVERK OG OPERATØRIDENTITET\n");
+        if (data.hasEvidence(player, "clockwork_note"))
+            report.append("§f• Kalibreringslappen viser en redstone-krets som kan stoppe veggklokken mens serverloggen fortsetter.\n");
+        if (data.hasEvidence(player, "operator_ledger"))
+            report.append("§f• Operatørprotokollen knytter en eldre nøkkel til HMS og en senere profiloverføring.\n");
+        if (data.hasEvidence(player, "classic_token"))
+            report.append("§f• CLASSIC-kortet viser at nøkkel 04-17 beholdt lesetilgang til eldre logger etter overføringen.\n");
+        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\n");
+
+        report.append("\n§e§lETTERFORSKNINGSBRETT – 20 DEDUKSJONER\n");
         for (EvidenceLink link : REQUIRED_LINKS) {
             if (data.hasEvidenceConnection(player, link.first(), link.second())) {
                 report.append("§a✓ §f").append(link.title()).append("\n");
@@ -861,142 +916,24 @@ public final class MysteryService {
                 report.append("§6• §f").append(link.title()).append(" §8– §7klar til å vurderes\n");
             }
         }
-        report.append("\n");
 
-        List<String> interrogationNotes = EasyNpcIntegration.interrogationChoiceNotes(player);
-        report.append("§e§lAVHØRSVALG OG TILLEGGSMOMENTER\n");
-        if (interrogationNotes.isEmpty()) {
-            report.append("§8Ingen valgfrie avhør er gjennomført ennå. Når du har lagt fram et relevant bevis for en NPC, kan du følge opp saken på to ulike måter.\n");
+        report.append("\n§e§lAVHØR – DINE SEKS VALG\n");
+        List<String> notes = EasyNpcIntegration.interrogationChoiceNotes(player);
+        if (notes.isEmpty()) {
+            report.append("§8Du har ennå ikke valgt avhørsretning. Etter relevante leveringer må du åpne NPC-samtalen igjen og velge hvordan du vil følge opp.\n");
         } else {
-            for (String note : interrogationNotes) {
-                report.append("§b• §f").append(note).append("\n");
-            }
-            report.append("§7Disse forklaringene gir kontekst, men er ikke selvstendige bevis.\n");
-        }
-        report.append("\n");
-
-        boolean accessFound = data.hasEvidence(player, "vaktliste")
-            || data.hasEvidence(player, "inventar");
-        report.append("§e§l1. TILGANG OG ADGANGSBRIKKER\n");
-        if (accessFound) {
-            if (data.hasEvidence(player, "vaktliste")) {
-                report.append("§f• Vaktlisten er endret etter utskrift, uten initialer.\n");
-            }
-            if (data.hasEvidence(player, "inventar")) {
-                report.append("§f• Inventarlisten har en brikke uten signert retur og et duplisert brikkenummer.\n");
-            }
-            report.append("§7Foreløpig betydning: Registreringene kan ikke alene bekrefte hvem som hadde tilgang.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå.\n");
+            for (String note : notes) report.append("§b• §f").append(note).append("\n");
+            report.append("§7Valgene viser hva du presset fram – de erstatter ikke dokumentbevis.\n");
         }
 
-        boolean timeFound = data.hasEvidence(player, "hms_logg")
-            || data.hasEvidence(player, "analyse")
-            || data.hasEvidence(player, "vitne_notat")
-            || data.hasEvidence(player, "melding");
-        report.append("\n§e§l2. TIDSLINJE OG OBSERVASJONER\n");
-        if (timeFound) {
-            if (data.hasEvidence(player, "hms_logg")) {
-                report.append("§f• Vedlikeholdsloggen registrerer aktivitet etter planlagt stengetid.\n");
-            }
-            if (data.hasEvidence(player, "analyse")) {
-                report.append("§f• NerdOmega har to tidslinjer som begge mangler uavhengig bekreftelse.\n");
-            }
-            if (data.hasEvidence(player, "vitne_notat")) {
-                report.append("§f• Et vitne så lys og en skikkelse, men kunne ikke identifisere personen eller klokkeslettet sikkert.\n");
-            }
-            if (data.hasEvidence(player, "melding")) {
-                report.append("§f• En anonym melding advarer mot å stole på det første klokkeslettet.\n");
-            }
-            report.append("§7Foreløpig betydning: Systemtid, veggklokke og menneskelig observasjon må ikke blandes sammen.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå.\n");
-        }
-
-        boolean movementFound = data.hasEvidence(player, "skisse")
-            || data.hasEvidence(player, "leveranse");
-        report.append("\n§e§l3. RUTE OG FORFLYTNING\n");
-        if (movementFound) {
-            if (data.hasEvidence(player, "skisse")) {
-                report.append("§f• En senere rød markering viser en mulig rute fra varemottaket via servicegangen.\n");
-            }
-            if (data.hasEvidence(player, "leveranse")) {
-                report.append("§f• En forseglet pakke ble registrert ved varemottaket, men mottakeren er ukjent.\n");
-            }
-            report.append("§7Foreløpig betydning: En pakke kan ha blitt flyttet inn via servicegangen, men dokumentene viser ikke hvem som tok imot den.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå.\n");
-        }
-
-        boolean cityTrailFound = data.hasEvidence(player, "sjopiratskip_manifest")
-            || data.hasEvidence(player, "casino_regnskap");
-        report.append("\n§e§l4. SENTRUM, LAST OG PENGESPOR\n");
-        if (cityTrailFound) {
-            if (data.hasEvidence(player, "sjopiratskip_manifest")) {
-                report.append("§f• Manifestet viser en 17,4 kilos kasse med referansen NORDLYS-17 og et avskåret mottakerfelt.\n");
-            }
-            if (data.hasEvidence(player, "casino_regnskap")) {
-                report.append("§f• Casinoets regnskap viser to delbetalinger med samme referanse og merknaden om å holde lasten ute av protokollen.\n");
-            }
-            report.append("§7Foreløpig betydning: En skjult betaling kan knyttes til transporten. HMS hadde notert samme referanse, så han kan ha begynt å undersøke pengesporet. Det er en mulig motivlinje – ikke bevis for hvem som drepte ham. «R.K.» er fortsatt uidentifisert.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå.\n");
-        }
-
-        boolean identityTrailFound = data.hasEvidence(player, "clockwork_note")
-            || data.hasEvidence(player, "operator_ledger");
-        report.append("\n§e§l5. KLOKKEVERK OG OPERATØRIDENTITET\n");
-        if (identityTrailFound) {
-            if (data.hasEvidence(player, "clockwork_note")) {
-                report.append("§f• Kalibreringslappen viser en redstone-krets som kan stanse veggklokken mens serverloggen fortsetter.\n");
-            }
-            if (data.hasEvidence(player, "operator_ledger")) {
-                report.append("§f• Operatørprotokollen viser samme nøkkel ved HMS og R.K., og at HMS-avatarens profil ble fjernet via administrativ overføring.\n");
-            }
-            report.append("§7Foreløpig betydning: Tidsmanipulering og en mulig identitetsoverføring kan knyttes til samme tekniske spor. Det kan være en iscenesatt avvikling av HMS-identiteten, men et ufullstendig logguttrekk beviser ikke hvem som utførte den.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå.\n");
-        }
-
-        boolean followUpFound = data.hasEvidence(player, "cell_report")
-            || data.hasEvidence(player, "lab_samples")
-            || data.hasEvidence(player, "reactor_report")
-            || data.hasEvidence(player, "museum_catalog")
-            || data.hasEvidence(player, "brewery_ledger")
-            || data.hasEvidence(player, "pub_note")
-            || data.hasEvidence(player, "xmas_symbol")
-            || data.hasEvidence(player, "classic_token");
-        report.append("\n§e§l6. DEN SISTE KONTROLLKJEDEN\n");
-        if (followUpFound) {
-            if (data.hasEvidence(player, "cell_report"))
-                report.append("§f• Avhørsnotatet viser at adgangsbrikken ble meldt savnet, men aldri fysisk levert tilbake.\n");
-            if (data.hasEvidence(player, "lab_samples"))
-                report.append("§f• Laboratoriet fant sammenfall mellom tråd, symbol og tidskilder, men ingen personidentifikasjon.\n");
-            if (data.hasEvidence(player, "reactor_report"))
-                report.append("§f• Strøm- og heisrapporten viser et kort avvik og en tur uten registrert bruker.\n");
-            if (data.hasEvidence(player, "museum_catalog"))
-                report.append("§f• Militærmuseet viser at R.K. var en eldre operatørkode brukt av flere.\n");
-            if (data.hasEvidence(player, "brewery_ledger"))
-                report.append("§f• Fraktboken viser at transporten kan ha vært planlagt før den offisielle flyttingen.\n");
-            if (data.hasEvidence(player, "pub_note"))
-                report.append("§f• NerdOmega skrev en advarsel til HMS, men det er ikke bekreftet at den ble lest.\n");
-            if (data.hasEvidence(player, "xmas_symbol"))
-                report.append("§f• XMAS-kortet viser at tre-strek-symbolet var i bruk før overføringen.\n");
-            if (data.hasEvidence(player, "classic_token"))
-                report.append("§f• CLASSIC-kortet deler serienummer med den gamle operatørnøkkelen, men sier ikke hvem som bar det.\n");
-            report.append("§7Foreløpig betydning: De siste stedene tester de samme sporene uavhengig. De styrker eller avgrenser hypoteser, men ingen av dem er en tilståelse.\n");
-        } else {
-            report.append("§8Ikke undersøkt ennå. Når den opprinnelige saken er ferdig, åpnes disse åtte kontrollstedene i rekkefølge.\n");
-        }
-
-        report.append("\n§6§lHVA MANGLER FØR EN KONKLUSJON?\n");
+        report.append("\n§e§lHVA MANGLER FØR EN KONKLUSJON?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort og alle tjue sammenhenger er vurdert.\n");
-            report.append("§fDu har nå flere sporlinjer å veie mot hverandre: adgang, tid, transport, betaling, operatøridentitet, strømavvik, advarsler og eldre arkivspor.\n");
-            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Forklar hvordan sporene støtter konklusjonen. Du får ikke vite om du har rett før fasiten åpnes.");
+            report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort, alle tjue deduksjoner er løst og alle seks avhørsvalg er tatt.\n");
+            report.append("§fDu har rekonstruert adgang, tidslinje, transport, betaling, tekniske spor og identitetsoverføring. Nå må du selv vurdere hvilken forklaring som best passer helheten.\n");
+            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Fasiten er fortsatt låst til julaften.");
         } else {
-            report.append("§7Du må fullføre de gjenstående funnene og legge dokumentene fram for riktige personer.\n");
-            report.append("§aNeste steg: §f").append(EasyNpcIntegration.objectiveFor(player));
+            report.append("§7Neste konkrete handling: §f").append(EasyNpcIntegration.objectiveFor(player));
+            report.append("\n§7Hvis du gikk glipp av et spørsmål, åpne §f/jul sak §7på nytt. Bruk §f/jul koordinater §7når du skal finne neste dokument.");
         }
 
         source.sendSuccess(() -> Component.literal(report.toString()), false);
