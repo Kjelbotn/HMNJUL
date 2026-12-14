@@ -71,7 +71,7 @@ Når den opprinnelige saken er ferdig behandlet, åpnes åtte obligatoriske oppf
 7. **BlockParty XMAS-lobbyen:** Finn symbolkortet og ta det med til NerdOmega.
 8. **BlockParty CLASSIC-lobbyen:** Finn operatørkortet og ta det med til NerdOmega. Hvis /bp tvinger spilleren inn i en kamp eller kortet ikke kan tas med ut, bruker arrangøren reservekopien i NerdOmegas lab.
 
-Etter siste levering skal spilleren ha behandlet alle 20 hovedbevis, gjort 21 nødvendige NPC-leveringer og løst 20 deduksjoner. Først da kan en endelig teori leveres. Fasiten forblir låst til julaften.
+Hvert av de åtte siste funnene har en egen obligatorisk deduksjon. Spilleren må løse den før neste sted låses opp, og deretter levere dokumentet til riktig NPC. Etter siste levering skal spilleren ha behandlet alle 20 hovedbevis, gjort 21 nødvendige NPC-leveringer og løst 20 deduksjoner. Først da kan en endelig teori leveres. Fasiten forblir låst til julaften.
 
 ## De 20 hovedbevisene
 
