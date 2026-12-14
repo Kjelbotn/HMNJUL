@@ -70,6 +70,22 @@ public final class JulModeService {
         return wasActive;
     }
 
+    /**
+     * Disconnect is different from an in-game leave: PlayerLoggedOutEvent can run
+     * after the player has been removed from PlayerList. Keep the durable inventory
+     * snapshot intact and restore it on the next login, when saveAll() includes them.
+     */
+    public static void disconnect(ServerPlayer player) {
+        if (player == null) return;
+        ACTIVE_PLAYERS.remove(player.getUUID());
+        NPCSceneService.cancel(player);
+        ClaimAccessService.onDisconnect(player);
+        if (ACTIVE_PLAYERS.isEmpty()) {
+            SESSION_DOOR_KEYS.clear();
+            recoverTemporaryWorldChanges(player.getServer());
+        }
+    }
+
     public static void recoverInventory(ServerPlayer player) {
         if (player != null && MysterySavedData.get(player.serverLevel()).hasOriginalInventory(player)) {
             restoreInventory(player);
