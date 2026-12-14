@@ -2,6 +2,8 @@
 
 **Versjon 1.0.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
+Full administratorhåndbok ligger i [`docs/ADMIN_HANDBOOK.md`](docs/ADMIN_HANDBOOK.md). Den kan også gis i spillet med `/jul admin bok oppsett`.
+
 Et spillerbasert julekrim-mysterium for FTB: HMN. Spillerne rekonstruerer én hendelse gjennom 20 hovedbevis, 21 dokumentleveringer, 20 deduksjoner og seks avhørsvalg. Alle seks kapitler og den endelige fasiten kan gjennomføres samme dag. Det finnes ingen kalender- eller datolås.
 
 De åtte tidligere tilleggsstedene er nå flettet inn i hovedhistorien: politistasjonens celler, NerdOmegas lab og pub, Xaphams reaktorkontrollrom, Proxmiozz Militærmuseum og bryggeri, samt BlockParty XMAS- og CLASSIC-lobbyene.
@@ -147,14 +149,20 @@ Test `/bp` før arrangementet. Hvis spilleren blir tvunget inn i en kamp eller i
 
 - `/jul admin bok handling` – regibok.
 - `/jul admin bok oppsett` – oppsettmanual.
-- `/jul admin setup` – kontroller bevis og NPC-bindinger.
+- `/jul admin setup` – kontroller bevis, NPC-bindinger, ruter, props og dører.
+- `/jul admin guide` – kort oppsettsguide i chatten.
 - `/jul admin evidence list` – bevisplasseringer.
 - `/jul admin evidence place <id> surface|buried` – plasser bevis.
 - `/jul admin evidence remove <id>` – fjern bevisplassering.
 - `/jul admin prop add/remove/list` – administrer blokkprops.
+- `/jul admin door add/remove/list` – tillat dører, falluker og porter i `/jul`.
+- `/jul admin npc bind-nearest` – bind nærmeste godkjente samtale-NPC.
+- `/jul admin npc bind <targets>` – bind valgte Easy NPC-er; navnet HMS gir kropp-prop.
+- `/jul admin npc bind-prop <targets>` – bind Easy NPC-er som stille rekvisitter.
 - `/jul admin reset <spiller>` – nullstill én spiller.
 - `/jul admin fasit` – privat fasitstatus.
-- `/jul admin fasit reveal` – publiser fasiten når etterforskningen er ferdig.
+- `/jul admin fasit reveal` – publiser den globale fasiten når etterforskningen er ferdig.
+- `/jul admin fasit set <morder> <forklaring>` – overstyr fasit og forklaring manuelt.
 - `/jul admin bp set classic` – lagre CLASSIC-destinasjonen der du står.
 - `/jul admin bp set xmas` – lagre XMAS-destinasjonen der du står.
 
