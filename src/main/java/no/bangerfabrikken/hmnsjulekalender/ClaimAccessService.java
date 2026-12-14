@@ -189,6 +189,12 @@ public final class ClaimAccessService {
             return;
         }
 
+        // FTB Chunks checks protection during the break event, not the earlier
+        // right-click event. Temporarily enable the player's existing bypass here
+        // so a valid buried clue can be searched inside a claimed area. The
+        // LOWEST-priority handler restores the original value after this event.
+        temporarilyEnableFtbBypass(player);
+
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.revealBuriedCache(player, evidenceId)) {
             event.setCanceled(true);
