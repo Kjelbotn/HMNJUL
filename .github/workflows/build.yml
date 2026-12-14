@@ -22,6 +22,7 @@ jobs:
       - name: Verify embedded GameTest template
         shell: bash
         run: |
+          set -euo pipefail
           echo "Generated resources:"
           find build/generated/gameTestResources -type f -print
           echo "Processed resources:"
@@ -29,15 +30,15 @@ jobs:
           JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
           echo "JAR template entries:"
-          jar tf "$JAR" | grep -E '^data/hmns_julekalender/(structure|structures)/empty\.nbt      - name: Upload mod jar
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: HMNs-Julekalender
-          path: build/libs/*.jar
-
+          jar tf "$JAR" | grep -E '^data/hmns_julekalender/structures/empty\.nbt$'
       - name: Run NeoForge GameTests
-        run: gradle runGameTestServer --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle runGameTestServer --no-daemon 2>&1 | tee gametest.log
+          grep -Eq '7 tests are now running' gametest.log
+          ! grep -q 'No test functions were given' gametest.log
+          ! grep -q 'Missing test structure' gametest.log
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
