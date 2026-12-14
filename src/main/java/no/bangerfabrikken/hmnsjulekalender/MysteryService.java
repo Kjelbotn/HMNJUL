@@ -193,11 +193,11 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
-                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg papirsporet fra HMS HQ til sjørøverskipet og casinoet. Ikke forveksle et spor med en identifikasjon. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
-                    + "\n\n§6§lFEM KAPITLER + ÅTTE EKSTRA OPPDRAG"
-                    + "\n§7Alle kapitlene og de åtte ekstra oppdragene kan gjennomføres samme dag. Du må finne tjue hovedbevis, levere dem til riktige NPC-er og løse tjue deduksjoner før du kan levere teorien."
-                    + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."
-                    + "\n§7Skriv §f/jul luke §7for å se neste konkrete oppgave."),
+                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg sporene fra politistasjonen via HMS HQ, sjørøverskipet og casinoet til de siste kontrollstedene. Hvert funn peker videre til en bestemt person eller et bestemt dokument. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
+                    + "\n\n§6§lSEKS KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
+                    + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, legg fram de 21 nødvendige dokumentleveringene og løs 20 deduksjoner. De åtte siste stedene er en integrert del av hovedhistorien, ikke valgfrie sideoppdrag."
+                    + "\n§7Du får alltid ett konkret neste steg etter funn og leveringer. Bruk §f/jul luke §7for neste oppgave, §f/jul koordinater §7for nøyaktig søkepunkt og §f/jul bevis §7for mappen."
+                    + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
@@ -404,7 +404,7 @@ public final class MysteryService {
         String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f5"
+                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
                 + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
                 + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
                 + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
@@ -432,14 +432,14 @@ public final class MysteryService {
         int episode = EasyNpcIntegration.chapterFor(player);
         String title = EasyNpcIntegration.episodeTitle(episode);
         StringBuilder message = new StringBuilder("§c§lJULEKALENDEREN – HVEM DREPTE HMS?\n");
-        message.append("§6§lKAPITTEL ").append(episode).append(" AV 5 §8» §f").append(title).append("\n");
+        message.append("§6§lKAPITTEL ").append(episode).append(" AV 6 §8» §f").append(title).append("\n");
         message.append("§7Status: §aEtterforskningen er åpen.\n")
             .append("§eNeste oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
         if (data.hasInterview(player, "lfpsas_topic_5")) {
             message.append("\n\n§d§lVALGFRITT JULEOPPDRAG §8» §fHjelp LFPSAS med å finne julebjellene: ")
                 .append(gardenBellCount(data, player)).append("/3 funnet.");
         }
-        message.append("\n\n§8Alle kapitler kan fullføres samme dag. Den endelige fasiten åpnes 24. desember 2026 (norsk tid).");
+        message.append("\n\n§8Alle kapitler kan fullføres samme dag. Bruk /jul koordinater hvis du trenger nøyaktig søkepunkt. Den endelige fasiten åpnes 24. desember 2026 (norsk tid).");
         source.sendSuccess(() -> Component.literal(message.toString()), false);
         return 1;
     }
@@ -452,12 +452,59 @@ public final class MysteryService {
         return count;
     }
 
+    /** Shows the exact placement of the next currently available main clue, if configured. */
+    public static int showNextCoordinates(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Koordinater kan bare vises for en spiller."));
+            return 0;
+        }
+        if (!JulModeService.isActive(player)) {
+            source.sendFailure(Component.literal("Start etterforskningen med /jul først."));
+            return 0;
+        }
+
+        String evidenceId = EasyNpcIntegration.nextEvidenceIdFor(player);
+        if (evidenceId == null) {
+            source.sendSuccess(() -> Component.literal(
+                "§6§lINGET NYTT SØKEPUNKT §8» §f" + EasyNpcIntegration.objectiveFor(player)
+                    + "\n§7Du har enten funnet neste dokument allerede, eller må levere et bevis/løse en deduksjon først."),
+                false);
+            return 1;
+        }
+
+        EvidenceCatalog.Evidence evidence = EvidenceCatalog.get(evidenceId).orElse(null);
+        if (evidence == null) return 0;
+        MysterySavedData.EvidencePlacement placement =
+            MysterySavedData.get(player.serverLevel()).evidencePlacement(evidenceId);
+        if (placement == null) {
+            source.sendFailure(Component.literal(
+                "§cNeste bevis er §f" + evidence.title() + "§c ved " + evidence.location()
+                    + ", men administrator har ikke plassert det ennå. Be arrangøren kjøre /jul admin setup."));
+            return 0;
+        }
+
+        BlockPos pos = placement.isBuried() ? placement.anchor() : placement.displayPosition();
+        String method = placement.isBuried()
+            ? "Grav opp akkurat denne dekkblokken med en spade. En personlig cache vises i hullet."
+            : "Se etter den registrerte bevisrammen på dette punktet og høyreklikk den.";
+        source.sendSuccess(() -> Component.literal(
+            "§6§lNESTE SØKEPUNKT §8» §f" + evidence.title()
+                + "\n§7Sted: §f" + evidence.location()
+                + "\n§7Koordinater: §e" + pos.getX() + " " + pos.getY() + " " + pos.getZ()
+                + "\n§7Dimensjon: §f" + placement.dimension()
+                + "\n§7" + method
+                + "\n§8Når du har funnet dokumentet, les det og følg NESTE STEG i boka."),
+            false);
+        return 1;
+    }
+
     public static int help(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal(
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
                 + "\n§f/jul bevis §7viser mappen"
                 + "\n§f/jul bevis <id> §7leser et funnet bevis"
                 + "\n§f/jul luke §7viser hvilket kapittel du er på og neste oppgave"
+                + "\n§f/jul koordinater §7viser nøyaktig plassering av neste tilgjengelige hovedbevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
                 + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
@@ -476,7 +523,7 @@ public final class MysteryService {
         if (found.isEmpty()) {
             source.sendSuccess(() -> Component.literal(
                 "§6§lETTERFORSKNINGSMAPPEN\n§7Du har ikke registrert noen bevis ennå. "
-                    + "Start hos Proxmiozz på politistasjonen. Han sender deg videre til HMS HQ for å lete etter den første vedlikeholdsloggen."),
+                    + "Start hos Proxmiozz på politistasjonen. Han ber deg finne vaktlisten på stasjonen og legge den fram for ham. Først etterpå låses vedlikeholdsloggen ved HMS HQ opp."),
                 false);
             return 1;
         }
