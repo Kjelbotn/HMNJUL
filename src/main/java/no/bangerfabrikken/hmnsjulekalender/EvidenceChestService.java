@@ -52,7 +52,14 @@ public final class EvidenceChestService {
             return false;
         }
 
-        SimpleContainer contents = new SimpleContainer(9);
+        SimpleContainer contents = new SimpleContainer(9) {
+            @Override
+            public boolean canPlaceItem(int slot, ItemStack stack) {
+                // The item is a one-way pickup. Prevent players from moving it between
+                // chest slots and accidentally recording a clue without taking it out.
+                return false;
+            }
+        };
         contents.setItem(EVIDENCE_SLOT, evidenceItem);
         AtomicBoolean secured = new AtomicBoolean(false);
 
