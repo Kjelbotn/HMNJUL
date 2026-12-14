@@ -193,9 +193,9 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
                     + "§fKvelden før juleavslutningen ble HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller hvem som var der.\n"
-                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble en uregistrert pakke flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Følg sporene fra politistasjonen via HMS HQ, sjørøverskipet og casinoet til de siste kontrollstedene. Hvert funn peker videre til en bestemt person eller et bestemt dokument. Start hos Proxmiozz på politistasjonen. Fasiten er låst til julaften."
+                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble pakken flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Sporene går fra politistasjonen og HMS HQ via låven, labben, servicegangen, reaktoren, sjørøverskipet, bryggeriet, casinoet, museet, puben og BlockParty-arkivene. Hvert sted er en del av samme hendelse. Start hos Proxmiozz på politistasjonen."
                     + "\n\n§6§lSEKS KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
-                    + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, legg fram de 21 nødvendige dokumentleveringene og løs 20 deduksjoner. De åtte siste stedene er en integrert del av hovedhistorien, ikke valgfrie sideoppdrag."
+                    + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, gjør 21 nødvendige dokumentleveringer, løs 20 deduksjoner og ta seks avhørsvalg. Hvert nytt sted åpnes av det forrige funnet – ingen steder er sideoppdrag."
                     + "\n§7Du får alltid ett konkret neste steg etter funn og leveringer. Bruk §f/jul luke §7for neste oppgave, §f/jul koordinater §7for nøyaktig søkepunkt og §f/jul bevis §7for mappen."
                     + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."),
                 false);
@@ -995,13 +995,13 @@ public final class MysteryService {
         }
         if (EasyNpcIntegration.chapterFor(player) < 6) {
             source.sendFailure(Component.literal(
-                "§cKapittel 6 – den siste kontrollkjeden – er ikke åpnet ennå. Fullfør den opprinnelige saken, inkludert leveringen av vedlikeholdsloggen og meldingen til RockThatClock."));
+                "§cKapittel 6 – den siste gjesten – er ikke åpnet ennå. Følg den sammenhengende historien gjennom XMAS-arkivet og de siste sporene om operatørnøkkelen."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
-                "§cDu er ikke ferdig med etterforskningen. Alle tjue hovedbevis må finnes, alle tjueen nødvendige leveringer må gjøres, og alle tjue sammenhenger må vurderes før du kan levere en endelig teori."));
+                "§cDu er ikke ferdig med etterforskningen. Alle tjue hovedbevis må finnes, alle tjueen nødvendige leveringer må gjøres, alle tjue deduksjoner må løses og alle seks avhørsvalg må tas før du kan levere en endelig teori."));
             source.sendSuccess(() -> Component.literal(
                 "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                     + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
