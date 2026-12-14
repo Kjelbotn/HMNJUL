@@ -691,7 +691,7 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6Registrerte mysteriprops: §f" + data.mysteryPropCount()
             + " §8| §7skjules for spillere uten /jul. Bruk /jul admin prop list for oversikt."), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
-            + " §8| §7NPC-ruter åpner bare dører som er registrert med §f/jul admin door add§7."), false);
+            + " §8| §7VIKTIG: Spillere i /jul kan bare åpne registrerte dører/falluker/porter. Registrer alle som trengs i historien med §f/jul admin door add§7, også uten NPC-ruter."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
         return placedCount == mainEvidence.size() && boundNpcCount == requiredNpcs.size() ? 1 : 0;
     }
