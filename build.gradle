@@ -82,47 +82,14 @@ tasks.register("generateGameTestStructure") {
     doLast {
         def target = structureFile.get().asFile
         target.parentFile.mkdirs()
-        def output = new DataOutputStream(new java.util.zip.GZIPOutputStream(
-            new FileOutputStream(target)
-        ))
-        try {
-            // Root compound
-            output.writeByte(10)
-            output.writeUTF("")
-            // DataVersion: Minecraft 1.21.1
-            output.writeByte(3)
-            output.writeUTF("DataVersion")
-            output.writeInt(3955)
-            // Size: 3 x 3 x 3 (the GameTest helper uses an interior coordinate)
-            output.writeByte(9)
-            output.writeUTF("size")
-            output.writeByte(3)
-            output.writeInt(3)
-            output.writeInt(3)
-            output.writeInt(3)
-            // Palette with one air block state
-            output.writeByte(9)
-            output.writeUTF("palette")
-            output.writeByte(10)
-            output.writeInt(1)
-            output.writeByte(8)
-            output.writeUTF("Name")
-            output.writeUTF("minecraft:air")
-            output.writeByte(0)
-            // Empty lists are encoded with TAG_End as their element type.
-            output.writeByte(9)
-            output.writeUTF("blocks")
-            output.writeByte(0)
-            output.writeInt(0)
-            output.writeByte(9)
-            output.writeUTF("entities")
-            output.writeByte(0)
-            output.writeInt(0)
-            // End root compound
-            output.writeByte(0)
-        } finally {
-            output.close()
-        }
+        // A validated Minecraft 1.21.1 empty structure template, taken from a working
+        // NeoForge 1.21.1 GameTest project. Keeping it as Base64 avoids hand-writing NBT.
+        def templateBase64 = """
+            H4sIAAAAAAAC/z2LwQrCMBAFnyRqEhH/x7PnHr2vZYXFNinZPfXrm0h1YHi8
+            wyQgwqus7AB0Q9P3jQicTUxY0Yk4vaYyfjS1c4hwS9Ff9MfhqEbGe3FeaGIz
+            /iYBfqCZcZ0l81jpbXeS2pLLg4yeXFVKBm6KDR/oEP+WAAAA
+        """.stripIndent().replaceAll("\\s+", "")
+        target.bytes = java.util.Base64.decoder.decode(templateBase64)
     }
 }
 
