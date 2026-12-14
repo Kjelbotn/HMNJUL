@@ -251,6 +251,10 @@ To bevis kan ikke bruke samme virtuelle markørposisjon. For nedgravde bevis avv
 
 I aktiv `/jul`-modus er vanlige blokkinteraksjoner sperret for å beskytte verden. Spillere kan åpne dører, falluker og fence gates som er registrert i mysteriets adgangsliste. NPC-rutene bruker den samme listen og kan åpne registrerte dører mens NPC-en går.
 
+Når en spiller eller NPC åpner en registrert dør, falluke eller port, lagres den opprinnelige tilstanden før blokken endres. Når siste spiller forlater mysteriet, settes døren tilbake. Hvis serveren krasjer, forsøker modden å gjenopprette tilstanden ved neste innlogging. En blokk som en administrator har erstattet, blir ikke overskrevet.
+
+FTB Chunks kan være aktivert samtidig. Modden gir bare et kortvarig tilgangsvindu for godkjente mysterihandlinger (bevis, registrerte dører og bundne samtale-NPC-er); den skal ikke slå av claim-beskyttelsen generelt. Test alltid med en vanlig spillerkonto i et claim før arrangementet.
+
 Se direkte på døren, falluken eller porten og kjør:
 
 ```text
@@ -305,6 +309,8 @@ Andre ruteverktøy:
 En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg et punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Når spilleren når neste punkt, flyttes NPC-en til den andre siden og ruten fortsetter.
 
 NPC-en må stå nær første punkt når spilleren starter følgingen. NPC, spiller og rute må være i samme dimensjon. En NPC kan bare følge én spiller om gangen.
+
+`/jul admin npc path list <scene>` viser nå også om hvert punkt er klart: dimensjonen må finnes, chunken må være lastet for kontrollen, og NPC-en må ha fri plass ved føttene og over hodet. Hvis et punkt står som ikke lastet, reis til området og kjør kontrollen på nytt. Hvis det står blokkert ståplass eller takhøyde, flytt punktet til en fri blokk.
 
 **Spesialkrav til `proximozz_city`:** minst fire punkter i samme dimensjon. Punkt 1 og punkt 3 må ha ventetekst; ellers vises ikke by-ruteknappen i dialogen.
 
