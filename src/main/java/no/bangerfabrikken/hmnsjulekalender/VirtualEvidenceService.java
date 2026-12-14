@@ -107,7 +107,7 @@ public final class VirtualEvidenceService {
             case "skisse" -> 3;
             case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note", "operator_ledger", "melding" -> 4;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
-            case "cell_report", "lab_samples", "reactor_report", "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token" -> 5;
+            case "cell_report", "lab_samples", "reactor_report", "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token" -> 6;
             default -> 1;
         };
         if (episode < requiredEpisode) return false;
@@ -142,7 +142,7 @@ public final class VirtualEvidenceService {
                 data.hasEvidenceDelivery(player, "hms", "operator_ledger")
                     && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
                     && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
-            // Optional side documents are deliberately outside the twelve-clue main chain.
+            // Optional side documents are deliberately outside the twenty-clue main chain.
             // They unlock in sequence after the corresponding main-city investigation.
             case "bonus_sjopiratskip" ->
                 data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
