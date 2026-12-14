@@ -526,7 +526,7 @@ public final class EasyNpcIntegration {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2")) {
-            return "Oppsøk Proxmiozz på politistasjonen og spør hvordan etterforskningen bør starte.";
+            return "Oppsøk Proxmiozz på politistasjonen. Velg «Jeg vil stille ett spørsmål», og spør: «Hva vet politiet om kvelden HMS døde?»";
         }
         if (!data.hasEvidence(player, "vaktliste")) {
             return clueSearchObjective(player, "vaktliste", "Let etter vaktlisten på politistasjonen. Den skal ligge i eller ved vaktkontoret.");
