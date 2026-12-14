@@ -18,7 +18,26 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Run unit tests and build mod
-        run: gradle clean build runGameTestServer --no-daemon
+        run: gradle clean build --no-daemon
+      - name: Verify embedded GameTest template
+        shell: bash
+        run: |
+          echo "Generated resources:"
+          find build/generated/gameTestResources -type f -print
+          echo "Processed resources:"
+          find build/resources/main/data -type f -print | sort
+          JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          echo "JAR template entries:"
+          jar tf "$JAR" | grep -E '^data/hmns_julekalender/(structure|structures)/empty\.nbt      - name: Upload mod jar
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HMNs-Julekalender
+          path: build/libs/*.jar
+
+      - name: Run NeoForge GameTests
+        run: gradle runGameTestServer --no-daemon
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
