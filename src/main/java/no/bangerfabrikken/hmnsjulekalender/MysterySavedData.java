@@ -53,11 +53,17 @@ public final class MysterySavedData extends SavedData {
     private final Set<String> mysteryPropPositions = new LinkedHashSet<>();
     private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
     private final Map<String, List<ScenePathNode>> scenePaths = new HashMap<>();
+    private final Map<String, TemporaryDoorState> temporaryDoorStates = new HashMap<>();
 
     public record SceneWaypoint(String dimension, long position) {
         public BlockPos blockPos() { return BlockPos.of(position); }
     }
     public record ScenePathNode(String dimension, long position, String instruction) {
+        public BlockPos blockPos() { return BlockPos.of(position); }
+    }
+
+    /** Original open state for a mystery door modified during the current investigation. */
+    public record TemporaryDoorState(String dimension, long position, String blockId, boolean wasOpen) {
         public BlockPos blockPos() { return BlockPos.of(position); }
     }
 
@@ -236,6 +242,26 @@ public final class MysterySavedData extends SavedData {
 
     public Map<String, SceneWaypoint> sceneWaypoints() {
         return Map.copyOf(sceneWaypoints);
+    }
+
+    /** Remember a block's original open state once, before mystery-mode interaction changes it. */
+    public void rememberTemporaryDoorState(String dimension, BlockPos position, String blockId, boolean wasOpen) {
+        if (dimension == null || dimension.isBlank() || position == null
+            || blockId == null || blockId.isBlank()) return;
+        String key = dimension + "|" + position.asLong();
+        if (!temporaryDoorStates.containsKey(key)) {
+            temporaryDoorStates.put(key, new TemporaryDoorState(dimension, position.asLong(), blockId, wasOpen));
+            setDirty();
+        }
+    }
+
+    public Map<String, TemporaryDoorState> temporaryDoorStates() {
+        return Map.copyOf(temporaryDoorStates);
+    }
+
+    public void removeTemporaryDoorState(String dimension, BlockPos position) {
+        if (dimension == null || position == null) return;
+        if (temporaryDoorStates.remove(dimension + "|" + position.asLong()) != null) setDirty();
     }
 
     /** Returns the registered door positions in a dimension for NPC scene routing. */
@@ -510,9 +536,12 @@ public final class MysterySavedData extends SavedData {
         if (existing == null) return;
         boolean rewardClaimed = existing.finalRewardClaimed;
         boolean gardenRewardClaimed = existing.gardenRewardClaimed;
+        ListTag originalInventory = existing.originalInventory == null ? null : existing.originalInventory.copy();
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
         reset.gardenRewardClaimed = gardenRewardClaimed;
+        // An investigation reset must never erase an unfinished inventory-recovery backup.
+        reset.originalInventory = originalInventory;
         players.put(player.getUUID(), reset);
         setDirty();
     }
@@ -657,6 +686,18 @@ public final class MysterySavedData extends SavedData {
             data.mysteryDoorPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
         }
 
+        ListTag temporaryDoorStates = tag.getList("TemporaryDoorStates", Tag.TAG_COMPOUND);
+        for (int i = 0; i < temporaryDoorStates.size(); i++) {
+            CompoundTag entry = temporaryDoorStates.getCompound(i);
+            String dimension = entry.getString("Dimension");
+            String blockId = entry.getString("Block");
+            if (!dimension.isBlank() && !blockId.isBlank()) {
+                TemporaryDoorState state = new TemporaryDoorState(
+                    dimension, entry.getLong("Position"), blockId, entry.getBoolean("WasOpen"));
+                data.temporaryDoorStates.put(dimension + "|" + state.position(), state);
+            }
+        }
+
         ListTag mysteryProps = tag.getList("MysteryProps", Tag.TAG_COMPOUND);
         for (int i = 0; i < mysteryProps.size(); i++) {
             CompoundTag entry = mysteryProps.getCompound(i);
@@ -739,6 +780,17 @@ public final class MysterySavedData extends SavedData {
             mysteryDoorList.add(entry);
         }
         tag.put("MysteryDoors", mysteryDoorList);
+
+        ListTag temporaryDoorStateList = new ListTag();
+        temporaryDoorStates.values().forEach(state -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", state.dimension());
+            entry.putLong("Position", state.position());
+            entry.putString("Block", state.blockId());
+            entry.putBoolean("WasOpen", state.wasOpen());
+            temporaryDoorStateList.add(entry);
+        });
+        tag.put("TemporaryDoorStates", temporaryDoorStateList);
 
         ListTag mysteryPropList = new ListTag();
         for (String key : mysteryPropPositions) {
