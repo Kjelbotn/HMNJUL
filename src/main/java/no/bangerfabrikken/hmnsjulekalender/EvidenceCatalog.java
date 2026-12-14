@@ -36,7 +36,7 @@ public final class EvidenceCatalog {
         Map.entry("hms_logg", new Evidence(
             "hms_logg",
             "Vedlikeholdsloggen",
-            "HMS HQ",
+            "HMS HQ – kontoret i fjerde etasje",
             "NerdOmega og RockThatClock",
             "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol og tre korte streker. Nederst står signaturen HMS. Den siste systemlinjen sier «operatørøkt avsluttet – administrativ overføring». I uttrekket finnes ingen vanlig spiller-dødshendelse. Et kontrollnotat sier at eldre operatørinspeksjoner skulle gjennomgås etter juleavslutningen, og at profilendringer måtte vente til gjennomgangen var signert.",
             "Loggen viser aktivitet i fjerde etasje, et notat om NORDLYS-17 og en planlagt etterkontroll av gamle operatørinspeksjoner. Den administrative profiloverføringen ble registrert før kontrollen var signert. Det kan tyde på at noen ønsket å endre sporene før gjennomgangen, men loggen identifiserer ikke hvem.",
@@ -124,9 +124,9 @@ public final class EvidenceCatalog {
         Map.entry("clockwork_note", new Evidence(
             "clockwork_note",
             "Kalibreringslappen",
-            "Klokkemekanismen i fjerde etasje på HMS HQ",
+            "Klokkemekanismen i kjelleren på HMS HQ",
             "NerdOmega",
-            "Bak veggklokken finner du en tønne med en klokke, litt redstone-støv og en sammenbrettet lapp. Tegningen viser en komparator koblet til en repeater med tre redstone-ticks før signalet går til en redstone-lampe. Instruksjonen lyder: «Stans viseren ved 00:00. La serverloggen gå videre. Synkroniser først etter at avviket er lukket.» Nederst står merket R.K. og tre korte streker – samme merke som i vedlikeholdsloggen.",
+            "Bak veggklokken i kjelleren finner du en tønne med en klokke, litt redstone-støv og en sammenbrettet lapp. Tegningen viser en komparator koblet til en repeater med tre redstone-ticks før signalet går til en redstone-lampe. Instruksjonen lyder: «Stans viseren ved 00:00. La serverloggen gå videre. Synkroniser først etter at avviket er lukket.» Nederst står merket R.K. og tre korte streker – samme merke som i vedlikeholdsloggen.",
             "Noen har laget en metode for å få gangklokken til å vise noe annet enn serverens registrerte tid. Merket R.K. kobler lappen til pengesporet.",
             "Lappen viser at noen kjente klokkemekanismen. Den beviser ikke hvem som bygde kretsen, hvem som brukte den den aktuelle kvelden, eller om klokkejusteringen ble brukt til å skjule et dødsfall.",
             "Sammenlign tre-strek-merket med vedlikeholdsloggen og R.K.-postene i casinoets regnskap. Se også etter hvem som hadde tilgang til klokkesystemet.",
