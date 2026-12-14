@@ -195,7 +195,13 @@ public final class MysteryService {
             return 0;
         }
         ensureCanonicalFinale(MysterySavedData.get(player.serverLevel()));
+        boolean wasAlreadyActive = JulModeService.isActive(player);
         boolean newlyOpened = JulModeService.enter(player);
+        if (!newlyOpened && !wasAlreadyActive) {
+            source.sendFailure(Component.literal(
+                "§cKunne ikke starte mysterimodusen. Inventaret ditt ble ikke endret; prøv igjen eller kontakt en administrator."));
+            return 0;
+        }
         if (newlyOpened) {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
