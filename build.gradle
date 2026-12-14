@@ -8,6 +8,7 @@ base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    mavenCentral()
     maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
@@ -18,6 +19,14 @@ dependencies {
     // Compile against Easy NPC's public API; it remains a separately installed mod.
     compileOnly "maven.modrinth:Epm6R3P2:${easy_npc_modrinth_version}"
     runtimeOnly "maven.modrinth:Epm6R3P2:${easy_npc_modrinth_version}"
+
+    // Pure unit tests for logic that does not need a running Minecraft server.
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 neoForge {
