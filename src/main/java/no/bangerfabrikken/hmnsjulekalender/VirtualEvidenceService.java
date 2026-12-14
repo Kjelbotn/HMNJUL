@@ -248,6 +248,11 @@ public final class VirtualEvidenceService {
         }
     }
 
+    /** Re-send overlays on the next server tick after a client-predicted shovel break. */
+    public static void requestRefresh(ServerPlayer player) {
+        if (player != null) FORCE_REFRESH.add(player.getUUID());
+    }
+
     /** Called after an admin removes or moves a clue placement. */
     public static void refreshAll(Iterable<ServerPlayer> players) {
         for (ServerPlayer player : players) {
@@ -272,6 +277,10 @@ public final class VirtualEvidenceService {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (FORCE_REFRESH.remove(player.getUUID())) {
+            sync(player, true);
+            return;
+        }
         if (player.tickCount % 10 != 0) return;
         sync(player, false);
     }
