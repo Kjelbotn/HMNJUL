@@ -637,6 +637,10 @@ public final class MysteryService {
         }
         Set<BlockPos> props = data.mysteryPropsIn(placement.dimension());
         if (props.contains(anchor) || props.contains(marker)) return "kolliderer med en registrert mysteriprop";
+        String evidenceId = evidenceIdForPlacement(data, placement);
+        if (data.hasOtherEvidenceAtMarker(evidenceId, placement.dimension(), marker)) {
+            return "markørposisjonen overlapper et annet bevis";
+        }
         if ("surface".equalsIgnoreCase(placement.mode())) {
             if (targetLevel.getBlockState(anchor).isAir()
                 || targetLevel.getBlockState(anchor).getCollisionShape(targetLevel, anchor).isEmpty()) {
@@ -648,8 +652,7 @@ public final class MysteryService {
                 return "dekkblokken er ikke lenger en støttet jord-/sand-/snøblokk";
             }
             if (!targetLevel.getBlockState(anchor.above()).isAir()) return "det er ikke luft over dekkblokken";
-            if (data.hasOverlappingBuriedSearchArea(
-                evidenceIdForPlacement(data, placement), placement.dimension(), anchor)) {
+            if (data.hasOverlappingBuriedSearchArea(evidenceId, placement.dimension(), anchor)) {
                 return "søkesonen overlapper et annet nedgravd bevis";
             }
         } else {
