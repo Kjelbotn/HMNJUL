@@ -28,14 +28,14 @@ final class EvidencePageSplitterTest {
         assertTrue(pages.size() > 1);
         assertTrue(pages.stream().allMatch(page ->
             !page.isBlank() && page.length() <= EvidencePageSplitter.MAX_PAGE_CHARS));
-        assertEquals(input, String.join("", pages).replace("\\n", "").replace(" ", ""));
+        assertEquals(removeWhitespace(input), removeWhitespace(String.join("", pages)));
     }
 
     @Test
     void preservesAllParagraphTextWhenPagesWrap() {
         String first = "Første avsnitt. ".repeat(30).trim();
         String second = "Andre avsnitt med nye opplysninger. ".repeat(30).trim();
-        List<String> pages = EvidencePageSplitter.splitPages(first + "\\n\\n" + second);
+        List<String> pages = EvidencePageSplitter.splitPages(first + "\n\n" + second);
 
         assertTrue(pages.stream().allMatch(page ->
             page.length() <= EvidencePageSplitter.MAX_PAGE_CHARS));
@@ -48,7 +48,7 @@ final class EvidencePageSplitterTest {
     @Test
     void returnsNoPagesForNullOrBlankInput() {
         assertTrue(EvidencePageSplitter.splitPages(null).isEmpty());
-        assertTrue(EvidencePageSplitter.splitPages("  \\n \\t ").isEmpty());
+        assertTrue(EvidencePageSplitter.splitPages("  \n \t ").isEmpty());
     }
 
     private static String removeWhitespace(String value) {
