@@ -1293,7 +1293,7 @@ public final class EasyNpcIntegration {
             case "nerdomega:xmas_symbol" ->
                 "NerdOmega snur kortet mot lyset fra peisen. «Det er samme hakk i den tredje streken. Jeg trodde arkivet var kastet etter den gamle juleavslutningen. Noen har tatt vare på det – eller sørget for at vi skulle finne det.»";
             case "nerdomega:classic_token" ->
-                "NerdOmega holder kortet mellom to fingre. «04-17. Samme nøkkelnummer. Den gamle lesetilgangen ble aldri ordentlig ryddet bort. Det er en jævla dårlig rutine – men nøkkelen forteller fortsatt ikke hvem som holdt den.»";
+                "NerdOmega holder kortet mellom to fingre. «04-17. Samme serienummer, men dette er en arkivkopi med begrenset lesetilgang. Den aktive operatørnøkkelen er noe annet. Den gamle arkivtilgangen ble aldri ryddet ordentlig bort, og kortet forteller fortsatt ikke hvem som bar det.»";
             case "lfpsas:julebjelle_1" ->
                 "LFPSAS smiler. «Den første! Se etter den neste ved lyslykten. Jeg håper ikke den har frosset fast.»";
             case "lfpsas:julebjelle_2" ->
