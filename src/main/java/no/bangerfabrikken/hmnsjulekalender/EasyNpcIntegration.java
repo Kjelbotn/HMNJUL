@@ -634,6 +634,8 @@ public final class EasyNpcIntegration {
             return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren. Finn den utskrevne strøm- og heisrapporten.");
         if (!d.hasEvidenceDelivery(player, "xapham", "reactor_report"))
             return "Vis strøm- og heisrapporten til Xapham. Be ham forklare hvorfor heisen har en tur uten registrert bruker.";
+        if (!d.hasInterview(player, "proximozz_city_lead"))
+            return "Gå tilbake til Proxmiozz på politistasjonen. Spør hva patruljen observerte ved sjørøverskipet etter stengetid.";
         if (!d.hasEvidence(player, "sjopiratskip_manifest"))
             return clueSearchObjective(player, "sjopiratskip_manifest", "Gå til sjørøverskipet i sentrum. Undersøk lasterommet og se etter manifestet som er gjemt bak en løs planke.");
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest"))
