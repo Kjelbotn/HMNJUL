@@ -107,7 +107,7 @@ public final class AdminBookService {
         VALGFRIE FØLGE-RUTER FOR NPC-ER
         Dialogknappen «Følg meg langs den oppsatte ruten» vises først når den aktuelle NPC-en har en gyldig rute. Rutene er valgfrie; spillerne kan alltid gå til stedene selv.
         Scene-ID-er som dialogene bruker:
-        proximozz_office – Proxmiozz sitt kontor.
+        proxmiozz_office – Proxmiozz sitt kontor.
         nerdomega_bunker – NerdOmegas base.
         lfpsas_garden – LFPSAS sin hage/notatsted.
         xapham_serverroom – Xaphams serverrom.
