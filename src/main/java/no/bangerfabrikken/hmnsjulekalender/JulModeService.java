@@ -123,6 +123,8 @@ public final class JulModeService {
         if (server == null) return 0;
         MysterySavedData data = MysterySavedData.get(server.overworld());
         int restored = 0;
+        java.util.List<MysterySavedData.TemporaryDoorState> completedJournalEntries = new java.util.ArrayList<>();
+        java.util.Set<ServerLevel> changedLevels = new java.util.LinkedHashSet<>();
 
         for (MysterySavedData.TemporaryDoorState saved : data.temporaryDoorStates().values()) {
             String stateKey = saved.dimension() + "|" + saved.position();
@@ -144,13 +146,26 @@ public final class JulModeService {
             if (currentBlockId.equals(saved.blockId())
                 && current.hasProperty(BlockStateProperties.OPEN)) {
                 BlockState original = current.setValue(BlockStateProperties.OPEN, saved.wasOpen());
-                if (!original.equals(current)) matchingLevel.setBlock(pos, original, 3);
-                restored++;
+                if (!original.equals(current)) {
+                    matchingLevel.setBlock(pos, original, 3);
+                    changedLevels.add(matchingLevel);
+                    restored++;
+                }
             }
 
             // Do not overwrite a block an administrator has since replaced. The
-            // stale journal entry is safe to discard once its chunk is available.
-            data.removeTemporaryDoorState(saved.dimension(), pos);
+            // journal entry is only consumed after its location is safely loaded.
+            completedJournalEntries.add(saved);
+        }
+
+        // Flush restored chunks before deleting their rollback records. If the server
+        // crashes during the save, the original-state journal remains available.
+        for (ServerLevel level : changedLevels) level.getChunkSource().save(true);
+        for (MysterySavedData.TemporaryDoorState saved : completedJournalEntries) {
+            data.removeTemporaryDoorState(saved.dimension(), saved.blockPos());
+        }
+        if (!completedJournalEntries.isEmpty()) {
+            server.overworld().getDataStorage().save();
         }
         return restored;
     }
