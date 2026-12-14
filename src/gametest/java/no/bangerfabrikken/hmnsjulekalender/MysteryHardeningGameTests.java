@@ -95,6 +95,40 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "npc_door_rollback")
+    public static void npcOpenedRegisteredDoorIsRestoredAfterSession(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+        var level = helper.getLevel();
+        level.setBlock(pos, Blocks.OAK_TRAPDOOR.defaultBlockState(), 3);
+        MysterySavedData data = MysterySavedData.get(level);
+        String dimension = level.dimension().location().toString();
+        data.addMysteryDoor(dimension, pos);
+
+        if (!JulModeService.enter(player)) {
+            throw new AssertionError("Could not enter mystery mode for NPC door rollback test.");
+        }
+        if (!ClaimAccessService.openRegisteredDoorForNpc(player, pos)) {
+            throw new AssertionError("The NPC could not open its registered trapdoor.");
+        }
+        if (!level.getBlockState(pos).getValue(TrapDoorBlock.OPEN)) {
+            throw new AssertionError("The registered trapdoor did not open.");
+        }
+        if (!data.temporaryDoorStates().containsKey(dimension + "|" + pos.asLong())) {
+            throw new AssertionError("The NPC door opening was not journaled.");
+        }
+
+        JulModeService.leave(player);
+        if (level.getBlockState(pos).getValue(TrapDoorBlock.OPEN)) {
+            throw new AssertionError("The NPC-opened trapdoor remained open after the session.");
+        }
+        if (data.temporaryDoorStates().containsKey(dimension + "|" + pos.asLong())) {
+            throw new AssertionError("The NPC door rollback journal was not cleared.");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100, batch = "evidence_isolation")
     public static void evidenceContainersAreIndependentAndPickupOnly(GameTestHelper helper) {
         AtomicInteger firstPickup = new AtomicInteger();
