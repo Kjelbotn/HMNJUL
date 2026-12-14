@@ -227,6 +227,12 @@ public final class MysterySavedData extends SavedData {
         return sceneWaypoints.get(sceneId);
     }
 
+    public boolean removeSceneWaypoint(String sceneId) {
+        boolean changed = sceneWaypoints.remove(sceneId) != null;
+        if (changed) setDirty();
+        return changed;
+    }
+
     public Map<String, SceneWaypoint> sceneWaypoints() {
         return Map.copyOf(sceneWaypoints);
     }
