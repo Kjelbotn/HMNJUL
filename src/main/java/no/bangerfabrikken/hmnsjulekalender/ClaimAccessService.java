@@ -2,46 +2,34 @@ package no.bangerfabrikken.hmnsjulekalender;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Narrow FTB Chunks compatibility for the opt-in mystery mode.
- *
- * FTB Chunks exposes a per-player protection bypass flag but no per-interaction
- * allow-list API. We enable that flag only around a permitted door/search action,
- * then immediately restore its previous value.
+ * Buried evidence is revealed only through a client-side block overlay; the shared world block is never broken.
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ClaimAccessService {
     private static final Map<UUID, Boolean> EVENT_BYPASS = new HashMap<>();
-    private static final Map<UUID, Set<TrackedBlock>> DUG_BLOCKS = new HashMap<>();
-    private static final double RESTORE_DISTANCE_SQR = 8.0D * 8.0D;
-
-    private record TrackedBlock(ResourceKey<Level> dimension, BlockPos position, BlockState originalState) {}
 
     private ClaimAccessService() {}
 
@@ -50,9 +38,7 @@ public final class ClaimAccessService {
     }
 
     public static void leave(ServerPlayer player) {
-        if (player == null) return;
-        restoreDugBlocks(player);
-        restoreTemporaryBypass(player);
+        if (player != null) restoreTemporaryBypass(player);
     }
 
     public static void onDisconnect(ServerPlayer player) {
@@ -103,7 +89,7 @@ public final class ClaimAccessService {
         return player.getMainHandItem().is(net.minecraft.tags.ItemTags.SHOVELS);
     }
 
-    /** The exact set of cover blocks that the mystery can safely restore after digging. */
+    /** The exact set of cover blocks that may be searched. The world block is never removed. */
     public static boolean isSupportedBuriedCover(BlockState state) {
         return state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT)
             || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.ROOTED_DIRT)
@@ -131,15 +117,12 @@ public final class ClaimAccessService {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        // Buttons and levers are legitimate world controls (not building). Keep them usable
-        // in mystery mode so elevator controls, gates and puzzle mechanisms still work.
         if (state.getBlock() instanceof ButtonBlock || state.getBlock() instanceof LeverBlock) {
             temporarilyEnableFtbBypass(player);
             return;
         }
 
         if (isAllowedMysteryDoor(player, pos, state)) {
-            // Directly toggle vanilla door families so iron doors work without redstone.
             if (state.getBlock() instanceof DoorBlock door) {
                 event.setCanceled(true);
                 event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
@@ -162,15 +145,16 @@ public final class ClaimAccessService {
             return;
         }
 
-        // Preserve the existing virtual clue interaction (the marker is client-side only).
-        String marker = MysterySavedData.get(level).findEvidenceAtMarker(
-            level.dimension().location().toString(), pos);
-        if (marker != null && state.isAir()) {
+        MysterySavedData data = MysterySavedData.get(level);
+        String marker = data.findEvidenceAtMarker(level.dimension().location().toString(), pos);
+        MysterySavedData.EvidencePlacement placement = marker == null ? null : data.evidencePlacement(marker);
+        boolean revealedBuried = placement != null && placement.isBuried()
+            && data.isBuriedCacheRevealed(player, marker);
+        if (marker != null && (state.isAir() || revealedBuried)) {
             temporarilyEnableFtbBypass(player);
             return;
         }
 
-        // Shovel searching remains a right-click action, but only at an assigned cache site.
         if (isShovel(player) && event.getFace() == Direction.UP
             && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
             && isBuriedSearchBlock(player, pos)) {
@@ -194,8 +178,6 @@ public final class ClaimAccessService {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
-        // A buried clue is a single physical cover block. Breaking that exact block
-        // reveals a player-specific chest marker in the hole; no arbitrary three-block search.
         String evidenceId = VirtualEvidenceService.findBuriedEvidenceNear(player, pos);
         if (!isShovel(player) || !isSupportedBuriedCover(state) || evidenceId == null) {
             event.setCanceled(true);
@@ -210,11 +192,12 @@ public final class ClaimAccessService {
             return;
         }
 
-        DUG_BLOCKS.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>())
-            .add(new TrackedBlock(player.serverLevel().dimension(), pos.immutable(), state));
+        // Do not break the shared world block. VirtualEvidenceService replaces it with
+        // a chest packet for this player only; everyone else keeps seeing the original cover.
+        event.setCanceled(true);
         temporarilyEnableFtbBypass(player);
         player.displayClientMessage(Component.literal(
-            "§6§lDU FANT NOE! §fJorda gir etter, og en kiste kommer til syne under overflaten. "
+            "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig kiste kommer til syne bare for deg. "
                 + "Høyreklikk kisten for å undersøke innholdet."), false);
         VirtualEvidenceService.sync(player, true);
     }
@@ -227,39 +210,5 @@ public final class ClaimAccessService {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreakBlockEnd(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer player) restoreTemporaryBypass(player);
-    }
-
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
-        if (player.tickCount % 10 != 0) return;
-
-        Set<TrackedBlock> tracked = DUG_BLOCKS.get(player.getUUID());
-        if (tracked == null || tracked.isEmpty()) return;
-
-        tracked.removeIf(block -> {
-            if (!block.dimension().equals(player.serverLevel().dimension())
-                || player.blockPosition().distSqr(block.position()) > RESTORE_DISTANCE_SQR) {
-                restoreGrass(player, block);
-                return true;
-            }
-            return false;
-        });
-        if (tracked.isEmpty()) DUG_BLOCKS.remove(player.getUUID());
-    }
-
-    private static void restoreDugBlocks(ServerPlayer player) {
-        Set<TrackedBlock> tracked = DUG_BLOCKS.remove(player.getUUID());
-        if (tracked == null) return;
-        for (TrackedBlock block : tracked) restoreGrass(player, block);
-    }
-
-    private static void restoreGrass(ServerPlayer player, TrackedBlock block) {
-        ServerLevel level = player.getServer().getLevel(block.dimension());
-        if (level == null) return;
-        level.getChunkAt(block.position());
-        if (level.getBlockState(block.position()).isAir()) {
-            level.setBlock(block.position(), block.originalState(), 3);
-        }
     }
 }
