@@ -100,84 +100,91 @@ public final class VirtualEvidenceService {
      */
     public static boolean isAvailableFor(ServerPlayer player, String evidenceId) {
         if (player == null || !JulModeService.isActive(player)) return false;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        int episode = EasyNpcIntegration.chapterFor(player);
-        int requiredEpisode = switch (evidenceId) {
-            case "vaktliste", "hms_logg" -> 1;
-            case "analyse", "vitne_notat" -> 2;
-            case "inventar" -> 3;
-            case "skisse" -> 3;
-            case "leveranse", "sjopiratskip_manifest", "casino_regnskap", "clockwork_note", "operator_ledger", "melding" -> 4;
+        MysterySavedData d = MysterySavedData.get(player.serverLevel());
+        int chapter = EasyNpcIntegration.chapterFor(player);
+        int requiredChapter = switch (evidenceId) {
+            case "vaktliste", "cell_report", "hms_logg" -> 1;
+            case "analyse", "lab_samples", "vitne_notat" -> 2;
+            case "inventar", "skisse", "leveranse", "reactor_report" -> 3;
+            case "sjopiratskip_manifest", "brewery_ledger", "casino_regnskap", "museum_catalog" -> 4;
+            case "pub_note", "clockwork_note", "xmas_symbol" -> 5;
+            case "operator_ledger", "classic_token", "melding" -> 6;
             case "julebjelle_1", "julebjelle_2", "julebjelle_3" -> 3;
-            case "cell_report", "lab_samples", "reactor_report", "museum_catalog", "brewery_ledger", "pub_note", "xmas_symbol", "classic_token" -> 6;
             default -> 1;
         };
-        if (episode < requiredEpisode) return false;
+        if (chapter < requiredChapter) return false;
+
         return switch (evidenceId) {
             case "vaktliste" ->
-                data.hasInterview(player, "proximozz_topic_0") || data.hasInterview(player, "proximozz_topic_2");
+                d.hasInterview(player, "proximozz_topic_0") || d.hasInterview(player, "proximozz_topic_2");
+            case "cell_report" ->
+                d.hasEvidenceDelivery(player, "proximozz", "vaktliste");
             case "hms_logg" ->
-                data.hasEvidenceDelivery(player, "proximozz", "vaktliste");
+                d.hasEvidenceDelivery(player, "proximozz", "cell_report");
             case "analyse" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "hms_logg");
-            case "vitne_notat" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "analyse");
-            case "inventar" ->
-                data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat");
-            case "skisse" ->
-                data.hasEvidenceDelivery(player, "lfpsas", "inventar");
-            case "leveranse" ->
-                data.hasEvidenceDelivery(player, "xapham", "skisse");
-            case "sjopiratskip_manifest" ->
-                data.hasEvidenceDelivery(player, "xapham", "leveranse")
-                    && data.hasInterview(player, "proximozz_city_lead");
-            case "casino_regnskap" ->
-                data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
-            case "clockwork_note" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
-                    && data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap");
-            case "operator_ledger" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
-                    && data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
-                    && data.hasEvidenceConnection(player, "hms_logg", "clockwork_note");
-            case "melding" ->
-                data.hasEvidenceDelivery(player, "hms", "operator_ledger")
-                    && data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
-                    && data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
-            // Optional side documents are deliberately outside the twenty-clue main chain.
-            // They unlock in sequence after the corresponding main-city investigation.
-            case "bonus_sjopiratskip" ->
-                data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
-            case "bonus_casino_regnskap" ->
-                data.hasEvidence(player, "bonus_sjopiratskip");
-            case "julebjelle_1" ->
-                data.hasInterview(player, "lfpsas_topic_5");
-            case "julebjelle_2" ->
-                data.hasEvidence(player, "julebjelle_1");
-            case "julebjelle_3" ->
-                data.hasEvidence(player, "julebjelle_2");
-            case "cell_report" -> data.hasEvidenceDelivery(player, "hms", "hms_logg");
+                d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
+                    && d.hasEvidenceConnection(player, "vaktliste", "hms_logg");
             case "lab_samples" ->
-                data.hasEvidenceDelivery(player, "proximozz", "cell_report")
-                    && data.hasEvidenceConnection(player, "cell_report", "inventar");
+                d.hasEvidenceDelivery(player, "nerdomega", "analyse");
+            case "vitne_notat" ->
+                d.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
+                    && d.hasEvidenceConnection(player, "lab_samples", "hms_logg");
+            case "inventar" ->
+                d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
+                    && d.hasEvidenceConnection(player, "hms_logg", "vitne_notat");
+            case "skisse" ->
+                d.hasEvidenceDelivery(player, "lfpsas", "inventar")
+                    && d.hasEvidenceConnection(player, "cell_report", "inventar");
+            case "leveranse" ->
+                d.hasEvidenceDelivery(player, "xapham", "skisse")
+                    && d.hasEvidenceConnection(player, "inventar", "skisse");
             case "reactor_report" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
-                    && data.hasEvidenceConnection(player, "lab_samples", "hms_logg");
-            case "museum_catalog" ->
-                data.hasEvidenceDelivery(player, "xapham", "reactor_report")
-                    && data.hasEvidenceConnection(player, "reactor_report", "clockwork_note");
+                d.hasEvidenceDelivery(player, "xapham", "leveranse")
+                    && d.hasEvidenceConnection(player, "skisse", "leveranse");
+            case "sjopiratskip_manifest" ->
+                d.hasEvidenceDelivery(player, "xapham", "reactor_report")
+                    && d.hasInterview(player, "proximozz_city_lead");
             case "brewery_ledger" ->
-                data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")
-                    && data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap");
+                d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
+                    && d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest");
+            case "casino_regnskap" ->
+                d.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
+                    && d.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest");
+            case "museum_catalog" ->
+                d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
+                    && d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
+                    && d.hasEvidenceConnection(player, "hms_logg", "casino_regnskap");
             case "pub_note" ->
-                data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
-                    && data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest");
+                d.hasEvidenceDelivery(player, "proximozz", "museum_catalog")
+                    && d.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap");
+            case "clockwork_note" ->
+                d.hasEvidenceDelivery(player, "nerdomega", "pub_note")
+                    && d.hasEvidenceConnection(player, "pub_note", "analyse");
             case "xmas_symbol" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "pub_note")
-                    && data.hasEvidenceConnection(player, "pub_note", "analyse");
+                d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
+                    && d.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+                    && d.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+                    && d.hasEvidenceConnection(player, "reactor_report", "clockwork_note");
+            case "operator_ledger" ->
+                d.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
+                    && d.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note");
             case "classic_token" ->
-                data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
-                    && data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note");
+                d.hasEvidenceDelivery(player, "hms", "operator_ledger")
+                    && d.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
+                    && d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
+            case "melding" ->
+                d.hasEvidenceDelivery(player, "nerdomega", "classic_token")
+                    && d.hasEvidenceConnection(player, "classic_token", "operator_ledger");
+            case "bonus_sjopiratskip" ->
+                d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
+            case "bonus_casino_regnskap" ->
+                d.hasEvidence(player, "bonus_sjopiratskip");
+            case "julebjelle_1" ->
+                d.hasInterview(player, "lfpsas_topic_5");
+            case "julebjelle_2" ->
+                d.hasEvidence(player, "julebjelle_1");
+            case "julebjelle_3" ->
+                d.hasEvidence(player, "julebjelle_2");
             default -> false;
         };
     }
