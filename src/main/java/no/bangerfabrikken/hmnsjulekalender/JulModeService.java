@@ -84,6 +84,8 @@ public final class JulModeService {
 
         player.getInventory().clearContent();
         player.getInventory().load(snapshot);
+        int selectedSlot = data.originalSelectedSlot(player);
+        if (selectedSlot >= 0 && selectedSlot < 9) player.getInventory().selected = selectedSlot;
         player.getInventory().setChanged();
         // Persist the restored player inventory before deleting its recovery snapshot.
         player.getServer().getPlayerList().saveAll();
