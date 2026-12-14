@@ -231,7 +231,10 @@ public final class NPCSceneService {
             Vec3 point = pos.getCenter();
             double progress = lengthSqr < 1.0E-6D ? 0.0D
                 : Math.max(0.0D, Math.min(1.0D, point.subtract(routeStart).dot(route) / lengthSqr));
-            if (point.distanceToSqr(routeStart.add(route.scale(progress))) > 36.0D) continue;
+            boolean nearCurrentNpc = point.distanceToSqr(routeStart) <= 25.0D;
+            boolean nearDestination = point.distanceToSqr(routeEnd) <= 25.0D;
+            boolean nearRouteCorridor = point.distanceToSqr(routeStart.add(route.scale(progress))) <= 36.0D;
+            if (!nearCurrentNpc && !nearDestination && !nearRouteCorridor) continue;
             BlockState state = level.getBlockState(pos);
             if (state.getBlock() instanceof DoorBlock door && state.hasProperty(DoorBlock.OPEN)
                 && !state.getValue(DoorBlock.OPEN)) {
@@ -251,6 +254,10 @@ public final class NPCSceneService {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
         ActiveScene scene = ACTIVE_BY_PLAYER.get(player.getUUID());
         if (scene == null) return;
+        if (!JulModeService.isActive(player)) {
+            finish(player, scene, "§7NPC-ruten ble avsluttet fordi etterforskningen ikke lenger er aktiv.");
+            return;
+        }
         Entity entity = findEntity(player, scene.npcId());
         if (!(entity instanceof Mob npc) || !npc.isAlive()) {
             finish(player, scene, "§cNPC-en er ikke tilgjengelig. Scenen ble avbrutt.");
@@ -258,6 +265,10 @@ public final class NPCSceneService {
         }
         if (!npc.level().dimension().equals(player.serverLevel().dimension())) {
             finish(player, scene, "§eNPC-ruten ble avbrutt fordi du forlot dimensjonen.");
+            return;
+        }
+        if (npc.distanceToSqr(player) > 48.0D * 48.0D && !scene.waitingForPlayer()) {
+            finish(player, scene, "§eDu har kommet for langt foran NPC-en. Start følge-ruten på nytt når dere er samlet.");
             return;
         }
         List<MysterySavedData.ScenePathNode> path =
