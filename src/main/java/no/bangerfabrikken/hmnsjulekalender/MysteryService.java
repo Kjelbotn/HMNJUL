@@ -402,7 +402,9 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int found = (int) data.evidenceFor(player).stream()
             .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count();
-        int interviews = data.interviewsFor(player).size();
+        int interviews = (int) data.interviewsFor(player).stream()
+            .filter(id -> id.matches("(proximozz|nerdomega|lfpsas|xapham|hms)_topic_\\d+"))
+            .count();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
         String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eLåst til 24. desember";
