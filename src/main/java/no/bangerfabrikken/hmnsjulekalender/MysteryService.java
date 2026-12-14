@@ -619,11 +619,54 @@ public final class MysteryService {
         return 1;
     }
 
-    /** Audits the world setup and reports every missing main clue placement. */
+    /** Returns a setup warning when a saved clue placement is no longer usable. */
+    private static String evidencePlacementProblem(
+        CommandSourceStack source, MysterySavedData data, MysterySavedData.EvidencePlacement placement) {
+        ServerLevel targetLevel = source.getServer().getAllLevels().stream()
+            .filter(candidate -> candidate.dimension().location().toString().equals(placement.dimension()))
+            .findFirst().orElse(null);
+        if (targetLevel == null) return "dimensjonen er ikke tilgjengelig";
+        BlockPos anchor = placement.anchor();
+        BlockPos marker = placement.displayPosition();
+        if (!targetLevel.hasChunkAt(anchor) || !targetLevel.hasChunkAt(marker)) {
+            return "chunken er ikke lastet – reis dit og kjør kontrollen igjen";
+        }
+        Set<BlockPos> props = data.mysteryPropsIn(placement.dimension());
+        if (props.contains(anchor) || props.contains(marker)) return "kolliderer med en registrert mysteriprop";
+        if ("surface".equalsIgnoreCase(placement.mode())) {
+            if (targetLevel.getBlockState(anchor).isAir()
+                || targetLevel.getBlockState(anchor).getCollisionShape(targetLevel, anchor).isEmpty()) {
+                return "støtteblokken mangler eller har ingen kollisjon";
+            }
+            if (!targetLevel.getBlockState(marker).isAir()) return "markørplassen over støtteblokken er blokkert";
+        } else if ("buried".equalsIgnoreCase(placement.mode())) {
+            if (!ClaimAccessService.isSupportedBuriedCover(targetLevel.getBlockState(anchor))) {
+                return "dekkblokken er ikke lenger en støttet jord-/sand-/snøblokk";
+            }
+            if (!targetLevel.getBlockState(anchor.above()).isAir()) return "det er ikke luft over dekkblokken";
+            if (data.hasOverlappingBuriedSearchArea(
+                evidenceIdForPlacement(data, placement), placement.dimension(), anchor)) {
+                return "søkesonen overlapper et annet nedgravd bevis";
+            }
+        } else {
+            return "ukjent plasseringstype: " + placement.mode();
+        }
+        return null;
+    }
+
+    private static String evidenceIdForPlacement(
+        MysterySavedData data, MysterySavedData.EvidencePlacement placement) {
+        return data.evidencePlacements().entrySet().stream()
+            .filter(entry -> entry.getValue().equals(placement))
+            .map(Map.Entry::getKey).findFirst().orElse("");
+    }
+
+    /** Audits missing and invalid clue placements before a player reaches them. */
     public static int adminSetupCheck(CommandSourceStack source) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         List<EvidenceCatalog.Evidence> mainEvidence = EvidenceCatalog.storyEvidence();
-        int placed = 0;
+        int valid = 0;
+        int invalid = 0;
         source.sendSuccess(() -> Component.literal("§6§lJULEMYSTERIET – OPPSETTSKONTROLL §8(" + mainEvidence.size() + " hovedbevis)"), false);
         for (EvidenceCatalog.Evidence evidence : mainEvidence) {
             MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
@@ -631,16 +674,24 @@ public final class MysteryService {
                 source.sendSuccess(() -> Component.literal("§c[MANGLER] §f" + evidence.id() + " §8— §7" + evidence.title()
                     + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
             } else {
-                placed++;
                 BlockPos pos = placement.anchor();
-                source.sendSuccess(() -> Component.literal("§a[OK] §f" + evidence.id() + " §8— §7"
-                    + placement.mode() + " §8| §7" + pos.getX() + " " + pos.getY() + " " + pos.getZ()
-                    + " §8(" + placement.dimension() + ")"), false);
+                String problem = evidencePlacementProblem(source, data, placement);
+                if (problem == null) {
+                    valid++;
+                    source.sendSuccess(() -> Component.literal("§a[OK] §f" + evidence.id() + " §8— §7"
+                        + placement.mode() + " §8| §7" + pos.getX() + " " + pos.getY() + " " + pos.getZ()
+                        + " §8(" + placement.dimension() + ")"), false);
+                } else {
+                    invalid++;
+                    source.sendSuccess(() -> Component.literal("§c[UGYLDIG] §f" + evidence.id() + " §8— §7"
+                        + problem + " §8| §7/jul admin evidence place " + evidence.id() + " " + placement.mode()), false);
+                }
             }
         }
-        final int placedCount = placed;
-        source.sendSuccess(() -> Component.literal("§6Hovedbevis plassert: §f" + placedCount + "§7/§f" + mainEvidence.size()
-            + (placedCount == mainEvidence.size() ? " §a– alle hovedbevis har en plassering." : " §c– plasser de manglende bevisene før spilltest.")), false);
+        final int validCount = valid;
+        final int invalidCount = invalid;
+        source.sendSuccess(() -> Component.literal("§6Hovedbevis gyldige: §f" + validCount + "§7/§f" + mainEvidence.size()
+            + (invalidCount > 0 ? " §c– " + invalidCount + " plassering(er) må rettes." : " §a– alle registrerte plasseringer er gyldige.")), false);
 
         Set<String> boundNpcs = EasyNpcIntegration.boundStoryNpcNames(source.getServer().getAllLevels());
         Map<String, String> requiredNpcs = java.util.Map.of(
@@ -693,7 +744,7 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7VIKTIG: Spillere i /jul kan bare åpne registrerte dører/falluker/porter. Registrer alle som trengs i historien med §f/jul admin door add§7, også uten NPC-ruter."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
-        return placedCount == mainEvidence.size() && boundNpcCount == requiredNpcs.size() ? 1 : 0;
+        return validCount == mainEvidence.size() && invalidCount == 0 && boundNpcCount == requiredNpcs.size() ? 1 : 0;
     }
 
     /** Prints the recommended administrator setup sequence and route IDs. */
@@ -782,6 +833,12 @@ public final class MysteryService {
 
         MysterySavedData data = MysterySavedData.get(level);
         String dimension = level.dimension().location().toString();
+        Set<BlockPos> registeredProps = data.mysteryPropsIn(dimension);
+        if (registeredProps.contains(anchor) || registeredProps.contains(marker)) {
+            source.sendFailure(Component.literal(
+                "§cDenne plasseringen kolliderer med en registrert mysteriprop. Fjern eller flytt propen først."));
+            return 0;
+        }
         if (data.hasOtherEvidenceAtMarker(id, dimension, marker)) {
             source.sendFailure(Component.literal("§cEt annet bevis bruker allerede denne markørposisjonen."));
             return 0;
