@@ -1209,61 +1209,16 @@ public final class EasyNpcIntegration {
         return dialog;
     }
 
-    private static String nextStepAfterDelivery(String npcId, String evidenceId) {
-        return switch (npcId + ":" + evidenceId) {
-            case "proximozz:vaktliste" ->
-                "Gå til HMS HQ og finn vedlikeholdsloggen. Ta den med til NerdOmega når du har funnet den.";
-            case "nerdomega:hms_logg" ->
-                "Finn NerdOmegas uferdige analyse på arbeidsbordet i låven, og legg den fram for ham.";
-            case "nerdomega:analyse" ->
-                "Finn det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg. Ta det med til LFPSAS.";
-            case "lfpsas:vitne_notat" ->
-                "Finn inventarlisten i lager-/inventarområdet på HMS HQ. Vis den til LFPSAS etterpå.";
-            case "lfpsas:inventar" ->
-                "Gå til Xapham sin base og finn skissen av HMS HQ på planleggingsbordet. Ta den med til Xapham.";
-            case "xapham:skisse" ->
-                "Finn leveringskvitteringen ved varemottaket på HMS HQ, og vis den til Xapham.";
-            case "xapham:leveranse" ->
-                "Gå tilbake til Proxmiozz på politistasjonen. Vis ham kvitteringen og spør hva patruljen fant ved sjørøverskipet.";
-            case "proximozz:sjopiratskip_manifest" ->
-                "Undersøk casinoet i sentrum. Let etter en løs side fra den interne kassaboken med referansen NORDLYS-17. Ta den med til NerdOmega.";
-            case "nerdomega:casino_regnskap" ->
-                "Finn kalibreringslappen bak veggklokken i fjerde etasje og ta den med til NerdOmega.";
-            case "nerdomega:clockwork_note" ->
-                "Finn den gamle operatørprotokollen i det låste tekniske rommet ved fjerde etasje. Sammenlign nøkkelidentifikatoren med HMS sin logg, og ta boken med til RockThatClock.";
-            case "hms:operator_ledger" ->
-                "Før du går: åpne hovedmenyen igjen og spør RockThatClock om den gamle nøkkelen eller konfronter ham med navnefragmentet. Han har mer å si enn han først innrømmer. Gå deretter til politistasjonens arkiv og finn den avbrutte meldingen.";
-            case "hms:melding" ->
-                "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje på HMS HQ.";
-            case "hms:hms_logg" ->
-                "Nå begynner den utvidede delen: finn avhørsnotatet i fengselscellene i første etasje på politistasjonen, og ta det med til Proxmiozz.";
-            case "proximozz:cell_report" -> "Gå til NerdOmegas lab og finn sammenligningsarket fra de tre teststasjonene.";
-            case "nerdomega:lab_samples" -> "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.";
-            case "xapham:reactor_report" -> "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.";
-            case "proximozz:museum_catalog" -> "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn fraktboken.";
-            case "proximozz:brewery_ledger" -> "Gå til NerdOmegas pub og finn notatet han skrev til HMS før hendelsen.";
-            case "nerdomega:pub_note" -> "Besøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.";
-            case "nerdomega:xmas_symbol" -> "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.";
-            case "nerdomega:classic_token" -> "Den utvidede etterforskningen er komplett. Bruk /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>.";
-            case "lfpsas:julebjelle_1" ->
-                "Se etter den andre bjellen ved lyslykten i LFPSAS sin hage.";
-            case "lfpsas:julebjelle_2" ->
-                "Den siste bjellen ligger ved det store grantreet i hagen.";
-            case "lfpsas:julebjelle_3" ->
-                "Lever alle tre bjellene tilbake til LFPSAS for juleoverraskelsen.";
-            default ->
-                "Bruk /jul status for å se neste oppgave i etterforskningen.";
-        };
-    }
-
     private static void addEvidenceTopic(
         DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
         String evidenceId, String question, String answerText, String interviewSuffix) {
         String label = "jul_evidence_" + evidenceId;
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
 
-        String guidedAnswer = answerText + "\n\n<gold><bold>NESTE STEG</bold></gold>\n<dark_gray>"
-            + nextStepAfterDelivery(npcId, evidenceId);
+        String guidedAnswer = answerText
+            + "\n\n<gold><bold>NESTE STEG</bold></gold>\n<dark_gray>"
+            + "Se chatten for den neste oppgaven som gjelder din egen fremdrift. "
+            + "Bruk /jul luke hvis du gikk glipp av meldingen, eller /jul koordinater når neste bevis skal finnes.";
         DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
         answer.setDialogButton(openDialogButton(
             "Tilbake til listen over funn og dokumenter", "jul_evidence", null, null));
