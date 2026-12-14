@@ -66,6 +66,6 @@ public final class EvidenceFrameService {
                 "§7Dette dokumentet er ikke tilgjengelig ennå. Følg neste steg i etterforskningen."), true);
             return;
         }
-        EvidenceEvents.collectEvidence(player, data, evidenceId, false);
+        EvidenceEvents.collectEvidence(player, data, evidenceId, true);
     }
 }
