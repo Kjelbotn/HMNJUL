@@ -125,6 +125,8 @@ Ingen permanente item frames eller kister brukes som bevis.
 
 **Buried:** Se på en egnet jord-/sand-/snøblokk og kjør `/jul admin evidence place <id> buried`. Spilleren bruker spade på akkurat den blokken. En virtuell kiste vises på stedet bare for spilleren; den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
 
+**Åpne og sikre:** Høyreklikk den virtuelle kisten for å åpne en privat kistevisning med saksdokumentet eller julebjellen. Funnet registreres først når spilleren tar gjenstanden ut. Lukkes visningen uten uttak, blir markøren værende og kan åpnes igjen. Innholdet ligger i en midlertidig container per spiller – aldri i en delt kiste eller block entity i verden.
+
 ## Administratoroppsett
 
 Ta backup av verden først.
