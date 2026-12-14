@@ -17,20 +17,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Run unit tests and build mod
+      - name: Run unit tests and compile GameTests
         run: gradle clean build --no-daemon
-      - name: Verify embedded GameTest template
+      - name: Verify GameTest-only resources and release jar separation
         shell: bash
         run: |
           set -euo pipefail
-          echo "Generated resources:"
-          find build/generated/gameTestResources -type f -print
-          echo "Processed resources:"
-          find build/resources/main/data -type f -print | sort
+          TEMPLATE='data/hmns_julekalender/structure/empty.nbt'
+          test -f "build/resources/gametest/$TEMPLATE"
+          echo "GameTest template:"
+          find build/resources/gametest/data -type f -print | sort
           JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
-          echo "JAR template entries:"
-          jar tf "$JAR" | grep 'data/hmns_julekalender/structure/empty.nbt'
+          if jar tf "$JAR" | grep -E 'MysteryHardeningGameTests|data/hmns_julekalender/structure/empty\.nbt'; then
+            echo "GameTest-only classes or resources leaked into the release jar."
+            exit 1
+          fi
       - name: Run NeoForge GameTests
         shell: bash
         run: |
@@ -39,6 +41,7 @@ jobs:
           grep -Eq '7 tests are now running' gametest.log
           ! grep -q 'No test functions were given' gametest.log
           ! grep -q 'Missing test structure' gametest.log
+          ! grep -q 'There are failed tests' gametest.log
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
