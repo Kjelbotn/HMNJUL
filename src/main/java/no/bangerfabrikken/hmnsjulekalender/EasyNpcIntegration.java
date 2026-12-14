@@ -538,8 +538,8 @@ public final class EasyNpcIntegration {
             && data.hasEvidence(player, "xmas_symbol") && data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
             && data.hasEvidence(player, "classic_token") && data.hasEvidenceDelivery(player, "nerdomega", "classic_token");
 
-        // Twenty required deductions connect the original evidence with the eight
-        // follow-up locations. Every answer is grounded in the documents, not a guess.
+        // Twenty required deductions connect all locations in the same case.
+        // Every answer is grounded in the documents, not a guess.
         boolean allDeductions =
             data.hasEvidenceConnection(player, "vaktliste", "hms_logg")
             && data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
