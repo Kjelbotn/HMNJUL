@@ -116,7 +116,7 @@ public final class AdminBookService {
         Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
         En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
         Spesialkrav for proximozz_city: minst fire punkter i samme dimensjon, med ventetekst på punkt 1 og punkt 3. Uten dette vises ikke by-ruteknappen i dialogen.
-        Dører som NPC-en skal kunne passere, registreres separat: se på hver dør/falluke/port og bruk /jul admin door add. Registrer bare dører i selve ruten. De åpnes automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
+        Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
 
         5. LAG HMS-KROPPEN OG NPC-PROPS
         Kroppen: opprett en Easy NPC med navnet HMS, velg en humanoid modell og sovende/liggende pose, slå av AI og utstyr. Bind den med /jul admin npc bind <targets>. HMS blir en taus kropp-prop, ikke en samtale-NPC.
@@ -182,7 +182,7 @@ public final class AdminBookService {
         Fortsett i oppgitt rekkefølge. Etter hvert funn: les boka, løs deduksjonen når den dukker opp, lever til riktig NPC og ta ett avhørsvalg når det blir bedt om.
         Test alle tjue deduksjoner. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
         Test /jul koordinater på surface og buried. Test at markøren bare vises for spilleren som har låst opp beviset.
-        Test heisen, jetpack, BlockParty XMAS og CLASSIC-reserven.
+        Test alle registrerte dører og falluker med en vanlig spillerkonto i /jul, både med og uten NPC-ruter. Test heisen, jetpack, BlockParty XMAS og CLASSIC-reserven.
         Test at RockThatClock ikke vises før kapittel 6. Test at alle props skjules utenfor /jul.
         Teori skal først kunne leveres etter 20 funn, 21 leveringer, 20 deduksjoner og 6 avhørsvalg.
 
@@ -212,7 +212,7 @@ public final class AdminBookService {
         /jul admin reset <spiller> – nullstill én spiller.
         /jul admin fasit – privat fasitstatus.
         /jul admin fasit reveal – åpne fasiten når datoen tillater det.
-        /jul admin door add/remove/list – dører for valgfrie NPC-ruter.
+        /jul admin door add/remove/list – dører spillere og NPC-er kan åpne i /jul.
         /jul admin npc path ... – valgfrie NPC-ruter.
 
         14. FEILSØKING
