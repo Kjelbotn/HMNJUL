@@ -921,15 +921,16 @@ public final class EasyNpcIntegration {
             default -> null;
         };
         String sceneLine = switch (npcId) {
-            case "proximozz" -> "Proxmiozz nikker mot døra. «Kom. Vi tar det på kontoret. Det er noen papirer jeg ikke vil ha liggende framme her.»";
-            case "nerdomega" -> "NerdOmega senker stemmen. «Kom igjen. Bunkeren er sikrere. Jeg har backupene der inne – og nei, jeg overdriver ikke.»";
-            case "lfpsas" -> "LFPSAS smiler forsiktig. «Ja, selvfølgelig. Kom, så skal jeg vise deg hvor jeg fant notatet. Pass på isen ved trappa.»";
-            case "xapham" -> "Xapham peker mot basen. «Kom inn på serverrommet. Jeg kan vise deg den opprinnelige versjonen der.»";
-            case "hms" -> "RockThatClock ser mot trappa. «Vi tar dette i fjerde etasje. Det er på tide at du ser stedet selv.»";
+            case "proximozz" -> "Proxmiozz nikker mot døra. «Hvis du vil, kan vi ta papirene på kontoret. Jeg liker ikke å ha dem liggende framme her.»";
+            case "nerdomega" -> "NerdOmega senker stemmen. «Jeg kan vise deg backupene i bunkeren. De ligger tryggere der inne – og nei, jeg overdriver ikke.»";
+            case "lfpsas" -> "LFPSAS smiler forsiktig. «Jeg kan vise deg hvor jeg fant notatet. Bare pass på isen ved trappa.»";
+            case "xapham" -> "Xapham peker mot basen. «Jeg kan vise deg originalfila på serverrommet hvis du vil.»";
+            case "hms" -> "RockThatClock ser mot trappa. «Vi kan ta dette i fjerde etasje. Det er på tide at du ser stedet selv.»";
             default -> null;
         };
         String openingText = sceneId == null ? greeting
-            : greeting + "\n\n" + sceneLine + "\n\n§eLukk samtalen når du er klar, så går jeg først. Følg etter meg.";
+            : greeting + "\n\n" + sceneLine
+                + "\n\n<dark_gray>Hvis arrangøren har satt opp en følge-rute, kan du velge å følge meg. Du kan også avslutte samtalen og gå videre på egen hånd.</dark_gray>";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
         if (sceneId != null) {
@@ -969,12 +970,15 @@ public final class EasyNpcIntegration {
             main.setDialogButton(leadButton);
         }
         if (sceneId != null) {
-            ActionDataSet closeActions = new ActionDataSet();
-            closeActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
-            closeActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
-            // Keep the close action available even before an admin finishes path setup.
-            // NPCSceneService reports the missing path and the dialog still closes cleanly.
-            main.setDialogButton(new DialogButtonEntry("Lukk samtalen", "jul_close_scene_" + sceneId, closeActions));
+            ActionDataSet followActions = new ActionDataSet();
+            followActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
+            followActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+            DialogButtonEntry followButton = new DialogButtonEntry(
+                "Følg meg langs den oppsatte ruten", "jul_follow_scene_" + sceneId, followActions);
+            followButton = followButton.withConditions(Set.of(
+                new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
+            main.setDialogButton(followButton);
+            main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         } else {
             main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         }
