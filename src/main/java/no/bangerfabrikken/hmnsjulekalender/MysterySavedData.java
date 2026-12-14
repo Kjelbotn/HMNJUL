@@ -45,6 +45,7 @@ public final class MysterySavedData extends SavedData {
         private int lastEpisodeTeaser;
         private boolean gardenRewardClaimed;
         private ListTag originalInventory;
+        private int originalSelectedSlot = -1;
     }
 
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
@@ -537,11 +538,13 @@ public final class MysterySavedData extends SavedData {
         boolean rewardClaimed = existing.finalRewardClaimed;
         boolean gardenRewardClaimed = existing.gardenRewardClaimed;
         ListTag originalInventory = existing.originalInventory == null ? null : existing.originalInventory.copy();
+        int originalSelectedSlot = existing.originalSelectedSlot;
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
         reset.gardenRewardClaimed = gardenRewardClaimed;
         // An investigation reset must never erase an unfinished inventory-recovery backup.
         reset.originalInventory = originalInventory;
+        reset.originalSelectedSlot = originalSelectedSlot;
         players.put(player.getUUID(), reset);
         setDirty();
     }
@@ -551,6 +554,7 @@ public final class MysterySavedData extends SavedData {
         PlayerFile playerFile = file(player.getUUID());
         if (playerFile.originalInventory != null) return false;
         playerFile.originalInventory = inventory.copy();
+        playerFile.originalSelectedSlot = player.getInventory().selected;
         setDirty();
         return true;
     }
@@ -561,10 +565,18 @@ public final class MysterySavedData extends SavedData {
         return snapshot == null ? null : snapshot.copy();
     }
 
+    public int originalSelectedSlot(ServerPlayer player) {
+        return player == null ? -1 : file(player.getUUID()).originalSelectedSlot;
+    }
+
     public void clearOriginalInventory(ServerPlayer player) {
         if (player == null) return;
         PlayerFile playerFile = file(player.getUUID());
-        if (playerFile.originalInventory != null) { playerFile.originalInventory = null; setDirty(); }
+        if (playerFile.originalInventory != null || playerFile.originalSelectedSlot != -1) {
+            playerFile.originalInventory = null;
+            playerFile.originalSelectedSlot = -1;
+            setDirty();
+        }
     }
 
     public boolean hasOriginalInventory(ServerPlayer player) {
@@ -738,7 +750,13 @@ public final class MysterySavedData extends SavedData {
                 file.nextEpisodeDate = entry.getString("NextEpisodeDate");
                 file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
                 file.gardenRewardClaimed = entry.getBoolean("GardenRewardClaimed");
-                if (entry.contains("OriginalInventory", Tag.TAG_LIST)) file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
+                if (entry.contains("OriginalInventory", Tag.TAG_LIST)) {
+                    file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
+                    if (entry.contains("OriginalSelectedSlot", Tag.TAG_INT)) {
+                        int selectedSlot = entry.getInt("OriginalSelectedSlot");
+                        file.originalSelectedSlot = selectedSlot >= 0 && selectedSlot < 9 ? selectedSlot : -1;
+                    }
+                }
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
@@ -866,7 +884,12 @@ public final class MysterySavedData extends SavedData {
             if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
             if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
             if (file.gardenRewardClaimed) entry.putBoolean("GardenRewardClaimed", true);
-            if (file.originalInventory != null) entry.put("OriginalInventory", file.originalInventory.copy());
+            if (file.originalInventory != null) {
+                entry.put("OriginalInventory", file.originalInventory.copy());
+                if (file.originalSelectedSlot >= 0 && file.originalSelectedSlot < 9) {
+                    entry.putInt("OriginalSelectedSlot", file.originalSelectedSlot);
+                }
+            }
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);
