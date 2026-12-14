@@ -44,7 +44,6 @@ public final class EvidenceEvents {
                 return;
             }
 
-            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(markerId);
             if (placement != null && placement.isBuried()
                 && !data.isBuriedCacheRevealed(player, markerId)) {
                 player.displayClientMessage(Component.literal(
