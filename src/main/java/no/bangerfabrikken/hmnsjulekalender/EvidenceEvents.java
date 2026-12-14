@@ -55,7 +55,7 @@ public final class EvidenceEvents {
             return;
         }
 
-        // Physical excavation and cache progress are handled by ClaimAccessService.
+        // Buried-cache reveal is handled by ClaimAccessService; the shared block stays intact.
     }
 
     static void collectEvidence(
