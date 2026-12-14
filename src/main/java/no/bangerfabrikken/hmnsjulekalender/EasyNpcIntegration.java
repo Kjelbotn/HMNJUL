@@ -1530,7 +1530,7 @@ public final class EasyNpcIntegration {
         String interviewId = "deduction_reaction_" + npcId + "_" + reactionId;
         String dialogId = "jul_deduction_reaction_" + npcId + "_" + reactionId;
         DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\\n\\n<dark_gray>Du har ikke bare funnet dokumentene – du har vist at de hører sammen.</dark_gray>");
+            + "\n\n<dark_gray>Du har ikke bare funnet dokumentene – du har vist at de hører sammen.</dark_gray>");
         response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
         response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(response);
