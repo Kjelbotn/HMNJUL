@@ -560,14 +560,16 @@ public final class EasyNpcIntegration {
     private static String clueSearchObjective(ServerPlayer player, String evidenceId, String surfaceObjective) {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
-        if (placement == null || !placement.isBuried()) return surfaceObjective;
-
+        if (placement == null) return surfaceObjective;
+        if (!placement.isBuried()) {
+            return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig kiste over funnstedet. "
+                + "Den er bare synlig i /jul. Høyreklikk kisten for å hente dokumentet.";
+        }
         String location = EvidenceCatalog.get(evidenceId)
-            .map(EvidenceCatalog.Evidence::location)
-            .orElse("området");
+            .map(EvidenceCatalog.Evidence::location).orElse("området");
         return surfaceObjective + " §6Beviset er gravd ned ved " + location
-            + ". Finn den markerte dekkblokken og grav akkurat denne blokken opp med en spade. "
-            + "Da kommer en kiste til syne i hullet. Høyreklikk kisten for å hente dokumentet.";
+            + ". Finn dekkblokken og grav akkurat denne blokken opp med spade. "
+            + "En kiste vises i hullet bare for deg. Høyreklikk den for å hente dokumentet.";
     }
 
     /** A single concrete next step for the player's own investigation. */
@@ -575,148 +577,133 @@ public final class EasyNpcIntegration {
         if (player == null || !JulModeService.isActive(player)) {
             return "Start etterforskningen med /jul, og oppsøk Proxmiozz på politistasjonen.";
         }
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if (!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2")) {
-            return "Oppsøk Proxmiozz på politistasjonen. Velg «Jeg vil stille ett spørsmål», og spør: «Hva vet politiet om kvelden HMS døde?»";
+        MysterySavedData d = MysterySavedData.get(player.serverLevel());
+
+        if (!d.hasInterview(player, "proximozz_topic_0") && !d.hasInterview(player, "proximozz_topic_2")) {
+            return "Oppsøk Proxmiozz på politistasjonen. Velg «Jeg vil stille ett spørsmål» og spør hva politiet vet om kvelden HMS døde.";
         }
-        if (!data.hasEvidence(player, "vaktliste")) {
-            return clueSearchObjective(player, "vaktliste", "Let etter vaktlisten på politistasjonen. Den skal ligge i eller ved vaktkontoret.");
-        }
-        if (!data.hasEvidenceDelivery(player, "proximozz", "vaktliste")) {
-            return "Gå tilbake til Proxmiozz og legg fram vaktlisten.";
-        }
-        if (!data.hasEvidence(player, "hms_logg")) {
-            return clueSearchObjective(player, "hms_logg", "Undersøk HMS HQ og finn vedlikeholdsloggen.");
-        }
-        if (!data.hasEvidenceConnection(player, "vaktliste", "hms_logg")) {
-            return "Les vaktlisten og vedlikeholdsloggen. Når begge er funnet, velg den riktige forklaringen i spørsmålet som dukker opp i chatten.";
-        }
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) {
-            return "Oppsøk NerdOmega utenfor fjøset og legg fram vedlikeholdsloggen.";
-        }
-        if (!data.hasEvidence(player, "analyse")) {
-            return clueSearchObjective(player, "analyse", "Let etter NerdOmegas uferdige analyse på arbeidsbordet i låven.");
-        }
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "analyse")) {
-            return "Legg den uferdige analysen fram for NerdOmega.";
-        }
-        if (!data.hasEvidence(player, "vitne_notat")) {
-            return clueSearchObjective(player, "vitne_notat", "Søk etter det håndskrevne vitnenotatet mellom LFPSAS sitt hus og NerdOmegas bygg.");
-        }
-        if (!data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) {
-            return "Vurder hva vitnet faktisk så sammen med vedlikeholdsloggen. Velg den forklaringen som passer best når spørsmålet dukker opp i chatten.";
-        }
-        if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) {
-            return "Oppsøk LFPSAS utenfor huset hennes og legg fram vitnenotatet.";
-        }
-        if (!data.hasEvidence(player, "inventar")) {
-            return clueSearchObjective(player, "inventar", "Undersøk lager-/inventarområdet på HMS HQ og finn inventarlisten.");
-        }
-        if (!data.hasEvidenceDelivery(player, "lfpsas", "inventar")) {
-            return "Vis inventarlisten til LFPSAS utenfor huset hennes.";
-        }
-        if (!data.hasEvidence(player, "skisse")) {
-            return clueSearchObjective(player, "skisse", "Let etter Xaphams skisse av HMS HQ på planleggingsbordet i basen hans.");
-        }
-        if (!data.hasEvidenceConnection(player, "inventar", "skisse")) {
-            return "Bruk inventarlisten og skissen til å vurdere hvordan noen kunne komme seg inn. Svar på spørsmålet i chatten.";
-        }
-        if (!data.hasEvidenceDelivery(player, "xapham", "skisse")) {
-            return "Oppsøk Xapham utenfor basen hans og legg fram skissen.";
-        }
-        if (!data.hasEvidence(player, "leveranse")) {
-            return clueSearchObjective(player, "leveranse", "Undersøk varemottaket ved HMS HQ og finn leveringskvitteringen.");
-        }
-        if (!data.hasEvidenceConnection(player, "skisse", "leveranse")) {
-            return "Bruk kvitteringen og skissen til å rekonstruere hvor pakken kan ha blitt flyttet. Svar på spørsmålet i chatten.";
-        }
-        if (!data.hasEvidenceDelivery(player, "xapham", "leveranse")) {
-            return "Vis leveringskvitteringen til Xapham og spør hvem som ba ham flytte pakken.";
-        }
-        if (!data.hasInterview(player, "proximozz_city_lead")) {
-            return "Gå tilbake til Proxmiozz på politistasjonen. Vis ham leveringskvitteringen og spør hva patruljen fant ved sjørøverskipet.";
-        }
-        if (!data.hasEvidence(player, "sjopiratskip_manifest")) {
-            return clueSearchObjective(player, "sjopiratskip_manifest", "Undersøk lasterommet på sjørøverskipet i sentrum. Se etter et dokument som ikke hører til skipets vanlige papirer.");
-        }
-        if (!data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) {
-            return "Sammenlign vekten og emballasjesporene på leveringskvitteringen og skipsmanifestet. Velg den forklaringen som bevisene støtter.";
-        }
-        if (!data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) {
-            return "Ta manifestet tilbake til Proxmiozz. Han kan vurdere transportsporet før du følger pengene.";
-        }
-        if (!data.hasEvidence(player, "casino_regnskap")) {
-            return clueSearchObjective(player, "casino_regnskap", "Undersøk casinoets regnskapsområde i sentrum. Let etter en løs side eller en skjult kassabok med referansen NORDLYS-17.");
-        }
-        if (!data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) {
-            return "Sammenlign manifestet med casinoets regnskap. Finn ut hva NORDLYS-17 og de delte betalingene faktisk beviser – og hva de ikke beviser.";
-        }
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) {
-            return "Ta regnskapssiden med til NerdOmega. Be ham kontrollere om betalingene kan knyttes til samme forsendelse.";
-        }
-        if (!data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")) {
-            return "Legg HMS sin vedlikeholdslogg ved siden av casino-regnskapet. Begge viser NORDLYS-17. Hva forteller det om hva HMS kan ha undersøkt?";
-        }
-        if (!data.hasEvidence(player, "clockwork_note")) {
-            return clueSearchObjective(player, "clockwork_note", "Undersøk veggklokken i fjerde etasje. Se etter en tønne eller et skjult rom bak redstone-lampen og klokkemekanismen.");
-        }
-        if (!data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")) {
-            return "Sammenlign R.K.-merket på kalibreringslappen med casinoets regnskap. Hva er det samme – og hva beviser det ikke?";
-        }
-        if (!data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")) {
-            return "Sammenlign tre-strek-merket på kalibreringslappen med notatet i HMS sin vedlikeholdslogg. Vurder hva det forteller om klokkejusteringen.";
-        }
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")) {
-            return "Ta kalibreringslappen med til NerdOmega. Be ham sammenligne merket med loggen.";
-        }
-        if (!data.hasEvidence(player, "operator_ledger")) {
-            return clueSearchObjective(player, "operator_ledger", "Undersøk det låste tekniske rommet ved fjerde etasje. Let etter en tønne med en gammel operatørprotokoll og en skrapt navnelapp.");
-        }
-        if (!data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")) {
-            return "Sammenlign operatørnøkkelen i protokollen med HMS-signaturen i vedlikeholdsloggen. Er dette samme tilgang – eller kan nøkkelen ha vært delt?";
-        }
-        if (!data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) {
-            return "Sammenlign R.K.-merket på kalibreringslappen med nøkkelen i operatørprotokollen. Hva kan du si om den gamle identiteten?";
-        }
-        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")) {
-            return "Ta den gamle operatørprotokollen med til RockThatClock i fjerde etasje. Spør hvorfor nøkkelen fortsatt var aktiv.";
-        }
-        if (!data.hasEvidence(player, "melding")) {
-            return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og let etter den avbrutte meldingen i arkivet.");
-        }
-        if (!data.hasEvidenceConnection(player, "hms_logg", "melding")) {
-            return "Vurder advarselen i meldingen opp mot systemloggen. Svar på spørsmålet i chatten.";
-        }
-        if (!data.hasEvidenceDelivery(player, "hms", "melding")) {
-            return "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock.";
-        }
-        if (!data.hasEvidenceDelivery(player, "hms", "hms_logg")) {
-            return "Vis også vedlikeholdsloggen til RockThatClock i fjerde etasje.";
-        }
-        if (!data.hasEvidence(player, "cell_report")) return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje på politistasjonen. Se under benken i celle to.");
-        if (!data.hasEvidenceConnection(player, "cell_report", "inventar")) return "Sammenlign avhørsnotatet fra cellene med inventarlisten. Hva viser manglende signert retur – og hva beviser det ikke? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Legg avhørsnotatet fra cellene fram for Proxmiozz.";
-        if (!data.hasEvidence(player, "lab_samples")) return clueSearchObjective(player, "lab_samples", "Gå til NerdOmegas lab og finn arket fra de tre teststasjonene.");
-        if (!data.hasEvidenceConnection(player, "lab_samples", "hms_logg")) return "Sammenlign laboratoriets tester med vedlikeholdsloggen. Hva støtter tråd-, symbol- og tidslikhetene – og hva kan de ikke identifisere? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")) return "Ta laboratoriets sammenligningsark med til NerdOmega.";
-        if (!data.hasEvidence(player, "reactor_report")) return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren og finn strøm- og heisrapporten.");
-        if (!data.hasEvidenceConnection(player, "reactor_report", "clockwork_note")) return "Sammenlign strøm- og heisrapporten med kalibreringslappen. Hva forklarer strømfallet, og hva viser den manuelle kretsen? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "xapham", "reactor_report")) return "Vis strøm- og heisrapporten til Xapham.";
-        if (!data.hasEvidence(player, "museum_catalog")) return clueSearchObjective(player, "museum_catalog", "Undersøk Proxmiozz Militærmuseum og finn katalogsiden over gamle operatørmerker.");
-        if (!data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap")) return "Sammenlign museets forklaring av R.K.-koden med casino-regnskapet. Hvorfor er initialene ikke nok til å identifisere mottakeren? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")) return "Ta museumskatalogen med til Proxmiozz.";
-        if (!data.hasEvidence(player, "brewery_ledger")) return clueSearchObjective(player, "brewery_ledger", "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn den gamle fraktboken.");
-        if (!data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest")) return "Sammenlign fraktbokens dato og vekt med skipsmanifestet. Hva støtter at transporten var planlagt – og hva vet vi fortsatt ikke? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")) return "Vis fraktboken fra bryggeriet til Proxmiozz.";
-        if (!data.hasEvidence(player, "pub_note")) return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub og finn notatet han skrev før HMS døde.");
-        if (!data.hasEvidenceConnection(player, "pub_note", "analyse")) return "Sammenlign NerdOmegas advarsel fra puben med den uferdige analysen. Hva vet han, og hva vet vi ikke om meldingen? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "pub_note")) return "Ta notatet med til NerdOmega på puben.";
-        if (!data.hasEvidence(player, "xmas_symbol")) return clueSearchObjective(player, "xmas_symbol", "Undersøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.");
-        if (!data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")) return "Sammenlign XMAS-kortets dato med tre-strek-merket på kalibreringslappen. Hva kan kortet datere – og hva kan det ikke bevise? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return "Ta symbolkortet med til NerdOmega.";
-        if (!data.hasEvidence(player, "classic_token")) return clueSearchObjective(player, "classic_token", "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.");
-        if (!data.hasEvidenceConnection(player, "classic_token", "operator_ledger")) return "Sammenlign serienummeret på CLASSIC-kortet med operatørprotokollen. Hva følger nøkkelen – og hva identifiserer den ikke? Svar på spørsmålet i chatten.";
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Legg operatørkortet fram for NerdOmega. Hvis du brukte reservekopien, leverer du det i labben.";
+        if (!d.hasEvidence(player, "vaktliste"))
+            return clueSearchObjective(player, "vaktliste", "Finn vaktlisten i politistasjonens vaktkontor. Se etter den utskrevne julevaktlisten med en håndskrevet stjerne.");
+        if (!d.hasEvidenceDelivery(player, "proximozz", "vaktliste"))
+            return "Legg vaktlisten fram for Proxmiozz. Be ham kontrollere endringen mot originalen.";
+        if (!d.hasEvidence(player, "cell_report"))
+            return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje. I celle to ligger et avhørsnotat som aldri skulle ha blitt liggende i den gamle saken.");
+        if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report"))
+            return "Ta avhørsnotatet fra celle to til Proxmiozz. Spør hvorfor saken om den savnede adgangsbrikken ble lukket uten fysisk retur.";
+        if (!d.hasEvidence(player, "hms_logg"))
+            return clueSearchObjective(player, "hms_logg", "Gå til HMS HQ og finn vedlikeholdsloggen fra kvelden julelysene ble tent.");
+        if (!d.hasEvidenceConnection(player, "vaktliste", "hms_logg"))
+            return "Sammenlign vaktlisten med vedlikeholdsloggen. Hva viser faktisk aktivitet – og hva sier ingen av dokumentene om hvem som var der?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg"))
+            return "Oppsøk NerdOmega ved låven/basen og legg fram vedlikeholdsloggen. Be ham skille systemtid fra faktisk hendelsestid.";
+        if (!d.hasEvidence(player, "analyse"))
+            return clueSearchObjective(player, "analyse", "Finn NerdOmegas uferdige tidslinje på arbeidsbordet i låven/basen.");
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "analyse"))
+            return "Legg den uferdige analysen fram for NerdOmega. Spør hvilken uavhengig måling han mangler.";
+        if (!d.hasEvidence(player, "lab_samples"))
+            return clueSearchObjective(player, "lab_samples", "Gå inn i NerdOmegas lab. Finn sammenligningsarket ved teststasjonene for tråd, symbol og tidskilder.");
+        if (!d.hasEvidenceConnection(player, "lab_samples", "hms_logg"))
+            return "Sammenlign laboratoriets resultater med vedlikeholdsloggen. Hvilke detaljer peker mot samme spor – uten å identifisere en person?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "lab_samples"))
+            return "Legg laboratoriearket fram for NerdOmega. Be ham forklare hva testen faktisk kan fastslå.";
+        if (!d.hasEvidence(player, "vitne_notat"))
+            return clueSearchObjective(player, "vitne_notat", "Gå ut i snøen mellom LFPSAS sitt hus og NerdOmegas bygg. Finn det håndskrevne vitnenotatet.");
+        if (!d.hasEvidenceConnection(player, "hms_logg", "vitne_notat"))
+            return "Sammenlign vitnenotatet med systemloggen. Hvilke deler av observasjonen er sikre, og hvilke er påvirket av den feilvisende gangklokken?";
+        if (!d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat"))
+            return "Oppsøk LFPSAS ved huset hennes. La henne bekrefte hva hun så – og hva hun ikke kunne se.";
+        if (!d.hasEvidence(player, "inventar"))
+            return clueSearchObjective(player, "inventar", "Gå tilbake til HMS HQ og undersøk lager-/inventarområdet. Finn listen over adgangsbrikker.");
+        if (!d.hasEvidenceConnection(player, "cell_report", "inventar"))
+            return "Sammenlign avhørsnotatet fra cellene med inventarlisten. Hva er forskjellen på at en sak er lukket og at en brikke faktisk er levert tilbake?";
+        if (!d.hasEvidenceDelivery(player, "lfpsas", "inventar"))
+            return "Vis inventarlisten til LFPSAS. Hun kjenner rutinene for hvem som hadde ansvar for å registrere brikkene.";
+        if (!d.hasEvidence(player, "skisse"))
+            return clueSearchObjective(player, "skisse", "Oppsøk Xaphams base og finn den opprinnelige skissen av HMS HQ på planleggingsbordet.");
+        if (!d.hasEvidenceConnection(player, "inventar", "skisse"))
+            return "Legg inventarlisten ved siden av skissen. Hvilken mulig adgangsvei blir synlig når du tar den manglende brikken med i regnestykket?";
+        if (!d.hasEvidenceDelivery(player, "xapham", "skisse"))
+            return "Vis skissen til Xapham. Be ham kontrollere om den røde ruten finnes i originalfilen.";
+        if (!d.hasEvidence(player, "leveranse"))
+            return clueSearchObjective(player, "leveranse", "Undersøk varemottaket ved HMS HQ. Finn kvitteringen for den umerkede pakken.");
+        if (!d.hasEvidenceConnection(player, "skisse", "leveranse"))
+            return "Sammenlign skissen med leveringskvitteringen. Kan pakken ha blitt flyttet via servicegangen, og hva vet du fortsatt ikke om mottakeren?";
+        if (!d.hasEvidenceDelivery(player, "xapham", "leveranse"))
+            return "Legg leveringskvitteringen fram for Xapham. Spør hvem som ba ham flytte pakken og hvorfor signaturen mangler.";
+        if (!d.hasEvidence(player, "reactor_report"))
+            return clueSearchObjective(player, "reactor_report", "Ta heisen ned til Xaphams kontrollrom ved reaktoren. Finn den utskrevne strøm- og heisrapporten.");
+        if (!d.hasEvidenceDelivery(player, "xapham", "reactor_report"))
+            return "Vis strøm- og heisrapporten til Xapham. Be ham forklare hvorfor heisen har en tur uten registrert bruker.";
+        if (!d.hasEvidence(player, "sjopiratskip_manifest"))
+            return clueSearchObjective(player, "sjopiratskip_manifest", "Gå til sjørøverskipet i sentrum. Undersøk lasterommet og se etter manifestet som er gjemt bak en løs planke.");
+        if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest"))
+            return "Sammenlign vekten og den mørkeblå tauenden på kvitteringen med skipsmanifestet. Er dette samme forsendelse?";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest"))
+            return "Legg manifestet fram for Proxmiozz. Han kan kontrollere transportsporet og sende deg videre til bryggeriet.";
+        if (!d.hasEvidence(player, "brewery_ledger"))
+            return clueSearchObjective(player, "brewery_ledger", "Bruk jetpack for å komme ned i kjelleren på Proxmiozz bryggeri. Finn fraktboken ved den gamle pakkebenken.");
+        if (!d.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest"))
+            return "Sammenlign datoen og vekten i fraktboken med skipsmanifestet. Hva viser at transporten kan ha vært planlagt på forhånd?";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "brewery_ledger"))
+            return "Ta fraktboken med til Proxmiozz. Spør hvorfor en kontantbetaling ble ført som vedlikehold.";
+        if (!d.hasEvidence(player, "casino_regnskap"))
+            return clueSearchObjective(player, "casino_regnskap", "Undersøk casinoets regnskapsområde. Finn den løse kassaboksiden med referansen NORDLYS-17.");
+        if (!d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap"))
+            return "Sammenlign skipsmanifestet med casino-regnskapet. Hva ble betalt for å holde utenfor den vanlige protokollen?";
+        if (!d.hasEvidenceConnection(player, "hms_logg", "casino_regnskap"))
+            return "Legg HMS sin vedlikeholdslogg ved siden av casino-regnskapet. Hvorfor kan NORDLYS-17 ha vært viktig for HMS?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap"))
+            return "Ta regnskapssiden til NerdOmega. Be ham kontrollere de to delbetalingene og hva initialene R.K. kan bety.";
+        if (!d.hasEvidence(player, "museum_catalog"))
+            return clueSearchObjective(player, "museum_catalog", "Gå til Proxmiozz Militærmuseum. Finn katalogen over gamle operatørmerker og adgangskort.");
+        if (!d.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap"))
+            return "Sammenlign museumskatalogen med casino-regnskapet. Hvorfor kan ikke R.K. behandles som et sikkert personnavn?";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "museum_catalog"))
+            return "Vis katalogsiden til Proxmiozz. Be ham finne ut om R.K. var en person, en gruppe eller en gammel kode.";
+        if (!d.hasEvidence(player, "pub_note"))
+            return clueSearchObjective(player, "pub_note", "Gå til NerdOmegas pub. Finn notatboken som ligger gjemt bak disken.");
+        if (!d.hasEvidenceConnection(player, "pub_note", "analyse"))
+            return "Sammenlign pubnotatet med NerdOmegas uferdige analyse. Hva advarte han HMS om, og hva vet vi ikke om meldingen?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "pub_note"))
+            return "Legg pubnotatet fram for NerdOmega. Spør hvorfor han ikke fortalte om advarselen tidligere.";
+        if (!d.hasEvidence(player, "clockwork_note"))
+            return clueSearchObjective(player, "clockwork_note", "Gå tilbake til fjerde etasje på HMS HQ. Undersøk veggklokken og redstone-mekanismen bak den.");
+        if (!d.hasEvidenceConnection(player, "hms_logg", "clockwork_note"))
+            return "Sammenlign tre-strek-merket i vedlikeholdsloggen med kalibreringslappen. Kan veggklokken ha vist en annen tid enn serveren?";
+        if (!d.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note"))
+            return "Sammenlign R.K.-merket på kalibreringslappen med casino-regnskapet. Hva knytter merkingen sammen – og hva beviser den ikke?";
+        if (!d.hasEvidenceConnection(player, "reactor_report", "clockwork_note"))
+            return "Sammenlign strøm- og heisrapporten med kalibreringslappen. Hva kan strømfallet forklare, og hva viser den manuelle kretsen?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note"))
+            return "Ta kalibreringslappen med til NerdOmega. Be ham sammenligne den med laboratoriearket og pubnotatet.";
+        if (!d.hasEvidence(player, "xmas_symbol"))
+            return clueSearchObjective(player, "xmas_symbol", "Gå til BlockParty XMAS-lobbyen. Se bak den store julegrana etter det arkiverte symbolkortet.");
+        if (!d.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note"))
+            return "Sammenlign datoen på XMAS-kortet med tre-strek-symbolet på kalibreringslappen. Hva kan datoen fastslå?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol"))
+            return "Ta symbolkortet med til NerdOmega. Spør hvorfor samme merke finnes i julelobbyens arkiv og i HMS HQ.";
+        if (!d.hasEvidence(player, "operator_ledger"))
+            return clueSearchObjective(player, "operator_ledger", "Finn den gamle operatørprotokollen i det låste tekniske rommet ved fjerde etasje på HMS HQ.");
+        if (!d.hasEvidenceConnection(player, "hms_logg", "operator_ledger"))
+            return "Sammenlign operatørnøkkelen i protokollen med HMS-signaturen i vedlikeholdsloggen. Er dette samme tilgang?";
+        if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger"))
+            return "Sammenlign R.K.-merket på kalibreringslappen med nøkkelen i operatørprotokollen. Hva sier det om den gamle profilen?";
+        if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger"))
+            return "Legg operatørprotokollen fram for RockThatClock i fjerde etasje. Spør hvorfor den gamle nøkkelen fortsatt var aktiv.";
+        if (!d.hasEvidence(player, "classic_token"))
+            return clueSearchObjective(player, "classic_token", "Gå til BlockParty CLASSIC-lobbyen. Finn det gamle operatørkortet ved arkivterminalen. Ikke start en match. Hvis /bp låser deg i en kamp, bruk reservekopien i NerdOmegas lab.");
+        if (!d.hasEvidenceConnection(player, "classic_token", "operator_ledger"))
+            return "Sammenlign serienummeret på CLASSIC-kortet med operatørprotokollen. Hva følger nøkkelen – og hva identifiserer den ikke?";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "classic_token"))
+            return "Legg operatørkortet fram for NerdOmega. Hvis du brukte reservekopien, leverer du det i labben.";
+        if (!d.hasEvidence(player, "melding"))
+            return clueSearchObjective(player, "melding", "Gå tilbake til politistasjonen og finn den avbrutte meldingen i arkivskapet.");
+        if (!d.hasEvidenceConnection(player, "hms_logg", "melding"))
+            return "Sammenlign advarselen i meldingen med systemloggen. Hvem ville at du skulle kontrollere klokkeslettet – og hvorfor er avsenderen borte?";
+        if (!d.hasEvidenceDelivery(player, "hms", "melding"))
+            return "Gå til RockThatClock i fjerde etasje og vis ham den avbrutte meldingen. Be ham svare på hvorfor han advarte mot tidsstempelet.";
+        if (!d.hasEvidenceDelivery(player, "hms", "hms_logg"))
+            return "Legg også vedlikeholdsloggen fram for RockThatClock. Nå må han forklare den gamle operatørøkten og navneoverføringen.";
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
             : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
