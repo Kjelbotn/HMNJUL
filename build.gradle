@@ -26,6 +26,9 @@ sourceSets {
 
 configurations {
     gametestCompileOnly.extendsFrom compileOnly
+    // The dedicated run uses gametestRuntimeClasspath, so include required mods
+    // declared on the main mod's runtimeOnly configuration as well.
+    gametestRuntimeOnly.extendsFrom runtimeOnly
 }
 
 dependencies {
