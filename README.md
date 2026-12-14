@@ -36,7 +36,7 @@ Fremdrift er personlig per spiller. NPC-kopier med samme navn deler samme progre
 3. **Den glemte brikken:** Inventarliste, skisse, leveringskvittering og strøm-/heisrapport fra reaktorkontrollrommet.
 4. **NORDLYS-17:** Sjørøverskipets manifest, bryggerikjellerens fraktbok, casino-regnskap og Militærmuseets katalog.
 5. **Julelys og gamle navn:** NerdOmegas usendte advarsel, kalibreringslappen bak veggklokken og arkivkortet i BlockParty XMAS.
-6. **Den siste gjesten:** Operatørprotokollen, CLASSIC-kortet, avbrutt melding og siste avhør med RockThatClock.
+6. **Den siste gjesten:** Operatørprotokollen, CLASSIC-arkivkortet med read-only-tilgang, avbrutt melding og siste avhør med RockThatClock.
 
 Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser. Saken dreier seg også om en mulig identitetsoverføring; den endelige forklaringen skal spillerne selv sette sammen.
 
