@@ -948,7 +948,7 @@ public final class EasyNpcIntegration {
             npcId = "lfpsas";
             greeting = "Hei! Pass på trappa, det er litt glatt. Jeg skulle egentlig bare vanne de siste blomstene før frosten tok dem, men så begynte alle å spørre om den kvelden. Jeg vil ikke krangle med noen. Jeg vil bare at folk skal være snille med hverandre – og at hagen min får stå i fred.";
             topics = new String[][] {
-                {"Hva så du utenfor HMS HQ?", "Jeg var ute og sjekket hagebedet mitt. Det var et varmt lys i fjerde etasje, selv om bygget skulle være tomt. Så så jeg en skikkelse ved servicegangen. Jeg kunne ikke se ansiktet, og jeg vil ikke gjette. Jeg skrev det ned fordi det føltes viktig."},
+                {"Hva så du utenfor HMS HQ?", "Jeg var ute og sjekket hagebedet mitt. Det var et varmt lys i fjerde etasje, selv om bygget skulle være tomt. Så så jeg en urørlig skikkelse ved servicegangen. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en utstillingsfigur. Jeg vil ikke gjette. Jeg skrev det ned fordi det føltes viktig."},
                 {"Hvorfor er tidspunktet i notatet usikkert?", "Det blinket i lysene, og klokken i gangen virket helt rar etterpå. Jeg skrev ned det den viste, men kanskje den hadde stoppet. Jeg er sikker på at jeg så lyset. Jeg er ikke sikker på klokkeslettet."},
                 {"Hva syntes du om HMS sine inspeksjoner?", "Jeg prøvde alltid å være hyggelig. Jeg tilbød ham te og viste ham hagen, men han begynte å kontrollere alt mulig – til og med om blomsterbedet mitt var plassert riktig og om jeg hadde satt en benk for nær gangveien. Han sa det var regler. Jeg syntes det var litt skummelt å si imot. Jeg ville bare passe plantene mine."},
                 {"Hvorfor sa du ikke fra tidligere?", "Jeg liker ikke bråk. Når folk begynner å rope om regler og rettigheter, blir jeg bare stille. Jeg tenkte at hvis jeg var grei, så ville de la meg være i fred. Men jeg skulle kanskje ha sagt fra da jeg så lyset. Jeg er lei meg for at jeg ikke gjorde det."},
@@ -1259,7 +1259,7 @@ public final class EasyNpcIntegration {
             case "nerdomega:analyse" ->
                 "Han sprer arkene utover bordet. «Jeg har ikke blitt gal! To tidslinjer, to muligheter. Jeg trenger vitnet før noen kommer og sier at dette bare er enda en av NerdOmegas konspirasjoner.»";
             case "lfpsas:vitne_notat" ->
-                "Hun stryker forsiktig over papiret. «Det er mitt notat. Jeg skulle ønske jeg hadde sagt fra med en gang. Jeg så ikke ansiktet, men jeg vet at noen var der.»";
+                "Hun stryker forsiktig over papiret. «Det er mitt notat. Jeg skulle ønske jeg hadde sagt fra med en gang. Jeg så lyset og en urørlig skikkelse, men jeg vet ikke om det var et menneske eller en figur. Jeg så ikke noe ansikt, og jeg vil ikke late som jeg vet mer enn det.»";
             case "lfpsas:inventar" ->
                 "Hun ser bekymret mot hagen sin. «Jeg håper ikke dette betyr at noen blir urettferdig beskyldt. Men en brikke uten signatur er jo ikke særlig betryggende, er den vel?»";
             case "xapham:skisse" ->
