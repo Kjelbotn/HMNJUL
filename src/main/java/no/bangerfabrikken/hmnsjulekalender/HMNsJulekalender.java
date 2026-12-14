@@ -7,6 +7,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod(HMNsJulekalender.MOD_ID)
 public final class HMNsJulekalender {
@@ -26,10 +27,19 @@ public final class HMNsJulekalender {
         @SubscribeEvent
         public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
+                JulModeService.recoverTemporaryWorldChanges(player.getServer());
                 JulModeService.recoverInventory(player);
                 MysteryService.grantFinalReward(player);
                 VirtualEvidenceService.sync(player, true);
                 MysteryPropService.sync(player, true);
+            }
+        }
+
+        @SubscribeEvent
+        public static void recoverPendingWorldChanges(PlayerTickEvent.Post event) {
+            if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
+            if (!JulModeService.isActive(player)) {
+                JulModeService.recoverTemporaryWorldChanges(player.getServer());
             }
         }
 
