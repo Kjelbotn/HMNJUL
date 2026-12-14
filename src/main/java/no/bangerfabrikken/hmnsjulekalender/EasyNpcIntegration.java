@@ -388,51 +388,66 @@ public final class EasyNpcIntegration {
         return storyChapterFor(player);
     }
 
-    /** Story progress is based only on this player's collected, linked and presented evidence. */
+    /** Six chapters weave all twenty clues into one continuous investigation. */
     private static int storyChapterFor(ServerPlayer player) {
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if ((!data.hasInterview(player, "proximozz_topic_0") && !data.hasInterview(player, "proximozz_topic_2"))
-            || !data.hasEvidence(player, "vaktliste")
-            || !data.hasEvidenceDelivery(player, "proximozz", "vaktliste")
-            || !data.hasEvidence(player, "hms_logg")
-            || !data.hasEvidenceConnection(player, "vaktliste", "hms_logg")) return 1;
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
-            || !data.hasEvidence(player, "analyse")
-            || !data.hasEvidenceDelivery(player, "nerdomega", "analyse")
-            || !data.hasEvidence(player, "vitne_notat")
-            || !data.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) return 2;
-        if (!data.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
-            || !data.hasEvidence(player, "inventar")
-            || !data.hasEvidenceDelivery(player, "lfpsas", "inventar")
-            || !data.hasEvidence(player, "skisse")
-            || !data.hasEvidenceConnection(player, "inventar", "skisse")) return 3;
-        if (!data.hasEvidenceDelivery(player, "xapham", "skisse")
-            || !data.hasEvidence(player, "leveranse")
-            || !data.hasEvidenceConnection(player, "skisse", "leveranse")
-            || !data.hasEvidenceDelivery(player, "xapham", "leveranse")
-            || !data.hasInterview(player, "proximozz_city_lead")
-            || !data.hasEvidence(player, "sjopiratskip_manifest")
-            || !data.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
-            || !data.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
-            || !data.hasEvidence(player, "casino_regnskap")
-            || !data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
-            || !data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
-            || !data.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
-            || !data.hasEvidence(player, "clockwork_note")
-            || !data.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
-            || !data.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
-            || !data.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
-            || !data.hasEvidence(player, "operator_ledger")
-            || !data.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
-            || !data.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return 4;
+        MysterySavedData d = MysterySavedData.get(player.serverLevel());
 
-        // Chapter 6 is the integrated follow-up investigation. It only unlocks
-        // after the original case is fully examined and every core hand-in is complete.
-        if (!data.hasEvidenceDelivery(player, "hms", "operator_ledger")
-            || !data.hasEvidence(player, "melding")
-            || !data.hasEvidenceConnection(player, "hms_logg", "melding")
-            || !data.hasEvidenceDelivery(player, "hms", "melding")
-            || !data.hasEvidenceDelivery(player, "hms", "hms_logg")) return 5;
+        if ((!d.hasInterview(player, "proximozz_topic_0") && !d.hasInterview(player, "proximozz_topic_2"))
+            || !d.hasEvidence(player, "vaktliste")
+            || !d.hasEvidenceDelivery(player, "proximozz", "vaktliste")
+            || !d.hasEvidence(player, "cell_report")
+            || !d.hasEvidenceDelivery(player, "proximozz", "cell_report")
+            || !d.hasEvidence(player, "hms_logg")
+            || !d.hasEvidenceConnection(player, "vaktliste", "hms_logg")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return 1;
+
+        if (!d.hasEvidence(player, "analyse")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "analyse")
+            || !d.hasEvidence(player, "lab_samples")
+            || !d.hasEvidenceConnection(player, "lab_samples", "hms_logg")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
+            || !d.hasEvidence(player, "vitne_notat")
+            || !d.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
+            || !d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) return 2;
+
+        if (!d.hasEvidence(player, "inventar")
+            || !d.hasEvidenceConnection(player, "cell_report", "inventar")
+            || !d.hasEvidenceDelivery(player, "lfpsas", "inventar")
+            || !d.hasEvidence(player, "skisse")
+            || !d.hasEvidenceConnection(player, "inventar", "skisse")
+            || !d.hasEvidenceDelivery(player, "xapham", "skisse")
+            || !d.hasEvidence(player, "leveranse")
+            || !d.hasEvidenceConnection(player, "skisse", "leveranse")
+            || !d.hasEvidenceDelivery(player, "xapham", "leveranse")
+            || !d.hasEvidence(player, "reactor_report")
+            || !d.hasEvidenceDelivery(player, "xapham", "reactor_report")) return 3;
+
+        if (!d.hasEvidence(player, "sjopiratskip_manifest")
+            || !d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")
+            || !d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")
+            || !d.hasEvidence(player, "brewery_ledger")
+            || !d.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest")
+            || !d.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
+            || !d.hasEvidence(player, "casino_regnskap")
+            || !d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")
+            || !d.hasEvidenceConnection(player, "hms_logg", "casino_regnskap")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")
+            || !d.hasEvidence(player, "museum_catalog")
+            || !d.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap")
+            || !d.hasEvidenceDelivery(player, "proximozz", "museum_catalog")) return 4;
+
+        if (!d.hasEvidence(player, "pub_note")
+            || !d.hasEvidenceConnection(player, "pub_note", "analyse")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "pub_note")
+            || !d.hasEvidence(player, "clockwork_note")
+            || !d.hasEvidenceConnection(player, "hms_logg", "clockwork_note")
+            || !d.hasEvidenceConnection(player, "casino_regnskap", "clockwork_note")
+            || !d.hasEvidenceConnection(player, "reactor_report", "clockwork_note")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")
+            || !d.hasEvidence(player, "xmas_symbol")
+            || !d.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")
+            || !d.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return 5;
+
         return 6;
     }
 
@@ -443,24 +458,25 @@ public final class EasyNpcIntegration {
 
     public static String episodeTitle(int episode) {
         return switch (episode) {
-            case 1 -> "Den endrede vaktlisten";
-            case 2 -> "Den fjerde etasjen";
-            case 3 -> "Vitnet i snøen";
-            case 4 -> "Lasten som forsvant";
-            case 5 -> "Klokken og den gamle operatøren";
-            case 6 -> "Den siste kontrollkjeden";
+            case 1 -> "En liste med hull";
+            case 2 -> "Lys i snøværet";
+            case 3 -> "Den glemte brikken";
+            case 4 -> "NORDLYS-17";
+            case 5 -> "Julelys og gamle navn";
+            case 6 -> "Den siste gjesten";
             default -> "Et nytt spor";
         };
     }
 
     private static String episodeCliffhanger(int episode) {
         return switch (episode) {
-            case 2 -> "En registrering dukker opp i en etasje som skulle være tom. Men hvem var der – og hvorfor er NerdOmega så redd for backupen sin?";
-            case 3 -> "Et lys i snøværet. En skikkelse ved servicegangen. LFPSAS er sikker på hva hun så, men ikke hvem.";
-            case 4 -> "NORDLYS-17 dukker opp i et skipsmanifest, et casinoregnskap og HMS sin egen logg. Han kan ha vært nær et svar – men hvem ønsket at han skulle slutte å lete?";
-            case 5 -> "En gammel operatørnøkkel dukker opp under to visningsnavn. RockThatClock har en forklaring – men svarene hans skaper flere spørsmål.";
-            case 6 -> "De første sporene peker mot en gammel operatørnøkkel. Nå må du teste forklaringen på tvers av politistasjonen, laboratoriet, reaktoren, museet, bryggeriet, puben og BlockParty-lobbyene.";
-            default -> "Saken tar en ny vending. Følg med i neste episode.";
+            case 1 -> "Vaktlisten sier at fjerde etasje var tom. En annen rapport sier noe annet – og en brikke ble aldri levert tilbake.";
+            case 2 -> "Tre tester peker mot samme kasse. LFPSAS så lys i snøværet, men nekter å late som hun så et ansikt.";
+            case 3 -> "Pakken hadde en rute, en vekt og et strømavvik. Ingen av rapportene sier hvem som ga den siste beskjeden.";
+            case 4 -> "NORDLYS-17 dukker opp på skipet, i bryggeriet, på casinoet og i et gammelt museumskartotek. Pengesporet begynner å ligne en plan.";
+            case 5 -> "NerdOmega holdt tilbake en advarsel. Et symbol fra julelobbyen dukker opp ved klokkemekanismen – og en gammel nøkkel har aldri blitt sperret.";
+            case 6 -> "Et gammelt kort og en avbrutt melding peker mot samme identitet. Nå må du konfrontere den som fortsatt kan forklare den gamle nøkkelen.";
+            default -> "Saken tar en ny vending. Følg neste steg i etterforskningen.";
         };
     }
 
