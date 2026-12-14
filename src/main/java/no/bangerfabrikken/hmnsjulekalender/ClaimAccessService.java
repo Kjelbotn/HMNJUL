@@ -200,6 +200,7 @@ public final class ClaimAccessService {
             "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig kiste kommer til syne bare for deg. "
                 + "Høyreklikk kisten for å undersøke innholdet."), false);
         VirtualEvidenceService.sync(player, true);
+        VirtualEvidenceService.requestRefresh(player);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
