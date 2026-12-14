@@ -38,7 +38,7 @@ Fremdrift er personlig per spiller. NPC-kopier med samme navn deler samme progre
 5. **Julelys og gamle navn:** NerdOmegas usendte advarsel, kalibreringslappen bak veggklokken og arkivkortet i BlockParty XMAS.
 6. **Den siste gjesten:** Operatørprotokollen, CLASSIC-kortet, avbrutt melding og siste avhør med RockThatClock.
 
-Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser.
+Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser. Den sentrale vendingen er at RockThatClock var HMS; dødsfallet var iscenesatt, ikke et vanlig drap utført av en ukjent tredjeperson.
 
 ## De 20 hovedbevisene
 
@@ -130,9 +130,10 @@ Ta backup av verden først.
 5. Opprett eventuelle andre Easy NPC-props og bind dem med `/jul admin npc bind-prop <targets>`.
 6. Registrer gjennomtrengelige dekorblokker med `/jul admin prop add`.
 7. Plasser alle 20 bevisene med surface eller buried.
-8. Test jetpack-tilgang til bryggerikjelleren, heisen til reaktoren og /bp-flyten.
-9. Kjør `/jul admin setup`. Kontrollen skal vise 20/20 hovedbevis og 5/5 samtale-NPC-er.
-10. Test hele historien med en vanlig spillerkonto.
+8. Registrer alle dører, falluker og porter spillerne må bruke med `/jul admin door add`. I `/jul` er bare registrerte dører åpne for spillerinteraksjon. Registrer også dører NPC-rutene må passere.
+9. Test jetpack-tilgang til bryggerikjelleren, heisen til reaktoren og /bp-flyten.
+10. Kjør `/jul admin setup`. Kontrollen skal vise 20/20 hovedbevis og 5/5 samtale-NPC-er. Den minner også om dørlisten.
+11. Test hele historien med en vanlig spillerkonto.
 
 ### BlockParty CLASSIC
 
