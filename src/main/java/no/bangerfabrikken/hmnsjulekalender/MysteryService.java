@@ -200,17 +200,14 @@ public final class MysteryService {
         if (newlyOpened) {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
-                "§c§l✦ JULEMYSTERIET: HVEM DREPTE HMS? ✦\n"
-                    + "§fKvelden før juleavslutningen kom det en melding om at HMS var funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Likevel viser vedlikeholdsloggen aktivitet, vaktlisten er endret, og en forseglet pakke ble flyttet gjennom bygget. Ingen vet sikkert når det skjedde – eller om meldingen beskriver det som faktisk skjedde.\n"
-                    + "§7Oppgaven din er å rekonstruere kvelden: hvem kunne komme inn, hvordan ble pakken flyttet, hvem betalte for å skjule den, og hvorfor stemmer ikke klokkeslettene? Sporene går fra politistasjonen og HMS HQ via NerdOmegas base, labben, servicegangen, reaktoren, sjørøverskipet, bryggeriet, casinoet, museet, puben og BlockParty-arkivene. Hvert sted er en del av samme hendelse. Start hos Proxmiozz på politistasjonen."
-                    + "\n\n§6§lSEKS KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
-                    + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, gjør 21 nødvendige dokumentleveringer, løs 20 deduksjoner og ta seks avhørsvalg. Hvert nytt sted åpnes av det forrige funnet – ingen steder er sideoppdrag."
-                    + "\n§7Du får alltid ett konkret neste steg etter funn og leveringer. Bruk §f/jul luke §7for neste oppgave, §f/jul koordinater §7for nøyaktig søkepunkt og §f/jul bevis §7for mappen."
-                    + "\n§7Når du har samlet og koblet sporene, kan du levere teorien din og få fasiten med én gang."),
+                "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\\n"
+                    + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\\n"
+                    + "§eStart hos Proxmiozz på politistasjonen.\\n"
+                    + "§7Skriv /jul luke for oppgaven eller /jul hjelp for kommandoer."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
-                "§7Etterforskningen er allerede aktiv. Skriv §f/jul bevis §7for å åpne mappen din."),
+                "§7Etterforskningen er allerede aktiv. Skriv /jul luke for neste oppgave."),
                 false);
         }
         // Re-show the current task and any unanswered deduction prompts whenever
@@ -412,24 +409,19 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int found = (int) data.evidenceFor(player).stream()
             .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count();
-        int interviews = (int) data.interviewsFor(player).stream()
-            .filter(id -> id.matches("(proximozz|nerdomega|lfpsas|xapham|hms)_topic_\\d+"))
-            .count();
         int total = EvidenceCatalog.storyEvidence().size();
         int deliveries = completedDeliveryCount(data, player);
         String finaleStatus = data.isFinaleRevealed() ? "§aAvslørt" : "§eKlar når etterforskningen er fullført";
+        int bells = gardenBellCount(data, player);
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
-                + "\n§7Bevis funnet: §f" + found + "§7/§f" + total
-                + "\n§7Bevis lagt fram: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
-                + "\n§7Sammenhenger oppdaget: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
-                + "\n§7Samtaletemaer undersøkt: §f" + interviews
-                + "\n§7Avhørsvalg tatt: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f6"
-                + "\n§7Julebjeller funnet: §f" + gardenBellCount(data, player) + "§7/§f3"
-                + "\n§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
-                + "\n§7Fasiten: " + finaleStatus
-                + "\n§7Skriv §f/jul sak §7for å se hva sporene samlet forteller."),
+                + "\\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
+                + "\\n§7Bevis: §f" + found + "§7/" + total
+                + " §8| §7Leveringer: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
+                + "\\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
+                + " §8| §7Avhørsvalg: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f6"
+                + (bells > 0 ? "\\n§dValgfrie julebjeller: §f" + bells + "§7/§f3" : "")
+                + "\\n§7Skriv §f/jul luke §7for neste oppgave eller §f/jul sak §7for saksoversikten."),
             false);
         return 1;
     }
