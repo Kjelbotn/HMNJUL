@@ -52,8 +52,8 @@ public final class EvidenceCatalog {
             "Et arbeidsark med to mulige tidslinjer. Den ene følger klokkeslettene i vedlikeholdsloggen. Den andre tar utgangspunkt i observasjonene fra området utenfor HMS HQ. Et lite dryss kanel fra en pepperkake ligger mellom arkene. I margen har NerdOmega skrevet: «Begge kan passe. Ingen uavhengig bekreftelse ennå.»",
             "De samme dokumentene kan tolkes på to forskjellige måter. Tidslinjen er derfor ikke klar nok til å plassere én bestemt person på åstedet.",
             "Dette er NerdOmegas analyse av andre kilder, ikke et selvstendig bevis. Den kan ikke avgjøre hvilken klokke eller registrering som er riktig.",
-            "Vitnenotatet kan gi en uavhengig observasjon. Meldingen og vedlikeholdsloggen kan forklare hvorfor klokkeslettene spriker.",
-            "Legg analysen fram for NerdOmega. Be ham forklare hvilken uavhengig observasjon som mangler."
+            "Laboratoriets sammenligningsark gir en uavhengig kontroll av tråd, symbol og tidskilder. Vitnenotatet kommer etterpå og gir en menneskelig observasjon.",
+            "Legg analysen fram for NerdOmega. Be ham vise hvilke prøver han har holdt tilbake i laboratoriet."
         )),
         Map.entry("vitne_notat", new Evidence(
             "vitne_notat",
@@ -107,8 +107,8 @@ public final class EvidenceCatalog {
             "Bak en løs planke i lasterommet ligger et manifest som ikke hører hjemme blant skipets vanlige papirer. Det beskriver en forseglet kasse på 17,4 kilo. Mottakerfeltet er skåret bort. På kanten sitter en kort stump mørkeblått tau – samme type som henger igjen på leveringskvitteringen fra HMS HQ. Under varelinjen står det en pakkemerknad: «1 eldre navneplate: HMS. 1 operatørnøkkel: R.K.». Referansen er skrevet med hard hånd: NORDLYS-17. Nederst står det: «Ikke før dette i vanlig varemottak.»",
             "Manifestet knytter en kasse med samme vekt og emballasjespor til en transport videre fra HMS HQ til sentrum. Referansen NORDLYS-17 gir oss et søkbart spor.",
             "Manifestet viser hva som ble pakket, men ikke hvem som fraktet kassen eller hvem som tok imot den. En navneplate og en operatørnøkkel kan ha blitt flyttet av flere grunner – det er ikke bevis for at HMS var død eller at R.K. drepte ham.",
-            "Sammenlign med leveringskvitteringen. Undersøk deretter casinoets interne regnskap etter referansen NORDLYS-17.",
-            "Legg manifestet fram for Proxmiozz. Han vil at du følger pengesporet videre til casinoet."
+            "Sammenlign med leveringskvitteringen. Fraktboken i Proxmiozz sitt bryggeri kan vise om vekten og datoen ble registrert før flyttingen.",
+            "Legg manifestet fram for Proxmiozz. Be ham kontrollere vekten og patruljens observasjon. Deretter undersøker du fraktboken i bryggerikjelleren."
         )),
         Map.entry("casino_regnskap", new Evidence(
             "casino_regnskap",
