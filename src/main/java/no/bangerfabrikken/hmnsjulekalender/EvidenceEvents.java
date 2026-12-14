@@ -26,7 +26,7 @@ public final class EvidenceEvents {
         String markerId = data.findEvidenceAtMarker(
             level.dimension().location().toString(), event.getPos());
 
-        // A revealed virtual lectern or cache is collected with a normal right-click.
+        // A revealed virtual chest marker is collected with a normal right-click.
         if (markerId != null) {
             // Surface markers replace air. A revealed buried marker may temporarily replace
             // the cover block in this player's client only; the shared world block remains intact.
