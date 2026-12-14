@@ -1467,7 +1467,7 @@ public final class EasyNpcIntegration {
         String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
         String dialogId = "jul_aftermath_" + npcId + "_" + branchId + "_" + optionId;
         DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\\n\\n<dark_gray>Du merker at samtalen sist har endret hva personen er villig til å dele.</dark_gray>");
+            + "\n\n<dark_gray>Du merker at samtalen sist har endret hva personen er villig til å dele.</dark_gray>");
         response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
         response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         dialogs.addDialog(response);
