@@ -1111,7 +1111,8 @@ public final class EasyNpcIntegration {
         for (int page = 0; page < pageCount; page++) {
             String pageLabel = "jul_questions_" + (page + 1);
             DialogDataEntry questionMenu = createDialogEntry(
-                pageLabel, displayName, "Velg ett spørsmål. Du får svaret, og spørsmålet fjernes fra listen neste gang du åpner den.");
+                pageLabel, displayName,
+                "Velg et spørsmål. Når du har spurt, kan du lese svaret på nytt her uten å registrere spørsmålet en gang til.");
 
             int firstTopic = page * questionsPerPage;
             int lastTopic = Math.min(topics.length, firstTopic + questionsPerPage);
@@ -1124,6 +1125,18 @@ public final class EasyNpcIntegration {
                     : openCoordinateHintDialogButton(
                         topics[i][0], answerLabel, interviewId, coordinateEvidenceId);
                 questionMenu.setDialogButton(topicButton);
+
+                // Asked questions move from the "ask" option to a read-only replay option.
+                // Players can revisit important dialogue instead of losing clues in chat history.
+                ActionDataSet replayActions = new ActionDataSet();
+                replayActions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, answerLabel));
+                DialogButtonEntry replayButton = new DialogButtonEntry(
+                    "Les svaret på nytt: " + topics[i][0],
+                    "jul_topic_replay_" + i,
+                    replayActions);
+                replayButton = replayButton.withConditions(Set.of(
+                    new ConditionDataEntry(INTERVIEW_CONDITION).withCustomData(interviewId)));
+                questionMenu.setDialogButton(replayButton);
 
                 DialogDataEntry answer = createDialogEntry(answerLabel, displayName, topics[i][1]);
                 if (coordinateEvidenceId != null) {
