@@ -116,7 +116,7 @@ Ingen permanente item frames eller kister brukes som bevis.
 
 **Surface:** Se på en solid støtteblokk med luft rett over og kjør `/jul admin evidence place <id> surface`. En midlertidig kiste vises over støtten når spilleren har låst opp beviset.
 
-**Buried:** Se på en egnet jord-/sand-/snøblokk og kjør `/jul admin evidence place <id> buried`. Spilleren må grave opp akkurat den blokken med spade. En virtuell kiste vises i hullet bare for den spilleren.
+**Buried:** Se på en egnet jord-/sand-/snøblokk og kjør `/jul admin evidence place <id> buried`. Spilleren bruker spade på akkurat den blokken. En virtuell kiste vises på stedet bare for spilleren; den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
 
 ## Administratoroppsett
 
