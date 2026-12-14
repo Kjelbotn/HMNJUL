@@ -403,7 +403,8 @@ public final class EasyNpcIntegration {
             || !d.hasEvidenceConnection(player, "vaktliste", "hms_logg")
             || !d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return 1;
 
-        if (!d.hasEvidence(player, "analyse")
+        if (!hasChoice(player, "nerdomega_method")
+            || !d.hasEvidence(player, "analyse")
             || !d.hasEvidenceDelivery(player, "nerdomega", "analyse")
             || !d.hasEvidence(player, "lab_samples")
             || !d.hasEvidenceConnection(player, "lab_samples", "hms_logg")
@@ -561,7 +562,15 @@ public final class EasyNpcIntegration {
             && data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note")
             && data.hasEvidenceConnection(player, "classic_token", "operator_ledger");
 
-        return allEvidenceAndDeliveries && allDeductions;
+        boolean allInterrogations =
+            hasChoice(player, "proximozz_accountability")
+            && hasChoice(player, "nerdomega_method")
+            && hasChoice(player, "lfpsas_trust")
+            && hasChoice(player, "xapham_audit")
+            && hasChoice(player, "hms_operator")
+            && hasChoice(player, "hms_defence");
+
+        return allEvidenceAndDeliveries && allDeductions && allInterrogations;
     }
 
     /**
