@@ -21,7 +21,7 @@ public final class AdminBookService {
         Versjon 1.0.0
 
         PREMISS
-        Natten før juleavslutningen blir HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom. Vaktlisten sier én ting, serverloggen noe annet. En forseglet pakke er flyttet uten vanlig kvittering. Et vitne så lys og en skikkelse i snøværet, men ikke et ansikt.
+        En melding hevder at HMS ble funnet død i fjerde etasje på HMS HQ natten før juleavslutningen. En kroppslik figur ligger i rommet, men ingen har bekreftet identiteten. Etasjen skulle være tom. Vaktlisten sier én ting, serverloggen noe annet. En forseglet pakke er flyttet uten vanlig kvittering. Et vitne så lys og en urørlig skikkelse i snøværet, men ikke et ansikt.
         Etterforskningen starter som en adgangssak og blir gradvis en rekonstruksjon av en planlagt transport, en skjult betaling, en manipulert tidslinje og en gammel operatørnøkkel.
         Alle tjue bevissteder er én hovedhistorie. Ikke presenter åtte av dem som en ekstra etterforskning.
 
@@ -36,7 +36,7 @@ public final class AdminBookService {
 
         KAPITTEL 2 – LYS I SNØVÆRET
         NerdOmega ber deg velge mellom å kreve rådata eller å få se den eldre backupkopien. Finn den uferdige analysen på arbeidsbordet og lever den til ham. Gå så til labben. Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-merket og to tidskilder. Koble laboratoriearket til HMS-loggen og lever det til NerdOmega.
-        Finn LFPSAS sitt vitnenotat ute i snøen mellom huset hennes og NerdOmegas bygg. Hun så lys og en skikkelse, men ikke ansiktet. Koble notatet til loggen og lever det til henne. Velg om du vil bygge tillit og spørre hva hun hørte, eller spørre hvorfor hun ventet med å fortelle. Hun kan fortelle om en metallport som smalt, men ikke identifisere personen.
+        Finn LFPSAS sitt vitnenotat ute i snøen mellom huset hennes og NerdOmegas bygg. Hun så lys og en urørlig skikkelse, men ikke ansiktet. Hun kan ikke avgjøre om det var en person eller en utstillingsfigur. Koble notatet til loggen og lever det til henne. Velg om du vil bygge tillit og spørre hva hun hørte, eller spørre hvorfor hun ventet med å fortelle. Hun kan fortelle om en metallport som smalt, men ikke identifisere personen.
 
         KAPITTEL 3 – DEN GLEMTE BRIKKEN
         Finn inventarlisten ved HMS HQ. Koble den til avhørsnotatet: administrativ lukking er ikke fysisk retur. Lever inventarlisten til LFPSAS.
@@ -56,8 +56,8 @@ public final class AdminBookService {
         Finn arkivkortet bak julegrana i BlockParty XMAS-lobbyen. Tre-strek-merket var arkivert før profiloverføringen. Koble kortet til kalibreringslappen og lever det til NerdOmega.
 
         KAPITTEL 6 – DEN SISTE GJESTEN
-        Finn operatørprotokollen i det låste tekniske rommet på HMS HQ. Den knytter en gammel nøkkel til HMS og R.K. Koble den til vedlikeholdsloggen og kalibreringslappen. Lever den til RockThatClock.
-        Velg én oppfølging: spør rolig hvorfor nøkkelen fortsatt var aktiv, eller konfronter ham med navnefragmentet «Rock…Clock». Han skal være defensiv, særlig hvis han blir beskyldt for korrupsjon eller admin abuse, men ikke avsløre fasiten.
+        Finn operatørprotokollen i det låste tekniske rommet på HMS HQ. Nøkkel 04-17 står ved både HMS og R.K. Protokollen viser at profiloverføringen skjedde før en varslet etterkontroll av gamle inspeksjonskommandoer var signert. Koble den til vedlikeholdsloggen og kalibreringslappen. Lever den til RockThatClock.
+        Velg én oppfølging: spør rolig hvorfor nøkkelen fortsatt var aktiv, eller konfronter ham med navnefragmentet «Rock…Clock». Han skal være defensiv, særlig hvis han blir beskyldt for korrupsjon eller admin abuse, men ikke avsløre fasiten. Etterkontrollen gir spillerne et mulig motivspor: noen kunne ha ønsket å skjule hvem som sto bak gamle rettigheter før kontrollen startet. Ikke bekreft at dette motivet peker på én bestemt person.
         Finn operatørkortet ved arkivterminalen i BlockParty CLASSIC-lobbyen. Serienummer 04-17 matcher protokollen. Koble kortet til protokollen og lever det til NerdOmega. Hvis /bp låser spilleren i en kamp eller hindrer uttak, brukes reservekopien i NerdOmegas lab.
         Siste dokument ligger i politistasjonens arkiv: en avbrutt melding som ber etterforskeren kontrollere det første klokkeslettet. Koble den til HMS-loggen og lever den til RockThatClock. Velg én siste oppfølging: konfronter ham med loggene eller la ham forklare inspeksjonene. Lever også vedlikeholdsloggen til ham.
 
