@@ -162,7 +162,16 @@ De blir stille, får ingen samtale og vises bare for spillere som har startet my
 
 ## 7. Registrer skjulte blokkprops
 
-**Viktig:** Stå i spillet og start selv `/jul` før du fjerner en registrert prop. Uten aktiv mysterimodus ser du luft på prop-posisjonen, og kan derfor ikke sikte på blokken.
+**Viktig: Bygg først, registrer etterpå.** `/jul` er ikke en byggemodus. Mens mysteriet er aktivt, sperrer modden vanlig blokkplassering og blokkbrudd for å beskytte verden.
+
+Riktig arbeidsflyt:
+
+1. La `/jul` være AV. Bygg og plasser dekorblokken på vanlig måte.
+2. Når blokken er ferdig, skriv `/jul` for å gå inn i mysteriet. Den uregistrerte blokken skal fortsatt være synlig for deg.
+3. Se direkte på blokken og kjør `/jul admin prop add`. Den blir nå skjult for spillere som ikke er i `/jul`, mens du fortsatt ser den.
+4. La `/jul` være aktivt når du kontrollerer de registrerte propsene. Når du skriver `/jul leave`, skal propsene skjules også for deg.
+
+Hvis du må endre en registrert prop: gå inn i `/jul`, se på prop-blokken og kjør `/jul admin prop remove`. Skriv deretter `/jul leave`, bygg om blokken, gå inn i `/jul` igjen og registrer den på nytt med `/jul admin prop add`.
 
 Se direkte på blokken du vil registrere, innen åtte blokker:
 
