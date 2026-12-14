@@ -38,7 +38,7 @@ Fremdrift er personlig per spiller. NPC-kopier med samme navn deler samme progre
 5. **Julelys og gamle navn:** NerdOmegas usendte advarsel, kalibreringslappen bak veggklokken og arkivkortet i BlockParty XMAS.
 6. **Den siste gjesten:** Operatørprotokollen, CLASSIC-kortet, avbrutt melding og siste avhør med RockThatClock.
 
-Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser. Den sentrale vendingen er at RockThatClock var HMS; dødsfallet var iscenesatt, ikke et vanlig drap utført av en ukjent tredjeperson.
+Ingen av sporene alene identifiserer morderen. Spillerne må vurdere hva hvert dokument faktisk viser – og hva det ikke beviser. Saken dreier seg også om en mulig identitetsoverføring; den endelige forklaringen skal spillerne selv sette sammen.
 
 ## De 20 hovedbevisene
 
