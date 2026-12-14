@@ -23,6 +23,27 @@ public final class EvidenceChestService {
 
     private EvidenceChestService() {}
 
+    /**
+     * Creates a fresh container for one player/open. The pickup callback fires once,
+     * only after the sole evidence item has actually left the container.
+     */
+    static SimpleContainer createContents(ItemStack evidenceItem, Runnable onPickup) {
+        SimpleContainer contents = new SimpleContainer(9) {
+            @Override
+            public boolean canPlaceItem(int slot, ItemStack stack) {
+                return false;
+            }
+        };
+        contents.setItem(EVIDENCE_SLOT, evidenceItem.copy());
+        AtomicBoolean secured = new AtomicBoolean(false);
+        contents.addListener(changed -> {
+            if (changed.isEmpty() && secured.compareAndSet(false, true)) {
+                onPickup.run();
+            }
+        });
+        return contents;
+    }
+
     public static boolean open(ServerPlayer player, MysterySavedData data, String evidenceId) {
         if (player == null || data == null || !JulModeService.isActive(player)) return false;
         EvidenceCatalog.Evidence evidence = EvidenceCatalog.get(evidenceId).orElse(null);
@@ -52,24 +73,8 @@ public final class EvidenceChestService {
             return false;
         }
 
-        SimpleContainer contents = new SimpleContainer(9) {
-            @Override
-            public boolean canPlaceItem(int slot, ItemStack stack) {
-                // The item is a one-way pickup. Prevent players from moving it between
-                // chest slots and accidentally recording a clue without taking it out.
-                return false;
-            }
-        };
-        contents.setItem(EVIDENCE_SLOT, evidenceItem);
-        AtomicBoolean secured = new AtomicBoolean(false);
-
-        // SimpleContainer notifies us when the last item leaves its slots. This also
-        // covers shift-click and taking the item onto the cursor.
-        contents.addListener(changed -> {
-            if (changed.isEmpty() && secured.compareAndSet(false, true)) {
-                EvidenceEvents.collectEvidence(player, data, evidenceId, false);
-            }
-        });
+        SimpleContainer contents = createContents(evidenceItem,
+            () -> EvidenceEvents.collectEvidence(player, data, evidenceId, false));
 
         player.openMenu(new SimpleMenuProvider(
             (containerId, inventory, openingPlayer) ->
