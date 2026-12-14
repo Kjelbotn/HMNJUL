@@ -152,7 +152,7 @@ public final class AdminBookService {
 
         Spilleren må levere både meldingen og vedlikeholdsloggen til RockThatClock. Deretter er saken komplett når alle tolv deduksjoner og alle nødvendige leveringer er registrert.
 
-        DE TOLV DEDUKSJONENE
+        DE TJUE DEDUKSJONENE
         1. Vaktliste + logg: faktisk aktivitet, men ingen navngitt person.
         2. Logg + vitne: to tidskilder; ikke et sikkert minutt.
         3. Inventar + skisse: mulig brikke og alternativ rute; ingen identitet.
@@ -165,6 +165,20 @@ public final class AdminBookService {
         10. Logg + operatørprotokoll: administrativ overføring og en gammel nøkkel.
         11. Kalibreringslapp + operatørprotokoll: samme merke knytter sporene sammen, men viser ikke hvem som handlet.
         12. Logg + melding: noen advarte om tidsavvik; avsender og hensikt er ukjent.
+
+        UTVIDET ETTERFORSKNING – ÅTTE NYE STEDER
+        Etter at de opprinnelige tolv sporene er levert til RockThatClock, fortsetter saken. Spilleren får åtte nye, personlige mål. Hvert funn er et hovedbevis, skal leveres til riktig NPC og kobles til et tidligere dokument før teorien kan leveres.
+
+        13. Fengselscellene: Avhørsnotatet viser at en adgangsbrikke ble meldt savnet, men aldri fysisk levert tilbake. Proxmiozz innrømmer at saken ble lukket for lett.
+        14. NerdOmegas lab: Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-symbolet og tidskildene. NerdOmega krever at spillerne skiller teknisk sammenheng fra identifikasjon.
+        15. Xaphams kontrollrom ved reaktoren: Spilleren tar heisen ned og finner strøm- og heisrapporten. Et kort spenningsfall og en heistur er registrert, men brukerfeltet mangler. Xapham presiserer at reaktorsikkerheten ikke ble brutt.
+        16. Proxmiozz Militærmuseum: Katalogen viser at R.K. var en eldre operatørkode brukt av flere. Proxmiozz ber spillerne følge serienummeret, ikke gjette ut fra initialer.
+        17. Proxmiozz bryggeri: Spilleren bruker jetpack for å komme til kjelleren og finner en fraktbok. Vekten 17,4 kg og en betaling før flyttingen tyder på planlagt transport, men ikke hvem som bestilte den.
+        18. NerdOmegas pub: Et notat viser at NerdOmega advarte HMS mot NORDLYS-17 og servicegangen. Han innrømmer at han holdt tilbake opplysningen fordi han fryktet nye inspeksjoner.
+        19. BlockParty XMAS-lobbyen: Et symbolkort viser at tre-strek-merket var arkivert før overføringen. Det knytter den gamle kontrollmodulen til kalibreringssporet.
+        20. BlockParty CLASSIC-lobbyen: Et gammelt operatørkort har samme serienummer som nøkkelen i protokollen. Spilleren må ta kortet med tilbake til NerdOmega. Hvis /bp tvinger spilleren inn i en kamp eller hindrer uttak, skal reservekopien i labben brukes.
+
+        De åtte nye deduksjonene handler om brikkens kontrollkjede, laboratoriets sammenligning, strøm og klokke, R.K.-koden, planlagt transport, NerdOmegas advarsel, symbolets alder og Classic-kortets serienummer. De beviser ikke alene hvem som drepte HMS.
 
         AVSLUTNING
         Spilleren leser /jul sak og leverer en begrunnet teori med /jul teori <navn> <begrunnelse>. Det er lov å være usikker; spillet krever at alle hovedspor er behandlet, ikke at arrangøren hjelper med en gjetning.
@@ -181,7 +195,7 @@ public final class AdminBookService {
         Modden er laget for Minecraft 1.21.1 og NeoForge 21.1.265. Java 21 kreves. Easy NPC Core 7.22.2 og Easy NPC Config UI 7.22.2 skal være installert på server og klienter. FTB Chunks er valgfritt. Ta backup av verden før du bygger ut åsted og bevis.
 
         KORTVERSJON – DET SOM MÅ GJØRES
-        1. Opprett og bind samtale-NPC-ene Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock.
+        1. Opprett og bind samtale-NPC-ene Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Du kan binde flere kopier av samme NPC-navn ved flere steder; fremdriften er personlig og deles mellom kopiene.
         2. Plasser alle tjue hovedbevisene. Ekstra NPC-kopier med samme navn kan brukes ved de nye stedene.
         3. Kjør /jul admin setup og rett eventuelle MANGLER.
         Alt annet – NPC-ruter, dører, sidespor og julebjeller – er valgfritt.
@@ -222,7 +236,7 @@ public final class AdminBookService {
         17. brewery_ledger – Proxmiozz bryggeri, kjelleren (jetpack).
         18. pub_note – NerdOmegas pub.
         19. xmas_symbol – BlockParty XMAS-lobbyen.
-        20. classic_token – BlockParty CLASSIC-lobbyen. Anbefalt surface.
+        20. classic_token – BlockParty CLASSIC-lobbyen. Test /bp-flyten først. Hvis spilleren ikke kan forlate lobbyen med funnet, plasser reservekopien i NerdOmegas lab og bruk den som alternativt hentested. Anbefalt surface.
 
         SURFACE – ITEM FRAME
         1. Plasser en tom item frame på veggen.
