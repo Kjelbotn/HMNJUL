@@ -196,10 +196,10 @@ public final class AdminBookService {
         /jul sak – saksoversikt og deduksjoner.
         /jul teori – vis egen teori.
         /jul teori <navn> <begrunnelse> – lever teori når saken er komplett.
-        /jul leave – avslutt /jul; fremdriften beholdes.
+        /jul tips – få et kontekstuelt hint om neste handling.\n        /jul bp classic|xmas – reis til en konfigurert BlockParty-arena.\n        /jul back – returner til posisjonen du hadde før arena-reisen.\n        /jul leave – avslutt /jul; fremdriften beholdes.
 
         13. ADMIN-KOMMANDOER
-        /jul admin bok handling – regibok.
+        /jul admin bp set classic|xmas – lagre arenaens ankomstposisjon der administratoren står.\n        /jul admin bok handling – regibok.
         /jul admin bok oppsett – denne manualen.
         /jul admin npc bind-nearest – bind samtale-NPC.
         /jul admin npc bind <targets> – bind valgt NPC; HMS blir kropp-prop.
@@ -220,7 +220,7 @@ public final class AdminBookService {
         NPC vises ikke: kontroller binding, kapittel og at chunken er lastet.
         Prop vises utenfor /jul: kontroller /jul admin prop list eller at Easy NPC-en ble bundet med bind-prop.
         Prop kan ikke registreres: den har kollisjon eller block entity. Velg redstone dust, torch, glow lichen, vine eller en annen gjennomtrengelig blokk.
-        BlockParty låser spilleren: bruk reservekopien i labben.
+        BlockParty-arenaen er ikke satt: stå på ønsket ankomstblokk og bruk /jul admin bp set classic eller /jul admin bp set xmas.\n        /jul back mangler returposisjon: bruk /jul bp classic eller /jul bp xmas for å opprette en ny returposisjon.
         Ikke slett SavedData for å løse en enkelt spillerfeil. Bruk /jul admin reset <spiller>.
 
         15. FASIT
