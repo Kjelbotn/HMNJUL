@@ -167,7 +167,7 @@ public final class AdminBookService {
         12. Logg + melding: noen advarte om tidsavvik; avsender og hensikt er ukjent.
 
         UTVIDET ETTERFORSKNING – ÅTTE NYE STEDER
-        Når de tolv første hovedsporene er ferdig behandlet, åpnes kapittel 6 – den siste kontrollkjeden. De åtte nye stedene er obligatoriske deler av samme hovedhistorie, ikke valgfrie ekstramål. Hvert funn skal leveres til riktig NPC og kobles til et tidligere dokument før teorien kan leveres.
+        Når de tolv første hovedsporene er ferdig behandlet, åpnes kapittel 6 – den siste kontrollkjeden. De åtte nye stedene er obligatoriske deler av samme hovedhistorie, ikke valgfrie ekstramål. Hvert funn utløser en egen deduksjon som må løses før neste sted åpnes. Deretter leveres dokumentet til riktig NPC.
 
         13. Fengselscellene: Avhørsnotatet viser at en adgangsbrikke ble meldt savnet, men aldri fysisk levert tilbake. Proxmiozz innrømmer at saken ble lukket for lett.
         14. NerdOmegas lab: Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-symbolet og tidskildene. NerdOmega krever at spillerne skiller teknisk sammenheng fra identifikasjon.
