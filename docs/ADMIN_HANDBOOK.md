@@ -1,0 +1,438 @@
+# Administratorhandbok – Hvem drepte HMS?
+
+**HMNs Julekalender 1.0.0**  
+Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Easy NPC Core 7.22.2
+
+Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg.
+
+> **Viktig:** Ta backup av verden før du setter opp bevis, props eller NPC-er. Gjør først hele oppsettet i en kopi av produksjonsverdenen.
+
+## 1. Krav og installasjon
+
+Installer følgende på både server og klienter:
+
+| Del | Krav |
+|---|---|
+| Minecraft | 1.21.1 |
+| Modloader | NeoForge 21.1.265 |
+| Java | Java 21 |
+| Easy NPC Core | 7.22.2 |
+| Easy NPC Config UI | 7.22.2 anbefales |
+| FTB Chunks | Valgfritt |
+| HMNs Julekalender | 1.0.0 eller nyere bygg fra prosjektgrenen |
+
+Start serveren én gang etter installasjon. Kontroller at modden og Easy NPC lastes uten feil før du begynner å plassere innhold.
+
+## 2. HMS HQ – anbefalt romfordeling
+
+HMS HQ har både en fjerde etasje og en kjeller. Bruk dem til to tydelige deler av mysteriet:
+
+### Fjerde etasje: kontoret og åstedet
+
+Her skal spillerne møte det som ser ut som åstedet.
+
+- Plasser HMS-kroppen i HMS sitt kontor, gjerne på gulvet ved skrivebordet.
+- Bruk en papirlapp eller en bok som ren scenografi ved kroppen eller på skrivebordet.
+- Plasser **hms_logg** like ved skrivebordet/åstedet. Dette er et ekte hovedbevis i spillets beviskjede, og skal derfor registreres som en virtuell beviskiste.
+- Det låste tekniske rommet med **operator_ledger** kan fortsatt ligge ved fjerde etasje.
+
+### Kjelleren: klokkemekanismen
+
+Flytt de tekniske klokke-rekvisittene hit.
+
+- Bygg en gammel veggklokke og en synlig redstone-mekanisme.
+- Plasser **clockwork_note** bak veggklokken i kjelleren.
+- Redstone dust, repeaters, comparators, redstone lamps og redstone torches fungerer godt som permanent scenografi.
+- Bruk gjerne ledninger eller redstone-støv som peker mot en teknisk forbindelse opp mot resten av bygget.
+
+Ikke plasser selve HMS-kroppen i kjelleren. Den hører hjemme i kontoret i fjerde etasje. Den dekorative lappen ved kroppen er ikke et nytt bevis; spillerne finner og registrerer **hms_logg** gjennom den vanlige bevismekanikken.
+
+## 3. Forstå de tre typene scenografi
+
+### A. Permanent verdensbygg
+
+Dette er arkitekturen og alt som skal være synlig for alle, også når de ikke har startet mysteriet:
+
+- vegger, gulv, tak, trapper og korridorer
+- dører, fengselsceller og heiser
+- bord, pulter, bokhyller, kister og tønner
+- sjørøverskip, casino, museum, bryggeri, pub og laboratorier
+- veggklokke, redstone-krets og juletrær
+
+Ikke registrer slike blokker som skjulte props. De skal være en del av verden.
+
+### B. Skjulte blokkprops
+
+En blokk kan registreres med `/jul admin prop add` bare dersom den:
+
+1. ikke er luft,
+2. ikke har en block entity,
+3. har tom collision shape – spilleren skal kunne gå gjennom den.
+
+Gode vanilla-blokker å prøve:
+
+| Minecraft-blokk | Bruksområde |
+|---|---|
+| Redstone Dust | ledningsspor, små tekniske detaljer |
+| Torch | små lysmarkører |
+| Redstone Torch | teknisk eller mistenkelig lys |
+| Soul Torch | kaldt/blålig lys i kjeller eller laboratorium |
+| Glow Lichen | svakt lys på vegger |
+| Vine | vegetasjon og skjuling |
+| Short Grass | små detaljer utendørs |
+| Fern | vegetasjon |
+| Dead Bush | tørr eller forlatt dekor |
+| Små blomster | hage og vintermiljø |
+
+Blokkene må fortsatt bestå moddens kontroll av kollisjon og block entity. Kommandoen gir feilmelding dersom blokken ikke kan brukes.
+
+**Ikke prøv å skjule** chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fences, stairs eller andre blokker med kollisjon/block entity. De kan stå permanent i byggverket, men kan ikke brukes som skjulte blokkprops.
+
+En **bell-item** kan brukes som utstyrsrekvisitt på en Easy NPC. Det er den plasserte bell-blokken som ikke kan registreres som skjult blokkprop.
+
+### C. Easy NPC-rekvisitter
+
+Bruk Easy NPC når du trenger gjenstander, figurer eller små scenedetaljer som skal være synlige bare under mysteriet.
+
+Eksempler på vanilla Minecraft-items som passer som rekvisitter:
+
+- paper og written_book – notater, rapporter og dokumenter
+- book og feather – arkiv, notatbok og skriveutstyr
+- clock – tids- eller klokkespor
+- map og compass – kart, ruteplan og navigasjon
+- redstone dust, repeater eller comparator-item – tekniske rekvisitter
+- tripwire hook og string – lås, snor eller pakkemerking
+- blue dye og red dye – fargekoder og merker
+- gold nugget – liten metallbrikke eller symbolsk token
+- glow berries – julelys eller dekor
+- bell-item – julebjelle
+
+Minecraft har ikke en standard julekule-item. Bruk for eksempel red dye, green dye eller gold nugget som symbolsk pynt. Bruk spruce leaves/logs og snø til et permanent juletre.
+
+Easy NPC-er som bindes som props får ingen samtale eller oppdragslogikk. De blir stille og vises bare for spillere med aktiv `/jul`.
+
+## 4. Opprett de fem samtale-NPC-ene
+
+Opprett Easy NPC-er med disse nøyaktige visningsnavnene:
+
+| NPC-navn | Plassering |
+|---|---|
+| Proxmiozz | Politistasjonen |
+| NerdOmega | NerdOmegas base |
+| LFPSAS | Huset/hagen |
+| Xapham | Xaphams base |
+| RockThatClock | HMS HQ, fjerde etasje |
+
+Stå inntil riktig figur og bruk:
+
+```text
+/jul admin npc bind-nearest
+```
+
+Kommandoen binder nærmeste Easy NPC innen tre blokker, men bare når navnet samsvarer med en av de fem samtale-NPC-ene. Den oppretter en startdialog dersom NPC-en mangler en egen samtale.
+
+Du kan også binde valgte entiteter med:
+
+```text
+/jul admin npc bind <targets>
+```
+
+Kopier av samme navngitte NPC kan brukes ved skipet, museet, bryggeriet, labben, casinoet og puben for å redusere løping. **Kopier med samme navn deler samme spillerprogresjon.** Bind hver kopi. Kontrollen kan bare se NPC-er i chunks som er lastet; stå nær området når du kjører oppsettskontrollen.
+
+## 5. Opprett HMS-kroppen
+
+1. Opprett en humanoid Easy NPC med nøyaktig navnet **HMS**.
+2. Plasser den liggende på gulvet i HMS sitt kontor i fjerde etasje.
+3. Gi den gjerne paper eller written_book som synlig rekvisitt, eller legg en papirlapp på skrivebordet.
+4. Bind den med `/jul admin npc bind <targets>`.
+
+Når en Easy NPC med navnet HMS bindes, setter modden automatisk sovende/liggende pose, slår av AI, gjør figuren taus og skjuler den for spillere uten aktiv mysterimodus. HMS-kroppen er **ikke** en samtale-NPC. Ikke bind kroppen som RockThatClock.
+
+Det virkelige hovedbeviset ved åstedet er den virtuelle bevismarkøren for **hms_logg**. En fysisk papirrekvisitt er bare visuell scenografi og skal ikke erstatte bevismarkøren.
+
+## 6. Bind andre Easy NPC-er som props
+
+Opprett modeller du ønsker å bruke som vakter, statister eller scenefigurer. Utstyr dem i Easy NPC-grensesnittet med vanlige Minecraft-items og bruk:
+
+```text
+/jul admin npc bind-prop <targets>
+```
+
+De blir stille, får ingen samtale og vises bare for spillere som har startet mysteriet med `/jul`.
+
+## 7. Registrer skjulte blokkprops
+
+**Viktig:** Stå i spillet og start selv `/jul` før du fjerner en registrert prop. Uten aktiv mysterimodus ser du luft på prop-posisjonen, og kan derfor ikke sikte på blokken.
+
+Se direkte på blokken du vil registrere, innen åtte blokker:
+
+```text
+/jul admin prop add
+```
+
+For å fjerne registreringen: se på blokken mens du er i `/jul`, og bruk:
+
+```text
+/jul admin prop remove
+/jul admin prop list
+```
+
+Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den ekte blokktilstanden til spillere i mysteriet. Synligheten synkroniseres på nytt ved chunkoppdatering.
+
+## 8. Plasser de 20 hovedbevisene
+
+Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige kistemarkører. De vises bare for spillere som har låst opp det aktuelle sporet.
+
+### Surface – synlig markør
+
+1. Stå ved funnstedet.
+2. Se på en solid støtteblokk med luft rett over.
+3. Kjør `/jul admin evidence place <id> surface`.
+4. Når spilleren låser opp sporet og kommer nær nok, vises en virtuell kiste i luftblokken over støtten.
+
+### Buried – nedgravd markør
+
+1. Se på en egnet dekkblokk.
+2. Kjør `/jul admin evidence place <id> buried`.
+3. Spilleren må grave opp akkurat denne blokken med en spade.
+4. En virtuell kiste vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
+
+Støttede dekkblokker: grass block, dirt, coarse dirt, rooted dirt, podzol, mycelium, sand, red sand, gravel, snow og snow block. Det må være luft rett over dekkblokken. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
+
+### Plasseringsliste
+
+| Bevis-ID | Foreslått plassering | Anbefalt type |
+|---|---|---|
+| `vaktliste` | Politistasjonens vaktkontor | Surface |
+| `cell_report` | Celle to, under benken | Buried |
+| `hms_logg` | HMS HQ, kontoret i fjerde etasje ved åstedet/skrivebordet | Surface eller Buried |
+| `analyse` | NerdOmegas arbeidsbord | Surface |
+| `lab_samples` | NerdOmegas lab, ved teststasjonene | Surface |
+| `vitne_notat` | Snøen mellom LFPSAS sitt hus og NerdOmegas bygg | Buried |
+| `inventar` | HMS HQ, lager/inventarområde | Surface |
+| `skisse` | Xaphams planleggingsbord | Surface |
+| `leveranse` | HMS HQ, varemottaket | Buried |
+| `reactor_report` | Xaphams reaktorkontrollrom | Surface |
+| `sjopiratskip_manifest` | Sjørøverskipets lasterom | Buried |
+| `brewery_ledger` | Proxmiozz bryggeri, kjeller ved pakkebenken | Buried |
+| `casino_regnskap` | Casinoets regnskapsområde | Surface |
+| `museum_catalog` | Proxmiozz Militærmuseum, kataloghyllen | Surface |
+| `pub_note` | NerdOmegas pub, bak disken | Buried |
+| `clockwork_note` | HMS HQ, bak veggklokken i kjelleren | Buried |
+| `xmas_symbol` | BlockParty XMAS-lobbyen, bak julegrana | Surface |
+| `operator_ledger` | HMS HQ, låst teknisk rom ved fjerde etasje | Buried |
+| `classic_token` | BlockParty CLASSIC, ved arkivterminalen | Surface |
+| `melding` | Politistasjonens arkivskap | Buried |
+
+Plasseringslisten er ikke det samme som spillrekkefølgen. Modden styrer selv når hvert bevis blir tilgjengelig. Bruk `/jul admin evidence list` for å se alle registrerte bevis og plasseringer.
+
+For å fjerne én plassering:
+
+```text
+/jul admin evidence remove <id>
+```
+
+To bevis kan ikke bruke samme virtuelle markørposisjon. For nedgravde bevis avviser modden også søkeområder som overlapper.
+
+## 9. Dører, falluker og porter
+
+I aktiv `/jul`-modus er vanlige blokkinteraksjoner sperret for å beskytte verden. Spillere kan åpne dører, falluker og fence gates som er registrert i mysteriets adgangsliste. NPC-rutene bruker den samme listen og kan åpne registrerte dører mens NPC-en går.
+
+Se direkte på døren, falluken eller porten og kjør:
+
+```text
+/jul admin door add
+/jul admin door remove
+/jul admin door list
+```
+
+Registrer alle dører spillerne må åpne – ikke bare de NPC-ene går gjennom. Kommandoen registrerer dørens relevante posisjoner over og under treffpunktet.
+
+**Knapper og spaker er ikke en del av denne tillatelseslisten.** Ikke bygg en nødvendig spilloppgave som krever at spilleren trykker på en knapp eller spak i `/jul`. Redstone-mekanismen ved klokke-sporet bør være scenografi, ikke en spillerstyrt knappoppgave.
+
+## 10. Valgfrie NPC-følgeruter
+
+Ruter er en visuell bonus. Spillerne kan alltid gå til stedene selv. En NPC-rute har maksimalt ti punkter, og alle punktene i én rute må ligge i samme dimensjon.
+
+Aktuelle scene-ID-er:
+
+- `proxmiozz_office`
+- `nerdomega_bunker`
+- `lfpsas_garden`
+- `xapham_serverroom`
+- `rockthatclock_fourth_floor`
+- `proximozz_city`
+
+Mens du står ved startpunktet for NPC-en:
+
+```text
+/jul admin npc path start <scene>
+```
+
+Gå deretter til hvert punkt og lagre det:
+
+```text
+/jul admin npc path add <scene>
+```
+
+Sett en ventetekst på et punkt:
+
+```text
+/jul admin npc path stop <scene> <punkt> <instruksjon>
+```
+
+Andre ruteverktøy:
+
+```text
+/jul admin npc path list <scene>
+/jul admin npc path remove <scene> <punkt>
+/jul admin npc path clear <scene>
+```
+
+En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg et punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Når spilleren når neste punkt, flyttes NPC-en til den andre siden og ruten fortsetter.
+
+NPC-en må stå nær første punkt når spilleren starter følgingen. NPC, spiller og rute må være i samme dimensjon. En NPC kan bare følge én spiller om gangen.
+
+**Spesialkrav til `proximozz_city`:** minst fire punkter i samme dimensjon. Punkt 1 og punkt 3 må ha ventetekst; ellers vises ikke by-ruteknappen i dialogen.
+
+## 11. BlockParty-reiser
+
+For å konfigurere arenaene må administratoren stå på selve ankomstpunktet i samme dimensjon som spillerne skal bruke:
+
+```text
+/jul admin bp set classic
+/jul admin bp set xmas
+```
+
+Spilleren må starte mysteriet først. Deretter kan spilleren bruke:
+
+```text
+/jul bp classic
+/jul bp xmas
+/jul back
+```
+
+`/jul back` returnerer spilleren til posisjonen som ble lagret før siste arena-reise. Returpunktet er én-gangs. Arena- og returteleporten støtter foreløpig bare samme dimensjon; den flytter ikke spilleren mellom separate servere eller dimensjoner. Sett destinasjonene på nytt for hver verden.
+
+Test `/bp` på en vanlig spillerkonto før arrangementet. Hvis CLASSIC starter en kamp eller låser spilleren i lobbyen, bruk reservekopien av `classic_token` i NerdOmegas lab. Ha bare én aktiv plassering av `classic_token` om gangen.
+
+## 12. Admin- og spillerkommandoer
+
+### Spillerkommandoer
+
+| Kommando | Funksjon |
+|---|---|
+| `/jul` | Start eller gjenoppta etterforskningen. |
+| `/jul hjelp` | Viser spillerhjelp. |
+| `/jul status` | Viser fremdrift og neste steg. |
+| `/jul luke` | Viser aktivt kapittel og oppgave. |
+| `/jul koordinater` | Viser koordinater til neste tilgjengelige bevis. |
+| `/jul tips` | Gir et kontekstuelt hint om neste handling. |
+| `/jul bevis` | Viser bevisene spilleren har funnet. |
+| `/jul bevis <id>` | Leser et funnet dokument. |
+| `/jul sak` | Viser saksoversikten og uløste deduksjoner. |
+| `/jul sak velg <deduksjon> <a|b|c>` | Svarer på en deduksjon. Vanligvis kan spillerne klikke på alternativet i chatten. |
+| `/jul teori` | Viser spillerens teori. |
+| `/jul teori <navn> <begrunnelse>` | Leverer en begrunnet teori når alle krav er fullført. |
+| `/jul bp classic` | Reiser til konfigurert CLASSIC-destinasjon. |
+| `/jul bp xmas` | Reiser til konfigurert XMAS-destinasjon. |
+| `/jul back` | Returnerer til lagret posisjon etter arena-reise. |
+| `/jul leave` | Avslutter aktiv mysterimodus; fremdriften beholdes. |
+
+### Admin-kommandoer
+
+Alle `/jul admin`-kommandoer krever permission level 2 (operator).
+
+| Kommando | Funksjon |
+|---|---|
+| `/jul admin bok handling` | Gir regiboken. |
+| `/jul admin bok oppsett` | Gir denne oppsettmanualen som Written Book i Minecraft. |
+| `/jul admin guide` | Viser kort oppsettsoppskrift i chatten. |
+| `/jul admin setup` | Kontrollerer hovedbevis, samtale-NPC-er, ruter, props og dører. |
+| `/jul admin evidence list` | Viser bevisplasseringene. |
+| `/jul admin evidence place <id> surface` | Plasserer en synlig virtuell bevismarkør. |
+| `/jul admin evidence place <id> buried` | Plasserer en nedgravd virtuell bevismarkør. |
+| `/jul admin evidence remove <id>` | Fjerner bevisplasseringen. |
+| `/jul admin prop add` | Registrerer blokken du ser på som skjult prop. |
+| `/jul admin prop remove` | Fjerner prop-registreringen for blokken du ser på. |
+| `/jul admin prop list` | Viser registrerte blokkprops. |
+| `/jul admin door add/remove/list` | Administrerer dører, falluker og porter. |
+| `/jul admin npc bind-nearest` | Binder nærmeste godkjente samtale-NPC. |
+| `/jul admin npc bind <targets>` | Binder valgte Easy NPC-er; navnet HMS gir kropp-prop. |
+| `/jul admin npc bind-prop <targets>` | Binder valgte Easy NPC-er som stille rekvisitter. |
+| `/jul admin npc waypoint <scene>` | Lagrer eldre enkelt-veipunkt for en NPC-scene. |
+| `/jul admin npc waypoints` | Viser eldre enkelt-veipunkter. |
+| `/jul admin npc path ...` | Oppretter og administrerer NPC-følgeruter. |
+| `/jul admin bp set classic/xmas` | Lagrer ankomstposisjonen for en BlockParty-arena. |
+| `/jul admin reset <spiller>` | Nullstiller én spiller som er online. |
+| `/jul admin fasit` | Viser privat status for fasiten. |
+| `/jul admin fasit reveal` | Avslører den globale fasiten for alle. |
+| `/jul admin fasit set <morder> <forklaring>` | Overstyrer fasit og forklaring manuelt. |
+
+## 13. Fremdrift og fasit
+
+Hovedhistorien krever:
+
+- 20 hovedbevis funnet
+- 21 nødvendige dokumentleveringer til NPC-er
+- 20 deduksjoner riktig løst
+- 6 avhørsvalg registrert
+
+Alle kapitler kan gjennomføres samme dag. Det finnes ingen kalender- eller datolås. Spillerne leverer en begrunnet teori med `/jul teori <navn> <begrunnelse>`. Teorien lagres, men spillerne får ikke vite om den er riktig før administrator avslører fasiten.
+
+Fasiten er **global for verden**, ikke individuell per spiller. Når du bruker `/jul admin fasit reveal`, avsløres den for alle. Vent til spillerne er klare.
+
+`/jul admin reset <spiller>` nullstiller bare den valgte spillerens etterforskningsmappe. Bevisplasseringer og global fasit beholdes. Spilleren må være online når kommandoen kjøres.
+
+## 14. Oppsettskontroll og test
+
+Kjør først:
+
+```text
+/jul admin setup
+/jul admin evidence list
+/jul admin prop list
+/jul admin door list
+```
+
+Oppsettskontrollen forventer **20/20 plasserte hovedbevis** og **5/5 bundne samtale-NPC-er**. Den viser også ruteinformasjon og antall props/dører. NPC-er i chunks som ikke er lastet kan vises som manglende; reis til området og kjør kontrollen på nytt.
+
+Kontrollen kan ikke vite om en dør du har glemt faktisk trengs i ditt bygg, om en heis virker, om en prop står pent, eller om alle NPC-dialogene fungerer i live server. Den erstatter derfor ikke en spilltest.
+
+### Solo-smoketest før arrangementet
+
+1. Bruk en testkonto og kjør `/jul admin reset <spiller>`.
+2. Start med `/jul`; kontroller at første oppgave er hos Proxmiozz.
+3. Finn, les og lever hvert bevis til riktig NPC.
+4. Sjekk at riktig deduksjon vises når begge dokumentene er funnet. Feil svar skal gi hint og nytt forsøk.
+5. Velg ett av de to avhørsalternativene per gren, og kontroller at valget blir husket.
+6. Gå tilbake til NPC-er etter nye deduksjoner og kontroller at oppfølgingssamtalene vises.
+7. Test surface- og buried-markører, både før og etter opplåsing.
+8. Test alle dører, falluker og porter i `/jul`.
+9. Test heis, jetpack, XMAS-reise og CLASSIC-reserve.
+10. Kontroller at HMS-kroppen og props forsvinner når du bruker `/jul leave`, og at de vises igjen etter `/jul`.
+11. Fullfør alle krav og lever en teori. Ikke avslør fasiten før spillerne er ferdige.
+
+### Flerpersontest
+
+Fremdrift og bevis er lagret per spiller, og markører er designet for å være personlige. NPC-kopier med samme navn deler den samme NPC-identiteten og spillerprogresjonen er likevel individuell. Samtidig bruk av samme NPC og samtidige scenefølgeruter bør testes med to klienter før et større arrangement. Hvis du ikke har to kontoer tilgjengelig, noter dette som en utestet del av releasekontrollen; ikke anta at en kompilering alene beviser dette.
+
+## 15. Feilsøking
+
+| Problem | Kontroller |
+|---|---|
+| Beviskisten vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
+| Buried-bevis kan ikke graves opp | Bruk spade på nøyaktig dekkblokk. Kontroller at blokken er en av de støttede cover-blokkene og at beviset er tilgjengelig for spilleren. |
+| Beviset er synlig for feil spiller | Ikke bruk permanente kister/item frames. Bruk bare bevisplassering via `/jul admin evidence place`. |
+| Blokkprop vises ikke | Kontroller at den er registrert, at blokken har tom kollisjonsform og ingen block entity, og at spilleren har startet `/jul`. |
+| Prop kan ikke fjernes | Start `/jul`, se direkte på prop-blokken og kjør `/jul admin prop remove`. |
+| NPC mangler | Kontroller nøyaktig navn og binding. Last chunken og kjør `/jul admin setup` på nytt. |
+| NPC-dialog mangler | Bind Easy NPC-en på nytt og kontroller at NPC-en ikke har en egen dialog som erstatter moddens startdialog. |
+| Dør åpnes ikke | Se på døren og kjør `/jul admin door add`. Kontroller også falluker og porter. Knapper/spaker er ikke tillatt spillerinteraksjon i `/jul`. |
+| NPC følger ikke ruten | Kontroller at NPC, spiller og alle rutepunkter er i samme dimensjon; at NPC står nær første punkt; og at dørene er registrert. |
+| Arena-teleport feiler | Sett arenaen på nytt fra riktig dimensjon. Arena-reise støtter bare samme dimensjon. |
+| Progress mangler etter relog | Spilleren må starte `/jul` igjen etter innlogging. Fremdriften skal være lagret i verdenens data. |
+
+---
+
+**Releaseforbehold:** Et grønt GitHub Actions-bygg bekrefter kompilering og pakking av JAR-filen. Det bekrefter ikke en faktisk Minecraft-server-/klienttest, en komplett spillrunde eller samtidighet med flere spillere.
