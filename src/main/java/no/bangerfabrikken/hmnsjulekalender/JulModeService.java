@@ -13,6 +13,7 @@ public final class JulModeService {
 
     public static boolean enter(ServerPlayer player) {
         if (player == null || !ACTIVE_PLAYERS.add(player.getUUID())) return false;
+        MysteryPropService.sync(player, true);
         return true;
     }
 
@@ -21,6 +22,7 @@ public final class JulModeService {
         boolean wasActive = ACTIVE_PLAYERS.remove(player.getUUID());
         NPCSceneService.cancel(player);
         ClaimAccessService.leave(player);
+        MysteryPropService.sync(player, true);
         return wasActive;
     }
 
