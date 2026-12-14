@@ -721,130 +721,84 @@ public final class MysteryService {
         return adminPlaceEvidence(source, id, "surface");
     }
 
+    /**
+     * Registers a clue anchor. Both surface and buried clues use temporary, player-specific
+     * chest block overlays; no permanent item frame or chest is placed in the world.
+     */
     public static int adminPlaceEvidence(CommandSourceStack source, String id, String requestedMode) {
-        String mode = requestedMode == null ? "surface" : requestedMode.toLowerCase(java.util.Locale.ROOT);
+        String mode = requestedMode == null ? "surface" : requestedMode.toLowerCase(Locale.ROOT);
         if (!mode.equals("surface") && !mode.equals("buried")) {
-            source.sendFailure(Component.literal("§cUkjent plasseringstype. Bruk §fsurface §cellers §fburied§c."));
+            source.sendFailure(Component.literal("§cBruk §fsurface §cellers §fburied§c."));
             return 0;
         }
         if (!(source.getEntity() instanceof ServerPlayer player)) {
-            source.sendFailure(Component.literal("Stå ved blokken og se på den når du bruker kommandoen."));
+            source.sendFailure(Component.literal("Stå i spillet og se direkte på ankerblokken."));
             return 0;
         }
-        if (EvidenceCatalog.get(id).isEmpty()) {
+        EvidenceCatalog.Evidence evidence = EvidenceCatalog.get(id).orElse(null);
+        if (evidence == null) {
             source.sendFailure(Component.literal("Ukjent bevis-ID. Bruk §f/jul admin evidence list§c."));
             return 0;
-        }
-        if (mode.equals("surface")) {
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            ItemFrame frame = player.serverLevel().getEntitiesOfClass(
-                ItemFrame.class, player.getBoundingBox().inflate(2.5D)).stream()
-                .filter(candidate -> {
-                    String boundId = data.evidenceForFrame(candidate.getUUID());
-                    return id.equals(boundId) || (boundId == null && candidate.getItem().isEmpty());
-                })
-                .min(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(player)))
-                .orElse(null);
-            if (frame == null) {
-                source.sendFailure(Component.literal(
-                    "§cFant ingen tom eller allerede riktig bundet item frame innen 2,5 blokker. Stå helt inntil den tomme bevisframen og prøv igjen."));
-                return 0;
-            }
-
-            String alreadyBound = data.evidenceForFrame(frame.getUUID());
-            if (alreadyBound != null && !alreadyBound.equals(id)) {
-                source.sendFailure(Component.literal(
-                    "§cDenne item frame er allerede knyttet til beviset §f" + alreadyBound + "§c."));
-                return 0;
-            }
-            if (!frame.getItem().isEmpty() && !id.equals(alreadyBound)) {
-                source.sendFailure(Component.literal(
-                    "§cDen nærmeste item frame inneholder allerede en gjenstand. Bruk en tom item frame og stå helt inntil den, så du ikke overskriver dekor."));
-                return 0;
-            }
-            String dimension = player.serverLevel().dimension().location().toString();
-            UUID previousFrameId = data.evidenceFrame(id);
-            if (previousFrameId != null) clearEvidenceFrame(player, previousFrameId);
-
-            ItemStack displayItem = evidenceDisplayItem(id);
-            String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
-            displayItem.set(DataComponents.CUSTOM_NAME, Component.literal("§6Funn: §f" + title));
-            frame.setItem(displayItem, false);
-            data.placeEvidence(id, dimension, frame.blockPosition(), "surface");
-            data.setEvidenceFrame(id, frame.getUUID());
-            VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
-            source.sendSuccess(() -> Component.literal(
-                "§aDokumentet §f" + title + " §aer nå festet i item frame. Spillere kan hente det når historien låser det opp. "
-                    + "De får en ferdig skrevet bok i inventaret."), false);
-            return 1;
         }
 
         HitResult hit = player.pick(8.0D, 0.0F, false);
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
-            source.sendFailure(Component.literal("Se direkte på en blokk innen 8 blokker."));
+            source.sendFailure(Component.literal("Se direkte på en ankerblokk innen åtte blokker."));
             return 0;
         }
+
+        ServerLevel level = player.serverLevel();
         BlockPos anchor = blockHit.getBlockPos();
-        BlockPos marker = anchor.above();
-        if (!player.serverLevel().hasChunkAt(marker)
-            || !player.serverLevel().getBlockState(marker).isAir()) {
-            source.sendFailure(Component.literal(
-                "§cDet må være en ledig luftblokk rett over den valgte blokken. Ingen verdensblokk ble endret."));
+        BlockPos marker = mode.equals("buried") ? anchor : anchor.above();
+        if (!level.hasChunkAt(anchor) || !level.hasChunkAt(marker)) {
+            source.sendFailure(Component.literal("Chunken er ikke lastet. Gå nærmere og prøv igjen."));
             return 0;
         }
-        if (mode.equals("buried")
-            && !ClaimAccessService.isSupportedBuriedCover(player.serverLevel().getBlockState(anchor))) {
-            source.sendFailure(Component.literal(
-                "§cUgyldig dekkblokk. Bruk gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus eller snøblokk."));
-            return 0;
+        if (mode.equals("surface")) {
+            if (level.getBlockState(anchor).isAir() || !level.getBlockState(marker).isAir()) {
+                source.sendFailure(Component.literal(
+                    "§cFor surface: se på en eksisterende støtteblokk med luft rett over. "
+                        + "Den virtuelle funnkisten vises i luftblokken over støtten."));
+                return 0;
+            }
+        } else {
+            if (!ClaimAccessService.isSupportedBuriedCover(level.getBlockState(anchor))) {
+                source.sendFailure(Component.literal(
+                    "§cUgyldig dekkblokk. Bruk gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus eller snø."));
+                return 0;
+            }
+            if (!level.getBlockState(anchor.above()).isAir()) {
+                source.sendFailure(Component.literal("§cDet må være luft rett over dekkblokken."));
+                return 0;
+            }
         }
 
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        String dimension = player.serverLevel().dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(level);
+        String dimension = level.dimension().location().toString();
         if (data.hasOtherEvidenceAtMarker(id, dimension, marker)) {
-            source.sendFailure(Component.literal(
-                "§cEt annet bevis er allerede registrert på denne markørplassen. Velg en annen blokk."));
+            source.sendFailure(Component.literal("§cEt annet bevis bruker allerede denne markørposisjonen."));
             return 0;
         }
-        if (mode.equals("buried")
-            && data.hasOverlappingBuriedSearchArea(id, dimension, anchor)) {
-            source.sendFailure(Component.literal(
-                "§cDenne cache-sonen overlapper en annen nedgravd cache. Flytt den minst sju blokker unna i X eller Z."));
+        if (mode.equals("buried") && data.hasOverlappingBuriedSearchArea(id, dimension, anchor)) {
+            source.sendFailure(Component.literal("§cDenne cache-sonen overlapper en annen. Flytt den minst sju blokker unna."));
             return 0;
         }
 
-        if (mode.equals("buried")) {
-            UUID previousFrameId = data.evidenceFrame(id);
-            if (previousFrameId != null) clearEvidenceFrame(player, previousFrameId);
-        }
+        UUID legacyFrame = data.evidenceFrame(id);
+        if (legacyFrame != null) clearEvidenceFrame(player, legacyFrame);
+        data.clearEvidenceFrame(id);
         boolean changed = data.placeEvidence(id, dimension, anchor, mode);
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
-        String placementDescription = mode.equals("buried")
-            ? "Spilleren må grave opp akkurat denne dekkblokken med en spade. Da avdekkes en spiller-spesifikk kiste i hullet; blokken gjenopprettes når spilleren går unna eller avslutter mysteriet."
-            : "Et fysisk papirark i en item frame viser dokumentets tittel; høyreklikk for å få en skrevet bok.";
-        source.sendSuccess(() -> Component.literal(
-            "§aBeviset §f" + id + " §able registrert som §f" + mode
-                + " §aved §f" + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
-                + "§a. " + placementDescription
-                + (changed ? "" : " §7(Plasseringen var allerede registrert.)")),
-            false);
-        return 1;
-    }
 
-    /** Uses recognisable vanilla Minecraft items as clue props in the evidence frame. */
-    private static ItemStack evidenceDisplayItem(String evidenceId) {
-        return new ItemStack(switch (evidenceId) {
-            case "hms_logg", "melding" -> Items.CLOCK;
-            case "inventar" -> Items.TRIPWIRE_HOOK;
-            case "skisse", "sjopiratskip_manifest" -> Items.MAP;
-            case "leveranse" -> Items.BARREL;
-            case "casino_regnskap" -> Items.GOLD_NUGGET;
-            case "clockwork_note" -> Items.COMPARATOR;
-            case "operator_ledger" -> Items.NAME_TAG;
-            case "vitne_notat" -> Items.FEATHER;
-            case "analyse" -> Items.BOOK;
-            default -> Items.PAPER;
-        });
+        String description = mode.equals("buried")
+            ? "Spilleren må grave opp akkurat denne dekkblokken med spade. En virtuell kiste vises i hullet bare for den spilleren."
+            : "En virtuell kiste vises i luftblokken over støtten når sporet er låst opp. Den finnes bare for spillere i /jul.";
+        source.sendSuccess(() -> Component.literal(
+            "§aPlasserte §f" + evidence.title() + " §7(" + id + ") ved §f"
+                + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
+                + " §8[" + dimension + "]§a. " + description
+                + (changed ? "" : " §7(Plasseringen var allerede registrert.)")), false);
+        return 1;
     }
 
     private static void clearEvidenceFrame(ServerPlayer player, UUID frameId) {
