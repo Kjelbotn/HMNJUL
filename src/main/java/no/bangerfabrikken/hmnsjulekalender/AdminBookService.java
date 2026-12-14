@@ -209,6 +209,15 @@ public final class AdminBookService {
         • RockThatClock – i fjerde etasje på HMS HQ.
         Ikke opprett en samtale-NPC som heter HMS. RockThatClock er den levende karakteren. En egen taus Easy NPC ved åstedet kan hete HMS og brukes som liggende lik-prop; den er valgfri dekorasjon. Hvis du binder lik-propen, bruk den eksplisitte kommandoen /jul admin npc bind <targets> mens du står ved den. bind-nearest ignorerer HMS-propen med vilje.
 
+        ANBEFALTE NPC-KOPIER – MINDRE TILBAKEVENDING
+        For en mer sømløs rute kan du plassere flere kopier med samme navn ved stedene der dokumenter skal leveres:
+        • Proxmiozz: politistasjonen (start), sjørøverskipet, militærmuseet og bryggeriet.
+        • NerdOmega: låven/basen (start), casinoet, laboratoriet, puben og laboratoriet som returpunkt fra BlockParty.
+        • Xapham: serverbasen og kontrollrommet ved reaktoren.
+        • LFPSAS: huset/hagen.
+        • RockThatClock: fjerde etasje på HMS HQ.
+        Alle kopiene deler spillerens samme saksmappe og fremdrift. De trenger ikke egne oppdrag eller egen progresjon. Dette er anbefalt for å unngå unødvendige turer tilbake til hovedbasene. NPC-ruter er valgfrie; en kopi langt fra en hovedrutes startpunkt skal brukes som en stasjonær samtale-NPC.
+
         BIND NPC-ENE
         Stå helt inntil én Easy NPC om gangen. Kjør:
         /jul admin npc bind-nearest
