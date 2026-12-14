@@ -657,7 +657,7 @@ public final class EasyNpcIntegration {
         if (!data.hasEvidence(player, "xmas_symbol")) return clueSearchObjective(player, "xmas_symbol", "Undersøk BlockParty XMAS-lobbyen og finn symbolkortet blant juledekorasjonene.");
         if (!data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return "Ta symbolkortet med til NerdOmega.";
         if (!data.hasEvidence(player, "classic_token")) return clueSearchObjective(player, "classic_token", "Åpne BlockParty med /bp og gå til CLASSIC-lobbyen. Hent operatørkortet fra item frame og ta det med tilbake. Ikke start en match. Hvis lobbyen tvinger deg inn i en kamp eller du ikke får tatt kortet med ut, finn reservekopien i NerdOmegas lab.");
-        if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Ta operatørkortet fra CLASSIC-lobbyen med til NerdOmega.";
+        if (!data.hasEvidenceDelivery(player, "nerdomega", "classic_token")) return "Legg operatørkortet fram for NerdOmega. Hvis du brukte reservekopien, leverer du det i labben.";
         return isInvestigationComplete(player)
             ? "Etterforskningen er komplett. Les /jul sak og lever en begrunnet teori med /jul teori <navn> <begrunnelse>."
             : "Gå gjennom etterforskningsmappen med /jul bevis og saksoversikten med /jul sak.";
