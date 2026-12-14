@@ -17,6 +17,7 @@ public final class JulCommands {
             .then(Commands.literal("status").executes(c -> MysteryService.status(c.getSource())))
             .then(Commands.literal("luke").executes(c -> MysteryService.showEpisode(c.getSource())))
             .then(Commands.literal("koordinater").executes(c -> MysteryService.showNextCoordinates(c.getSource())))
+            .then(Commands.literal("tips").executes(c -> MysteryService.tips(c.getSource())))
             .then(Commands.literal("sak")
                 .executes(c -> MysteryService.showCaseSummary(c.getSource()))
                 .then(Commands.literal("velg")
