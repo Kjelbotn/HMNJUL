@@ -1,5 +1,7 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
@@ -10,8 +12,6 @@ import net.minecraft.core.component.DataComponents;
 
 /** Creates readable case documents for evidence discovered by a player. */
 public final class EvidenceBookService {
-    private static final int MAX_PAGE_CHARS = 230;
-
     private EvidenceBookService() {}
 
     /** Builds a fresh, player-owned evidence document without putting it in any inventory. */
