@@ -119,7 +119,7 @@ public final class MysteryService {
             "Avsenderen har innrømmet å ha manipulert loggen.",
             "Meldingen beviser nøyaktig når HMS døde.", "a",
             "Advarselen er et spor om mulig feil i tidslinjen – ikke en tilståelse. Avsenderen og motivet er fortsatt ukjent.",
-            "Meldingen mangler avsender og gir ikke et nytt klokkeslett. Den ber deg kontrollere om tidskilden er pålitelig.")
+            "Meldingen mangler avsender og gir ikke et nytt klokkeslett. Den ber deg kontrollere om tidskilden er pålitelig."),
         new EvidenceLink("cell_access", "cell_report", "inventar", "Hvorfor ble brikken aldri levert tilbake?",
             "Avhørsnotatet sier at brikken aldri ble fysisk levert, mens inventarlisten viser retur uten signatur. Hva viser dette?",
             "Det finnes et hull i kontrollkjeden, men ingen av kildene identifiserer brukeren.",

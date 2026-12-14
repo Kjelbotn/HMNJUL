@@ -1056,6 +1056,14 @@ public final class EasyNpcIntegration {
                     "konfronter_sjopiratskip_manifest");
             }
             case "nerdomega" -> {
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "lab_samples",
+                    "Jeg fant laboratoriets sammenligningsark.", "NerdOmega peker på arket. «Tråd, symbol og tid. Tre tester, samme jævla mønster. Det er ikke et ansikt, men det er mer enn en magefølelse.»", "lab_samples");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "pub_note",
+                    "Jeg fant notatet fra puben.", "NerdOmega ser ned i koppen. «Ja, jeg advarte HMS. Jeg sa at han ikke skulle gå alene gjennom servicegangen før vi hadde kontroll på nøkkelsporet. Jeg burde ha fortalt dere det før.»", "pub_note");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "xmas_symbol",
+                    "Jeg fant symbolkortet i XMAS-lobbyen.", "NerdOmega snur kortet. «Samme tre streker. Merket er eldre enn overføringen.»", "xmas_symbol");
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "classic_token",
+                    "Jeg fant operatørkortet i CLASSIC-lobbyen.", "NerdOmega sammenligner serienummeret. «Samme legacy-nøkkel. Men det er nøkkelen vi følger – ikke et menneske.»", "classic_token");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "NerdOmega leser linjen to ganger og slår opp i notatene sine. «Der er den jævla registreringen. HMS ba meg finne akkurat denne. Systemtiden er ikke nødvendigvis hendelsestiden, men den viser at noe ble registrert i fjerde etasje. Nå må vi finne ut hva han prøvde å skjule.»",
                     "konfronter_logg");
@@ -1103,15 +1111,7 @@ public final class EasyNpcIntegration {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
                     "Jeg fant den avbrutte meldingen.", "RockThatClock leser meldingen og blir alvorlig. «Den advarer om klokkeslett, ikke om at noen har misbrukt adminrettighetene. Jeg skjønner at folk blander det sammen når de allerede er sinte på meg. Men vi må undersøke hva meldingen faktisk sier.»",
                     "konfronter_melding");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "lab_samples",
-                    "Jeg fant laboratoriets sammenligningsark.", "NerdOmega peker på arket. «Tråd, symbol og tid. Tre tester, samme jævla mønster. Det er ikke et ansikt, men det er mer enn en magefølelse.»", "lab_samples");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "pub_note",
-                    "Jeg fant notatet fra puben.", "NerdOmega ser ned i koppen. «Ja, jeg advarte HMS. Jeg sa at han ikke skulle gå alene gjennom servicegangen før vi hadde kontroll på nøkkelsporet. Jeg burde ha fortalt dere det før.»", "pub_note");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "xmas_symbol",
-                    "Jeg fant symbolkortet i XMAS-lobbyen.", "NerdOmega snur kortet. «Samme tre streker. Merket er eldre enn overføringen.»", "xmas_symbol");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "classic_token",
-                    "Jeg fant operatørkortet i CLASSIC-lobbyen.", "NerdOmega sammenligner serienummeret. «Samme legacy-nøkkel. Men det er nøkkelen vi følger – ikke et menneske.»", "classic_token");
-                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
+                addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
                     "Jeg fant vedlikeholdsloggen.", "RockThatClock peker på registreringsfeltet. «Dette er når systemet lagret linjen, ikke nødvendigvis når noen sto i rommet. Jeg har prøvd å forklare den forskjellen lenge. Det betyr ikke at jeg har redigert loggen.»",
                     "konfronter_logg");
             }
