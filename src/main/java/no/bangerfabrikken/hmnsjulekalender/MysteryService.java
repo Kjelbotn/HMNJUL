@@ -882,7 +882,7 @@ public final class MysteryService {
         if (data.hasEvidence(player, "lab_samples"))
             report.append("§f• Laboratoriet fant samme trådtype, tre-strek-merke og et avvik på tre minutter.\n");
         if (data.hasEvidence(player, "vitne_notat"))
-            report.append("§f• LFPSAS så lys og en urørlig skikkelse ved servicegangen, men kunne ikke avgjøre om det var en person eller en utstillingsfigur.\\n");
+            report.append("§f• LFPSAS så lys og en urørlig skikkelse ved servicegangen, men kunne ikke avgjøre om det var en person eller en utstillingsfigur.\n");
         if (data.hasEvidence(player, "reactor_report"))
             report.append("§f• Reaktoren hadde et kort spenningsfall, og heisen tok en tur uten registrert bruker.\n");
         if (data.hasEvidence(player, "pub_note"))
@@ -915,12 +915,12 @@ public final class MysteryService {
         if (data.hasEvidence(player, "clockwork_note"))
             report.append("§f• Kalibreringslappen viser en redstone-krets som kan stoppe veggklokken mens serverloggen fortsetter.\n");
         if (data.hasEvidence(player, "operator_ledger"))
-            report.append("§f• Operatørprotokollen knytter nøkkel 04-17 til HMS og en senere profiloverføring før den planlagte etterkontrollen av gamle inspeksjoner.\\n");
+            report.append("§f• Operatørprotokollen knytter nøkkel 04-17 til HMS og en senere profiloverføring før den planlagte etterkontrollen av gamle inspeksjoner.\n");
         if (data.hasEvidence(player, "classic_token"))
             report.append("§f• CLASSIC-kortet viser at nøkkel 04-17 beholdt lesetilgang til eldre logger etter overføringen.\n");
         if (data.hasEvidence(player, "operator_ledger"))
-            report.append("§f• Etterkontrollen kunne ha avdekket hvordan gamle operatørrettigheter var brukt. Tidspunktet for profiloverføringen gir derfor et mulig motiv for å skjule identiteten – men navngir ikke den som utførte den.\\n");
-        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\\n");
+            report.append("§f• Etterkontrollen kunne ha avdekket hvordan gamle operatørrettigheter var brukt. Tidspunktet for profiloverføringen gir derfor et mulig motiv for å skjule identiteten – men navngir ikke den som utførte den.\n");
+        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\n");
 
         report.append("\n§e§lETTERFORSKNINGSBRETT – 20 DEDUKSJONER\n");
         for (EvidenceLink link : REQUIRED_LINKS) {
