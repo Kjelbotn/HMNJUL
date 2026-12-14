@@ -1275,6 +1275,44 @@ public final class EasyNpcIntegration {
             default -> { }
         }
 
+        // The selected interrogation approach has lasting consequences: when the player
+        // returns, the NPC remembers the tone and subject of that conversation.
+        switch (npcId) {
+            case "proximozz" -> addChoiceAftermath(dialogs, main, displayName, npcId, "accountability",
+                "Du krevde at han tok ansvar for inspeksjonene",
+                "Proxmiozz trekker pusten tungt. «Du hadde rett i å presse meg på det. Jeg har skrevet ned navnene på dem som klaget, men ikke fulgt opp. Jeg gir deg kopien – ikke fordi det frikjenner meg, men fordi du fortjener å se hvem som lot dette fortsette. Og jeg skal ikke lenger beskytte uniformen min foran fakta.»",
+                "Du spurte om rakettene",
+                "Proxmiozz legger armene i kors. «Jeg skjønner at du tror jeg prøver å snakke meg ut av det. Så her er noe jeg ikke sa sist: Jeg dro tilbake dagen etter og hentet opp rakettrestene. Det var dumt. Jeg gjorde det fordi jeg ikke ville ha en rapport på meg. Jeg kan vise deg hvor jeg la dem – men det er ikke et spor til fjerde etasje.»");
+            case "nerdomega" -> addChoiceAftermath(dialogs, main, displayName, npcId, "method",
+                "Du krevde rådata",
+                "NerdOmega nikker, nesten fornøyd. «Bra. Da får du den rå eksporten, uten mine røde streker og teorier. Jeg har også skrevet ned hvilke linjer som mangler. Ikke stol på konklusjonen min – kontroller den selv. Jeg tror jeg har vært så opptatt av å bevise at jeg ikke er paranoid at jeg har glemt å vise arbeidet.»",
+                "Du ba om backupkopien",
+                "NerdOmega åpner en skuff og tar fram en konvolutt. «Jeg har sammenlignet kopien med den aktive loggen. Her er de tre linjene som ble endret etter backupen. Jeg holdt den tilbake fordi jeg var redd for at noen skulle ta den fra meg. Det var feigt. Nå har du den også. Men husk: endret logg forteller deg ikke automatisk hvem som endret den.»");
+            case "lfpsas" -> addChoiceAftermath(dialogs, main, displayName, npcId, "trust",
+                "Du ga henne tid til å fortelle",
+                "LFPSAS virker roligere når du kommer tilbake. «Jeg har tegnet en liten skisse av hvor jeg sto da jeg så lyset. Jeg har markert det jeg er sikker på, og latt resten stå tomt. Kanskje det hjelper dere å forstå synsvinkelen min. Takk for at du ikke ba meg finne på et ansikt.»",
+                "Du spurte hvorfor hun ventet",
+                "LFPSAS ser ned. «Jeg har tenkt mye på det du spurte om. Jeg skrev faktisk ned lyden av porten samme kveld, men la arket bort fordi jeg var redd for å bli blandet inn. Jeg fant det igjen i hageboka mi. Det er ikke et navn, bare en retning og et tidspunkt jeg ikke stoler helt på. Du kan få det.»");
+            case "xapham" -> addChoiceAftermath(dialogs, main, displayName, npcId, "audit",
+                "Du krevde originalfilen og versjonshistorikken",
+                "Xapham har lagt fram en utskrift med kontrollsummer. «Jeg har låst originalen og sammenlignet alle versjonene. Den røde ruta ble lagt til etter at grunnskissen var lagret. Her er rekkefølgen og filstørrelsene. Det beviser ikke hvem som satt ved maskinen, men det fjerner én usikkerhet.»",
+                "Du konfronterte ham med flyttingen",
+                "Xapham skyver en liten logg over bordet. «Jeg har funnet meldings-ID-en som ga meg flyttebeskjeden. Jeg skulle ha sjekket den før jeg handlet. Jeg har ikke avsenderens identitet, men ID-en kan sammenlignes med den gamle operatørprotokollen. Jeg skylder deg i det minste den forbindelsen.»");
+            case "hms" -> {
+                addChoiceAftermath(dialogs, main, displayName, npcId, "operator",
+                    "Du spurte rolig om den gamle nøkkelen",
+                    "RockThatClock ser mindre anspent ut, men svarer langsommere. «Du spurte om nøkkelen i stedet for å bestemme deg for hvem jeg er. Det setter jeg pris på. Jeg har funnet fram overføringsnotatet. Det viser når nøkkelen skulle vært sperret – og hvem som hadde ansvar for å bekrefte sperringen. Les hele linjen, ikke bare signaturen.»",
+                    "Du konfronterte ham med navnefragmentet",
+                    "RockThatClock blir kald i stemmen. «Du kom hit med et fragment og forventet at jeg skulle bekrefte teorien din. Jeg gjør ikke det. Men siden du allerede har sett protokollen, får du se overføringsnotatet også. Hvis du skal anklage noen, bør du vite at flere personer kunne ha brukt den gamle profilen.»");
+                addChoiceAftermath(dialogs, main, displayName, npcId, "defence",
+                    "Du konfronterte ham med loggene",
+                    "RockThatClock skyver stolen bakover. «Du tror jeg skjuler noe fordi jeg ikke godtar konklusjonen din. Greit. Her er min kopi av vedlikeholdsloggen. Sammenlign den med NerdOmegas. Hvis de avviker, vil jeg vite det før du går til politiet.»",
+                    "Du lot ham forklare inspeksjonene",
+                    "RockThatClock senker skuldrene. «Du lot meg i det minste forklare hvorfor jeg gjorde det. Jeg vet at det ikke unnskylder alt. Jeg har skrevet ned to inspeksjoner som aldri ble avsluttet korrekt. De kan forklare hvorfor enkelte ønsket at gjennomgangen skulle stoppe. Ta kopien – og ikke la noen bruke den som bevis på mer enn den viser.»");
+            }
+            default -> { }
+        }
+
         dialogs.addDialog(evidenceMenu);
         dialogs.addDialog(main);
         return dialogs;
@@ -1399,6 +1437,50 @@ public final class EasyNpcIntegration {
      * the player has presented the relevant clue. Both options share a choice key, so
      * selecting either one permanently hides the alternative for that player's case file.
      */
+    /**
+     * Adds a persistent, player-specific follow-up to an interrogation choice.
+     * The NPC's later response is visible only to the player who made that choice.
+     */
+    private static void addChoiceAftermath(
+        DialogDataSet dialogs,
+        DialogDataEntry main,
+        String npcName,
+        String npcId,
+        String branchId,
+        String firstLabel,
+        String firstResponse,
+        String secondLabel,
+        String secondResponse) {
+        addChoiceAftermathOption(dialogs, main, npcName, npcId, branchId, "a", firstLabel, firstResponse);
+        addChoiceAftermathOption(dialogs, main, npcName, npcId, branchId, "b", secondLabel, secondResponse);
+    }
+
+    private static void addChoiceAftermathOption(
+        DialogDataSet dialogs,
+        DialogDataEntry main,
+        String npcName,
+        String npcId,
+        String branchId,
+        String optionId,
+        String label,
+        String responseText) {
+        String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
+        String dialogId = "jul_aftermath_" + npcId + "_" + branchId + "_" + optionId;
+        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
+            + "\\n\\n<dark_gray>Du merker at samtalen sist har endret hva personen er villig til å dele.</dark_gray>");
+        response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
+        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        dialogs.addDialog(response);
+
+        ActionDataSet actions = new ActionDataSet();
+        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
+        DialogButtonEntry followUp = new DialogButtonEntry(
+            "Følg opp det vi snakket om: " + label,
+            dialogId + "_button", actions);
+        main.setDialogButton(followUp.withConditions(Set.of(
+            new ConditionDataEntry(INTERVIEW_CONDITION).withCustomData(interviewId))));
+    }
+
     private static void addInterrogationChoice(
         DialogDataSet dialogs,
         DialogDataEntry main,
