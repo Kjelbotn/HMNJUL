@@ -513,6 +513,24 @@ public final class MysteryService {
         return 1;
     }
 
+    /** Gives one contextual nudge without revealing the answer or exact clue location. */
+    public static int tips(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Tips kan bare vises til en spiller."));
+            return 0;
+        }
+        if (!JulModeService.isActive(player)) {
+            source.sendFailure(Component.literal("Start etterforskningen med /jul først."));
+            return 0;
+        }
+        String objective = EasyNpcIntegration.objectiveFor(player);
+        player.displayClientMessage(Component.literal(
+            "§e§lETTERFORSKNINGSTIPS §8» §f" + objective
+                + " §8| §7Trenger du et mer konkret søkepunkt? Bruk /jul koordinater."),
+            false);
+        return 1;
+    }
+
     public static int help(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal(
             "§c§lJulemysteriet §8| §f/jul §7starter etterforskningen"
