@@ -50,7 +50,8 @@ public final class ClaimAccessService {
         try {
             Object manager = ftbManager();
             if (manager == null) return null;
-            Method method = manager.getClass().getMethod("getBypassProtection", UUID.class);
+            Class<?> managerApi = Class.forName("dev.ftb.mods.ftbchunks.api.ClaimedChunkManager");
+            Method method = managerApi.getMethod("getBypassProtection", UUID.class);
             return (Boolean) method.invoke(manager, player.getUUID());
         } catch (ReflectiveOperationException | LinkageError ignored) {
             return null;
@@ -61,7 +62,8 @@ public final class ClaimAccessService {
         try {
             Object manager = ftbManager();
             if (manager == null) return;
-            Method method = manager.getClass().getMethod("setBypassProtection", UUID.class, boolean.class);
+            Class<?> managerApi = Class.forName("dev.ftb.mods.ftbchunks.api.ClaimedChunkManager");
+            Method method = managerApi.getMethod("setBypassProtection", UUID.class, boolean.class);
             method.invoke(manager, player.getUUID(), value);
         } catch (ReflectiveOperationException | LinkageError ignored) {
             // FTB Chunks is optional. Vanilla/unclaimed areas still work without it.
@@ -102,7 +104,44 @@ public final class ClaimAccessService {
     private static Object ftbManager() throws ReflectiveOperationException {
         Class<?> apiClass = Class.forName("dev.ftb.mods.ftbchunks.api.FTBChunksAPI");
         Object api = apiClass.getMethod("api").invoke(null);
-        return api.getClass().getMethod("getManager").invoke(api);
+        Class<?> apiContract = Class.forName("dev.ftb.mods.ftbchunks.api.FTBChunksAPI$API");
+        return apiContract.getMethod("getManager").invoke(api);
+    }
+
+    /**
+     * Opens a registered story door for an escort NPC while journaling its original
+     * state. The normal session rollback will close it again when the investigation ends.
+     */
+    public static boolean openRegisteredDoorForNpc(ServerPlayer player, BlockPos pos) {
+        if (player == null || pos == null || !JulModeService.isActive(player)) return false;
+        ServerLevel level = player.serverLevel();
+        BlockState state = level.getBlockState(pos);
+        if (!isAllowedMysteryDoor(player, pos, state)) return false;
+
+        if (state.getBlock() instanceof DoorBlock door) {
+            rememberTemporaryOpenState(player, pos, state);
+            BlockState above = level.getBlockState(pos.above());
+            BlockState below = level.getBlockState(pos.below());
+            if (above.getBlock() == state.getBlock()) rememberTemporaryOpenState(player, pos.above(), above);
+            if (below.getBlock() == state.getBlock()) rememberTemporaryOpenState(player, pos.below(), below);
+            if (!door.isOpen(state)) door.setOpen(null, level, state, pos, true);
+            return true;
+        }
+        if (state.getBlock() instanceof TrapDoorBlock && state.hasProperty(TrapDoorBlock.OPEN)) {
+            rememberTemporaryOpenState(player, pos, state);
+            if (!state.getValue(TrapDoorBlock.OPEN)) {
+                level.setBlock(pos, state.setValue(TrapDoorBlock.OPEN, true), 3);
+            }
+            return true;
+        }
+        if (state.getBlock() instanceof FenceGateBlock && state.hasProperty(FenceGateBlock.OPEN)) {
+            rememberTemporaryOpenState(player, pos, state);
+            if (!state.getValue(FenceGateBlock.OPEN)) {
+                level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), 3);
+            }
+            return true;
+        }
+        return false;
     }
 
     private static boolean isShovel(ServerPlayer player) {
