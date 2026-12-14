@@ -155,13 +155,27 @@ public final class VirtualEvidenceService {
             case "julebjelle_3" ->
                 data.hasEvidence(player, "julebjelle_2");
             case "cell_report" -> data.hasEvidenceDelivery(player, "hms", "hms_logg");
-            case "lab_samples" -> data.hasEvidenceDelivery(player, "proximozz", "cell_report");
-            case "reactor_report" -> data.hasEvidenceDelivery(player, "nerdomega", "lab_samples");
-            case "museum_catalog" -> data.hasEvidenceDelivery(player, "xapham", "reactor_report");
-            case "brewery_ledger" -> data.hasEvidenceDelivery(player, "proximozz", "museum_catalog");
-            case "pub_note" -> data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger");
-            case "xmas_symbol" -> data.hasEvidenceDelivery(player, "nerdomega", "pub_note");
-            case "classic_token" -> data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol");
+            case "lab_samples" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report")
+                    && data.hasEvidenceConnection(player, "cell_report", "inventar");
+            case "reactor_report" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
+                    && data.hasEvidenceConnection(player, "lab_samples", "hms_logg");
+            case "museum_catalog" ->
+                data.hasEvidenceDelivery(player, "xapham", "reactor_report")
+                    && data.hasEvidenceConnection(player, "reactor_report", "clockwork_note");
+            case "brewery_ledger" ->
+                data.hasEvidenceDelivery(player, "proximozz", "museum_catalog")
+                    && data.hasEvidenceConnection(player, "museum_catalog", "casino_regnskap");
+            case "pub_note" ->
+                data.hasEvidenceDelivery(player, "proximozz", "brewery_ledger")
+                    && data.hasEvidenceConnection(player, "brewery_ledger", "sjopiratskip_manifest");
+            case "xmas_symbol" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "pub_note")
+                    && data.hasEvidenceConnection(player, "pub_note", "analyse");
+            case "classic_token" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")
+                    && data.hasEvidenceConnection(player, "xmas_symbol", "clockwork_note");
             default -> false;
         };
     }
