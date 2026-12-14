@@ -49,6 +49,7 @@ public final class MysterySavedData extends SavedData {
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
     private final Map<String, UUID> evidenceFrames = new HashMap<>();
     private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
+    private final Set<String> mysteryPropPositions = new LinkedHashSet<>();
     private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
     private final Map<String, List<ScenePathNode>> scenePaths = new HashMap<>();
 
@@ -58,6 +59,32 @@ public final class MysterySavedData extends SavedData {
     public record ScenePathNode(String dimension, long position, String instruction) {
         public BlockPos blockPos() { return BlockPos.of(position); }
     }
+
+    /** Registers a non-colliding, player-scoped decorative block prop. */
+    public boolean addMysteryProp(String dimension, BlockPos position) {
+        boolean changed = mysteryPropPositions.add(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public boolean removeMysteryProp(String dimension, BlockPos position) {
+        boolean changed = mysteryPropPositions.remove(dimension + "|" + position.asLong());
+        if (changed) setDirty();
+        return changed;
+    }
+
+    public Set<BlockPos> mysteryPropsIn(String dimension) {
+        Set<BlockPos> result = new LinkedHashSet<>();
+        for (String key : mysteryPropPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0 || !key.substring(0, split).equals(dimension)) continue;
+            try { result.add(BlockPos.of(Long.parseLong(key.substring(split + 1)))); }
+            catch (NumberFormatException ignored) { }
+        }
+        return Set.copyOf(result);
+    }
+
+    public int mysteryPropCount() { return mysteryPropPositions.size(); }
 
     public boolean clearScenePath(String sceneId) {
         boolean changed = scenePaths.remove(sceneId) != null;
@@ -598,6 +625,12 @@ public final class MysterySavedData extends SavedData {
             data.mysteryDoorPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
         }
 
+        ListTag mysteryProps = tag.getList("MysteryProps", Tag.TAG_COMPOUND);
+        for (int i = 0; i < mysteryProps.size(); i++) {
+            CompoundTag entry = mysteryProps.getCompound(i);
+            data.mysteryPropPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
+        }
+
         data.finaleRevealed = tag.getBoolean("FinaleRevealed");
         data.solutionName = tag.getString("SolutionName");
         data.finaleText = tag.getString("FinaleText");
@@ -673,6 +706,18 @@ public final class MysterySavedData extends SavedData {
             mysteryDoorList.add(entry);
         }
         tag.put("MysteryDoors", mysteryDoorList);
+
+        ListTag mysteryPropList = new ListTag();
+        for (String key : mysteryPropPositions) {
+            int split = key.lastIndexOf("|");
+            if (split <= 0) continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", key.substring(0, split));
+            entry.putLong("Position", Long.parseLong(key.substring(split + 1)));
+            mysteryPropList.add(entry);
+        }
+        tag.put("MysteryProps", mysteryPropList);
+
         ListTag evidenceFrameList = new ListTag();
         evidenceFrames.forEach((id, frameId) -> {
             CompoundTag entry = new CompoundTag();
