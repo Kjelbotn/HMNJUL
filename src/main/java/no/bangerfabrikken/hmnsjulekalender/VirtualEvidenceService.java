@@ -118,12 +118,14 @@ public final class VirtualEvidenceService {
             case "vaktliste" ->
                 d.hasInterview(player, "proximozz_topic_0") || d.hasInterview(player, "proximozz_topic_2");
             case "cell_report" ->
-                d.hasEvidenceDelivery(player, "proximozz", "vaktliste");
+                d.hasEvidenceDelivery(player, "proximozz", "vaktliste")
+                    && d.interviewsFor(player).stream().anyMatch(id -> id.startsWith("choice_proximozz_accountability_"));
             case "hms_logg" ->
                 d.hasEvidenceDelivery(player, "proximozz", "cell_report");
             case "analyse" ->
                 d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
-                    && d.hasEvidenceConnection(player, "vaktliste", "hms_logg");
+                    && d.hasEvidenceConnection(player, "vaktliste", "hms_logg")
+                    && d.interviewsFor(player).stream().anyMatch(id -> id.startsWith("choice_nerdomega_method_"));
             case "lab_samples" ->
                 d.hasEvidenceDelivery(player, "nerdomega", "analyse");
             case "vitne_notat" ->
@@ -131,13 +133,15 @@ public final class VirtualEvidenceService {
                     && d.hasEvidenceConnection(player, "lab_samples", "hms_logg");
             case "inventar" ->
                 d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
-                    && d.hasEvidenceConnection(player, "hms_logg", "vitne_notat");
+                    && d.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
+                    && d.interviewsFor(player).stream().anyMatch(id -> id.startsWith("choice_lfpsas_trust_"));
             case "skisse" ->
                 d.hasEvidenceDelivery(player, "lfpsas", "inventar")
                     && d.hasEvidenceConnection(player, "cell_report", "inventar");
             case "leveranse" ->
                 d.hasEvidenceDelivery(player, "xapham", "skisse")
-                    && d.hasEvidenceConnection(player, "inventar", "skisse");
+                    && d.hasEvidenceConnection(player, "inventar", "skisse")
+                    && d.interviewsFor(player).stream().anyMatch(id -> id.startsWith("choice_xapham_audit_"));
             case "reactor_report" ->
                 d.hasEvidenceDelivery(player, "xapham", "leveranse")
                     && d.hasEvidenceConnection(player, "skisse", "leveranse");
@@ -171,7 +175,8 @@ public final class VirtualEvidenceService {
             case "classic_token" ->
                 d.hasEvidenceDelivery(player, "hms", "operator_ledger")
                     && d.hasEvidenceConnection(player, "hms_logg", "operator_ledger")
-                    && d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger");
+                    && d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")
+                    && d.interviewsFor(player).stream().anyMatch(id -> id.startsWith("choice_hms_operator_"));
             case "melding" ->
                 d.hasEvidenceDelivery(player, "nerdomega", "classic_token")
                     && d.hasEvidenceConnection(player, "classic_token", "operator_ledger");
