@@ -42,12 +42,12 @@ public final class EvidenceCatalog {
             "Loggen viser aktivitet i fjerde etasje og et separat notat om å avstemme NORDLYS-17 før jul. Den siste linjen beskriver en administrativ overføring, ikke en vanlig spiller-dødshendelse. HMS kan ha begynt å undersøke lasten – eller forberedt en overføring av sin egen operatøridentitet.",
             "Dette er bare et logguttrekk. En manglende dødsoppføring beviser ikke alene at ingen døde; linjer kan mangle eller ha blitt flyttet. Notatet beviser heller ikke hvem som sto bak betalingen.",
             "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet, NORDLYS-17 i casinoets regnskap og den avbrutte meldingen.",
-            "Legg loggen fram for NerdOmega utenfor fjøset. Han kan sammenligne registreringene og vise hvorfor klokkeslettene ikke er entydige."
+            "Legg loggen fram for NerdOmega utenfor basen. Han kan sammenligne registreringene og vise hvorfor klokkeslettene ikke er entydige."
         )),
         Map.entry("analyse", new Evidence(
             "analyse",
             "Den uferdige analysen",
-            "NerdOmegas fjøs/base",
+            "NerdOmegas base",
             "NerdOmega",
             "Et arbeidsark med to mulige tidslinjer. Den ene følger klokkeslettene i vedlikeholdsloggen. Den andre tar utgangspunkt i observasjonene fra området utenfor HMS HQ. Et lite dryss kanel fra en pepperkake ligger mellom arkene. I margen har NerdOmega skrevet: «Begge kan passe. Ingen uavhengig bekreftelse ennå.»",
             "De samme dokumentene kan tolkes på to forskjellige måter. Tidslinjen er derfor ikke klar nok til å plassere én bestemt person på åstedet.",
