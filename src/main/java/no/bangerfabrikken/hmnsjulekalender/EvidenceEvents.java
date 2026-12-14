@@ -1,10 +1,6 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,12 +88,4 @@ public final class EvidenceEvents {
         });
     }
 
-    private static boolean isShovel(Item item) {
-        return item == Items.WOODEN_SHOVEL
-            || item == Items.STONE_SHOVEL
-            || item == Items.IRON_SHOVEL
-            || item == Items.GOLDEN_SHOVEL
-            || item == Items.DIAMOND_SHOVEL
-            || item == Items.NETHERITE_SHOVEL;
-    }
 }
