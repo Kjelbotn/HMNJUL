@@ -246,14 +246,14 @@ public final class MysterySavedData extends SavedData {
     }
 
     /** Remember a block's original open state once, before mystery-mode interaction changes it. */
-    public void rememberTemporaryDoorState(String dimension, BlockPos position, String blockId, boolean wasOpen) {
+    public boolean rememberTemporaryDoorState(String dimension, BlockPos position, String blockId, boolean wasOpen) {
         if (dimension == null || dimension.isBlank() || position == null
-            || blockId == null || blockId.isBlank()) return;
+            || blockId == null || blockId.isBlank()) return false;
         String key = dimension + "|" + position.asLong();
-        if (!temporaryDoorStates.containsKey(key)) {
-            temporaryDoorStates.put(key, new TemporaryDoorState(dimension, position.asLong(), blockId, wasOpen));
-            setDirty();
-        }
+        if (temporaryDoorStates.containsKey(key)) return false;
+        temporaryDoorStates.put(key, new TemporaryDoorState(dimension, position.asLong(), blockId, wasOpen));
+        setDirty();
+        return true;
     }
 
     public Map<String, TemporaryDoorState> temporaryDoorStates() {
