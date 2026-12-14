@@ -1231,6 +1231,22 @@ public final class EasyNpcIntegration {
                 "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
             case "hms:hms_logg" ->
                 "Han peker på tidsstempelet. «Dette er når systemet skrev linjen. Jeg har sagt det før: en logg er ikke et øye som ser alt. Men det betyr ikke at jeg manipulerte den.»";
+            case "proximozz:cell_report" ->
+                "Proxmiozz blir rød i ansiktet. «Den saken skulle aldri vært lukket på en muntlig beskjed. Jeg signerte ikke selv, men jeg lot papirene passere. Nå vet vi at brikken kan ha vært ute i omløp hele tiden. Finn inventarlisten – jeg vil se om nummeret dukker opp der også.»";
+            case "nerdomega:lab_samples" ->
+                "NerdOmega legger tre prøver på rekke. «Se på det her. Blå tråd, tre streker og tre minutter. Det er et mønster, ikke et fingeravtrykk. Jeg nekter å la noen gjøre en laboratorietest om til en tilståelse.»";
+            case "xapham:reactor_report" ->
+                "Xapham peker på den blanke brukerkolonnen. «Jeg kan forklare strømfallet. Jeg kan forklare heisen. Jeg kan ikke trylle fram et navn som aldri ble registrert. Men nå vet vi nøyaktig hvilket tidsrom vi må kontrollere.»";
+            case "proximozz:museum_catalog" ->
+                "Proxmiozz blar til en gammel side. «R.K. var en kode, ikke en fyr med de initialene. Jeg har sett folk bli arrestert på mindre grunnlag, og det skal ikke skje igjen. Følg serienummeret.»";
+            case "proximozz:brewery_ledger" ->
+                "Proxmiozz ser på datoen og banner lavt. «Betalingen kom før Xapham fikk beskjeden. Da var dette ikke en spontan flytting. Noen hadde lagt planen før pakken kom inn døra.»";
+            case "nerdomega:pub_note" ->
+                "NerdOmega blir stille. «Jeg skrev den advarselen. Jeg sendte den aldri. Jeg var redd for at HMS skulle bruke den som grunn til enda en inspeksjon. Det er min del av dette rotet, og jeg skal ikke pynte på det.»";
+            case "nerdomega:xmas_symbol" ->
+                "NerdOmega snur kortet mot lyset fra peisen. «Det er samme hakk i den tredje streken. Jeg trodde arkivet var kastet etter den gamle juleavslutningen. Noen har tatt vare på det – eller sørget for at vi skulle finne det.»";
+            case "nerdomega:classic_token" ->
+                "NerdOmega holder kortet mellom to fingre. «04-17. Samme nøkkelnummer. Den gamle lesetilgangen ble aldri ordentlig ryddet bort. Det er en jævla dårlig rutine – men nøkkelen forteller fortsatt ikke hvem som holdt den.»";
             case "lfpsas:julebjelle_1" ->
                 "LFPSAS smiler. «Den første! Se etter den neste ved lyslykten. Jeg håper ikke den har frosset fast.»";
             case "lfpsas:julebjelle_2" ->
