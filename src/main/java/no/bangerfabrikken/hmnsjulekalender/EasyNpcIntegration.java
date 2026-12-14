@@ -214,6 +214,7 @@ public final class EasyNpcIntegration {
             if (data.recordInterview(player, arguments.get(0))) {
                 player.displayClientMessage(Component.literal(
                     "§8[SAKSMAPPEN] §7Avhørsvalget er lagret i din personlige etterforskningsmappe."), false);
+                notifyNextObjective(player);
             }
         });
 
@@ -395,6 +396,7 @@ public final class EasyNpcIntegration {
         if ((!d.hasInterview(player, "proximozz_topic_0") && !d.hasInterview(player, "proximozz_topic_2"))
             || !d.hasEvidence(player, "vaktliste")
             || !d.hasEvidenceDelivery(player, "proximozz", "vaktliste")
+            || !hasChoice(player, "proximozz_accountability")
             || !d.hasEvidence(player, "cell_report")
             || !d.hasEvidenceDelivery(player, "proximozz", "cell_report")
             || !d.hasEvidence(player, "hms_logg")
@@ -408,7 +410,8 @@ public final class EasyNpcIntegration {
             || !d.hasEvidenceDelivery(player, "nerdomega", "lab_samples")
             || !d.hasEvidence(player, "vitne_notat")
             || !d.hasEvidenceConnection(player, "hms_logg", "vitne_notat")
-            || !d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) return 2;
+            || !d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")
+            || !hasChoice(player, "lfpsas_trust")) return 2;
 
         if (!d.hasEvidence(player, "inventar")
             || !d.hasEvidenceConnection(player, "cell_report", "inventar")
@@ -416,6 +419,7 @@ public final class EasyNpcIntegration {
             || !d.hasEvidence(player, "skisse")
             || !d.hasEvidenceConnection(player, "inventar", "skisse")
             || !d.hasEvidenceDelivery(player, "xapham", "skisse")
+            || !hasChoice(player, "xapham_audit")
             || !d.hasEvidence(player, "leveranse")
             || !d.hasEvidenceConnection(player, "skisse", "leveranse")
             || !d.hasEvidenceDelivery(player, "xapham", "leveranse")
@@ -449,6 +453,13 @@ public final class EasyNpcIntegration {
             || !d.hasEvidenceDelivery(player, "nerdomega", "xmas_symbol")) return 5;
 
         return 6;
+    }
+
+    private static boolean hasChoice(ServerPlayer player, String branchId) {
+        if (player == null) return false;
+        String prefix = "choice_" + branchId + "_";
+        return MysterySavedData.get(player.serverLevel()).interviewsFor(player).stream()
+            .anyMatch(id -> id.startsWith(prefix));
     }
 
     /** Retained for compatibility; story chapters are no longer calendar-gated. */
@@ -586,6 +597,8 @@ public final class EasyNpcIntegration {
             return clueSearchObjective(player, "vaktliste", "Finn vaktlisten i politistasjonens vaktkontor. Se etter den utskrevne julevaktlisten med en håndskrevet stjerne.");
         if (!d.hasEvidenceDelivery(player, "proximozz", "vaktliste"))
             return "Legg vaktlisten fram for Proxmiozz. Be ham kontrollere endringen mot originalen.";
+        if (!hasChoice(player, "proximozz_accountability"))
+            return "Åpne Proxmiozz sin samtale på nytt og velg hvordan du vil følge opp ansvaret hans: konfronter ham med inspeksjonene eller spør om rakettene.";
         if (!d.hasEvidence(player, "cell_report"))
             return clueSearchObjective(player, "cell_report", "Undersøk fengselscellene i første etasje. I celle to ligger et avhørsnotat som aldri skulle ha blitt liggende i den gamle saken.");
         if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report"))
@@ -596,6 +609,8 @@ public final class EasyNpcIntegration {
             return "Sammenlign vaktlisten med vedlikeholdsloggen. Hva viser faktisk aktivitet – og hva sier ingen av dokumentene om hvem som var der?";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg"))
             return "Oppsøk NerdOmega ved låven/basen og legg fram vedlikeholdsloggen. Be ham skille systemtid fra faktisk hendelsestid.";
+        if (!hasChoice(player, "nerdomega_method"))
+            return "Åpne NerdOmegas samtale på nytt. Velg om du vil kreve rådata eller be ham vise backupkopien.";
         if (!d.hasEvidence(player, "analyse"))
             return clueSearchObjective(player, "analyse", "Finn NerdOmegas uferdige tidslinje på arbeidsbordet i låven/basen.");
         if (!d.hasEvidenceDelivery(player, "nerdomega", "analyse"))
@@ -612,6 +627,8 @@ public final class EasyNpcIntegration {
             return "Sammenlign vitnenotatet med systemloggen. Hvilke deler av observasjonen er sikre, og hvilke er påvirket av den feilvisende gangklokken?";
         if (!d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat"))
             return "Oppsøk LFPSAS ved huset hennes. La henne bekrefte hva hun så – og hva hun ikke kunne se.";
+        if (!hasChoice(player, "lfpsas_trust"))
+            return "Åpne LFPSAS sin samtale på nytt. Velg om du vil bygge tillit eller spørre hvorfor hun ventet med å fortelle.";
         if (!d.hasEvidence(player, "inventar"))
             return clueSearchObjective(player, "inventar", "Gå tilbake til HMS HQ og undersøk lager-/inventarområdet. Finn listen over adgangsbrikker.");
         if (!d.hasEvidenceConnection(player, "cell_report", "inventar"))
@@ -624,6 +641,8 @@ public final class EasyNpcIntegration {
             return "Legg inventarlisten ved siden av skissen. Hvilken mulig adgangsvei blir synlig når du tar den manglende brikken med i regnestykket?";
         if (!d.hasEvidenceDelivery(player, "xapham", "skisse"))
             return "Vis skissen til Xapham. Be ham kontrollere om den røde ruten finnes i originalfilen.";
+        if (!hasChoice(player, "xapham_audit"))
+            return "Åpne Xaphams samtale på nytt. Velg om du vil kreve originalfilen eller konfrontere ham med at han flyttet pakken uten signatur.";
         if (!d.hasEvidence(player, "leveranse"))
             return clueSearchObjective(player, "leveranse", "Undersøk varemottaket ved HMS HQ. Finn kvitteringen for den umerkede pakken.");
         if (!d.hasEvidenceConnection(player, "skisse", "leveranse"))
@@ -692,6 +711,8 @@ public final class EasyNpcIntegration {
             return "Sammenlign R.K.-merket på kalibreringslappen med nøkkelen i operatørprotokollen. Hva sier det om den gamle profilen?";
         if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger"))
             return "Legg operatørprotokollen fram for RockThatClock i fjerde etasje. Spør hvorfor den gamle nøkkelen fortsatt var aktiv.";
+        if (!hasChoice(player, "hms_operator"))
+            return "Åpne RockThatClock sin samtale på nytt. Velg om du vil spørre rolig om nøkkelen eller konfrontere ham med navnefragmentet.";
         if (!d.hasEvidence(player, "classic_token"))
             return clueSearchObjective(player, "classic_token", "Gå til BlockParty CLASSIC-lobbyen. Finn det gamle operatørkortet ved arkivterminalen. Ikke start en match. Hvis /bp låser deg i en kamp, bruk reservekopien i NerdOmegas lab.");
         if (!d.hasEvidenceConnection(player, "classic_token", "operator_ledger"))
@@ -704,6 +725,8 @@ public final class EasyNpcIntegration {
             return "Sammenlign advarselen i meldingen med systemloggen. Hvem ville at du skulle kontrollere klokkeslettet – og hvorfor er avsenderen borte?";
         if (!d.hasEvidenceDelivery(player, "hms", "melding"))
             return "Gå til RockThatClock i fjerde etasje og vis ham den avbrutte meldingen. Be ham svare på hvorfor han advarte mot tidsstempelet.";
+        if (!hasChoice(player, "hms_defence"))
+            return "Åpne RockThatClock sin samtale på nytt. Velg om du vil konfrontere ham med loggene eller la ham forklare inspeksjonene.";
         if (!d.hasEvidenceDelivery(player, "hms", "hms_logg"))
             return "Legg også vedlikeholdsloggen fram for RockThatClock. Nå må han forklare den gamle operatørøkten og navneoverføringen.";
         return isInvestigationComplete(player)
