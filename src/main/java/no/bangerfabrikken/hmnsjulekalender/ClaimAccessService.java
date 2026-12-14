@@ -213,12 +213,12 @@ public final class ClaimAccessService {
         VirtualEvidenceService.requestRefresh(player);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onRightClickBlockEnd(PlayerInteractEvent.RightClickBlock event) {
         if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onBreakBlockEnd(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer player) restoreTemporaryBypass(player);
     }
