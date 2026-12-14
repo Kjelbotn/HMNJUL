@@ -1,382 +1,187 @@
-# Julemysteriet: Hvem drepte HMS?
+# HMNs Julekalender – Hvem drepte HMS?
 
-Et spillerbasert julekrimmysterium for Minecraft 1.21.1 / NeoForge og FTB: HMN.
+**Versjon 1.0.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
-## Historien
+Et spillerbasert julekrim-mysterium for FTB: HMN. Spillerne undersøker et dødsfall gjennom fysiske dokumenter, Easy NPC-samtaler, avhør, deduksjoner og en sammenhengende kjede av steder. Hele historien kan spilles på én dag. Den endelige fasiten er låst til **24. desember 2026, Europe/Oslo**.
 
-Kvelden før juleavslutningen blir HMS funnet død i fjerde etasje på HMS HQ. Etasjen skulle være tom.
+Modden avslører ikke morderen gjennom vanlige NPC-dialoger eller spillerbøker. Spillerne må selv vurdere hva hvert dokument faktisk beviser, og hva det ikke beviser.
 
-Dagen før hadde HMS bedt Proxmiozz undersøke en leveranse som ikke stemte med registreringene. Han hadde også bedt NerdOmega kontrollere vedlikeholdsloggen. En forseglet pakke var flyttet inn i bygget uten tydelig mottaker. Vaktlisten var endret. Et vitne hadde sett lys i fjerde etasje, men klokkeslettet var usikkert etter et strømblink.
-
-HMS rakk aldri å forklare hva han hadde oppdaget.
-
-Spilleren skal rekonstruere den siste delen av kvelden og finne svar på tre spørsmål:
-
-1. **Tilgang:** Hvordan kunne noen komme seg inn i fjerde etasje når vaktlisten sa at den skulle være tom?
-2. **Tid:** Når skjedde tingene egentlig, og hvorfor stemmer ikke klokkeslettene?
-3. **Forflytning:** Hva ble flyttet fra varemottaket, hvilken rute ble brukt, og hvem ba om det?
-
-Målet er ikke å gjette en morder ut fra én replikk. Spilleren må finne spor, høre forklaringene, undersøke motsetningene og velge den konklusjonen dokumentene faktisk støtter. Alle fem kapitlene kan gjennomføres samme dag. Den endelige løsningen er sperret for alle – også administratorer – til 24. desember 2026 (Europe/Oslo).
-
-## Hva spilleren gjør
-
-Etterforskningen har fem kapitler, men hvert kapittel har én tydelig hensikt. Spilleren får ikke en lang liste med tilfeldige ærender:
-
-- Finn et spor og undersøk det.
-- Ta det med til personen som kan forklare akkurat det sporet.
-- Lytt til hva personen bekrefter – og hva personen ikke kan vite.
-- Når to relevante dokumenter er funnet, får spilleren et interaktivt spørsmål i chatten med tre mulige forklaringer. Klikk på den som passer med bevisene.
-- Et riktig svar registreres i saksoversikten og åpner neste del av historien. Et feil svar gir en konkret ledetråd og lar spilleren prøve igjen.
-
-Det finnes ikke lenger noen manuell koblingskommando.
-
-### Fem kapitler – spill alt samme dag
-
-Historien er delt i fem kapitler for å gi etterforskningen en tydelig retning, men det er ingen daglig venting eller kalenderlås mellom kapitlene. Når spilleren har funnet og levert de nødvendige sporene og løst deduksjonene, åpnes neste kapittel umiddelbart. Hele mysteriet kan fullføres i én sammenhengende spilløkt.
-
-- **Kapittel 1 – Den endrede vaktlisten:** Start hos Proxmiozz. Undersøk vaktlisten og den første motsetningen i HMS HQ.
-- **Kapittel 2 – Den fjerde etasjen:** NerdOmega viser hva vedlikeholdsloggen kan – og ikke kan – fortelle. Tidslinjen begynner å slå sprekker.
-- **Kapittel 3 – Vitnet i snøen:** LFPSAS forteller om lyset og skikkelsen ved servicegangen. Inventarlisten og skissen peker mot en mulig inngang.
-- **Kapittel 4 – Den forseglede pakken:** Xapham må forklare hvorfor han flyttet pakken. Skipsmanifestet og casinoets regnskap avdekker et skjult pengespor.
-- **Kapittel 5 – Klokken og operatøren:** RockThatClock får svare på de siste spørsmålene. Spilleren undersøker den gamle operatørnøkkelen, leverer sin teori og venter på fasiten.
-
-Bruk `/jul luke` for å se hvilket kapittel du er på og neste konkrete oppgave. `/jul status` viser fremdriften. Progresjonen lagres per spiller. Det eneste som ikke kan fremskyndes, er avsløringen av fasiten 24. desember 2026.
-
-### Samtaler som husker
-
-Hvert spørsmål kan stilles én gang. Når spilleren har valgt et spørsmål og fått svaret, forsvinner det fra spørsmålslisten. Spilleren kan gå tilbake og velge et annet spørsmål, men får ikke samme spørsmål om igjen.
-
-Når spilleren kommer tilbake med et nytt dokument, får NPC-en en egen reaksjon på akkurat det funnet. Det er ikke bare den samme velkomstmeldingen på nytt. I siste kapittel får RockThatClock dessuten en ekstra avhørsrunde knyttet til operatørprotokollen. Spilleren kan enten spørre rolig om nøkkelen eller konfrontere ham med navnefragmentet. Begge svarene gir en ny detalj, men ingen av dem er en tilståelse.
-
-NPC-ene har tydelige, forskjellige syn på HMS og hverandre:
-
-- **Proxmiozz** er politimannen som vil løse saken, men innrømmer at han selv lot HMS sine inspeksjoner gå for langt. Han har også sendt raketter mot HMS sin base og er ikke helt ren i kantene. Han er tørr, direkte og mer opptatt av resultat enn av å framstå plettfri.
-- **NerdOmega** er konspiratorisk og paranoid. Han mener HMS misbrukte adminrettighetene sine gjennom inspeksjoner som føltes som tortur for spillerne. Han mistenker at logger og backups kan ha blitt manipulert, men spilleren må skille mellom mistanke og faktiske spor. Han og Proxmiozz har en småfrekk rivalisering.
-- **LFPSAS** prøver å være snill mot alle. Hun vil helst stelle hagen sin, unngå krangler og ikke se noen bli urettferdig anklaget. Hun forteller rolig hva hun selv observerte, og er ukomfortabel med HMS sine kontroller.
-- **Xapham** er serverens tekniske problemløser. Han tenker i konfigurasjoner, plugins, serverlogger, backups og nettverk. Han kan forklare hva de tekniske sporene faktisk viser – og hva de ikke kan bevise.
-- **RockThatClock er HMS.** Han avviser at inspeksjonene var admin abuse. Han mener de var nødvendige for å håndheve regler og holde serveren trygg og hyggelig for alle. Han erkjenner at de kunne være ubehagelige og langvarige, men mener folk forveksler streng moderering med maktmisbruk.
-
-Hver NPC reagerer særskilt når spilleren legger fram et nytt dokument. Samtalene er skrevet med deres egne interesser og skjeve perspektiver, ikke som nøytrale faktaark.
-
-### Avhør med konsekvenser
-
-Når et relevant dokument er lagt fram for en hovedperson, låses det opp valgfrie måter å følge opp avhøret på. Spilleren kan for eksempel konfrontere Proxmiozz med at han lot inspeksjonene fortsette, eller be NerdOmega vise rådata i stedet for teoriene sine. LFPSAS kan møtes med trygghet eller press, Xapham kan utfordres på filhistorikken eller pakkeleveransen. RockThatClock har to separate avhørsrunder: først om loggene og inspeksjonene, senere om den gamle operatørnøkkelen og det avrevne navnefragmentet.
-
-Dette er reelle, spillerlagrede valg – ikke bare svar som kan trykkes om igjen. Når ett alternativ i en runde er valgt, forsvinner det andre for den spilleren. Valgene kan gi ulike tilleggsforklaringer og karakterøyeblikk, men de låser ikke hovedhistorien eller gjør det umulig å fullføre saken. De registreres i «Avhørsvalg og tilleggsmomenter» i `/jul sak`, og antallet vises i `/jul status` (seks avhørsrunder totalt).
-
-### Et lite juleoppdrag i hagen
-
-Når kapittel 3 er nådd, kan spilleren spørre LFPSAS om hun trenger hjelp med noe. Hun har mistet tre små messingbjeller fra julelenken sin i hagen. Dette er et valgfritt sideoppdrag, helt uavhengig av drapssaken:
-
-1. Finn den første bjellen i snøen.
-2. Følg sporene videre til lyslykten.
-3. Let ved det store grantreet etter den siste.
-4. Lever alle tre til LFPSAS for å få åtte hjemmelagde pepperkaker og en liten julebjelle.
-
-De tre samleobjektene heter `julebjelle_1`, `julebjelle_2` og `julebjelle_3`. Plasser dem som vanlige bevis, gjerne som nedgravde cacher i hagen. De vises én etter én etter hvert som spilleren finner den forrige. Fremdriften er personlig, og belønningen kan bare hentes én gang.
-
-### Let etter spor
-
-Alle tjue hovedbevis legges ut av administratoren på selvvalgte koordinater. For BlockParty CLASSIC må du teste /bp-flyten før start. Hvis spilleren ikke kan forlate lobbyen med funnet, bruk reserveplasseringen i NerdOmegas lab. De åtte nye funnene bruker fengselscellene, NerdOmegas lab og pub, Xaphams reaktorkontrollrom, Proxmiozz Militærmuseum og bryggeri, samt BlockParty XMAS- og CLASSIC-lobbyene. I tillegg finnes to valgfrie sidespor og tre julebjeller. Spilleren får bare se spor som er låst opp i riktig del av historien.
-
-- **surface:** Administratoren plasserer en vanlig item frame på veggen og binder beviset til den. Den viser et navngitt papirark. Høyreklikk rammen for å hente dokumentet når historien har låst det opp. Spilleren får en ferdig skrevet bok med hele dokumentet.
-- **buried:** Administratoren velger én bestemt jord-, sand-, grus- eller snøblokk som dekker cachen. Spilleren må grave akkurat denne blokken med en spade. Da dukker en kiste opp i hullet – bare i spillerens egen visning. Høyreklikk kisten for å hente dokumentet som en ferdig skrevet, skrivebeskyttet bok. Ingen tre-blokkers søkemekanikk. Hullet fylles tilbake med den opprinnelige blokken når spilleren går minst åtte blokker unna, bruker /jul leave eller logger ut.
-
-Item frames for synlige dokumenter er vanlige, permanente dekorasjoner som administratoren plasserer. Nedgravde kister er spiller-spesifikke kistemarkører som vises i det faktiske hullet etter at spilleren har gravd opp den registrerte dekkblokken. Hvert dokument gis som en signert Written Book: lesbar, men ikke redigerbar.
-
-## Kapitlene
-
-### 1 – Den endrede vaktlisten
-
-Proxmiozz forteller at HMS hadde bedt ham se på en leveranse som ikke stemte. Start med kopien av vaktlisten på politistasjonen. Legg den fram for Proxmiozz. Han sammenligner den med originalen og sender spilleren videre til HMS HQ.
-
-**Spørsmålet spilleren skal besvare:** Viser vaktlisten hvem som faktisk var i fjerde etasje?
-
-### 2 – Den fjerde etasjen
-
-NerdOmega har undersøkt vedlikeholdsloggen på oppdrag fra HMS. Loggen viser aktivitet i en etasje som skulle være tom. NerdOmega har laget to mulige tidslinjer, men mangler en uavhengig observasjon. Spilleren finner analysen hans og deretter vitnenotatet.
-
-**Spørsmålet spilleren skal besvare:** Kan systemets tidsstempel og vitnets klokkeslett brukes som om de var samme tidskilde?
-
-### 3 – Vitnet og adgangsbrikken
-
-LFPSAS bekrefter at hun så lys i fjerde etasje og en skikkelse ved servicegangen. Hun kan ikke identifisere personen. Inventarlisten viser samtidig en adgangsbrikke som mangler signert retur.
-
-**Spørsmålet spilleren skal besvare:** Hva forteller et usignert brikkenummer sammen med en alternativ inngang – og hva forteller det ikke?
-
-### 4 – Den forseglede pakken
-
-Xapham bekrefter at han flyttet en forseglet pakke fra varemottaket. Skissen viser en rute via servicegangen, men den røde markeringen er lagt til etter at grunnskissen ble tegnet. Spilleren må undersøke om leveransen og ruten passer sammen.
-
-**Spørsmålet spilleren skal besvare:** Hva kan dokumentene si om hvor pakken ble flyttet, uten å late som de avslører innholdet eller mottakeren?
-
-### 5 – Klokken og operatøren
-
-En avbrutt melding advarer mot å stole på det første klokkeslettet. Kalibreringslappen viser hvordan veggklokken kan ha blitt stanset mens serverloggen fortsatte. Den gamle operatørprotokollen knytter samme nøkkel til HMS og R.K. Når spilleren legger protokollen fram for RockThatClock, får de anledning til å presse ham på nøkkelen eller det avrevne navnefragmentet. Han gir en forklaring – men en liten forsnakkelse og en rask skyldforskyvning gjør ikke saken enklere.
-
-Spilleren må deretter finne meldingen, legge fram både meldingen og vedlikeholdsloggen for RockThatClock, gå gjennom hele saksoversikten og levere sin egen begrunnede teori. Fasiten forblir låst til julaften.
-
-**Spørsmålet spilleren skal besvare:** Hvem hadde både mulighet, motiv og kontroll over sporene – og hvilke deler av tidslinjen kan faktisk bevises?
-
-## De tjue hovedbevisene
-
-| ID | Bevis | Foreslått område | Legges fram for |
-|---|---|---|---|
-| vaktliste | Vaktlisten | Politistasjonen | Proxmiozz |
-| hms_logg | Vedlikeholdsloggen | HMS HQ | NerdOmega og RockThatClock |
-| analyse | NerdOmegas tidslinjeanalyse | NerdOmegas låve/base | NerdOmega |
-| vitne_notat | Det håndskrevne vitnenotatet | Mellom LFPSAS og NerdOmegas bygg | LFPSAS |
-| inventar | Inventarlisten | HMS HQ | LFPSAS |
-| skisse | Skissen av HMS HQ | Xaphams base | Xapham |
-| leveranse | Leveringskvitteringen | Varemottaket ved HMS HQ | Xapham |
-| melding | Den avbrutte meldingen | Politistasjonen | RockThatClock |
-| sjopiratskip_manifest | Det skjulte skipsmanifestet | Sjørøverskipet i sentrum | Proxmiozz |
-| casino_regnskap | Den doble regnskapsføringen | Casinoet i sentrum | NerdOmega |
-| clockwork_note | Kalibreringslappen | Klokkemekanismen i fjerde etasje | NerdOmega |
-| operator_ledger | Den gamle operatørprotokollen | Teknisk rom ved fjerde etasje | RockThatClock |
-| cell_report | Avhørsnotatet fra cellene | Politistasjonens fengselsceller | Proxmiozz |
-| lab_samples | Laboratoriets sammenligningsark | NerdOmegas lab | NerdOmega |
-| reactor_report | Strøm- og heisrapporten | Xaphams kontrollrom ved reaktoren | Xapham |
-| museum_catalog | Katalogen over gamle operatørmerker | Proxmiozz Militærmuseum | Proxmiozz |
-| brewery_ledger | Fraktboken fra bryggerikjelleren | Proxmiozz bryggeri | Proxmiozz |
-| pub_note | NerdOmegas notat fra puben | NerdOmegas pub | NerdOmega |
-| xmas_symbol | Symbolkortet fra XMAS-lobbyen | BlockParty XMAS | NerdOmega |
-| classic_token | Det gamle operatørkortet | BlockParty CLASSIC | NerdOmega |
-
-Dette er forslag til fortellermessige steder, ikke tvungne koordinater. Administratoren velger selv hvor hvert bevis ligger og om det skal være synlig eller nedgravd.
-
-### Anbefalt plassering for denne historien
-
-For at NPC-enes oppgaver og spillernes søk skal stemme overens, anbefales denne fordelingen:
-
-| Bevis-ID | Plassering | Type | Hvorfor |
-|---|---|---|---|
-| `vaktliste` | Politistasjonen, ved vaktkontoret | `surface` | Proxmiozz ber spilleren finne kopien av vaktlisten. |
-| `hms_logg` | HMS HQ, i uteområdet eller ved inngangen til bygget | `buried` | Etter vaktlisten får spilleren beskjed om at vedlikeholdsloggen er gravd ned ved HMS HQ. |
-| `analyse` | NerdOmegas låve/base, ved arbeidsbordet | `surface` | Analysen skal ligge på arbeidsbordet. |
-| `vitne_notat` | Mellom LFPSAS sitt hus og NerdOmegas bygg | `buried` | Spilleren leter etter vitnenotatet i området mellom de to byggene. |
-| `inventar` | HMS HQ, ved lager-/inventarområdet | `surface` | LFPSAS ber spilleren undersøke inventarområdet. |
-| `skisse` | Xaphams base, på planleggingsbordet | `surface` | Skissen skal ligge på planleggingsbordet. |
-| `leveranse` | Varemottaket ved HMS HQ | `buried` | Kvitteringen er gjemt ved varemottaket. |
-| `melding` | Politistasjonen | `surface` | Den avbrutte meldingen ligger sammen med interne notater. |
-
-**LFPSAS sine tre julebjeller:** Plasser alle tre som `buried` i hagen hennes, men på tre separate steder: første i snøen, andre ved lyslykten og tredje ved det store grantreet. De blir tilgjengelige én etter én.
-
-Viktig: `buried`-ankeret er den nøyaktige dekkblokken spilleren skal grave opp med spade. Når blokken brytes, vises kisten i hullet for akkurat den spilleren. Velger du `surface`, bruker spilleren i stedet item frame-markøren.
-
-## De tolv etterforskningssammenhengene
-
-Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare svar i spillerens chat. Spilleren trenger ikke skrive noen koblingskommando. Alle tolv sammenhengene må vurderes før en endelig teori kan leveres.
-
-| Dokumenter | Hva spilleren må forstå |
-|---|---|
-| Vaktliste + vedlikeholdslogg | Planlagt adgang er ikke det samme som faktisk aktivitet. Ingen av registreringene navngir personen. |
-| Vedlikeholdslogg + vitnenotat | Systemtid og gangklokke er ulike tidskilder. Et nøyaktig minutt kan ikke fastslås. |
-| Inventarliste + skisse | En brikke kan ha vært ute av kontroll, og servicegangen kan være en alternativ rute. Det identifiserer ikke brukeren. |
-| Skisse + leveringskvittering | Pakken kan ha blitt flyttet via servicegangen. Innhold og mottaker er ukjent. |
-| Leveringskvittering + skipsmanifest | Vekt og emballasjespor peker mot samme forsendelse, men viser ikke hvem som fraktet eller mottok den. |
-| Skipsmanifest + casino-regnskap | NORDLYS-17 knytter lasten til en skjult betaling. «R.K.» er fortsatt bare en kode. |
-| Vedlikeholdslogg + casino-regnskap | HMS undersøkte samme referanse som dukker opp i betalingen. Det gir en mulig motivlinje, ikke en identifisert morder. |
-| Vedlikeholdslogg + kalibreringslapp | Det finnes en metode for å få veggklokken og serverloggen til å vise ulik tid. |
-| Casino-regnskap + kalibreringslapp | R.K.-merkingen knytter pengesporet til klokkemekanismen, men beviser ikke hvem som brukte den. |
-| Vedlikeholdslogg + operatørprotokoll | HMS-profilen ble fjernet gjennom en administrativ overføring, og den gamle nøkkelen fortsatte å eksistere. |
-| Kalibreringslapp + operatørprotokoll | Den samme merkingen finnes ved nøkkelsporet. Det peker mot en forbindelse, men ikke hvem som utførte handlingene. |
-| Vedlikeholdslogg + avbrutt melding | Noen advarte om tidsavviket, men avsenderen og hensikten er ukjent. |
-
-Feil svar blokkerer ikke spilleren permanent. Spillet forklarer hvilken detalj som må vurderes på nytt og viser svaralternativene igjen.
-
-## Easy NPC-oppsett
-
-Opprett fem Easy NPC-figurer med disse nøyaktige navnene:
-
-1. Proxmiozz – inne på politistasjonen.
-2. NerdOmega – utenfor låven/baseområdet sitt.
-3. LFPSAS – utenfor huset sitt.
-4. Xapham – utenfor basen sin.
-5. RockThatClock – i fjerde etasje i HMS HQ.
-
-Installer Easy NPC Core 7.22.2 og Easy NPC Config UI 7.22.2 på både server og klienter. La Dialog-seksjonen i Easy NPC-editoren være tom før NPC-en bindes. Julemysteriet lager og oppdaterer sine egne dialoger, men overskriver ikke manuelt opprettede samtaler.
-
-Bind NPC-ene én og én mens du står tett på riktig figur:
-
-~~~mcfunction
-/jul admin npc bind-nearest
-~~~
-
-## Plassering av bevis
-
-Alle tolv hovedbevis må plasseres av administratoren. For `surface` plasserer du først en item frame på veggen og står ved den. For `buried` ser du på en egnet blokk i bakken.
-
-Se status for alle plasseringer:
-
-~~~mcfunction
-/jul admin evidence list
-~~~
-
-Synlig dokument i item frame (plasser rammen først, og stå nær den):
-
-~~~mcfunction
-/jul admin evidence place vaktliste surface
-~~~
-
-Rammen viser et navngitt papirark. Spilleren høyreklikker rammen og får en skrevet bok med dokumentets fulle tekst. Interaksjon med rammen blir brukt til å hente dokumentet, og modden stopper vanlig rotasjon og spillerangrep på registrerte bevisrammer.
-
-Nedgravd cache (se på en jord-, sand-, grus- eller snøblokk):
-
-~~~mcfunction
-/jul admin evidence place hms_logg buried
-/jul admin evidence place julebjelle_1 buried
-/jul admin evidence place julebjelle_2 buried
-/jul admin evidence place julebjelle_3 buried
-~~~
-
-For en nedgravd cache graver spilleren opp nøyaktig den registrerte dekkblokken med en spade. Kistemarkøren vises i hullet bare for den spilleren. Høyreklikk kisten for å hente Written Book-dokumentet. Når spilleren går minst åtte blokker unna, bruker /jul leave eller kobler fra, fylles hullet tilbake med den opprinnelige blokken. To nedgravde cacheområder kan ikke overlappe.
-
-Flytt en plassering ved å kjøre place på nytt. Fjern den med:
-
-~~~mcfunction
-/jul admin evidence remove hms_logg
-~~~
-
-## NPC-er og valgfri pathfinding
-
-Opprett fem Easy NPC-figurer med nøyaktig disse navnene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Dette er de eneste NPC-ene som må bindes for at historien skal kunne fullføres. En egen, taus HMS-figur som ligger ved åstedet i fjerde etasje er valgfri dekorasjon. Hvis du lager den, kan den bindes med navnet **HMS** for å gjøre den stillestående og uten dialog.
-
-Bind de fem samtale-NPC-ene én og én mens du står nær riktig figur:
-
-~~~mcfunction
-/jul admin npc bind-nearest
-~~~
-
-NPC-ene fungerer helt fint uten pathfinding. Hvis du vil gi dem mer liv, kan du lage en valgfri path med opptil 10 punkter. Stå på hvert punkt i riktig rekkefølge og kjør `add`:
-
-~~~mcfunction
-/jul admin npc path start nerdomega_bunker
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path list nerdomega_bunker
-~~~
-
-Det første punktet er første stedet NPC-en skal gå til. Neste punkt er neste del av ruten. NPC-en bruker Minecraft sin vanlige mob-navigation mellom punktene, så plasser dem i gangene og på gulv der NPC-en faktisk kan gå. Legg inn nok punkter til å lede den rundt hjørner, dører og hindringer. Registrerte mysteriedører i nærheten av den direkte delstrekningen åpnes når NPC-en går mot punktet, og blir stående åpne.
-
-### Stopp og heiser
-
-Et stoppunkt er et sted der NPC-en skal vente mens spilleren gjør noe selv. Når NPC-en kommer fram, vises instruksjonen i en taleboble over NPC-en. Spilleren må gå til neste path-punkt – for eksempel ta heisen ned og gå til heisens utgang. Når spilleren kommer fram, flyttes NPC-en til dette neste kontrollpunktet og fortsetter å gå langs resten av pathen.
-
-Eksempel:
-
-~~~mcfunction
-/jul admin npc path start nerdomega_bunker
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path stop nerdomega_bunker 1 Ta heisen ned til reaktorrommet. Jeg venter på deg.
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path add nerdomega_bunker
-/jul admin npc path list nerdomega_bunker
-~~~
-
-I eksemplet er punkt 1 heisen på øverste etasje. Punkt 2 er stedet spilleren skal gå til etter å ha tatt heisen. NPC-en venter ved punkt 1, viser beskjeden, og flyttes til punkt 2 når spilleren når heisens utgang. Derfra pathfinder NPC-en videre til punkt 3.
-
-Kommandoer:
-
-- `/jul admin npc path start <scene>` – slett gammel path og start på nytt.
-- `/jul admin npc path add <scene>` – legg til et punkt der du står (maks 10).
-- `/jul admin npc path stop <scene> <punkt> <melding>` – gjør punktet til et stopp med taleboble og spillerinstruksjon.
-- `/jul admin npc path list <scene>` – vis punkter, rekkefølge og stoppmeldinger.
-- `/jul admin npc path remove <scene> <punkt>` – fjern et punkt.
-- `/jul admin npc path clear <scene>` – slett hele pathen.
-- `/jul admin npc waypoint <scene>` – eldre enkeltveipunkt, fortsatt støttet.
-
-Pathene lagres i verden og overlever serveromstart. Bruk scene-ID-ene `proxmiozz_office`, `nerdomega_bunker`, `lfpsas_garden`, `xapham_serverroom` og `rockthatclock_fourth_floor` i dialogene.
-
-## FTB Claims og mysteriedører
-
-FTB Chunks er valgfritt. Når en spiller med aktiv /jul forsøker en tillatt handling, bruker modden FTB Chunks sitt spillerbaserte bypass-flagg bare rundt akkurat den handlingen dersom FTB Chunks er installert. Spilleren kan bare åpne dører som administratoren har registrert, og grave i aktive nedgravde søkeområder. Andre blokkinteraksjoner, blokkødeleggelse og blokkplassering blir blokkert. Spillerens opprinnelige bypass-innstilling blir gjenopprettet umiddelbart etter hver handling.
-
-Dørregistrering er bare nødvendig dersom du bruker en valgfri NPC-rute som går gjennom en låst dør. Hvis NPC-ene ikke skal eskortere spillerne, trenger du ikke registrere noen dører.
-
-~~~mcfunction
-/jul admin door add
-~~~
-
-Dette fungerer for vanlige dører, jerndører, falluker og porter som er tagget som dører i Minecraft. Registrer hver dør separat. Fjern en registrering ved å se på døren og kjøre /jul admin door remove.
-
-## Spillerkommandoer
-
-- /jul – start eller gjenoppta etterforskningen.
-- /jul status – vis kapittel, funn, innleveringer, avhørsvalg og julebjeller.
-- /jul luke – vis aktivt kapittel og neste konkrete oppgave. Alle kapitler er åpne samme dag.
-- /jul bevis – åpne etterforskningsmappen.
-- /jul bevis <id> – les et funnet dokument.
-- /jul sak – se saksoversikten og få opp uløste etterforskningsspørsmål.
-- /jul teori – se din egen teori.
-- /jul teori <navn> <begrunnelse> – lever en begrunnet anklage når etterforskningen er komplett.
-- /jul hjelp – vis kommandohjelp.
-- /jul leave – avslutt mysterimodusen; mappen beholdes.
-
-## Admin-kommandoer
-
-Alle admin-kommandoer krever permission level 2.
-
-- /jul admin npc bind <targets> (eller bind-nearest) – bind valgte Easy NPC-figurer.
-- /jul admin npc waypoint <scene> – lagre et veipunkt der du står.
-- /jul admin npc waypoints – list eldre enkeltveipunkter.
-- /jul admin npc path start <scene> – start en tom path.
-- /jul admin npc path add <scene> – legg til punkt der du står (maks 10).
-- /jul admin npc path stop <scene> <punkt> <melding> – sett stoppmelding med taleboble.
-- /jul admin npc path list <scene> – vis pathen.
-- /jul admin npc path remove <scene> <punkt> – fjern punkt.
-- /jul admin npc path clear <scene> – slett path.
-- /jul admin evidence list – vis alle bevisplasseringer, modus og koordinater.
-- /jul admin evidence place <id> surface – bind nærmeste item frame (plasser rammen først og stå ved den).
-- /jul admin evidence place <id> buried – velg den eksakte dekkblokken spilleren må grave opp.
-- /jul admin evidence remove <id> – fjern en plassering.
-- /jul admin door add – registrer døren du ser på som en dør som hører til mysteriet.
-- /jul admin door remove – fjern døren du ser på fra mysteriets adgangsliste.
-- /jul admin door list – vis antall registrerte mysteriedører.
-- /jul admin reset <spiller> – nullstill én pålogget spillers funn, spørsmål, søk, svar og teori.
-- /jul admin fasit – vis privat status for den forhåndskonfigurerte fasiten.
-- /jul admin fasit reveal – publiser fasiten 24. desember 2026 (Europe/Oslo). Kan bare gjøres én gang; heller ikke administratorer kan åpne den tidligere.
-
-### Administratorbøker i spillet
-
-Gi deg selv de to ferdigskrevne adminbøkene:
-
-- `/jul admin bok handling` – manus med handling, scenerekkefølge, NPC-replikker, bevisreaksjoner og deduksjoner.
-- `/jul admin bok oppsett` – praktisk oppskrift med NPC-binding, alle bevisplasseringer, kommandoer og testløp.
-
-Bøkene gis som signerte Written Books. Kommandoene krever OP/permission level 2.
-
-### Administrator: enkelt oppsett
-
-Det eneste som er obligatorisk, er å binde de fem samtale-NPC-ene, plassere de tolv hovedbevisene og kontrollere oppsettet. Kjør `/jul admin guide` for en kort oppskrift og `/jul admin setup` for å se om noe mangler.
-
-NPC-pathfinding, stoppunkter, Proxmiozz sin tur til sentrum, dørregistrering og julebjellene er valgfrie. De gir ekstra stemning, men er ikke nødvendig for at mysteriet skal fungere.
-
-Alle kapitler kan gjennomføres samme dag. Det eneste som er tidslåst, er den globale fasiten 24. desember 2026.
-
-For en ren test: `/jul admin reset @s` og deretter `/jul`. Dette nullstiller bare din egen sak, ikke NPC-veipunkter, dørregistreringer eller bevisplasseringer.
-
-### Test fra begynnelsen
-
-Etter NPC- og progresjonsendringene i 0.6.0 og 0.6.1 anbefales reset av testspillere som har spilt tidligere versjoner. Spørsmål som allerede er stilt, blir ikke vist på nytt:
-
-~~~mcfunction
-/jul admin reset @s
-/jul
-~~~
-
-Reset fjerner ikke bevisplasseringene, andre spilleres mapper eller den globale fasiten.
-
-## Bygg og avhengigheter
+## Krav
 
 - Minecraft 1.21.1
-- NeoForge 21.1.265
-- FTB Chunks (valgfritt; kompatibiliteten oppdages automatisk)
+- NeoForge 21.1.265 (NeoForge 21.1+)
 - Java 21
-- Easy NPC Core 7.22.2
-- Easy NPC Config UI 7.22.2
+- Easy NPC Core 7.22.2 på server og klient
+- Easy NPC Config UI 7.22.2 anbefales for administrasjon av NPC-ene
+- FTB Chunks er valgfritt
 
-~~~bash
-gradle build --no-daemon
-~~~
+Byggfilen heter **hmns_julekalender-1.0.0.jar**.
+
+## Slik fungerer etterforskningen
+
+1. Spilleren skriver /jul og oppsøker Proxmiozz på politistasjonen.
+2. NPC-en gir kontekst og ber om ett konkret dokument.
+3. Spilleren finner dokumentet i verden. Det kommer som en lesbar, signert bok og lagres i spillerens personlige saksmappe.
+4. Spilleren leser dokumentet, leverer det til riktig NPC gjennom samtalemenyen og får en reaksjon med neste steg.
+5. Når to relevante dokumenter er funnet, får spilleren et klikkbart deduksjonsspørsmål i chatten. Feil svar gir et hint og nytt forsøk.
+6. Etterforskningen fortsetter først når den aktuelle leveringen og deduksjonen er registrert.
+
+Fremdriften er personlig per spiller. Én spiller kan ikke fullføre en annens bevis, samtaler eller deduksjoner. Bevisrammene kan stå permanent i verden; hver spiller får sitt eget funn i sin egen saksmappe.
+
+**Spillerkommandoer for å holde flyten tydelig:**
+
+- /jul – start eller gjenoppta etterforskningen.
+- /jul status – status, kapittel, antall funn og neste steg.
+- /jul luke – vis aktivt kapittel og neste konkrete oppgave.
+- /jul koordinater – vis koordinatene til neste tilgjengelige hovedbevis.
+- /jul bevis – åpne listen over funn og se hvem hvert dokument er lagt fram for.
+- /jul bevis <id> – les et funnet dokument i chatten.
+- /jul sak – les den samlede saksoversikten.
+- /jul sak velg <deduksjon> <a|b|c> – alternativ kommando; vanligvis klikker spilleren på svaret i chatten.
+- /jul teori – se egen teori.
+- /jul teori <navn> <begrunnelse> – lever endelig teori når alle krav er oppfylt.
+- /jul leave – avslutt aktiv modus. Personlig fremdrift beholdes.
+
+## Seks kapitler – én sammenhengende historie
+
+### 1. Den endrede vaktlisten
+Start hos Proxmiozz på politistasjonen. Finn vaktlisten på stasjonen og legg den fram for ham. Først da låses vedlikeholdsloggen ved HMS HQ opp. Ta loggen med til NerdOmega.
+
+### 2. Den fjerde etasjen
+NerdOmega ber spilleren finne den uferdige analysen i låven/basen. Deretter leter spilleren etter LFPSAS sitt vitnenotat mellom huset hennes og NerdOmegas bygg. Dokumentene må sammenlignes før notatet legges fram for LFPSAS.
+
+### 3. Adgang og servicegang
+LFPSAS ber spilleren undersøke inventarlisten ved HMS HQ. Deretter finner spilleren skissen hos Xapham og leverer den til ham. Skissen og inventarlisten peker mot en mulig adgangsrute, men identifiserer ikke personen som brukte den.
+
+### 4. Lasten som forsvant
+Finn leveringskvitteringen ved varemottaket på HMS HQ og vis den til Xapham. Gå tilbake til Proxmiozz, som sender spilleren til sjørøverskipet. Manifestet leder videre til casinoets regnskap. Regnskapssiden skal legges fram for NerdOmega.
+
+### 5. Klokken og den gamle operatøren
+Finn kalibreringslappen bak veggklokken i fjerde etasje og ta den til NerdOmega. Deretter finner spilleren operatørprotokollen i det låste tekniske rommet og legger den fram for RockThatClock. Etter avhøret finner spilleren den avbrutte meldingen i politistasjonens arkiv og viser den til RockThatClock. Til slutt skal også vedlikeholdsloggen legges fram for ham.
+
+### 6. Den siste kontrollkjeden
+Når den opprinnelige saken er ferdig behandlet, åpnes åtte obligatoriske oppfølgingssteder. Disse er en del av hovedhistorien – ikke valgfrie ekstramål:
+
+1. **Politistasjonen – fengselscellene:** Finn avhørsnotatet og legg det fram for Proxmiozz.
+2. **NerdOmegas lab:** Finn sammenligningsarket og legg det fram for NerdOmega.
+3. **Xaphams reaktorkontrollrom:** Ta heisen ned, finn strøm- og heisrapporten og legg den fram for Xapham.
+4. **Proxmiozz Militærmuseum:** Finn katalogen over gamle operatørmerker og vis den til Proxmiozz.
+5. **Proxmiozz bryggeri:** Bruk jetpack for å komme til kjelleren. Finn fraktboken og legg den fram for Proxmiozz.
+6. **NerdOmegas pub:** Finn advarselsnotatet og legg det fram for NerdOmega.
+7. **BlockParty XMAS-lobbyen:** Finn symbolkortet og ta det med til NerdOmega.
+8. **BlockParty CLASSIC-lobbyen:** Finn operatørkortet og ta det med til NerdOmega. Hvis /bp tvinger spilleren inn i en kamp eller kortet ikke kan tas med ut, bruker arrangøren reservekopien i NerdOmegas lab.
+
+Etter siste levering skal spilleren ha behandlet alle 20 hovedbevis, gjort 21 nødvendige NPC-leveringer og løst 20 deduksjoner. Først da kan en endelig teori leveres. Fasiten forblir låst til julaften.
+
+## De 20 hovedbevisene
+
+| ID | Hvor beviset finnes | Leveres til |
+|---|---|---|
+| vaktliste | Politistasjonen, vaktkontoret | Proxmiozz |
+| hms_logg | HMS HQ | NerdOmega og senere RockThatClock |
+| analyse | NerdOmegas arbeidsbord i låven/basen | NerdOmega |
+| vitne_notat | Mellom LFPSAS sitt hus og NerdOmegas bygg | LFPSAS |
+| inventar | Lager-/inventarområdet på HMS HQ | LFPSAS |
+| skisse | Xaphams planleggingsbord | Xapham |
+| leveranse | Varemottaket ved HMS HQ | Xapham |
+| sjopiratskip_manifest | Lasterommet på sjørøverskipet | Proxmiozz |
+| casino_regnskap | Casinoets interne regnskapsområde | NerdOmega |
+| clockwork_note | Bak veggklokken i fjerde etasje | NerdOmega |
+| operator_ledger | Låst teknisk rom ved fjerde etasje | RockThatClock |
+| melding | Politistasjonens arkiv | RockThatClock |
+| cell_report | Politistasjonens fengselsceller | Proxmiozz |
+| lab_samples | NerdOmegas lab | NerdOmega |
+| reactor_report | Xaphams kontrollrom ved reaktoren | Xapham |
+| museum_catalog | Proxmiozz Militærmuseum | Proxmiozz |
+| brewery_ledger | Kjelleren i Proxmiozz bryggeri | Proxmiozz |
+| pub_note | NerdOmegas pub | NerdOmega |
+| xmas_symbol | BlockParty XMAS-lobbyen | NerdOmega |
+| classic_token | BlockParty CLASSIC-lobbyen eller reservekopi i labben | NerdOmega |
+
+## De 20 deduksjonene
+
+Når begge dokumentene i et par er funnet, vises et spørsmål med tre klikkbare svar i spillerens chat. Alle 20 må besvares riktig.
+
+| # | Dokumenter som kobles | Hva spilleren skal forstå |
+|---:|---|---|
+| 1 | Vaktliste + vedlikeholdslogg | Planlagt adgang er ikke det samme som faktisk aktivitet. |
+| 2 | Vedlikeholdslogg + vitnenotat | Tidskildene spriker; vitnet identifiserer ikke skikkelsen. |
+| 3 | Inventarliste + skisse | En brikke kan ha vært ute av kontroll, og servicegangen er en mulig rute. |
+| 4 | Skisse + leveringskvittering | Pakken kan ha blitt flyttet via servicegangen. |
+| 5 | Leveringskvittering + skipsmanifest | Vekt og emballasjespor peker mot samme forsendelse. |
+| 6 | Skipsmanifest + casino-regnskap | NORDLYS-17 er knyttet til en skjult betaling; R.K. er ikke et navn. |
+| 7 | Vedlikeholdslogg + casino-regnskap | HMS undersøkte samme referanse; det gir en mulig motivlinje. |
+| 8 | Vedlikeholdslogg + kalibreringslapp | Veggklokken kunne vise en annen tid enn serverloggen. |
+| 9 | Casino-regnskap + kalibreringslapp | Pengesporet og klokkemekanismen deler et merke, men ingen sikker identitet. |
+| 10 | Vedlikeholdslogg + operatørprotokoll | HMS-identiteten ble administrativt overført, og en gammel nøkkel besto. |
+| 11 | Kalibreringslapp + operatørprotokoll | Det samme merket knytter tekniske spor sammen, men identifiserer ikke brukeren. |
+| 12 | Vedlikeholdslogg + avbrutt melding | Noen advarte om tidsavvik; avsenderen er ukjent. |
+| 13 | Avhørsnotat + inventarliste | En administrativt lukket sak beviser ikke fysisk retur av brikken. |
+| 14 | Laboratorieark + vedlikeholdslogg | Flere detaljer støtter samme spor, men analysen identifiserer ingen person. |
+| 15 | Strøm-/heisrapport + kalibreringslapp | Strømfallet gir kontekst, mens kretsen viser en mulig manuell metode. |
+| 16 | Museumskatalog + casino-regnskap | R.K. er en kode som kan brukes av flere. |
+| 17 | Fraktbok + skipsmanifest | Transporten kan ha vært planlagt på forhånd; betaleren er ukjent. |
+| 18 | Pubnotat + analyse | NerdOmega advarte HMS, men det er ikke bekreftet at meldingen ble lest. |
+| 19 | XMAS-symbolkort + kalibreringslapp | Tre-strek-symbolet var i bruk før overføringen. |
+| 20 | CLASSIC-kort + operatørprotokoll | Serienummeret knytter kortet til en eldre nøkkel, ikke til en bestemt person. |
+
+## NPC-er
+
+De fem nødvendige samtaleidentitetene er:
+
+- **Proxmiozz** – politistasjonen.
+- **NerdOmega** – låven/basen.
+- **LFPSAS** – utenfor huset hennes.
+- **Xapham** – serverbasen.
+- **RockThatClock** – fjerde etasje på HMS HQ.
+
+NPC-er kan ha flere kopier med samme navn ved relevante steder. Alle kopiene bruker den samme personlige fremdriften for spilleren. Ekstra kopier er praktiske, men ikke påkrevd; spilleren kan alltid returnere til hoved-NPC-en. Ikke bind lik-propen som en samtale-NPC. En taus HMS-figur kan stå ved åstedet som dekorasjon.
+
+## Administratoroppsett
+
+Ta backup av verden før du plasserer bevis eller bygger om områder.
+
+1. Opprett de fem Easy NPC-ene med nøyaktig navn som over.
+2. Bind hver NPC ved å stå nær figuren og kjøre /jul admin npc bind-nearest.
+3. Plasser alle 20 hovedbevisene med /jul admin evidence place <id> surface eller /jul admin evidence place <id> buried.
+4. Kjør /jul admin setup. Kontrollen skal vise **20/20 hovedbevis** og **5/5 samtale-NPC-er**.
+5. Test hele spillerløpet med en vanlig spillerkonto før arrangementet starter.
+
+### Bevisplassering
+
+**Surface:** Plasser en tom item frame, stå nær den og kjør /jul admin evidence place <id> surface. Spilleren høyreklikker rammen for å registrere dokumentet. Rammen forblir i verden, og hvert funn er spillerbasert.
+
+**Buried:** Se direkte på en egnet jord-/sand-/snøblokk og kjør /jul admin evidence place <id> buried. Spilleren må grave opp nøyaktig denne blokken med spade. En personlig cache vises i hullet; den virkelige blokken gjenopprettes når spilleren går unna, avslutter modusen eller logger ut.
+
+Bruk /jul admin evidence list for å se alle plasseringer. Bruk /jul admin setup for å finne manglende hovedbevis.
+
+### Viktige praktiske forhold
+
+- **Jetpack:** Sørg for at spillerne har tilgang til jetpack før bryggerikjelleren åpnes i historien.
+- **Reaktor/heis:** Test at heisen faktisk fører til kontrollrommet og at spillerne kan komme seg trygt ut igjen.
+- **BlockParty CLASSIC:** Test /bp-flyten på en vanlig spiller. Hvis spilleren blir låst i en kamp eller ikke kan ta med kortet ut, plasser classic_token som reservekopi i NerdOmegas lab og bruk labben som hentested.
+- **NPC-kopier:** Kopier må ha samme nøyaktige NPC-navn og bindes med moddens bind-kommando.
+- **NPC-ruter:** Pathfinding og dørregistrering er valgfrie. Historien fungerer uten dem. Ikke vis spillerne en følge-rute som ikke er satt opp.
+- **Claims:** Test overflatebevis, nedgravde cacher og eventuelle NPC-ruter i den faktiske FTB Chunks-konfigurasjonen.
+
+### Admin- og testkommandoer
+
+- /jul admin bok handling – regibok.
+- /jul admin bok oppsett – oppsettmanual.
+- /jul admin setup – kontroller hovedbevis og NPC-bindinger.
+- /jul admin evidence list – list alle bevisplasseringer.
+- /jul admin evidence place <id> surface|buried – plasser bevis.
+- /jul admin reset <spiller> – nullstill én spillers etterforskning.
+- /jul admin fasit – se fasitstatus.
+- /jul admin fasit reveal – åpne fasiten når datoen tillater det.
+- /jul admin npc path ... – konfigurer valgfrie NPC-ruter.
+
+## Valgfrie oppdrag
+
+To ekstra dokumenter på sjørøverskipet og casinoet gir mer bakgrunn, men teller ikke i de 20 hovedbevisene. LFPSAS har også et separat julebjelleoppdrag med tre bjeller og en liten belønning. Ingen av disse er nødvendige for å fullføre drapssaken.
+
+## Bygg fra kildekode
+
+Kjør ./gradlew build. JAR-filen opprettes under build/libs/ med navnet hmns_julekalender-1.0.0.jar.
+
+CI bygger prosjektet på GitHub Actions. Et grønt bygg bekrefter kompilering og pakking, men erstatter ikke en faktisk spilltest i den aktuelle Minecraft-verdenen.
