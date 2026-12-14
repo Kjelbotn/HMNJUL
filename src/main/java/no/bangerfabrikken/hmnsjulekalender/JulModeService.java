@@ -3,21 +3,43 @@ package no.bangerfabrikken.hmnsjulekalender;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** Tracks which players have opted into the mystery NPC experience for this session. */
+/** Tracks mystery sessions and protects player inventory and temporary world changes. */
 public final class JulModeService {
     private static final Set<UUID> ACTIVE_PLAYERS = ConcurrentHashMap.newKeySet();
 
     private JulModeService() {}
 
     public static boolean enter(ServerPlayer player) {
-        if (player == null || !ACTIVE_PLAYERS.add(player.getUUID())) return false;
+        if (player == null || ACTIVE_PLAYERS.contains(player.getUUID())) return false;
+
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        data.storeOriginalInventory(player, player.getInventory().save(new net.minecraft.nbt.ListTag()));
+
+        // Recover a leftover snapshot before starting a new session. Never clear an
+        // inventory unless a fresh, durable snapshot has been stored successfully.
+        if (data.hasOriginalInventory(player)) {
+            restoreInventory(player);
+            if (data.hasOriginalInventory(player)) return false;
+        }
+
+        ListTag snapshot = player.getInventory().save(new ListTag());
+        if (!data.storeOriginalInventory(player, snapshot)) return false;
+
+        ACTIVE_PLAYERS.add(player.getUUID());
         player.getInventory().clearContent();
-        net.minecraft.world.item.ItemStack shovel = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL);
-        shovel.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("§6Etterforskerens spade"));
+        ItemStack shovel = new ItemStack(Items.IRON_SHOVEL);
+        shovel.set(DataComponents.CUSTOM_NAME, Component.literal("§6Etterforskerens spade"));
         player.getInventory().add(shovel);
         MysteryPropService.sync(player, true);
         return true;
@@ -30,22 +52,68 @@ public final class JulModeService {
         ClaimAccessService.leave(player);
         restoreInventory(player);
         MysteryPropService.sync(player, true);
+
+        // Mystery doors are the only registered world objects whose real block state
+        // changes during play. Restore their original open/closed state after the last
+        // investigator leaves; the journal survives a crash and is retried on login.
+        if (ACTIVE_PLAYERS.isEmpty()) recoverTemporaryWorldChanges(player.getServer());
         return wasActive;
     }
 
     public static void recoverInventory(ServerPlayer player) {
-        if (player != null && MysterySavedData.get(player.serverLevel()).hasOriginalInventory(player)) restoreInventory(player);
+        if (player != null && MysterySavedData.get(player.serverLevel()).hasOriginalInventory(player)) {
+            restoreInventory(player);
+        }
     }
 
     private static void restoreInventory(ServerPlayer player) {
         if (player == null) return;
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        net.minecraft.nbt.ListTag snapshot = data.originalInventory(player);
+        ListTag snapshot = data.originalInventory(player);
         if (snapshot == null) return;
+
         player.getInventory().clearContent();
         player.getInventory().load(snapshot);
-        data.clearOriginalInventory(player);
         player.getInventory().setChanged();
+        data.clearOriginalInventory(player);
+    }
+
+    /**
+     * Restores saved mystery-door states only in already loaded chunks. Unloaded
+     * locations remain journaled and are retried during later idle player ticks.
+     */
+    public static int recoverTemporaryWorldChanges(MinecraftServer server) {
+        if (server == null || !ACTIVE_PLAYERS.isEmpty()) return 0;
+        MysterySavedData data = MysterySavedData.get(server.overworld());
+        int restored = 0;
+
+        for (MysterySavedData.TemporaryDoorState saved : data.temporaryDoorStates().values()) {
+            ServerLevel matchingLevel = null;
+            for (ServerLevel level : server.getAllLevels()) {
+                if (level.dimension().location().toString().equals(saved.dimension())) {
+                    matchingLevel = level;
+                    break;
+                }
+            }
+            if (matchingLevel == null) continue;
+
+            var pos = saved.blockPos();
+            if (!matchingLevel.hasChunkAt(pos)) continue;
+
+            BlockState current = matchingLevel.getBlockState(pos);
+            String currentBlockId = BuiltInRegistries.BLOCK.getKey(current.getBlock()).toString();
+            if (currentBlockId.equals(saved.blockId())
+                && current.hasProperty(BlockStateProperties.OPEN)) {
+                BlockState original = current.setValue(BlockStateProperties.OPEN, saved.wasOpen());
+                if (!original.equals(current)) matchingLevel.setBlock(pos, original, 3);
+                restored++;
+            }
+
+            // Do not overwrite a block an administrator has since replaced. The
+            // stale journal entry is safe to discard once its chunk is available.
+            data.removeTemporaryDoorState(saved.dimension(), pos);
+        }
+        return restored;
     }
 
     public static boolean isActive(ServerPlayer player) {
