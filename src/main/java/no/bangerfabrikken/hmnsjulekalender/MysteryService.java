@@ -28,6 +28,10 @@ public final class MysteryService {
     private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
     private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
     private static final String CANONICAL_SOLUTION = "RockThatClock";
+    // Worlds may already have persisted the previous built-in text. Upgrade that default,
+    // but preserve any different explanation an administrator explicitly configured.
+    private static final String LEGACY_DEFAULT_FINALE_PREFIX =
+        "Det var ingen ukjent person som drepte HMS. RockThatClock var HMS hele tiden, og det påståtte dødsfallet var iscenesatt.";
     private static final String DEFAULT_FINALE_TEXT =
         "Det var ingen ukjent person som sto bak det påståtte drapet på HMS. RockThatClock var HMS hele tiden. "
             + "Han fikk den gamle HMS-profilen fjernet gjennom en administrativ overføring og lot en urørlig, HMS-liknende stedfortreder bli stående i fjerde etasje. "
@@ -1175,8 +1179,11 @@ public final class MysteryService {
     /** Seeds the fixed culprit and default reveal text without exposing either to players. */
     private static void ensureCanonicalFinale(MysterySavedData data) {
         if (data == null || data.isFinaleRevealed()) return;
-        String explanation = data.finaleText().isBlank() ? DEFAULT_FINALE_TEXT : data.finaleText();
-        if (!CANONICAL_SOLUTION.equals(data.solutionName()) || !explanation.equals(data.finaleText())) {
+        String storedText = data.finaleText();
+        boolean isLegacyDefault = storedText.startsWith(LEGACY_DEFAULT_FINALE_PREFIX);
+        String explanation = storedText.isBlank() || isLegacyDefault
+            ? DEFAULT_FINALE_TEXT : storedText;
+        if (!CANONICAL_SOLUTION.equals(data.solutionName()) || !explanation.equals(storedText)) {
             data.configureFinale(CANONICAL_SOLUTION, explanation);
         }
     }
