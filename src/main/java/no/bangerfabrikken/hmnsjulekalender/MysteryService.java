@@ -1,7 +1,5 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Comparator;
 import java.util.Locale;
@@ -25,8 +23,6 @@ import net.minecraft.world.phys.HitResult;
 
 /** Player-facing mystery commands and administrator tools. */
 public final class MysteryService {
-    private static final ZoneId NORWAY = ZoneId.of("Europe/Oslo");
-    private static final LocalDate REVEAL_DATE = LocalDate.of(2026, 12, 24);
     private static final String CANONICAL_SOLUTION = "RockThatClock";
     // Worlds may already have persisted the previous built-in text. Upgrade that default,
     // but preserve any different explanation an administrator explicitly configured.
@@ -210,7 +206,7 @@ public final class MysteryService {
                     + "\n\n§6§lSEKS KAPITLER – ÉN SAMMENHENGENDE ETTERFORSKNING"
                     + "\n§7Alle seks kapitler kan gjennomføres samme dag. Finn 20 hovedbevis, gjør 21 nødvendige dokumentleveringer, løs 20 deduksjoner og ta seks avhørsvalg. Hvert nytt sted åpnes av det forrige funnet – ingen steder er sideoppdrag."
                     + "\n§7Du får alltid ett konkret neste steg etter funn og leveringer. Bruk §f/jul luke §7for neste oppgave, §f/jul koordinater §7for nøyaktig søkepunkt og §f/jul bevis §7for mappen."
-                    + "\n§7Det eneste som fortsatt er låst, er fasiten. Den åpnes først 24. desember 2026."),
+                    + "\n§7Når du har samlet og koblet sporene, kan du levere teorien din og få fasiten med én gang."),
                 false);
         } else {
             source.sendSuccess(() -> Component.literal(
@@ -458,7 +454,7 @@ public final class MysteryService {
             message.append("\n\n§d§lVALGFRITT JULEOPPDRAG §8» §fHjelp LFPSAS med å finne julebjellene: ")
                 .append(gardenBellCount(data, player)).append("/3 funnet.");
         }
-        message.append("\n\n§8Alle kapitler kan fullføres samme dag. Bruk /jul koordinater hvis du trenger nøyaktig søkepunkt. Den endelige fasiten åpnes 24. desember 2026 (norsk tid).");
+        message.append("\n\n§8Alle kapitler og fasiten kan fullføres samme dag. Bruk /jul tips hvis du står fast, eller /jul koordinater for nøyaktig søkepunkt.");
         source.sendSuccess(() -> Component.literal(message.toString()), false);
         return 1;
     }
@@ -977,7 +973,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§6§lDIN ENDELIGE TEORI\n§fMistenkt: §e" + theory
                     + "\n§fBegrunnelse: §7" + explanation
-                    + "\n\n§7Teorien er lagret. Ingen får vite om den er riktig før fasiten åpnes på julaften."),
+                    + "\n\n§7Teorien er lagret. Ingen får vite om den er riktig før administratoren avslører fasiten."),
                 false);
             return 1;
         }
@@ -1198,8 +1194,8 @@ public final class MysteryService {
         }
         source.sendSuccess(() -> Component.literal(
             "§6§lFASITSTATUS\n§aLøsningen er konfigurert og lagret privat.\n"
-                + "§eAvsløring låst til 24. desember 2026 (Europe/Oslo).\n"
-                + "§7Bruk §f/jul admin fasit reveal §7på julaften for å publisere forklaringen."), false);
+                + "§eAvsløringen er tilgjengelig når som helst.\n"
+                + "§7Bruk §f/jul admin fasit reveal §7for å publisere forklaringen når etterforskningen er ferdig."), false);
         return 1;
     }
 
@@ -1218,7 +1214,7 @@ public final class MysteryService {
         data.configureFinale(canonical, explanation.trim());
         source.sendSuccess(() -> Component.literal(
             "§aFasiten er lagret i serverens verdensdata. Den er ikke sendt til spillerne. "
-                + "Avsløring er fortsatt låst til 24. desember."),
+                + "Den kan avsløres når som helst med /jul admin fasit reveal."),
             false);
         return 1;
     }
@@ -1226,11 +1222,6 @@ public final class MysteryService {
     public static int adminRevealStatus(CommandSourceStack source) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         ensureCanonicalFinale(data);
-        if (!isRevealDate()) {
-            source.sendFailure(Component.literal(
-                "§cFasiten er låst for alle, også administratorer. Den kan først åpnes 24. desember 2026 (Europe/Oslo)."));
-            return 0;
-        }
         if (data.isFinaleRevealed()) {
             source.sendFailure(Component.literal("§eFasiten er allerede avslørt."));
             return 0;
@@ -1266,7 +1257,4 @@ public final class MysteryService {
         return 1;
     }
 
-    public static boolean isRevealDate() {
-        return !LocalDate.now(NORWAY).isBefore(REVEAL_DATE);
-    }
 }
