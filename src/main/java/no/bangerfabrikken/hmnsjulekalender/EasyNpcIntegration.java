@@ -867,11 +867,11 @@ public final class EasyNpcIntegration {
         int currentChapter = chapterFor(player);
         if (currentChapter <= previousChapter) return;
         String message = switch (currentChapter) {
-            case 2 -> "§aKAPITTEL 2 – DEN FJERDE ETASJEN §8» §fNerdOmega har sett den samme motsetningen i loggen. Han tror HMS forsøkte å varsle ham før han døde. Finn vedlikeholdsloggen og analysen hans. Nå skal dere finne ut om noen var i etasjen etter stengetid.";
-            case 3 -> "§aKAPITTEL 3 – VITNET I SNØEN §8» §fTidslinjen har et hull. LFPSAS så lys og en skikkelse, men kunne ikke identifisere personen. Snakk med henne og finn ut hva hun faktisk kan bekrefte – ikke hva andre tror hun så.";
-            case 4 -> "§aKAPITTEL 4 – LASTEN SOM FORSVANT §8» §fXaphams kvittering leder til sjørøverskipet og casinoet. NORDLYS-17 binder transporten til et skjult pengespor. Følg dokumentene – men ikke gjør «R.K.» om til et navn ennå.";
-            case 5 -> "§aKAPITTEL 5 – KLOKKEN OG OPERATØREN §8» §fEn redstone-krets kan forklare tidsforskjellen. En gammel operatørnøkkel finnes under to visningsnavn. Finn ut hvem som hadde kontroll over den, og hvorfor den aldri ble trukket tilbake.";
-            case 6 -> "§aKAPITTEL 6 – DEN SISTE KONTROLLKJEDEN §8» §fDen første delen av saken er ferdig, men den gamle nøkkelen dukker opp flere steder. Nå skal du kontrollere den mot avhørsnotatet, laboratoriet, reaktoren, museet, bryggeriet, puben og BlockParty-arkivene. Hvert nytt funn skal leveres og kobles til et tidligere bevis.";
+            case 2 -> "§aKAPITTEL 2 – LYS I SNØVÆRET §8» §fHMS-loggen og NerdOmegas tidslinje peker mot et avvik. Nå skal du kontrollere det i labben og høre vitnets egen versjon. Hvilke detaljer er målbare – og hva så LFPSAS faktisk?";
+            case 3 -> "§aKAPITTEL 3 – DEN GLEMTE BRIKKEN §8» §fAvhørsnotatet, inventarlisten og skissen viser et hull i adgangskontrollen. Finn ut hvordan pakken kunne flyttes, og kontroller strøm- og heisrapporten hos Xapham.";
+            case 4 -> "§aKAPITTEL 4 – NORDLYS-17 §8» §fNå følger du pakken ut av HMS HQ: sjørøverskipet, bryggerikjelleren, casinoet og militærmuseet. Vekt, dato og betaling henger sammen. R.K. er fortsatt ikke et navn.";
+            case 5 -> "§aKAPITTEL 5 – JULELYS OG GAMLE NAVN §8» §fNerdOmegas usendte advarsel, veggklokken og XMAS-arkivet peker mot samme tre-strek-merke. Finn ut hvordan tidslinjen kunne manipuleres, uten å hoppe til en personkonklusjon.";
+            case 6 -> "§aKAPITTEL 6 – DEN SISTE GJESTEN §8» §fDen gamle operatørprotokollen må kontrolleres mot CLASSIC-kortet og den avbrutte meldingen. Konfronter RockThatClock med dokumentene, ta dine siste avhørsvalg og lever en begrunnet teori.";
             default -> "§aDu har kommet videre i etterforskningen.";
         };
         player.displayClientMessage(Component.literal(message), false);
