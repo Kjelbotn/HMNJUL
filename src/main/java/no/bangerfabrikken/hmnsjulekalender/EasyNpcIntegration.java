@@ -827,7 +827,7 @@ public final class EasyNpcIntegration {
             case "proximozz", "nerdomega" -> chapter >= 1;
             case "lfpsas" -> chapter >= 2;
             case "xapham" -> chapter >= 3;
-            case "hms" -> chapter >= 5;
+            case "hms" -> chapter >= 6;
             default -> true;
         };
     }
