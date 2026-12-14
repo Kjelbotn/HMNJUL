@@ -223,46 +223,46 @@ public final class EvidenceCatalog {
         Map.entry("brewery_ledger", new Evidence(
             "brewery_ledger",
             "Fraktboken fra bryggerikjelleren",
-            "Proxmiozz bryggeri – kjelleren",
+            "Proxmiozz bryggeri – kjelleren, nås med jetpack",
             "Proxmiozz",
-            "En gammel fraktbok viser en kontant betaling ført som «vedlikehold». Datoen ligger før Xapham flyttet NORDLYS-17. Vekten 17,4 kg står igjen i margen.",
-            "Transporten kan ha vært planlagt før den offisielle flyttingen.",
-            "Fraktboken viser ikke hvem som betalte eller mottok lasten.",
-            "Sammenlign med skipsmanifestet.",
-            "Ta fraktboken med til Proxmiozz."
+            "Bak en stabel med tomme bryggeritønner ligger en fraktbok med et innlimt julekort som bokmerke. En kontantbetaling er ført som «service og vedlikehold» tre dager før Xapham flyttet pakken. I vektkolonnen står 17,4 kg. I mottakerfeltet er det bare et lite hakk og bokstavene «R.K.». En pil peker mot sentrum, men ingen destinasjon er skrevet inn.",
+            "En betaling og en fraktregistrering fantes før den offisielle flyttingen. Vekten passer med pakken på skipsmanifestet, noe som støtter at transporten var planlagt på forhånd.",
+            "Fraktboken viser ikke hvem som betalte, hvem som mottok pakken eller hva den inneholdt. R.K. kan fortsatt være en kode.",
+            "Sammenlign vekt og dato med skipsmanifestet. Deretter kan casino-regnskapet vise om betalingen ble delt opp eller ført på en annen måte.",
+            "Ta fraktboken med til Proxmiozz. Spør hvorfor bryggeriets kjeller ble brukt som mellomledd i en transport som ikke skulle registreres."
         )),
         Map.entry("pub_note", new Evidence(
             "pub_note",
-            "NerdOmegas notat fra puben",
+            "Den usendte advarselen",
             "NerdOmegas pub",
             "NerdOmega",
-            "En notatbok inneholder en kopi av en melding NerdOmega skrev til HMS: «Ikke gå alene gjennom servicegangen før vi har kontroll på NORDLYS-17 og nøkkelsporet.»",
-            "NerdOmega advarte HMS før hendelsen.",
-            "Notatet beviser ikke at HMS leste meldingen.",
-            "Sammenlign med HMS-loggen og vitnenotatet.",
-            "Oppsøk NerdOmega på puben."
+            "I en notatbok bak disken ligger et karbonpapir av en melding til HMS: «Ikke gå alene gjennom servicegangen. NORDLYS-17 er ikke bare en pakke. Sjekk nøkkelsporet før du møter noen.» Meldingen er ikke signert som sendt. På neste side har NerdOmega skrevet: «Jeg skulle ha fortalt ham det ansikt til ansikt.» Det er en ring av tørket kakao over datoen.",
+            "NerdOmega hadde informasjon om både NORDLYS-17 og nøkkelsporet før HMS døde. Han forsøkte å advare HMS, eller vurderte i det minste å gjøre det.",
+            "Karbonkopien beviser ikke at meldingen ble sendt eller lest. Den beviser heller ikke at NerdOmega visste at noen planla et drap.",
+            "Sammenlign med NerdOmegas uferdige analyse. Den kan vise hva han faktisk visste, og hva han bare mistenkte.",
+            "Oppsøk NerdOmega på puben. Spør hvorfor advarselen aldri ble en del av den offisielle etterforskningen."
         )),
         Map.entry("xmas_symbol", new Evidence(
             "xmas_symbol",
-            "Symbolkortet fra XMAS-lobbyen",
+            "Arkivkortet fra XMAS-lobbyen",
             "BlockParty XMAS-lobbyen",
             "NerdOmega",
-            "Et kort blant juledekorasjonene viser tre korte streker med et hakk i midten. På baksiden står «arkivert før overføringen».",
-            "Symbolet var i bruk før operatørprofilen ble overført.",
-            "Kortet identifiserer ikke hvem som brukte symbolet.",
-            "Sammenlign med kalibreringslappen.",
-            "Ta kortet med til NerdOmega."
+            "Bak den store julegrana i XMAS-lobbyen ligger et arkivkort fra den gamle lysriggen. På forsiden er tre korte streker med et hakk i midten – samme ujevne symbol som på kalibreringslappen. På baksiden står «arkivert før profiloverføringen», og datoen er eldre enn hendelsen i HMS HQ. Kortet har et lite avtrykk av rød redstone-støv.",
+            "Tre-strek-symbolet var i bruk før den administrative profiloverføringen. Det knytter julelobbyens gamle kontrollutstyr til klokkemekanismen.",
+            "Kortet identifiserer ikke hvem som brukte lysriggen eller hvem som laget klokkemerket. At det lå i en julelobby betyr ikke at BlockParty var åstedet.",
+            "Sammenlign symbolet og datoen med kalibreringslappen. Se etter om det samme merket går igjen i den gamle operatørprotokollen.",
+            "Ta kortet med til NerdOmega. Be ham forklare hvorfor han aldri nevnte at det gamle symbolet fortsatt fantes i XMAS-arkivet."
         )),
         Map.entry("classic_token", new Evidence(
             "classic_token",
             "Det gamle operatørkortet",
-            "BlockParty CLASSIC-lobbyen (eller reservekopien i NerdOmegas lab)",
+            "BlockParty CLASSIC-lobbyen – arkivterminalen",
             "NerdOmega",
-            "Et gammelt adgangskort i en item frame har samme serienummer som nøkkelen i operatørprotokollen. Profilnavnet er slitt bort. På kanten står «legacy / read-only». Hvis CLASSIC-lobbyen låser spilleren i en kamp eller hindrer kortet i å bli tatt med ut, finnes en reservekopi i NerdOmegas lab.",
-            "Classic-lobbyen brukte en eldre profil med samme serienummer.",
-            "Kortet viser ikke hvem som brukte nøkkelen.",
-            "Sammenlign med operatørprotokollen.",
-            "Ta kortet med tilbake til NerdOmega. Hvis lobbyen ikke lar deg ta det med ut, bruk reservekopien i labben."
+            "Ved arkivterminalen i CLASSIC-lobbyen ligger et slitt operatørkort. Serienummeret er 04-17, det samme som på nøkkelbrikken i den gamle operatørprotokollen. Profilnavnet er skrapt bort. På kanten står «legacy / read-only». En håndskrevet linje sier: «Kortet gir fortsatt tilgang til gamle logger, men ikke til nye profiler.»",
+            "En gammel nøkkelbrikke med serienummer 04-17 hadde fortsatt lesetilgang til historiske logger etter profiloverføringen.",
+            "Kortet viser ikke hvem som bar det, hvem som brukte lesetilgangen eller hvem som endret profilen. Serienummeret følger nøkkelen – ikke automatisk personen.",
+            "Sammenlign serienummeret med operatørprotokollen. Spør deretter NerdOmega hvorfor et gammelt kort fortsatt kunne lese logger etter at HMS-profilen ble fjernet.",
+            "Ta kortet med til NerdOmega. Hvis /bp låser deg i en kamp eller hindrer deg i å forlate lobbyen, bruk reservekopien som arrangøren har plassert i labben."
         )),
         Map.entry("julebjelle_1", new Evidence(
             "julebjelle_1",
