@@ -138,6 +138,38 @@ public final class ClaimAccessService {
         }
     }
 
+    private static boolean isBoundMysteryNpc(Entity entity) {
+        return entity != null && entity.getTags().contains(EasyNpcIntegration.NPC_TAG);
+    }
+
+    /** Allow conversations with explicitly bound story NPCs inside claims, for this click only. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onInteractMysteryNpc(PlayerInteractEvent.EntityInteract event) {
+        if (event.getEntity() instanceof ServerPlayer player
+            && JulModeService.isActive(player) && isBoundMysteryNpc(event.getTarget())) {
+            temporarilyEnableFtbBypass(player);
+        }
+    }
+
+    /** NeoForge may dispatch the hand-specific interaction path separately. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onInteractMysteryNpcSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (event.getEntity() instanceof ServerPlayer player
+            && JulModeService.isActive(player) && isBoundMysteryNpc(event.getTarget())) {
+            temporarilyEnableFtbBypass(player);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void onMysteryNpcInteractEnd(PlayerInteractEvent.EntityInteract event) {
+        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void onMysteryNpcInteractSpecificEnd(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
