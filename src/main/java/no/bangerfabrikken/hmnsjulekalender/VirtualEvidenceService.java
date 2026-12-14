@@ -217,8 +217,8 @@ public final class VirtualEvidenceService {
             }
 
             BlockPos cacheBlock = placement.anchor();
-            // The admin marks the exact cover block. Breaking this block reveals the chest
-            // at that same position for this player only.
+            // The admin marks the exact cover block. Searching it overlays a chest at that
+            // position for this player only; the shared world block remains intact.
             if (!searchedBlock.equals(cacheBlock)) continue;
             bestDistance = 0.0D;
             bestId = evidenceId;
