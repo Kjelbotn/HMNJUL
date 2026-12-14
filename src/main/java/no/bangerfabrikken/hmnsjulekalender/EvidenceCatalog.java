@@ -256,13 +256,13 @@ public final class EvidenceCatalog {
         Map.entry("classic_token", new Evidence(
             "classic_token",
             "Det gamle operatørkortet",
-            "BlockParty CLASSIC-lobbyen",
+            "BlockParty CLASSIC-lobbyen (eller reservekopien i NerdOmegas lab)",
             "NerdOmega",
-            "Et gammelt adgangskort i en item frame har samme serienummer som nøkkelen i operatørprotokollen. Profilnavnet er slitt bort. På kanten står «legacy / read-only».",
+            "Et gammelt adgangskort i en item frame har samme serienummer som nøkkelen i operatørprotokollen. Profilnavnet er slitt bort. På kanten står «legacy / read-only». Hvis CLASSIC-lobbyen låser spilleren i en kamp eller hindrer kortet i å bli tatt med ut, finnes en reservekopi i NerdOmegas lab.",
             "Classic-lobbyen brukte en eldre profil med samme serienummer.",
             "Kortet viser ikke hvem som brukte nøkkelen.",
             "Sammenlign med operatørprotokollen.",
-            "Ta kortet med tilbake til NerdOmega."
+            "Ta kortet med tilbake til NerdOmega. Hvis lobbyen ikke lar deg ta det med ut, bruk reservekopien i labben."
         )),
         Map.entry("julebjelle_1", new Evidence(
             "julebjelle_1",
