@@ -51,7 +51,7 @@ Alle karakterreplikker vises som separate chatmeldinger. NPC-spørsmål, reaksjo
 - Én aktiv chat-scene per spiller.
 - Avbrytes ved logout, `/jul leave`, dimensjonsbytte eller for stor avstand.
 - Avbrutte scener kan startes på nytt.
-- Spørsmål kan stilles på nytt.
+- Spørsmål kan stilles på nytt, og de siste 160 NPC-meldingene lagres per spiller og kan leses med `/jul samtaler`.
 - Finaleknappen hos RockThatClock vises først når alle ti bevis, ti leveringer og fem koblinger er registrert.
 
 ## Krav
@@ -74,6 +74,7 @@ Byggfil: `hmns_julekalender-1.1.0.jar`.
 - `/jul bevis` – liste over funn.
 - `/jul bevis <id>` – les et funnet dokument.
 - `/jul sak` – tidslinje og de fem beviskoblingene.
+- `/jul samtaler` – les de siste NPC-meldingene på nytt.
 - `/jul sak velg <kobling> <a|b|c>` – registrer en beviskobling.
 - `/jul teori` – vis egen teori.
 - `/jul teori <navn> <begrunnelse>` – lever en begrunnet teori når saken er komplett.
