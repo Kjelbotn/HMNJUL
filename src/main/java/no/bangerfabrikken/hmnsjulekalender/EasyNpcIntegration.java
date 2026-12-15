@@ -399,7 +399,7 @@ public final class EasyNpcIntegration {
         if (placement == null) return surfaceObjective;
         if (!placement.isBuried()) {
             return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig beviskasse over funnstedet. "
-                + "Den er bare synlig i /jul. Høyreklikk kisten for å hente dokumentet.";
+                + "Den er bare synlig i /jul. Høyreklikk beviskassen for å hente dokumentet.";
         }
         String location = EvidenceCatalog.get(evidenceId)
             .map(EvidenceCatalog.Evidence::location).orElse("området");
