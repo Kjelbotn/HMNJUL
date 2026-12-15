@@ -109,7 +109,7 @@ public final class ClaimAccessService {
         Boolean original = EVENT_BYPASS.remove(playerId);
         if (original != null) {
             setFtbBypass(player, original);
-            if (!original) {
+            if (!original && Boolean.FALSE.equals(getFtbBypass(player))) {
                 MysterySavedData.get(player.serverLevel()).clearFtbBypassRestorePending(player);
             }
         }
