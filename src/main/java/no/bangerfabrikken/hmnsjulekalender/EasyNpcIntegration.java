@@ -691,12 +691,12 @@ public final class EasyNpcIntegration {
             case "hms" -> "rockthatclock_fourth_floor";
             default -> null;
         };
-        String openingText = "Velg et spørsmål, eller legg fram et dokument for " + displayName + ".";
+        String openingText = "Still et spørsmål eller legg fram et dokument.";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
         DialogDataEntry evidenceMenu = createDialogEntry(
             "jul_evidence", displayName,
-            "Hvilket av hoveddokumentene vil du legge fram? Hver levering registreres i din egen saksmappe.");
+            "Velg dokumentet du vil legge fram.");
 
         main.setDialogButton(openDialogButton("Jeg vil stille et spørsmål", "jul_questions_1"));
         main.setDialogButton(openDialogButton("Jeg har et dokument eller et nytt spor", "jul_evidence"));
@@ -706,7 +706,7 @@ public final class EasyNpcIntegration {
             followActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
             followActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
             DialogButtonEntry followButton = new DialogButtonEntry(
-                "Følg meg langs den oppsatte ruten", "jul_follow_scene_" + sceneId, followActions);
+                "Følg meg", "jul_follow_scene_" + sceneId, followActions);
             followButton = followButton.withConditions(Set.of(
                 new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
             main.setDialogButton(followButton);
@@ -716,15 +716,15 @@ public final class EasyNpcIntegration {
             finaleActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_FINALE_CHAT_ACTION.toString()));
             finaleActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
             DialogButtonEntry finaleButton = new DialogButtonEntry(
-                "Konfronter RockThatClock – krev den siste forklaringen",
+                "Konfronter RockThatClock",
                 "jul_start_finale", finaleActions);
             finaleButton = finaleButton.withConditions(Set.of(
                 new ConditionDataEntry(INVESTIGATION_COMPLETE_CONDITION)));
             main.setDialogButton(finaleButton);
         }
-        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        main.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
         evidenceMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default"));
-        evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
 
         switch (npcId) {
             case "proximozz" -> {
@@ -771,7 +771,7 @@ public final class EasyNpcIntegration {
                 topics[i], "jul_ask_" + npcId + "_" + i, questionActions));
         }
         questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default"));
-        questionMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        questionMenu.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
         dialogs.addDialog(questionMenu);
         dialogs.addDialog(evidenceMenu);
         dialogs.addDialog(main);
@@ -794,16 +794,16 @@ public final class EasyNpcIntegration {
 
         DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
-            "Dette dokumentet er allerede registrert. Du kan spille av NPC-ens reaksjon på nytt; replikkene kommer i chat med 4,5 sekunder mellom hver melding.");
+            "Dokumentet er registrert. Spill av reaksjonen på nytt om du vil.");
         ActionDataSet replayActions = new ActionDataSet();
         replayActions.add(new ActionDataEntry(
             ActionDataType.CUSTOM, REPLAY_EVIDENCE_CHAT_ACTION + " " + npcId + " " + evidenceId));
         replayActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
         repeat.setDialogButton(new DialogButtonEntry(
             "Spill av reaksjonen på nytt", "jul_replay_" + evidenceId, replayActions));
-        repeat.setDialogButton(openDialogButton("Tilbake til bevislisten", "jul_evidence"));
+        repeat.setDialogButton(openDialogButton("Tilbake", "jul_evidence"));
         repeat.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
+            "Avslutt", DialogButtonType.CLOSE));
         dialogs.addDialog(repeat);
 
         String pair = npcId + ":" + evidenceId;
