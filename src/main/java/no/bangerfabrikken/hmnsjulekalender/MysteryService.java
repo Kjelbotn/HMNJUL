@@ -97,7 +97,7 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\n"
-                    + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\n"
+                    + "§fHMS ser ut til å være funnet død på kontoret. Finn ut hva som skjedde.\n"
                     + "§eStart ved åstedet i fjerde etasje på HMS HQ.\n"
                     + "§7Skriv /jul luke for oppgaven eller /jul hjelp for kommandoer."),
                 false);
