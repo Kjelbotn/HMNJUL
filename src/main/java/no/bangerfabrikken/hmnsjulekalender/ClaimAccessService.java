@@ -248,12 +248,16 @@ public final class ClaimAccessService {
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onMysteryNpcInteractEnd(PlayerInteractEvent.EntityInteract event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (event.getEntity() instanceof ServerPlayer player && isBoundMysteryNpc(event.getTarget())) {
+            restoreTemporaryBypass(player);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onMysteryNpcInteractSpecificEnd(PlayerInteractEvent.EntityInteractSpecific event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (event.getEntity() instanceof ServerPlayer player && isBoundMysteryNpc(event.getTarget())) {
+            restoreTemporaryBypass(player);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
