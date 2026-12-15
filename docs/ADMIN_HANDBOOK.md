@@ -204,23 +204,23 @@ Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesif
 
 Den omarbeidede historien bruker **nøyaktig ti bevis-ID-er totalt**. Den gamle beviskatalogen og de gamle samleoppdragene er fjernet fra den aktive modden. Det finnes ingen valgfrie ekstraspor eller ekstra bevis-ID-er i denne historien. Bruk bare de ti ID-ene i tabellen nedenfor.
 
-Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige kistemarkører. De vises bare for spillere som har låst opp det aktuelle sporet.
+Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige beviskasser med tønneutseende. De vises bare for spillere som har låst opp det aktuelle sporet.
 
 ### Surface – synlig markør
 
 1. Stå ved funnstedet.
 2. Se på en solid støtteblokk med luft rett over.
 3. Kjør `/jul admin evidence place <id> surface`.
-4. Når spilleren låser opp sporet og kommer nær nok, vises en virtuell kiste i luftblokken over støtten.
+4. Når spilleren låser opp sporet og kommer nær nok, vises en virtuell beviskasse i luftblokken over støtten.
 
 ### Buried – nedgravd markør
 
 1. Se på en egnet dekkblokk.
 2. Kjør `/jul admin evidence place <id> buried`.
 3. Spilleren må grave opp akkurat denne blokken med en spade.
-4. En virtuell kiste vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
+4. En virtuell beviskasse vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
 
-### Åpne en personlig beviskiste
+### Åpne en personlig beviskasse
 
 Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book). Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
 
