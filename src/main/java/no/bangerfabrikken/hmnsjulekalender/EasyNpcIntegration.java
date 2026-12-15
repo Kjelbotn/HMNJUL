@@ -150,18 +150,23 @@ public final class EasyNpcIntegration {
                     "§7Denne personen er ikke en del av etterforskningen ennå."), true);
                 return;
             }
-            if (!data.hasEvidence(player, evidenceId)) return;
+            if (!data.hasEvidence(player, evidenceId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Du har ikke dette dokumentet i etterforskningsmappen din."), true);
+                return;
+            }
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
-            // The named Easy NPC dialog only confirms registration and points to chat.
-            // The full reaction is delivered as timed, replayable chat messages.
+            if (!firstPresentation) {
+                player.displayClientMessage(Component.literal(
+                    "§7Dokumentet er allerede levert. Åpne dokumentlisten for å spille av reaksjonen igjen."), true);
+                ObjectiveHudService.showNow(player);
+                return;
+            }
+            // Close the menu and deliver the full NPC reaction as timed chat messages.
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
-            if (firstPresentation) {
-                MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
-            } else {
-                ObjectiveHudService.showNow(player);
-            }
+            MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
         });
         EasyNPCEventRegistry.registerEntityLifecycleListener(new EntityLifecycleListener() {
             @Override
