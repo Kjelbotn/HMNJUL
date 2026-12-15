@@ -107,7 +107,7 @@ public final class AdminBookService {
         • Hvem spilleren bør oppsøke og hvorfor.
         Spilleren skal kunne lese funnene på nytt. Å levere et dokument til en NPC skal lagre leveringen og utløse en unik reaksjon. NPC-en skal ikke bare si «takk»; den skal enten gi ny informasjon, innrømme noe, motsi et tidligere utsagn eller peke på en konkret neste handling.
         Feil teori eller feil kobling skal aldri slette bevis eller låse progresjonen. Gi et hint og la spilleren prøve igjen.
-        /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev tjue deduksjonsquizzer. Fem sentrale koblinger er nok: `hms_logg` ↔ `vitne_notat` (tidsrom), `leveranse` ↔ `sjopiratskip_manifest` (samme pakke), `sjopiratskip_manifest` ↔ `casino_regnskap` (skjult betaling), `hms_logg` ↔ `clockwork_note` (klokkeavvik), `clockwork_note` ↔ `operator_ledger` (nøkkel/identitet). `cell_report` dokumenterer klagen og tildekkingen separat.
+        /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev deduksjonsquizzer utover de fem hovedkoblingene: `hms_logg` ↔ `vitne_notat` (tidsrom), `leveranse` ↔ `sjopiratskip_manifest` (samme pakke), `sjopiratskip_manifest` ↔ `casino_regnskap` (skjult betaling), `hms_logg` ↔ `clockwork_note` (klokkeavvik), `clockwork_note` ↔ `operator_ledger` (nøkkel/identitet). `cell_report` dokumenterer klagen og tildekkingen separat.
 
         SCENEDIALOG I CHAT
         Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. Viktige scener skal kunne leses igjen i saksjournalen.
@@ -134,7 +134,7 @@ public final class AdminBookService {
 
         3. BYGG ALLE STEDENE
         Politistasjon: vaktkontor, fengselsceller i første etasje (celle to), arkivskap.
-        HMS HQ: HMS sitt kontor og åsted i fjerde etasje, varemottak, lager/inventarområde, kjeller med veggklokke og redstone-krets, samt låst teknisk rom ved fjerde etasje.
+        HMS HQ: HMS sitt kontor og åsted i fjerde etasje, varemottak, kjeller med veggklokke og redstone-krets, samt låst teknisk rom ved fjerde etasje.
         NerdOmegas base: arbeidsbord og lab med tre teststasjoner.
         LFPSAS sitt hus: hage og snøsti mellom huset og NerdOmegas bygg.
         Xaphams base: planleggingsbord og heis ned til reaktorkontrollrom.
@@ -161,10 +161,8 @@ public final class AdminBookService {
         lfpsas_garden – LFPSAS sin hage/notatsted.
         xapham_serverroom – Xaphams serverrom.
         rockthatclock_basement – RockThatClock i kjelleren ved veggklokken.
-        proximozz_city – Proxmiozz sin rute til sentrum og sjørøverskipet.
         Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
         En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
-        Spesialkrav for proximozz_city: minst fire punkter i samme dimensjon, med ventetekst på punkt 1 og punkt 3. Uten dette vises ikke by-ruteknappen i dialogen.
         Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
 
         5. LAG HMS-KROPPEN OG NPC-PROPS
