@@ -196,7 +196,7 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte forbindelsen mellom den gamle identiteten og navnet dere kjenner nå. Xapham flyttet pakken uten å vite hva han bar.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. HMS gikk for langt, kanskje. Men serveren trengte kontroll. Den trenger det fortsatt.",
             "§8[ROCKTHATCLOCK] §fDu kan kalle meg morder. Du kan kalle meg monster. Det forandrer ikke hva jeg mener.",
-            "§c§l[ROCKTHATCLOCK] §fHMS er død. Men makten han bygde, døde ikke med ham."
+            "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten han bygde, døde ikke med ham."
         );
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
             player.serverLevel().dimension().location().toString(), player.blockPosition(),
