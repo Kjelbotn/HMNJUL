@@ -136,6 +136,18 @@ public final class EvidenceCatalog {
 
     private EvidenceCatalog() {}
 
+    /** Stable NPC identifier that is allowed to receive each main evidence document. */
+    public static Optional<String> recipientNpcId(String evidenceId) {
+        return Optional.ofNullable(switch (evidenceId) {
+            case "hms_logg", "casino_regnskap", "clockwork_note" -> "nerdomega";
+            case "cell_report", "sjopiratskip_manifest" -> "proximozz";
+            case "vitne_notat" -> "lfpsas";
+            case "skisse", "leveranse" -> "xapham";
+            case "operator_ledger", "melding" -> "hms";
+            default -> null;
+        });
+    }
+
     public static Optional<Evidence> get(String id) {
         return Optional.ofNullable(EVIDENCE.get(id));
     }
