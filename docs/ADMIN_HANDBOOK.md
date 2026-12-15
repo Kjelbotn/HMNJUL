@@ -188,7 +188,9 @@ For å fjerne registreringen: se på blokken mens du er i `/jul`, og bruk:
 
 Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den ekte blokktilstanden til spillere i mysteriet. Synligheten synkroniseres på nytt ved chunkoppdatering.
 
-## 8. Plasser de 20 hovedbevisene
+## 8. Plasser de 10 obligatoriske hovedbevisene
+
+Den omarbeidede historien bruker **ti obligatoriske hovedbevis**. Eldre bevis-ID-er finnes fortsatt i katalogen av hensyn til bakoverkompatibilitet, men de er valgfrie ekstraspor og skal ikke kreves for å fullføre saken.
 
 Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige kistemarkører. De vises bare for spillere som har låst opp det aktuelle sporet.
 
@@ -208,36 +210,26 @@ Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hoved
 
 ### Åpne en personlig beviskiste
 
-Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book) eller julebjellen. Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
+Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book). Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
 
 Støttede dekkblokker: grass block, dirt, coarse dirt, rooted dirt, podzol, mycelium, sand, red sand, gravel, snow og snow block. Det må være luft rett over dekkblokken. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
 
-### Plasseringsliste
+### Plasseringsliste – obligatoriske bevis
 
 | Bevis-ID | Foreslått plassering | Anbefalt type |
 |---|---|---|
-| `vaktliste` | Politistasjonens vaktkontor | Surface |
-| `cell_report` | Celle to, under benken | Buried |
-| `hms_logg` | HMS HQ, kontoret i fjerde etasje ved åstedet/skrivebordet | Surface eller Buried |
-| `analyse` | NerdOmegas arbeidsbord | Surface |
-| `lab_samples` | NerdOmegas lab, ved teststasjonene | Surface |
+| `hms_logg` | HMS HQ, kontoret i fjerde etasje ved åstedet/skrivebordet | Surface |
+| `cell_report` | Politistasjonen – celle to, under benken | Buried |
 | `vitne_notat` | Snøen mellom LFPSAS sitt hus og NerdOmegas bygg | Buried |
-| `inventar` | HMS HQ, lager/inventarområde | Surface |
 | `skisse` | Xaphams planleggingsbord | Surface |
 | `leveranse` | HMS HQ, varemottaket | Buried |
-| `reactor_report` | Xaphams reaktorkontrollrom | Surface |
 | `sjopiratskip_manifest` | Sjørøverskipets lasterom | Buried |
-| `brewery_ledger` | Proxmiozz bryggeri, kjeller ved pakkebenken | Buried |
 | `casino_regnskap` | Casinoets regnskapsområde | Surface |
-| `museum_catalog` | Proxmiozz Militærmuseum, kataloghyllen | Surface |
-| `pub_note` | NerdOmegas pub, bak disken | Buried |
 | `clockwork_note` | HMS HQ, bak veggklokken i kjelleren | Buried |
-| `xmas_symbol` | BlockParty XMAS-lobbyen, bak julegrana | Surface |
 | `operator_ledger` | HMS HQ, låst teknisk rom ved fjerde etasje | Buried |
-| `classic_token` | BlockParty CLASSIC, ved arkivterminalen | Surface |
 | `melding` | Politistasjonens arkivskap | Buried |
 
-Plasseringslisten er ikke det samme som spillrekkefølgen. Modden styrer selv når hvert bevis blir tilgjengelig. Bruk `/jul admin evidence list` for å se alle registrerte bevis og plasseringer.
+Plasseringslisten er ikke det samme som spillrekkefølgen. Modden styrer selv når hvert bevis blir tilgjengelig. Bruk `/jul admin evidence list` for å se registrerte bevis og plasseringer. Kontroller at alle ti ID-ene over er registrert før arrangementet.
 
 For å fjerne én plassering:
 
