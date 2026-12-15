@@ -23,7 +23,15 @@ public final class MysteryChatSceneService {
     enum SceneKind { EVIDENCE_REACTION, QUESTION, FINALE }
 
     record Scene(List<String> lines, int nextLine, int ticks,
-                 String dimension, BlockPos origin, SceneKind kind, String interviewId) {}
+                 String dimension, BlockPos origin, SceneKind kind, String interviewId) {
+        boolean revealsSolutionOnCompletion() {
+            return kind == SceneKind.FINALE;
+        }
+
+        boolean recordsInterviewOnCompletion() {
+            return kind == SceneKind.QUESTION && interviewId != null && !interviewId.isBlank();
+        }
+    }
 
     private static final Map<UUID, Scene> ACTIVE = new HashMap<>();
 
@@ -217,12 +225,12 @@ public final class MysteryChatSceneService {
             if (scene.nextLine() >= scene.lines().size()) {
                 ACTIVE.remove(entry.getKey());
                 MysterySavedData data = MysterySavedData.get(player.serverLevel());
-                if (scene.kind() == SceneKind.QUESTION && !scene.interviewId().isBlank()) {
+                if (scene.recordsInterviewOnCompletion()) {
                     // A question is only marked as answered after every line has been delivered.
                     // If the player walks away or disconnects, the same topic remains available.
                     data.recordInterview(player, scene.interviewId());
                 }
-                if (scene.kind() == SceneKind.FINALE) {
+                if (scene.revealsSolutionOnCompletion()) {
                     // Only the actual finale may reveal the world's solution or award the keepsake.
                     data.revealFinale();
                     player.displayClientMessage(Component.literal(
