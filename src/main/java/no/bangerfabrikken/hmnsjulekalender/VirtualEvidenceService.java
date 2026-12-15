@@ -173,7 +173,7 @@ public final class VirtualEvidenceService {
      * saved placement is encountered; current clues are virtual block overlays instead.
      */
     private static void hideLegacyFrames(ServerPlayer player, MysterySavedData data) {
-        for (String evidenceId : data.placedEvidenceIds()) {
+        for (String evidenceId : data.evidenceFrameIds()) {
             java.util.UUID frameId = data.evidenceFrame(evidenceId);
             if (frameId == null) continue;
             boolean cleared = false;
