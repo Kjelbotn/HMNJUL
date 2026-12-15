@@ -810,7 +810,7 @@ public final class EasyNpcIntegration {
             "jul_questions_1", displayName, "Velg et spørsmål. Du kan lese svaret på nytt senere.");
         for (int i = 0; i < topics.length; i++) {
             String answerLabel = "jul_topic_" + i;
-            String interviewId = npcId + "_topic_" + i;
+            String interviewId = "mystery_v2_" + npcId + "_topic_" + i;
             questionMenu.setDialogButton(openDialogButton(topics[i][0], answerLabel, interviewId, null));
             DialogDataEntry replay = createDialogEntry(answerLabel, displayName, topics[i][1]);
             replay.setDialogButton(openDialogButton("Tilbake til spørsmålene", "jul_questions_1", null, null));
