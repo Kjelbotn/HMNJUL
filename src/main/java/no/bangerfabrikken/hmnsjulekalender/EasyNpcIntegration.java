@@ -283,21 +283,17 @@ public final class EasyNpcIntegration {
 
             VisibilityConditionSet current = displayData.getVisibilityConditionSet();
             List<ConditionDataEntry> conditions = new ArrayList<>(current.conditions());
+            // Remove conditions owned by older versions of this mod before rebuilding the
+            // canonical visibility rules. This prevents retired mystery branches from hiding
+            // an NPC or prop after an upgrade.
+            conditions.removeIf(entry -> entry.customConditionId() != null
+                && HMNsJulekalender.MOD_ID.equals(entry.customConditionId().getNamespace()));
             boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
             boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
-            if (sceneryProp) {
-                // All scene props, including the HMS body, are strictly session-visible.
-                conditions.removeIf(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId())
-                    || CHAPTER_CONDITION.equals(entry.customConditionId()));
-                conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
-            } else {
-                boolean alreadyAdded = conditions.stream()
-                    .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
-                if (!alreadyAdded) conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
+            conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
+            if (!sceneryProp) {
                 String npcKey = npcKey(easyNPC.getEntity().getName().getString());
-                if (npcKey != null && conditions.stream().noneMatch(entry ->
-                    CHAPTER_CONDITION.equals(entry.customConditionId())
-                        && entry.hasCustomData() && npcKey.equals(entry.customData()))) {
+                if (npcKey != null) {
                     conditions.add(new ConditionDataEntry(CHAPTER_CONDITION).withCustomData(npcKey));
                 }
             }
