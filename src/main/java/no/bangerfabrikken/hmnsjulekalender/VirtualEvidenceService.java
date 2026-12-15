@@ -8,10 +8,12 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,6 +35,14 @@ public final class VirtualEvidenceService {
     private static final Set<UUID> FORCE_REFRESH = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private VirtualEvidenceService() {}
+
+    /**
+     * A barrel uses the normal block model renderer. A chest is rendered by its
+     * block-entity renderer, so a client-only block-state packet alone can leave it invisible.
+     */
+    static BlockState markerBlockState() {
+        return Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP);
+    }
 
     public static void sync(ServerPlayer player, boolean force) {
         if (player == null) return;
@@ -62,7 +72,7 @@ public final class VirtualEvidenceService {
             if (!level.hasChunkAt(marker)) continue;
             if (!placement.isBuried() && !level.getBlockState(marker).isAir()) continue;
 
-            BlockState markerState = Blocks.CHEST.defaultBlockState();
+            BlockState markerState = markerBlockState();
             desired.add(new Overlay(dimension, marker.immutable(), markerState));
         }
 
