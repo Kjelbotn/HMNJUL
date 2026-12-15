@@ -41,6 +41,7 @@ public final class MysterySavedData extends SavedData {
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
+        private boolean ftbBypassRestorePending;
         private ListTag originalInventory;
         private int originalSelectedSlot = -1;
     }
@@ -489,10 +490,12 @@ public final class MysterySavedData extends SavedData {
         PlayerFile existing = players.get(player.getUUID());
         if (existing == null) return;
         boolean rewardClaimed = existing.finalRewardClaimed;
+        boolean ftbBypassRestorePending = existing.ftbBypassRestorePending;
         ListTag originalInventory = existing.originalInventory == null ? null : existing.originalInventory.copy();
         int originalSelectedSlot = existing.originalSelectedSlot;
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
+        reset.ftbBypassRestorePending = ftbBypassRestorePending;
         // An investigation reset must never erase an unfinished inventory-recovery backup.
         reset.originalInventory = originalInventory;
         reset.originalSelectedSlot = originalSelectedSlot;
@@ -526,6 +529,29 @@ public final class MysterySavedData extends SavedData {
         if (playerFile.originalInventory != null || playerFile.originalSelectedSlot != -1) {
             playerFile.originalInventory = null;
             playerFile.originalSelectedSlot = -1;
+            setDirty();
+        }
+    }
+
+    /** Persist that FTB's team-level bypass flag must be restored to false after a crash. */
+    public boolean markFtbBypassRestorePending(ServerPlayer player) {
+        if (player == null) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.ftbBypassRestorePending) return false;
+        playerFile.ftbBypassRestorePending = true;
+        setDirty();
+        return true;
+    }
+
+    public boolean hasFtbBypassRestorePending(ServerPlayer player) {
+        return player != null && file(player.getUUID()).ftbBypassRestorePending;
+    }
+
+    public void clearFtbBypassRestorePending(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.ftbBypassRestorePending) {
+            playerFile.ftbBypassRestorePending = false;
             setDirty();
         }
     }
@@ -718,6 +744,7 @@ public final class MysterySavedData extends SavedData {
                 file.theory = entry.getString("Theory");
                 file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
+                file.ftbBypassRestorePending = entry.getBoolean("FtbBypassRestorePending");
                 if (entry.contains("OriginalInventory", Tag.TAG_LIST)) {
                     file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
                     if (entry.contains("OriginalSelectedSlot", Tag.TAG_INT)) {
@@ -866,6 +893,7 @@ public final class MysterySavedData extends SavedData {
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
+            if (file.ftbBypassRestorePending) entry.putBoolean("FtbBypassRestorePending", true);
             if (file.originalInventory != null) {
                 entry.put("OriginalInventory", file.originalInventory.copy());
                 if (file.originalSelectedSlot >= 0 && file.originalSelectedSlot < 9) {
