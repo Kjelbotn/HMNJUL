@@ -43,7 +43,6 @@ public final class MysterySavedData extends SavedData {
         private int unlockedEpisode = 1;
         private String nextEpisodeDate = "";
         private int lastEpisodeTeaser;
-        private boolean gardenRewardClaimed;
         private ListTag originalInventory;
         private int originalSelectedSlot = -1;
     }
@@ -185,18 +184,9 @@ public final class MysterySavedData extends SavedData {
         return true;
     }
 
-    public boolean hasGardenRewardClaimed(ServerPlayer player) {
-        return player != null && file(player.getUUID()).gardenRewardClaimed;
-    }
 
-    public void markGardenRewardClaimed(ServerPlayer player) {
-        if (player == null) return;
-        PlayerFile playerFile = file(player.getUUID());
-        if (!playerFile.gardenRewardClaimed) {
-            playerFile.gardenRewardClaimed = true;
-            setDirty();
-        }
-    }
+
+
 
     public boolean setEvidenceFrame(String evidenceId, UUID frameId) {
         if (EvidenceCatalog.get(evidenceId).isEmpty() || frameId == null) return false;
@@ -513,16 +503,11 @@ public final class MysterySavedData extends SavedData {
 
     private static String legacyDeliveryInterview(String npcId, String evidenceId) {
         return switch (deliveryKey(npcId, evidenceId)) {
-            case "proximozz:vaktliste" -> "proximozz_konfronter_vaktliste";
-            case "proximozz:leveranse" -> "proximozz_konfronter_leveranse";
             case "nerdomega:hms_logg" -> "nerdomega_konfronter_logg";
-            case "nerdomega:analyse" -> "nerdomega_konfronter_analyse";
             case "lfpsas:vitne_notat" -> "lfpsas_konfronter_notat";
-            case "lfpsas:inventar" -> "lfpsas_konfronter_inventar";
             case "xapham:skisse" -> "xapham_konfronter_skisse";
             case "xapham:leveranse" -> "xapham_konfronter_leveranse";
             case "hms:melding" -> "hms_konfronter_melding";
-            case "hms:hms_logg" -> "hms_konfronter_logg";
             default -> null;
         };
     }
@@ -536,12 +521,10 @@ public final class MysterySavedData extends SavedData {
         PlayerFile existing = players.get(player.getUUID());
         if (existing == null) return;
         boolean rewardClaimed = existing.finalRewardClaimed;
-        boolean gardenRewardClaimed = existing.gardenRewardClaimed;
         ListTag originalInventory = existing.originalInventory == null ? null : existing.originalInventory.copy();
         int originalSelectedSlot = existing.originalSelectedSlot;
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
-        reset.gardenRewardClaimed = gardenRewardClaimed;
         // An investigation reset must never erase an unfinished inventory-recovery backup.
         reset.originalInventory = originalInventory;
         reset.originalSelectedSlot = originalSelectedSlot;
@@ -749,7 +732,6 @@ public final class MysterySavedData extends SavedData {
                 file.unlockedEpisode = unlockedEpisode <= 0 ? 1 : Math.min(unlockedEpisode, 5);
                 file.nextEpisodeDate = entry.getString("NextEpisodeDate");
                 file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
-                file.gardenRewardClaimed = entry.getBoolean("GardenRewardClaimed");
                 if (entry.contains("OriginalInventory", Tag.TAG_LIST)) {
                     file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
                     if (entry.contains("OriginalSelectedSlot", Tag.TAG_INT)) {
@@ -883,7 +865,6 @@ public final class MysterySavedData extends SavedData {
             if (file.unlockedEpisode > 1) entry.putInt("UnlockedEpisode", file.unlockedEpisode);
             if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
             if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
-            if (file.gardenRewardClaimed) entry.putBoolean("GardenRewardClaimed", true);
             if (file.originalInventory != null) {
                 entry.put("OriginalInventory", file.originalInventory.copy());
                 if (file.originalSelectedSlot >= 0 && file.originalSelectedSlot < 9) {
