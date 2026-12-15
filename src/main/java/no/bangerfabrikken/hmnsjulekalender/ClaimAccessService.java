@@ -393,7 +393,21 @@ public final class ClaimAccessService {
             && !(state.getBlock() instanceof DoorBlock)
             && !(state.getBlock() instanceof TrapDoorBlock)
             && !(state.getBlock() instanceof FenceGateBlock)) {
-            // Let modded doors/gates with vanilla interaction handling proceed after FTB.
+            // Only allow modded doors with the standard OPEN property so their original
+            // state can be journaled and restored when the mystery session ends.
+            if (!state.hasProperty(BlockStateProperties.OPEN)) {
+                event.setCanceled(true);
+                return;
+            }
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            String dimension = player.serverLevel().dimension().location().toString();
+            for (BlockPos candidate : new BlockPos[] {
+                event.getPos(), event.getPos().above(), event.getPos().below()
+            }) {
+                if (data.isMysteryDoor(dimension, candidate)) {
+                    rememberTemporaryOpenState(player, candidate, player.serverLevel().getBlockState(candidate));
+                }
+            }
             event.setCanceled(false);
         }
     }
