@@ -74,17 +74,23 @@ public final class ClaimAccessService {
     private static void temporarilyEnableFtbBypass(ServerPlayer player) {
         UUID playerId = player.getUUID();
         if (!EVENT_BYPASS.containsKey(playerId)) {
+            // Recover an interrupted previous action before reading the original value.
+            recoverTemporaryBypass(player);
             Boolean original = getFtbBypass(player);
             if (original == null) return;
-            // Persist a recovery marker before changing FTB's team-level property.
-            // If the server crashes during this short window, login recovery restores false.
-            EVENT_BYPASS.put(playerId, original);
             if (!original) {
                 MysterySavedData data = MysterySavedData.get(player.serverLevel());
-                if (data.markFtbBypassRestorePending(player)) {
+                data.markFtbBypassRestorePending(player);
+                try {
+                    // Persist before changing FTB's team-level property.
                     player.getServer().overworld().getDataStorage().save();
+                } catch (RuntimeException exception) {
+                    HMNsJulekalender.LOGGER.error(
+                        "Could not persist temporary FTB bypass recovery for {}", player.getGameProfile().getName(), exception);
+                    return;
                 }
             }
+            EVENT_BYPASS.put(playerId, original);
         }
         BYPASS_EXPIRY_TICK.put(playerId, player.tickCount + 40);
         setFtbBypass(player, true);
