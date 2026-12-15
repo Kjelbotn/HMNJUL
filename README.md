@@ -1,6 +1,6 @@
 # HMNs Julekalender – Hvem drepte HMS?
 
-**Versjon 1.1.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
+**Versjon 1.1.1** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
 Et julekrim-mysterium for FTB: HMN. Spillerne undersøker det tilsynelatende drapet på HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
 
@@ -63,7 +63,7 @@ Alle karakterreplikker vises som separate chatmeldinger. NPC-spørsmål, reaksjo
 - Easy NPC Config UI 7.22.2 anbefales
 - FTB Chunks er valgfritt
 
-Byggfil: `hmns_julekalender-1.1.0.jar`.
+Byggfil: `hmns_julekalender-1.1.1.jar`.
 
 ## Objective HUD
 
