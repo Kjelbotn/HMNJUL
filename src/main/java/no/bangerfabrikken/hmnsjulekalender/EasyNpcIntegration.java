@@ -207,15 +207,11 @@ public final class EasyNpcIntegration {
             data.recordInterview(player, interviewId);
             // The Easy NPC dialogue already contains the full reaction. Avoid posting
             // the same paragraph a second time in chat when the evidence is presented.
-            if ("lfpsas".equals(npcId) && MysteryService.isGardenQuestComplete(player)) {
-                MysteryService.grantGardenReward(player);
-            }
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
                 MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
             }
-            notifyDeductionReactions(player);
         });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && !arguments.isEmpty()) {
@@ -223,15 +219,6 @@ public final class EasyNpcIntegration {
                 MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(0));
                 notifyChapterAdvance(player, previousChapter);
                 VirtualEvidenceService.sync(player, true);
-            }
-        });
-        ActionRegistry.register(RECORD_INTERROGATION_CHOICE_ACTION, (entry, easyNPC, player, arguments) -> {
-            if (player == null || arguments.isEmpty()) return;
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            if (data.recordInterview(player, arguments.get(0))) {
-                player.displayClientMessage(Component.literal(
-                    "§8[SAKSMAPPEN] §7Avhørsvalget er lagret i din personlige etterforskningsmappe."), false);
-                notifyNextObjective(player);
             }
         });
 
@@ -404,37 +391,9 @@ public final class EasyNpcIntegration {
      * Notifies the player once when a solved comparison becomes useful in a specific
      * NPC conversation. Notification state is separate from the response-unlock state.
      */
-    public static void notifyDeductionReactions(ServerPlayer player) {
-        if (player == null || !JulModeService.isActive(player)) return;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        notifyDeductionReaction(player, data, "proximozz", "missing_brick", "cell_report",
-            "cell_report", "inventar", "Proxmiozz");
-        notifyDeductionReaction(player, data, "nerdomega", "timestamp_pattern", "lab_samples",
-            "lab_samples", "hms_logg", "NerdOmega");
-        notifyDeductionReaction(player, data, "lfpsas", "witness_timing", "vitne_notat",
-            "hms_logg", "vitne_notat", "LFPSAS");
-        notifyDeductionReaction(player, data, "xapham", "route_and_package", "leveranse",
-            "skisse", "leveranse", "Xapham");
-    }
+    
 
-    private static void notifyDeductionReaction(
-        ServerPlayer player,
-        MysterySavedData data,
-        String npcId,
-        String reactionId,
-        String presentedEvidence,
-        String firstEvidence,
-        String secondEvidence,
-        String npcName) {
-        if (!data.hasEvidenceDelivery(player, npcId, presentedEvidence)
-            || !data.hasEvidenceConnection(player, firstEvidence, secondEvidence)) return;
-        String notificationId = "deduction_reaction_notified_" + npcId + "_" + reactionId;
-        if (data.hasInterview(player, notificationId)) return;
-        data.recordInterview(player, notificationId);
-        player.displayClientMessage(Component.literal(
-            "§6§lNY SAMMENHENG §8» §fDu bør oppsøke " + npcName
-                + ". Personen har noe å si etter at du koblet sporene sammen."), false);
-    }
+    
 
     /** All six story chapters are evidence-driven and can be completed in one session. */
     public static int chapterFor(ServerPlayer player) {
@@ -599,40 +558,9 @@ public final class EasyNpcIntegration {
     }
 
     /** Returns the optional interrogation outcomes recorded by this player's own case file. */
-    public static List<String> interrogationChoiceNotes(ServerPlayer player) {
-        if (player == null) return List.of();
-        Set<String> interviews = MysterySavedData.get(player.serverLevel()).interviewsFor(player);
-        List<String> notes = new ArrayList<>();
-        addChoiceNote(notes, interviews, "choice_proximozz_accountability_a",
-            "Proxmiozz: Du konfronterte ham med at han lot HMS sine inspeksjoner fortsette.");
-        addChoiceNote(notes, interviews, "choice_proximozz_accountability_b",
-            "Proxmiozz: Du ba ham forklare rakettoppskytningen mot HMS sin base.");
-        addChoiceNote(notes, interviews, "choice_nerdomega_method_a",
-            "NerdOmega: Du krevde rådata og ba ham skille registrering fra teori.");
-        addChoiceNote(notes, interviews, "choice_nerdomega_method_b",
-            "NerdOmega: Du fikk se den skjulte backupkopien.");
-        addChoiceNote(notes, interviews, "choice_lfpsas_trust_a",
-            "LFPSAS: Du bygget tillit, og hun fortalte om metallporten ved servicegangen.");
-        addChoiceNote(notes, interviews, "choice_lfpsas_trust_b",
-            "LFPSAS: Du spurte hvorfor hun ventet med å fortelle om observasjonen.");
-        addChoiceNote(notes, interviews, "choice_xapham_audit_a",
-            "Xapham: Du krevde originalfila og versjonshistorikken.");
-        addChoiceNote(notes, interviews, "choice_xapham_audit_b",
-            "Xapham: Du konfronterte ham med at han flyttet pakken uten signert kvittering.");
-        addChoiceNote(notes, interviews, "choice_hms_defence_a",
-            "RockThatClock: Du konfronterte ham med motsetningene i loggene.");
-        addChoiceNote(notes, interviews, "choice_hms_defence_b",
-            "RockThatClock: Du lot ham forklare hvorfor inspeksjonene gikk så langt.");
-        addChoiceNote(notes, interviews, "choice_hms_operator_a",
-            "RockThatClock: Du ba ham forklare hvorfor den gamle operatørnøkkelen ikke var sperret.");
-        addChoiceNote(notes, interviews, "choice_hms_operator_b",
-            "RockThatClock: Du konfronterte ham med navnefragmentet i den gamle protokollen.");
-        return List.copyOf(notes);
-    }
+    
 
-    private static void addChoiceNote(List<String> notes, Set<String> interviews, String id, String note) {
-        if (interviews.contains(id)) notes.add(note);
-    }
+    
 
     /** Returns the names of required story NPCs that have been explicitly bound in loaded worlds. */
     public static Set<String> boundStoryNpcNames(Iterable<net.minecraft.server.level.ServerLevel> levels) {
@@ -1105,59 +1033,9 @@ public final class EasyNpcIntegration {
         main.setDialogButton(followUp);
     }
 
-    private static void addInterrogationChoice(
-        DialogDataSet dialogs,
-        DialogDataEntry main,
-        String npcName,
-        String npcId,
-        String requiredEvidence,
-        String branchId,
-        String firstButton,
-        String firstResponse,
-        String secondButton,
-        String secondResponse) {
-        addInterrogationChoiceOption(
-            dialogs, main, npcName, npcId, requiredEvidence, branchId,
-            "a", firstButton, firstResponse);
-        addInterrogationChoiceOption(
-            dialogs, main, npcName, npcId, requiredEvidence, branchId,
-            "b", secondButton, secondResponse);
-    }
+    
 
-    private static void addInterrogationChoiceOption(
-        DialogDataSet dialogs,
-        DialogDataEntry main,
-        String npcName,
-        String npcId,
-        String requiredEvidence,
-        String branchId,
-        String optionId,
-        String buttonText,
-        String responseText) {
-        String dialogId = "jul_choice_" + npcId + "_" + branchId + "_" + optionId;
-        String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
-
-        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\n\n<gold><bold>ETTERFORSKNINGSMAPPEN</bold></gold>\n"
-            + "<dark_gray>Dette er en tilleggsforklaring, ikke et nytt bevis. Vurder den sammen med dokumentene.</dark_gray>");
-        response.setDialogButton(openDialogButton(
-            "Tilbake til hovedmenyen", "default", null, null));
-        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(response);
-
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(
-            ActionDataType.CUSTOM, RECORD_INTERROGATION_CHOICE_ACTION + " " + interviewId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
-        DialogButtonEntry choice = new DialogButtonEntry(
-            buttonText, dialogId + "_button", actions);
-        choice = choice.withConditions(Set.of(
-            new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION)
-                .withCustomData(npcId + ":" + requiredEvidence),
-            new ConditionDataEntry(CHOICE_AVAILABLE_CONDITION)
-                .withCustomData(npcId + ":" + branchId)));
-        main.setDialogButton(choice);
-    }
+    
 
     private static DialogButtonEntry openCoordinateHintDialogButton(
         String buttonText, String targetLabel, String interviewId, String evidenceId) {
