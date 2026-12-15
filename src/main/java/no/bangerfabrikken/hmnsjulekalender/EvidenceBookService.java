@@ -16,7 +16,7 @@ public final class EvidenceBookService {
 
     /** Builds a fresh, player-owned evidence document without putting it in any inventory. */
     public static ItemStack createBook(String evidenceId) {
-        if (evidenceId == null || evidenceId.startsWith("julebjelle_")) return ItemStack.EMPTY;
+        if (evidenceId == null) return ItemStack.EMPTY;
         EvidenceCatalog.Evidence evidence = EvidenceCatalog.get(evidenceId).orElse(null);
         if (evidence == null) return ItemStack.EMPTY;
 
