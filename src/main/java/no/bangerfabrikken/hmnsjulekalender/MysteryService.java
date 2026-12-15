@@ -630,7 +630,7 @@ public final class MysteryService {
             + "§6FASITEN\n"
             + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
             + "§8Scene-ID-er for NPC-ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor\n"
-            + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
+            + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke beviskasser. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TI OBLIGATORISKE KJERNEBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
@@ -684,7 +684,7 @@ public final class MysteryService {
                 || !level.getBlockState(marker).isAir()) {
                 source.sendFailure(Component.literal(
                     "§cFor surface: se på en eksisterende støtteblokk med luft rett over. "
-                        + "Den virtuelle funnkisten vises i luftblokken over støtten."));
+                        + "Den virtuelle beviskassen vises i luftblokken over støtten."));
                 return 0;
             }
         } else {
@@ -723,8 +723,8 @@ public final class MysteryService {
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
 
         String description = mode.equals("buried")
-            ? "Spilleren må grave opp akkurat denne dekkblokken med spade. En virtuell kiste vises i hullet bare for den spilleren."
-            : "En virtuell kiste vises i luftblokken over støtten når sporet er låst opp. Den finnes bare for spillere i /jul.";
+            ? "Spilleren må grave opp akkurat denne dekkblokken med spade. En virtuell beviskasse vises i hullet bare for den spilleren."
+            : "En virtuell beviskasse vises i luftblokken over støtten når sporet er låst opp. Den finnes bare for spillere i /jul.";
         source.sendSuccess(() -> Component.literal(
             "§aPlasserte §f" + evidence.title() + " §7(" + id + ") ved §f"
                 + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
