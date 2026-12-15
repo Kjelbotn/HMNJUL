@@ -377,6 +377,7 @@ public final class MysteryService {
                 + "\n§f/jul luke §7viser hvilket kapittel du er på og neste oppgave"
                 + "\n§f/jul koordinater §7viser nøyaktig plassering av neste tilgjengelige hovedbevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
+                + "\n§f/jul samtaler §7viser de siste NPC-meldingene på nytt"
                 + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer. Hvis du gikk glipp av spørsmålet, bruk §f/jul sak §7for å få det vist på nytt."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
@@ -752,6 +753,28 @@ public final class MysteryService {
         }
         source.sendFailure(Component.literal("Ingen plassering funnet for §f" + id + "§c."));
         return 0;
+    }
+
+    /** Replays recent NPC dialogue lines saved in the player's personal case file. */
+    public static int showConversationLog(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Samtaleloggen kan bare åpnes av en spiller."));
+            return 0;
+        }
+        List<String> lines = MysterySavedData.get(player.serverLevel()).chatTranscriptFor(player);
+        if (lines.isEmpty()) {
+            source.sendSuccess(() -> Component.literal(
+                "§6§lSAMTALELOGG\n§7Ingen NPC-samtaler er registrert ennå."), false);
+            return 1;
+        }
+        int start = Math.max(0, lines.size() - 40);
+        source.sendSuccess(() -> Component.literal(
+            "§6§lSAMTALELOGG §8(" + (lines.size() - start) + " siste meldinger)"), false);
+        for (int i = start; i < lines.size(); i++) {
+            String line = lines.get(i);
+            source.sendSuccess(() -> Component.literal(line), false);
+        }
+        return 1;
     }
 
     /** Shows the player's current interpretation of all evidence tracks and cross-checks. */
