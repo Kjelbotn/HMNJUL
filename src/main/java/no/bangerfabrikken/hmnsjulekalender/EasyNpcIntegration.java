@@ -648,24 +648,12 @@ public final class EasyNpcIntegration {
 
     private static void ensureOpeningDialog(EasyNPC<?> easyNPC) {
         DialogDataCapable<?> dialogData = easyNPC.getEasyNPCDialogData();
-        if (dialogData == null) {
-            return;
-        }
-
-        DialogDataSet dialogs = dialogData.getDialogDataSet();
-        if (dialogs == null) {
-            return;
-        }
+        if (dialogData == null) return;
 
         String name = easyNPC.getEntity().getName().getString();
-        DialogDataEntry openingDialog = dialogs.getDialog("default");
-        boolean generatedByMystery = openingDialog != null
-            && (openingDialog.hasDialogButton("topic_0_button")
-                || openingDialog.hasDialogButton("jul_questions_1_button"));
-
-        // Refresh dialogs created by earlier HMN Julekalender versions, but never overwrite
-        // an administrator-authored Easy NPC conversation.
-        if (!dialogs.hasDialog() || generatedByMystery) {
+        // The five story NPCs are fully owned by this investigation. Always replace
+        // any previous dialogue tree so no retired mystery text survives an upgrade.
+        if (npcKey(name) != null) {
             dialogData.setDialogDataSet(createConversation(name));
         }
     }
