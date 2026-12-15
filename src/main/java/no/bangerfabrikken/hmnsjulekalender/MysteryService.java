@@ -98,7 +98,7 @@ public final class MysteryService {
             source.sendSuccess(() -> Component.literal(
                 "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\n"
                     + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\n"
-                    + "§eStart hos Proxmiozz på politistasjonen.\n"
+                    + "§eStart ved åstedet i fjerde etasje på HMS HQ.\n"
                     + "§7Skriv /jul luke for oppgaven eller /jul hjelp for kommandoer."),
                 false);
         } else {
@@ -641,7 +641,7 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
             + "§eOBLIGATORISK – 4 STEG\n"
             + "§e1. §fOpprett og bind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f.\n"
-            + "§e2. §fPlasser alle tjue bevis som virtuelle funn. Se på en støtteblokk og bruk §7/jul admin evidence place <id> surface§f, eller velg en egnet jord-/sandblokk for §7buried§f. Ingen permanente item frames eller beviskister skal brukes.\n"
+            + "§e2. §fPlasser de ti obligatoriske kjernebevisene som virtuelle funn. Se på en støtteblokk og bruk §7/jul admin evidence place <id> surface§f, eller velg en egnet jord-/sandblokk for §7buried§f. Ingen permanente item frames eller beviskister skal brukes.\n"
             + "§e3. §fBygg scenedekor av gjennomtrengelige Minecraft-blokker og registrer dem med §7/jul admin prop add§f. Bind stille Easy NPC-modeller med §7/jul admin npc bind-prop <targets>§f.\n"
             + "§e4. §fKjør §7/jul admin setup§f og test hele historien med en vanlig spillerkonto før arrangementet.\n\n"
             + "§6VALGFRITT – MER LIV I VERDENEN\n"
@@ -652,7 +652,7 @@ public final class MysteryService {
             + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
             + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
-        source.sendSuccess(() -> Component.literal("§6§lDE TJUE HOVEDBEVISENE"), false);
+        source.sendSuccess(() -> Component.literal("§6§lDE TI OBLIGATORISKE KJERNEBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
                 + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
