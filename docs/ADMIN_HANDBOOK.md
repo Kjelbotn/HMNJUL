@@ -1,6 +1,6 @@
 # Administratorhandbok – Hvem drepte HMS?
 
-**HMNs Julekalender 1.0.0**  
+**HMNs Julekalender 1.1.0**  
 Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Easy NPC Core 7.22.2
 
 Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg.
@@ -19,7 +19,7 @@ Installer følgende på både server og klienter:
 | Easy NPC Core | 7.22.2 |
 | Easy NPC Config UI | 7.22.2 anbefales |
 | FTB Chunks | Valgfritt |
-| HMNs Julekalender | 1.0.0 eller nyere bygg fra prosjektgrenen |
+| HMNs Julekalender | 1.1.0 eller nyere bygg fra prosjektgrenen |
 
 Start serveren én gang etter installasjon. Kontroller at modden og Easy NPC lastes uten feil før du begynner å plassere innhold.
 
