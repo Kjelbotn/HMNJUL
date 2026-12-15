@@ -62,14 +62,10 @@ public final class EvidenceEvents {
         EvidenceCatalog.get(id).ifPresent(evidence -> {
             int previousChapter = EasyNpcIntegration.chapterFor(player);
             if (data.collectEvidence(player, id)) {
-                if (issueSeparateBook && !id.startsWith("julebjelle_")) {
+                if (issueSeparateBook) {
                     EvidenceBookService.give(player, id);
                 }
-                if (id.startsWith("julebjelle_")) {
-                    player.displayClientMessage(Component.literal(
-                        "§dJulebjelle sikret: §f" + evidence.title() + " §8| §7Bruk /jul status for oversikt."),
-                        false);
-                } else if (!issueSeparateBook) {
+                if (!issueSeparateBook) {
                     player.displayClientMessage(Component.literal(
                         "§6§lBEVIS SIKRET §8» §f" + evidence.title()
                             + " §7er registrert i din personlige etterforskningsmappe."), false);
@@ -77,9 +73,7 @@ public final class EvidenceEvents {
                 VirtualEvidenceService.sync(player, true);
                 EasyNpcIntegration.notifyChapterAdvance(player, previousChapter);
                 MysteryService.notifyAvailableDeductions(player);
-                if (!id.startsWith("julebjelle_")) {
-                    EasyNpcIntegration.notifyNextObjective(player);
-                }
+                EasyNpcIntegration.notifyNextObjective(player);
             } else {
                 player.displayClientMessage(Component.literal(
                     "§7Du har allerede registrert dette beviset i etterforskningsmappen."), true);
