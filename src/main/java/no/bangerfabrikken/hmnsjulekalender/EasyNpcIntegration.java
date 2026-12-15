@@ -538,8 +538,11 @@ public final class EasyNpcIntegration {
         Set<String> found = new HashSet<>();
         for (net.minecraft.server.level.ServerLevel level : levels) {
             for (Entity entity : level.getAllEntities()) {
-                if (!(entity instanceof EasyNPC<?>) || !entity.getTags().contains(NPC_TAG)
+                if (!(entity instanceof EasyNPC<?> easyNPC) || !entity.getTags().contains(NPC_TAG)
                     || entity.getTags().contains("hmns_jul_dead_hms")) continue;
+                // A bound conversation NPC must support both the dialog tree and visibility rules.
+                if (easyNPC.getEasyNPCDialogData() == null
+                    || easyNPC.getEasyNPCDisplayAttributeData() == null) continue;
                 String key = npcKey(entity.getName().getString());
                 if (key != null) found.add(key);
             }
@@ -551,7 +554,9 @@ public final class EasyNpcIntegration {
     public static boolean hasBoundHmsBody(Iterable<net.minecraft.server.level.ServerLevel> levels) {
         for (net.minecraft.server.level.ServerLevel level : levels) {
             for (Entity entity : level.getAllEntities()) {
-                if (entity instanceof EasyNPC<?> && entity.getTags().contains("hmns_jul_dead_hms")) {
+                if (entity instanceof EasyNPC<?> easyNPC
+                    && entity.getTags().contains("hmns_jul_dead_hms")
+                    && easyNPC.getEasyNPCDisplayAttributeData() != null) {
                     return true;
                 }
             }
