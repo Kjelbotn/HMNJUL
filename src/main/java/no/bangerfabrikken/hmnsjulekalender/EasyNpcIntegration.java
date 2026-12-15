@@ -524,7 +524,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return "Koble klokkesporet og nøkkelprotokollen";
         if (!d.hasEvidence(player, "melding")) return "Finn den avbrutte meldingen · stasjonen";
         if (!d.hasEvidenceDelivery(player, "hms", "melding")) return "Vis meldingen til RockThatClock";
-        if (isInvestigationComplete(player)) return "Åpne /jul sak · fullfør finalen";
+        if (isInvestigationComplete(player)) return "Konfronter RockThatClock · /jul sak";
         return "Åpne /jul sak · løs manglende koblinger";
     }
 
