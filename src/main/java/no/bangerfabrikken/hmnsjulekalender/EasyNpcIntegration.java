@@ -738,6 +738,17 @@ public final class EasyNpcIntegration {
                 new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
             main.setDialogButton(followButton);
         }
+        if ("hms".equals(npcId)) {
+            ActionDataSet finaleActions = new ActionDataSet();
+            finaleActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_FINALE_CHAT_ACTION.toString()));
+            finaleActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+            DialogButtonEntry finaleButton = new DialogButtonEntry(
+                "Konfronter RockThatClock – krev den siste forklaringen",
+                "jul_start_finale", finaleActions);
+            finaleButton = finaleButton.withConditions(Set.of(
+                new ConditionDataEntry(INVESTIGATION_COMPLETE_CONDITION)));
+            main.setDialogButton(finaleButton);
+        }
         main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
         evidenceMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
         evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
