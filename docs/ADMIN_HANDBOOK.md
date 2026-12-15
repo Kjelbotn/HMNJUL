@@ -7,7 +7,7 @@ Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og
 
 > **Viktig:** Ta backup av verden før du setter opp bevis, props eller NPC-er. Gjør først hele oppsettet i en kopi av produksjonsverdenen.
 
-## 1. Viktig ved oppgradering fra den gamle historien
+## Viktig ved oppgradering fra den gamle historien
 
 Første oppstart med denne historieversjonen oppdager automatisk eldre SavedData og utfører en engangsmigrering:
 
@@ -20,7 +20,7 @@ Første oppstart med denne historieversjonen oppdager automatisk eldre SavedData
 
 Etter oppgraderingen må administratoren plassere alle ti nye bevis på nytt og eventuelt lage nye NPC-ruter. Ta alltid backup før første oppstart.
 
-## 2. Krav og installasjon
+## 1. Krav og installasjon
 
 Installer følgende på både server og klienter:
 
@@ -36,7 +36,7 @@ Installer følgende på både server og klienter:
 
 Start serveren én gang etter installasjon. Kontroller at modden og Easy NPC lastes uten feil før du begynner å plassere innhold.
 
-## 3. HMS HQ – anbefalt romfordeling
+## 2. HMS HQ – anbefalt romfordeling
 
 HMS HQ har både en fjerde etasje og en kjeller. Bruk dem til to tydelige deler av mysteriet:
 
