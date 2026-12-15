@@ -38,7 +38,7 @@ public final class MysteryChatSceneService {
                 "§8[PROXMIOZZ] §fJeg kalte det en administrativ snarvei. Det var en jævla unnlatelse.",
                 "§8[PROXMIOZZ] §fFinn vitnet som var ute i snøen. Jeg vil vite om loggens tidspunkt stemmer.");
             case "lfpsas:vitne_notat" -> List.of(
-                "§8[LFPSAS] §fDet er mitt notat. Jeg så lyset og en skikkelse ved servicegangen.",
+                "§8[LFPSAS] §fDet er mitt notat. Jeg så lyset, hørte et kort metallisk klikk og så en skikkelse ved servicegangen.",
                 "§8[LFPSAS] §fJeg så ikke ansiktet. Vær så snill, ikke skriv at jeg gjorde det.",
                 "§8[LFPSAS] §fXapham kjenner servicegangen. Han kan forklare den røde ruta.");
             case "xapham:skisse" -> List.of(
