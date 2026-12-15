@@ -477,20 +477,9 @@ public final class MysterySavedData extends SavedData {
         return List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms").contains(npcId);
     }
 
-    private static String deliveryKey(String npcId, String evidenceId) {
-        return npcId + ":" + evidenceId;
-    }
+    
 
-    private static String legacyDeliveryInterview(String npcId, String evidenceId) {
-        return switch (deliveryKey(npcId, evidenceId)) {
-            case "nerdomega:hms_logg" -> "nerdomega_konfronter_logg";
-            case "lfpsas:vitne_notat" -> "lfpsas_konfronter_notat";
-            case "xapham:skisse" -> "xapham_konfronter_skisse";
-            case "xapham:leveranse" -> "xapham_konfronter_leveranse";
-            case "hms:melding" -> "hms_konfronter_melding";
-            default -> null;
-        };
-    }
+    
 
     /**
      * Clears only this player's investigation; clue placements and the global finale remain intact.
