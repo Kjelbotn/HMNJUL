@@ -451,7 +451,9 @@ public final class MysterySavedData extends SavedData {
      * story NPC. A clue remains in the player's investigation file after presentation.
      */
     public boolean recordEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
-        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        if (player == null || !isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
+        if (!npcId.equals(expectedRecipient)) return false;
         boolean added = file(player.getUUID()).evidenceDeliveries.add(deliveryKey(npcId, evidenceId));
         if (added) setDirty();
         return added;
