@@ -19,6 +19,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** Persistent world-level state for clue placements and each player's investigation file. */
 public final class MysterySavedData extends SavedData {
     private static final String DATA_NAME = "hmn_julemysteriet";
+    private static final int STORY_VERSION = 2;
     private static final Factory<MysterySavedData> FACTORY =
         new Factory<>(MysterySavedData::new, MysterySavedData::load);
 
@@ -601,12 +602,14 @@ public final class MysterySavedData extends SavedData {
 
     public static MysterySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         MysterySavedData data = new MysterySavedData();
+        int storedStoryVersion = tag.getInt("StoryVersion");
+        boolean migrateStory = storedStoryVersion < STORY_VERSION;
 
         ListTag placements = tag.getList("EvidencePlacements", Tag.TAG_COMPOUND);
         for (int i = 0; i < placements.size(); i++) {
             CompoundTag entry = placements.getCompound(i);
             String id = entry.getString("Id");
-            if (EvidenceCatalog.get(id).isPresent()) {
+            if (!migrateStory && EvidenceCatalog.get(id).isPresent()) {
                 String mode = entry.getString("Mode");
                 data.placements.put(id, new EvidencePlacement(
                     entry.getString("Dimension"), entry.getLong("Position"),
@@ -619,7 +622,7 @@ public final class MysterySavedData extends SavedData {
             CompoundTag entry = evidenceFrameList.getCompound(i);
             String evidenceId = entry.getString("Id");
             try {
-                if (EvidenceCatalog.get(evidenceId).isPresent()) {
+                if (!migrateStory && EvidenceCatalog.get(evidenceId).isPresent()) {
                     data.evidenceFrames.put(evidenceId, UUID.fromString(entry.getString("Frame")));
                 }
             } catch (IllegalArgumentException ignored) { }
@@ -629,7 +632,7 @@ public final class MysterySavedData extends SavedData {
         for (int i = 0; i < sceneWaypointList.size(); i++) {
             CompoundTag entry = sceneWaypointList.getCompound(i);
             String sceneId = entry.getString("Id");
-            if (sceneId.matches("[a-z0-9_]{3,48}")) {
+            if (!migrateStory && sceneId.matches("[a-z0-9_]{3,48}")) {
                 data.sceneWaypoints.put(sceneId, new SceneWaypoint(
                     entry.getString("Dimension"), entry.getLong("Position")));
             }
@@ -674,9 +677,9 @@ public final class MysterySavedData extends SavedData {
             data.mysteryPropPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
         }
 
-        data.finaleRevealed = tag.getBoolean("FinaleRevealed");
-        data.solutionName = tag.getString("SolutionName");
-        data.finaleText = tag.getString("FinaleText");
+        data.finaleRevealed = !migrateStory && tag.getBoolean("FinaleRevealed");
+        data.solutionName = migrateStory ? "" : tag.getString("SolutionName");
+        data.finaleText = migrateStory ? "" : tag.getString("FinaleText");
         ListTag playerFiles = tag.getList("PlayerFiles", Tag.TAG_COMPOUND);
         for (int i = 0; i < playerFiles.size(); i++) {
             CompoundTag entry = playerFiles.getCompound(i);
@@ -725,11 +728,25 @@ public final class MysterySavedData extends SavedData {
                         file.originalSelectedSlot = selectedSlot >= 0 && selectedSlot < 9 ? selectedSlot : -1;
                     }
                 }
+                if (migrateStory) {
+                    // Existing worlds start a clean investigation. Keep only inventory
+                    // recovery data so a mid-session upgrade cannot eat a player's items.
+                    file.evidence.clear();
+                    file.interviews.clear();
+                    file.evidenceDeliveries.clear();
+                    file.buriedSearches.clear();
+                    file.revealedBuriedCaches.clear();
+                    file.evidenceConnections.clear();
+                    file.theory = "";
+                    file.theoryExplanation = "";
+                    file.finalRewardClaimed = false;
+                }
                 data.players.put(id, file);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed player records rather than preventing the world from loading.
             }
         }
+        if (migrateStory) data.setDirty();
         return data;
     }
 
@@ -857,6 +874,7 @@ public final class MysterySavedData extends SavedData {
             playerList.add(entry);
         });
         tag.put("PlayerFiles", playerList);
+        tag.putInt("StoryVersion", STORY_VERSION);
         tag.putBoolean("FinaleRevealed", finaleRevealed);
         if (!solutionName.isBlank()) tag.putString("SolutionName", solutionName);
         if (!finaleText.isBlank()) tag.putString("FinaleText", finaleText);
