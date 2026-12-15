@@ -197,13 +197,13 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fDu har samlet sporene. Men forstår du dem?",
             "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet og bygde systemet.",
             "§8[ROCKTHATCLOCK] §fJeg misbrukte rettighetene. Klager ble begravd.",
-            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om overgrepene. Proxmiozz hjalp meg å skjule dem.",
-            "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt alt. Jeg måtte skjule forbindelsen.",
+            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Proxmiozz hjalp meg å skjule dem.",
+            "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt alt. Jeg måtte skjule sporene.",
             "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
-            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg manipulerte klokken.",
-            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte identiteten. Xapham kjente ikke pakkens innhold.",
+            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Klokken ble manipulert.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham kjente ikke innholdet.",
             "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – identiteten jeg selv hadde brukt.",
-            "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trengte kontroll. Den trenger det fortsatt.",
+            "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trengte kontroll. Det gjør den ennå.",
             "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten hans lever videre."
         );
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
