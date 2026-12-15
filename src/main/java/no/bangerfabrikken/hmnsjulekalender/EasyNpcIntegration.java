@@ -527,6 +527,18 @@ public final class EasyNpcIntegration {
         return Set.copyOf(found);
     }
 
+    /** Returns true when the required HMS decoy figure has been bound in a loaded world. */
+    public static boolean hasBoundHmsBody(Iterable<net.minecraft.server.level.ServerLevel> levels) {
+        for (net.minecraft.server.level.ServerLevel level : levels) {
+            for (Entity entity : level.getAllEntities()) {
+                if (entity instanceof EasyNPC<?> && entity.getTags().contains("hmns_jul_dead_hms")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public static String displayNameForCommand(String npcId) {
         return npcDisplayName(npcId);
     }
