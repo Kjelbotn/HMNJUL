@@ -205,7 +205,9 @@ public final class MysteryChatSceneService {
                 MysteryService.grantFinalReward(player);
                 continue;
             }
-            player.displayClientMessage(Component.literal(scene.lines().get(scene.nextLine())), false);
+            String line = scene.lines().get(scene.nextLine());
+            MysterySavedData.get(player.serverLevel()).recordChatLine(player, line);
+            player.displayClientMessage(Component.literal(line), false);
             ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine() + 1,
                 TICKS_BETWEEN_LINES, scene.dimension(), scene.origin()));
         }
