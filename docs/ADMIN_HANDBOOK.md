@@ -338,6 +338,8 @@ Spilleren må starte mysteriet først. Deretter kan spilleren bruke:
 
 Test `/bp` på en vanlig spillerkonto før arrangementet. BlockParty-reiser er ikke en del av hovedmysteriets beviskjede og skal ikke være nødvendige for å fullføre historien.
 
+Setup-kontrollen regner ikke verdenen som klar før alle ti bevisplasseringer, fem samtale-NPC-er og HMS-stedfortrederfiguren er registrert. NPC-ruter og dørregistreringer vises separat fordi de må kontrolleres i den faktiske bygningen.
+
 ## Objective-feltet over hotbaren
 
 Når spilleren er i `/jul`, vises én kort **OBJECTIVE**-linje over hotbaren. Den er personlig for hver spiller og oppdateres ved nye bevis, dokumentleveringer og løste beviskoblinger. Den skjules mens en tidsstyrt NPC-scene spiller.
