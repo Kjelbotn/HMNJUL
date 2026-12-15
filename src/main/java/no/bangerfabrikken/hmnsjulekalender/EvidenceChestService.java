@@ -62,11 +62,6 @@ public final class EvidenceChestService {
         }
 
         ItemStack evidenceItem = EvidenceBookService.createBook(evidenceId);
-        if (evidenceItem.isEmpty() && evidenceId.startsWith("julebjelle_")) {
-            evidenceItem = new ItemStack(Items.BELL);
-            evidenceItem.set(DataComponents.CUSTOM_NAME,
-                Component.literal("§dJulebjelle: §f" + evidence.title()));
-        }
         if (evidenceItem.isEmpty()) {
             player.displayClientMessage(Component.literal(
                 "§cKisten mangler et gyldig bevisobjekt. Kontakt en administrator."), true);
