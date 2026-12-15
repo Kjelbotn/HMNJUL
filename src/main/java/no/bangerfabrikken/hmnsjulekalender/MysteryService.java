@@ -998,8 +998,20 @@ public final class MysteryService {
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         String dimension = player.serverLevel().dimension().location().toString();
+        List<BlockPos> doorPositions = new ArrayList<>();
+        doorPositions.add(pos);
+        // A vanilla door is two blocks tall. Register/remove only its matching half,
+        // never the air block above or the floor below. Trapdoors and gates use one block.
+        if (state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) {
+            if (player.serverLevel().getBlockState(pos.above()).getBlock() == state.getBlock()) {
+                doorPositions.add(pos.above());
+            }
+            if (player.serverLevel().getBlockState(pos.below()).getBlock() == state.getBlock()) {
+                doorPositions.add(pos.below());
+            }
+        }
         boolean changed = false;
-        for (BlockPos candidate : List.of(pos, pos.above(), pos.below())) {
+        for (BlockPos candidate : doorPositions) {
             if (add) changed |= data.addMysteryDoor(dimension, candidate);
             else changed |= data.removeMysteryDoor(dimension, candidate);
         }
