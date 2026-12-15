@@ -156,8 +156,9 @@ public final class EasyNpcIntegration {
             } catch (NumberFormatException ignored) {
                 return;
             }
-            MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(2));
-            MysteryChatSceneService.startQuestion(player, npcId, topicIndex);
+            if (MysteryChatSceneService.startQuestion(player, npcId, topicIndex)) {
+                MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(2));
+            }
         });
         ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
