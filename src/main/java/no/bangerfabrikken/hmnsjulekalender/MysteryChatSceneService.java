@@ -75,6 +75,70 @@ public final class MysteryChatSceneService {
             player.serverLevel().dimension().location().toString(), player.blockPosition()));
     }
 
+    public static boolean startQuestion(ServerPlayer player, String npcId, int topicIndex) {
+        if (player == null || !JulModeService.isActive(player)) return false;
+        if (ACTIVE.containsKey(player.getUUID())) {
+            player.displayClientMessage(Component.literal(
+                "§7En annen samtale pågår. Vent til den er ferdig før du stiller et nytt spørsmål."), false);
+            return false;
+        }
+        List<String> lines = switch (npcId + ":" + topicIndex) {
+            case "proximozz:0" -> List.of(
+                "§8[PROXMIOZZ] §fDu spør hvorfor klagen fra celle to ble lukket.",
+                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. Klagen beskrev en inspeksjon uten dokumentert grunnlag.",
+                "§8[PROXMIOZZ] §fJeg visste at HMS gikk for langt, men lot saken dø. Det var korrupsjon forkledd som effektiv saksbehandling.");
+            case "proximozz:1" -> List.of(
+                "§8[PROXMIOZZ] §fDu spør om rakettene mot HMS HQ.",
+                "§8[PROXMIOZZ] §fJeg skjøt dem mot ytterveggen etter en av inspeksjonene. Jeg ville skremme ham og markere at folk var lei.",
+                "§8[PROXMIOZZ] §fJeg rapporterte det ikke og ryddet opp etterpå. Det var mitt ansvar. Men rakettene beviser ikke at jeg var i fjerde etasje da HMS døde.");
+            case "proximozz:2" -> List.of(
+                "§8[PROXMIOZZ] §fDu spør om nøkkel 04-17.",
+                "§8[PROXMIOZZ] §fJeg har sett nummeret i den gamle adgangssaken. Returen ble registrert uten signatur.",
+                "§8[PROXMIOZZ] §fDet betyr at vi ikke kan stole på at nøkkelen faktisk var levert tilbake – men det forteller oss ikke hvem som bar den.");
+            case "nerdomega:0" -> List.of(
+                "§8[NERDOMEGA] §fDu ber ham skille mellom fakta og teorier.",
+                "§8[NERDOMEGA] §fFakta er det vi kan kontrollere: klagen, loggen, pakken og betalingene. Teorien min er hvem som sto bak.",
+                "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke la meg – eller noen andre – hoppe fra et spor til en dom.");
+            case "nerdomega:1" -> List.of(
+                "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
+                "§8[NERDOMEGA] §fHan teleporterte meg inn til inspeksjoner, åpnet kistene mine og gikk gjennom inventaret uten å vise til et konkret regelbrudd.",
+                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige.");
+            case "nerdomega:2" -> List.of(
+                "§8[NERDOMEGA] §fDu spør hva NORDLYS-17 betyr.",
+                "§8[NERDOMEGA] §fDet går igjen i loggen, manifestet og regnskapet. Det er en dokumentert forbindelse mellom transporten og betalingen.",
+                "§8[NERDOMEGA] §fR.K. står i regnskapet, men det er en kode – ikke et navn. Vi trenger nøkkelprotokollen før vi peker på noen.");
+            case "lfpsas:0" -> List.of(
+                "§8[LFPSAS] §fDu spør hva hun så den kvelden.",
+                "§8[LFPSAS] §fJeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen.",
+                "§8[LFPSAS] §fJeg kunne ikke se ansiktet. Jeg vet heller ikke om skikkelsen var en person eller en utstillingsfigur.");
+            case "lfpsas:1" -> List.of(
+                "§8[LFPSAS] §fDu spør hvor sikker hun er på tidspunktet.",
+                "§8[LFPSAS] §fIkke særlig. Gangklokken viste noe som ikke stemte etter et strømblink.",
+                "§8[LFPSAS] §fJeg husker lyset og lyden bedre enn klokkeslettet. Notatet mitt er en observasjon, ikke en fasit.");
+            case "xapham:0" -> List.of(
+                "§8[XAPHAM] §fDu spør hvorfor han flyttet pakken.",
+                "§8[XAPHAM] §fBeskjeden så ut til å komme fra en intern konto jeg stolte på. Jeg flyttet pakken dit instruksen sa.",
+                "§8[XAPHAM] §fJeg åpnet den aldri. Det var uansvarlig å ikke kontrollere avsenderen, men jeg visste ikke hva jeg fraktet.");
+            case "xapham:1" -> List.of(
+                "§8[XAPHAM] §fDu spør hvem som endret skissen.",
+                "§8[XAPHAM] §fDen røde ruta er ikke i originalfila. Den ble lagt til etter at jeg lagret grunnskissen.",
+                "§8[XAPHAM] §fJeg kan vise versjonsforskjellen, men filhistorikken identifiserer ikke sikkert personen som gjorde endringen.");
+            case "hms:0" -> List.of(
+                "§8[ROCKTHATCLOCK] §fDu spør hvorfor han forsvarer HMS sine inspeksjoner.",
+                "§8[ROCKTHATCLOCK] §fServeren trengte kontroll. Folk kaller det maktmisbruk når noen undersøker dem, men reglene måtte håndheves.",
+                "§8[ROCKTHATCLOCK] §fHMS kunne være hard. Jeg mener fortsatt at serveren trengte den styringen.");
+            case "hms:1" -> List.of(
+                "§8[ROCKTHATCLOCK] §fDu spør om nøkkel 04-17.",
+                "§8[ROCKTHATCLOCK] §fGamle nøkler og profiler ble flyttet under systemendringer. En nøkkel kan overleve en profil.",
+                "§8[ROCKTHATCLOCK] §fDet betyr ikke automatisk at samme person brukte den. Vær sikker på hva protokollen faktisk viser.");
+            default -> List.of();
+        };
+        if (lines.isEmpty()) return false;
+        ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
+            player.serverLevel().dimension().location().toString(), player.blockPosition()));
+        return true;
+    }
+
     public static boolean startFinale(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return false;
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
