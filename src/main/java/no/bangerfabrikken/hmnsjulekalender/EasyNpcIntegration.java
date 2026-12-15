@@ -567,6 +567,8 @@ public final class EasyNpcIntegration {
         if (player == null || !JulModeService.isActive(player)) return "";
         MysterySavedData d = MysterySavedData.get(player.serverLevel());
         if (d.isFinaleRevealed()) return "Saken er løst · /jul sak";
+        if (isInvestigationComplete(player) && d.isFinaleRevealed())
+            return "Saken er løst · /jul sak";
         if (!d.hasEvidence(player, "hms_logg")) return "Finn vedlikeholdsloggen · HMS HQ, 4. etg.";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return "Lever loggen til NerdOmega";
         if (!d.hasEvidence(player, "cell_report")) return "Finn klagen · politistasjon, celle 2";
@@ -677,8 +679,9 @@ public final class EasyNpcIntegration {
     public static void notifyNextObjective(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return;
         player.displayClientMessage(Component.literal(
-            "§6JULEMYSTERIET §8» §fNeste oppgave: §e/jul luke §8| §fSøkepunkt: §e/jul koordinater"),
+            "§6JULEMYSTERIET §8» §fDetaljer: §e/jul luke §8| §fSøkepunkt: §e/jul koordinater"),
             false);
+        ObjectiveHudService.showNow(player);
     }
 
     /** Chapter changes are announced in one short line; detailed guidance is on demand. */
