@@ -97,7 +97,7 @@ public final class AdminBookService {
         9. operator_ledger – nøkkel 04-17, HMS/R.K. og profiloverføring før kontrollen.
         10. melding – siste tidsadvarsel som får spillerne til å kontrollere tidslinjen på nytt.
 
-        Andre gamle spor kan beholdes som valgfrie tillegg. De skal aldri være krav for å fullføre historien, låse opp RockThatClock eller levere teori. Ikke lag nye lokasjoner eller dokumenter uten at de fyller et konkret hull i årsakskjeden.
+        Den gamle bevisrekken er fjernet. Bare disse ti dokumentene finnes i den nye hovedhistorien; ikke plasser eller bruk eldre bevis-ID-er.
 
         BEVISJOURNAL OG SPILLERENS ARBEID
         Hvert funn registreres automatisk i spillerens egen saksmappe. /jul bevis viser funnene gruppert etter tema. /jul bevis <id> viser:
@@ -107,7 +107,7 @@ public final class AdminBookService {
         • Hvem spilleren bør oppsøke og hvorfor.
         Spilleren skal kunne lese funnene på nytt. Å levere et dokument til en NPC skal lagre leveringen og utløse en unik reaksjon. NPC-en skal ikke bare si «takk»; den skal enten gi ny informasjon, innrømme noe, motsi et tidligere utsagn eller peke på en konkret neste handling.
         Feil teori eller feil kobling skal aldri slette bevis eller låse progresjonen. Gi et hint og la spilleren prøve igjen.
-        /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev tjue deduksjonsquizzer. Maks fem sentrale koblinger er nok: klage→tildekking, vitne→tidsrom, pakke→manifest, betaling→R.K.-merke, klokke/nøkkel→RockThatClock.
+        /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev tjue deduksjonsquizzer. Fem sentrale koblinger er nok: `hms_logg` ↔ `vitne_notat` (tidsrom), `leveranse` ↔ `sjopiratskip_manifest` (samme pakke), `sjopiratskip_manifest` ↔ `casino_regnskap` (skjult betaling), `hms_logg` ↔ `clockwork_note` (klokkeavvik), `clockwork_note` ↔ `operator_ledger` (nøkkel/identitet). `cell_report` dokumenterer klagen og tildekkingen separat.
 
         SCENEDIALOG I CHAT
         Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. Viktige scener skal kunne leses igjen i saksjournalen.
@@ -124,7 +124,7 @@ public final class AdminBookService {
         Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Mod 1.0.0
 
         1. FØR DU STARTER
-        Ta backup av verden. Installer Minecraft 1.21.1, NeoForge 21.1.265, Java 21, HMNs Julekalender 1.0.0 og Easy NPC Core 7.22.2 på server og klienter. Easy NPC Config UI 7.22.2 anbefales. FTB Chunks er valgfritt.
+        Ta backup av verden. Installer Minecraft 1.21.1, NeoForge 21.1.265, Java 21, HMNs Julekalender 1.1.0 og Easy NPC Core 7.22.2 på server og klienter. Easy NPC Config UI 7.22.2 anbefales. FTB Chunks er valgfritt.
         Start serveren én gang og kontroller at den laster uten feil.
 
         2. FAST BYGG ELLER MIDLERTIDIG PROP?
@@ -202,11 +202,9 @@ public final class AdminBookService {
         clockwork_note – bak veggklokken i kjelleren på HMS HQ, buried.
         operator_ledger – HMS HQ, teknisk rom, buried.
         melding – politistasjonens arkivskap, buried.
-        Andre gamle spor kan fortsatt plasseres som valgfrie ekstrabevis, men de låser ikke opp kapitler eller finalen.
+        Ikke plasser gamle ekstrabevis. De er fjernet fra den nye historien.
 
-        8. BLOCKPARTY CLASSIC – RESERVE
-        Test /bp med vanlig spillerkonto. Hvis lobbyen starter kamp eller låser spilleren inne, ikke tving dem til å bryte BlockParty. Fjern/unngå CLASSIC-plasseringen og plasser classic_token som reserve i NerdOmegas lab. Bruk én aktiv plassering om gangen.
-
+        8. KONTROLLER OPPSETTET
         9. KONTROLLER OPPSETTET
         Kjør /jul admin setup. Du skal se 10/10 kjernebevis og 5/5 samtale-NPC-er. Kontrollen viser også antall registrerte props.
         Kjør /jul admin evidence list og /jul admin prop list.
