@@ -200,6 +200,12 @@ public final class EasyNpcIntegration {
             String evidenceId = arguments.get(1);
             String interviewId = arguments.get(2);
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
+            if (expectedRecipient == null || !expectedRecipient.equals(npcId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Dette dokumentet hører ikke hjemme hos denne personen."), true);
+                return;
+            }
             if (!data.hasEvidence(player, evidenceId)) return;
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
@@ -643,7 +649,7 @@ public final class EasyNpcIntegration {
         return null;
     }
 
-    private static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
+    public static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
         int chapter = chapterFor(player);
         // chapterFor() returns the chapter whose requirements are still in progress.
         // NPCs must therefore unlock at the START of the chapter that needs them,
