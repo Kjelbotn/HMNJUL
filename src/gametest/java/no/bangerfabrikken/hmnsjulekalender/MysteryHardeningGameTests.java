@@ -26,6 +26,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MysteryHardeningGameTests {
     private MysteryHardeningGameTests() {}
 
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "evidence_marker_render")
+    public static void virtualEvidenceMarkerUsesAStaticRenderedBlockModel(GameTestHelper helper) {
+        BlockState marker = VirtualEvidenceService.markerBlockState();
+        if (marker.getBlock() != Blocks.BARREL) {
+            throw new AssertionError("The virtual evidence marker must use the barrel block.");
+        }
+        if (marker.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) {
+            throw new AssertionError("The virtual evidence marker must use a static model, not a block-entity renderer.");
+        }
+        helper.succeed();
+    }
+
     @SuppressWarnings("removal")
     @GameTest(template = "empty", timeoutTicks = 100, batch = "door_allowlist")
     public static void eitherHalfOfRegisteredVanillaDoorCanBeOpened(GameTestHelper helper) {
