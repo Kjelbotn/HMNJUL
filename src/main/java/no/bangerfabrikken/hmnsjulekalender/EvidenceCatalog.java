@@ -311,8 +311,11 @@ public final class EvidenceCatalog {
     }
 
     /** Main investigation evidence excludes optional seasonal collectibles. */
+    /** The ten clues that form the required story spine. Legacy clues remain optional. */
     public static List<Evidence> storyEvidence() {
-        return all().stream().filter(evidence -> !evidence.id().startsWith("julebjelle_")
-            && !evidence.id().startsWith("bonus_")).toList();
+        return all().stream().filter(evidence -> List.of(
+            "hms_logg", "cell_report", "vitne_notat", "skisse", "leveranse",
+            "sjopiratskip_manifest", "casino_regnskap", "clockwork_note",
+            "operator_ledger", "melding").contains(evidence.id())).toList();
     }
 }
