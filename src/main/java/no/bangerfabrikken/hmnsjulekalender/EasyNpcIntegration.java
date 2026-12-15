@@ -430,25 +430,28 @@ public final class EasyNpcIntegration {
     }
 
     public static String episodeTitle(int episode) {
+        // These six progress chapters mirror storyChapterFor(): chapter 1 includes
+        // both the crime-scene log and the buried complaint; the dramatic story has
+        // seven acts, but the game deliberately groups acts 1–2 into one checkpoint.
         return switch (episode) {
-            case 1 -> "Et åsted som ikke stemmer";
-            case 2 -> "Klagen som ble begravd";
-            case 3 -> "Vitnet i snøen";
-            case 4 -> "Pakken ingen ville eie";
-            case 5 -> "Pengene og rakettene";
-            case 6 -> "Klokken og den gamle nøkkelen";
+            case 1 -> "Åstedet og den begravde klagen";
+            case 2 -> "Vitnet i snøen";
+            case 3 -> "Den røde ruten og pakken";
+            case 4 -> "Manifestet fra sjørøverskipet";
+            case 5 -> "Pengene og den falske tiden";
+            case 6 -> "Den gamle nøkkelen og konfrontasjonen";
             default -> "Den siste forklaringen";
         };
     }
 
     private static String episodeCliffhanger(int episode) {
         return switch (episode) {
-            case 1 -> "HMS-loggen viser aktivitet i fjerde etasje. En klage ble lukket uten signert kontroll.";
-            case 2 -> "LFPSAS så lys ved servicegangen, men hun så ikke ansiktet. Xapham kjenner ruten.";
-            case 3 -> "En forseglet pakke på 17,4 kilo ble flyttet uten vanlig mottakskontroll.";
-            case 4 -> "Manifestet og regnskapet viser en skjult forsendelse. R.K. er fremdeles bare en kode.";
-            case 5 -> "En mekanisme kunne stoppe veggklokken. Den gamle operatørnøkkelen peker mot en ny identitet.";
-            case 6 -> "RockThatClock forsvarer HMS. Nå må spilleren legge fram tidslinjen og kreve et svar.";
+            case 1 -> "Loggen og klagen viser aktivitet, maktmisbruk og en sak politiet valgte å lukke.";
+            case 2 -> "LFPSAS så lys ved servicegangen, men hun så ikke ansiktet. Klokkeslettet er usikkert.";
+            case 3 -> "En rød rute og en forseglet pakke på 17,4 kilo knytter Xapham til forflytningen – ikke til innholdet.";
+            case 4 -> "Manifestet knytter pakken til NORDLYS-17. R.K. er fremdeles bare en kode.";
+            case 5 -> "Betaling og klokkekrets viser planlagt tildekking. Hvem hadde tilgang til den gamle nøkkelen?";
+            case 6 -> "Operatørprotokollen peker mot RockThatClock. Nå må spilleren legge fram tidslinjen og kreve et svar.";
             default -> "Den siste forklaringen venter.";
         };
     }
@@ -664,8 +667,9 @@ public final class EasyNpcIntegration {
     }
 
     /**
-     * Creates a small, genuinely clickable conversation tree using Easy NPC's native
-     * named-dialog actions. Existing administrator-authored dialog trees are never replaced.
+     * Creates the canonical conversation tree for one of the five story NPCs.
+     * Binding a story NPC deliberately replaces its previous dialog tree so no retired
+     * mystery branches or old finale text can survive a story update.
      */
     private static DialogDataSet createConversation(String displayName) {
         String normalized = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
