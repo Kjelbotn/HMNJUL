@@ -41,7 +41,7 @@ public final class AdminBookService {
         
         NERDOMEGA – Konspiratorisk, mistenksom og jævlig grov i kjeften. Han tror først at alle er ute etter ham, og han banner fritt. Men han er ikke en komisk idiot: han har lagret logger, sett mønstre og oppdaget at HMS sine inspeksjoner ikke var lovlige. Han må lære spilleren forskjellen på «jeg vet» og «jeg tror». Han innrømmer at han hentet enkelte logger uten tillatelse og holdt tilbake en kopi fordi han ikke stolte på politiet.
         
-        LFPSAS – Kvinne, varm og observant, men ikke naiv. Hun husker små detaljer: lyset i vinduet, en metallisk lyd, snø som var tråkket ned og at gangklokken gikk feil. Hun er redd for å bli dratt inn i saken fordi HMS tidligere brukte «rutinekontroller» til å ydmyke henne. Hun skal aldri bli redusert til en tilfeldig bjelle- eller henteoppgave.
+        LFPSAS – Kvinne, varm og observant, men ikke naiv. Hun husker små detaljer: lyset i vinduet, et kort metallisk klikk, snø som var tråkket ned og at gangklokken gikk feil. Hun er redd for å bli dratt inn i saken fordi HMS tidligere brukte «rutinekontroller» til å ydmyke henne. Hun skal aldri bli redusert til en tilfeldig bjelle- eller henteoppgave.
         
         XAPHAM – Teknisk, presis og konfliktsky. Han dokumenterer alt, men slettet først en del av meldingshistorikken fordi han trodde han hadde brutt en rutine. Han flyttet pakken uten å kjenne innholdet. Spillerne må vise ham at de kan skille mellom det han gjorde og det han visste.
         
@@ -60,7 +60,7 @@ public final class AdminBookService {
         Neste handling: oppsøk LFPSAS og få henne til å bekrefte hva hun faktisk så – og hva hun ikke kunne se.
 
         AKT 3 – VITNET I SNØEN
-        LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte metall mot metall og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun så også at gangklokken viste et tidspunkt som ikke stemte med det hun hørte fra kirkeklokken.
+        LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte et kort metallisk klikk og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun så også at gangklokken viste et tidspunkt som ikke stemte med det hun hørte fra kirkeklokken.
         Spillerne finner vitnenotatet og sammenholder det med vedlikeholdsloggen. Det gir et tidsrom, ikke et navn.
         Neste handling: oppsøk Xapham med observasjonen av servicegangen. Han kjenner igjen en rute han selv ble bedt om å bruke.
 
@@ -121,14 +121,14 @@ public final class AdminBookService {
     private static final String SETUP = """
         JULEMYSTERIET – ADMINMANUAL
         FRA TOM VERDEN TIL FERDIG TESTSPILL
-        Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Mod 1.0.0
+        Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Mod 1.1.0
 
         1. FØR DU STARTER
         Ta backup av verden. Installer Minecraft 1.21.1, NeoForge 21.1.265, Java 21, HMNs Julekalender 1.1.0 og Easy NPC Core 7.22.2 på server og klienter. Easy NPC Config UI 7.22.2 anbefales. FTB Chunks er valgfritt.
         Start serveren én gang og kontroller at den laster uten feil.
 
         2. FAST BYGG ELLER MIDLERTIDIG PROP?
-        Vegger, gulv, tak, trapper, dører, fengselsceller, reaktorrom, skip, casino, museum, bryggeri og pub er permanent verdensbygg. De blir stående utenfor /jul.
+        Vegger, gulv, tak, trapper, dører, fengselsceller, skip og casino er permanent verdensbygg. De blir stående utenfor /jul.
         Midlertidige sceneting registreres som props. De skjules for spillere uten /jul og vises for spillere som har startet mysteriet.
         Bevismarkører er virtuelle kister. Ikke plasser permanente item frames, bøker eller kister som bevis.
 
@@ -217,7 +217,7 @@ public final class AdminBookService {
 
         11. TEST HELE HISTORIEN
         Kjør /jul admin reset <spiller> for testkontoen. Testkontoen skriver /jul.
-        Test åstedet og HMS-loggen først, deretter NerdOmega, klagen i celle to og Proxmiozz.
+        Test åstedet og HMS-loggen først, lever loggen til NerdOmega, og finn deretter klagen i celle to som skal til Proxmiozz.
         Fortsett gjennom de ti kjernebevisene. Etter hvert funn: les journalen, lever til riktig NPC og løs de fem sentrale sammenhengene når de blir tilgjengelige.
         Test alle fem sentrale sammenhenger. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
         Test /jul koordinater på surface og buried. Test at markøren bare vises for spilleren som har låst opp beviset.
@@ -261,7 +261,7 @@ public final class AdminBookService {
         NPC vises ikke: kontroller binding, kapittel og at chunken er lastet.
         Prop vises utenfor /jul: kontroller /jul admin prop list eller at Easy NPC-en ble bundet med bind-prop.
         Prop kan ikke registreres: den har kollisjon eller block entity. Velg redstone dust, torch, glow lichen, vine eller en annen gjennomtrengelig blokk.
-        BlockParty-arenaen er ikke satt: stå på ønsket ankomstblokk og bruk /jul admin bp set classic eller /jul admin bp set xmas.\n        /jul back mangler returposisjon: bruk /jul bp classic eller /jul bp xmas for å opprette en ny returposisjon.
+        Arena-destinasjonen er ikke satt: stå på ønsket ankomstblokk og bruk den aktuelle /jul admin bp set-kommandoen.\n        /jul back mangler returposisjon: bruk /jul bp classic eller /jul bp xmas for å opprette en ny returposisjon.
         Ikke slett SavedData for å løse en enkelt spillerfeil. Bruk /jul admin reset <spiller>.
 
         15. FASIT
