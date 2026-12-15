@@ -131,6 +131,31 @@ public final class MysteryHardeningGameTests {
     }
 
     @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "ftb_bypass_recovery")
+    public static void temporaryFtbBypassRecoverySurvivesSavedDataRoundTrip(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        MysterySavedData data = MysterySavedData.get(helper.getLevel());
+        if (!data.markFtbBypassRestorePending(player)) {
+            throw new AssertionError("Could not mark the temporary FTB bypass for recovery.");
+        }
+
+        CompoundTag serialized = data.save(new CompoundTag(), helper.getLevel().registryAccess());
+        MysterySavedData reloaded = MysterySavedData.load(serialized, helper.getLevel().registryAccess());
+        if (!reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("Pending FTB bypass recovery did not survive SavedData serialization.");
+        }
+        reloaded.resetPlayerProgress(player);
+        if (!reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("A progress reset erased pending FTB bypass recovery.");
+        }
+        reloaded.clearFtbBypassRestorePending(player);
+        if (reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("Pending FTB bypass recovery was not cleared.");
+        }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("removal")
     @GameTest(template = "empty", timeoutTicks = 100, batch = "npc_door_rollback")
     public static void npcOpenedRegisteredDoorIsRestoredAfterSession(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
