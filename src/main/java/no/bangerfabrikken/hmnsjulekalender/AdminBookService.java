@@ -193,7 +193,7 @@ public final class AdminBookService {
         Oversikt: /jul admin prop list. Modden sletter aldri den ekte blokkposisjonen; den sender bare en spiller-spesifikk visning: luft utenfor /jul og den ekte blokken i /jul.
 
         7. PLASSER DE TI KJERNEBEVISENE
-        Surface: se på en solid støtteblokk med luft rett over. Kjør /jul admin evidence place <id> surface. En virtuell kiste vises i luftblokken over støtten når sporet låses opp.
+        Surface: se på en solid støtteblokk med luft rett over. Kjør /jul admin evidence place <id> surface. En virtuell beviskasse vises over støtten når sporet låses opp.
         Buried: se på en dekkblokk og kjør /jul admin evidence place <id> buried. Spilleren bruker spade på akkurat den blokken. Klienten viser en virtuell kiste på stedet bare for den spilleren; den delte verdensblokken brytes ikke, så andre spillere ser ingen hull.
         Dekkblokker: gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus, snø eller snøblokk. Sørg for luft over ankeret. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
         Plasser kun disse ti obligatoriske sporene:
