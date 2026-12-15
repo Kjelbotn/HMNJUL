@@ -49,6 +49,13 @@ public final class MysteryChatSceneService {
 
     public static void startEvidenceReaction(ServerPlayer player, String npcId, String evidenceId) {
         if (player == null || !JulModeService.isActive(player)) return;
+        String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
+        if (expectedRecipient == null || !expectedRecipient.equals(npcId)
+            || !MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, npcId, evidenceId)) {
+            player.displayClientMessage(Component.literal(
+                "§7Denne dokumentreaksjonen er ikke tilgjengelig ennå."), true);
+            return;
+        }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
                 "§7En annen samtale pågår. Vent til den er ferdig før du starter en bevisreaksjon."), false);
@@ -95,8 +102,9 @@ public final class MysteryChatSceneService {
                 "§8[ROCKTHATCLOCK] §fMeldingen ber deg sjekke tidsstempelet – ikke anklage noen.",
                 "§8[ROCKTHATCLOCK] §fJeg vil gjerne se hva du mener at dette beviser.",
                 "§8[ROCKTHATCLOCK] §fSett sammen tidslinjen. Så snakker vi uten mellomledd.");
-            default -> List.of("§8[" + npcId.toUpperCase(java.util.Locale.ROOT) + "] §fJeg har lest dokumentet. Det bekrefter et spor, men ikke hele forklaringen.");
+            default -> List.of();
         };
+        if (lines.isEmpty()) return;
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
             player.serverLevel().dimension().location().toString(), player.blockPosition(),
             SceneKind.EVIDENCE_REACTION, ""));
@@ -104,6 +112,11 @@ public final class MysteryChatSceneService {
 
     public static boolean startQuestion(ServerPlayer player, String npcId, int topicIndex, String interviewId) {
         if (player == null || !JulModeService.isActive(player)) return false;
+        if (!EasyNpcIntegration.isNpcUnlocked(player, npcId)) {
+            player.displayClientMessage(Component.literal(
+                "§7Du har ikke kommet langt nok i etterforskningen til å stille dette spørsmålet."), true);
+            return false;
+        }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
                 "§7En annen samtale pågår. Vent til den er ferdig før du stiller et nytt spørsmål."), false);
@@ -160,6 +173,7 @@ public final class MysteryChatSceneService {
                 "§8[ROCKTHATCLOCK] §fDet beviser ikke hvem som brukte nøkkelen. Les protokollen nøye.");
             default -> List.of();
         };
+        if (lines.isEmpty()) return false;
         if (lines.isEmpty()) return false;
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
             player.serverLevel().dimension().location().toString(), player.blockPosition(),
