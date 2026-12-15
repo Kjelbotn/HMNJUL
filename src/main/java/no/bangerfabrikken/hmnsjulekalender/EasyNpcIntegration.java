@@ -204,8 +204,8 @@ public final class EasyNpcIntegration {
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
             data.recordInterview(player, interviewId);
-            // The Easy NPC dialogue already contains the full reaction. Avoid posting
-            // the same paragraph a second time in chat when the evidence is presented.
+            // The named Easy NPC dialog only confirms registration and points to chat.
+            // The full reaction is delivered as timed, replayable chat messages.
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
