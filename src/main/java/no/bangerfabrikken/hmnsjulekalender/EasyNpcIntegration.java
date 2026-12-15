@@ -213,6 +213,7 @@ public final class EasyNpcIntegration {
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
+                MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
                 notifyNextObjective(player);
             }
             notifyDeductionReactions(player);
@@ -1233,10 +1234,9 @@ public final class EasyNpcIntegration {
         String label = "jul_evidence_" + evidenceId;
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
 
-        String guidedAnswer = answerText
-            + "\n\n<gold><bold>NESTE STEG</bold></gold>\n<dark_gray>"
-            + "Se chatten for den neste oppgaven som gjelder din egen fremdrift. "
-            + "Bruk /jul luke hvis du gikk glipp av meldingen, eller /jul koordinater når neste bevis skal finnes.";
+        String guidedAnswer = "<gold><bold>DOKUMENTET ER REGISTRERT</bold></gold>\n<dark_gray>"
+            + "Se chatten. " + npcName + " svarer i flere meldinger, med litt tid mellom hver. "
+            + "Reaksjonen blir lagret i saksjournalen. Bruk /jul luke hvis du trenger neste steg.";
         DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
         answer.setDialogButton(openDialogButton(
             "Tilbake til listen over funn og dokumenter", "jul_evidence", null, null));
