@@ -26,6 +26,55 @@ public final class MysteryChatSceneService {
 
     private MysteryChatSceneService() {}
 
+    public static void startEvidenceReaction(ServerPlayer player, String npcId, String evidenceId) {
+        if (player == null || !JulModeService.isActive(player) || ACTIVE.containsKey(player.getUUID())) return;
+        List<String> lines = switch (npcId + ":" + evidenceId) {
+            case "nerdomega:hms_logg" -> List.of(
+                "§8[NERDOMEGA] §fDer er den. Den jævla logglinja jeg har mast om.",
+                "§8[NERDOMEGA] §fSystemtid er ikke det samme som når noen faktisk sto der. Ikke la dem lure deg med ett pent klokkeslett.",
+                "§8[NERDOMEGA] §fTa klagen fra celle to. Da ser du hva politiet valgte å begrave.");
+            case "proximozz:cell_report" -> List.of(
+                "§8[PROXMIOZZ] §fFaen. Jeg lukket den saken etter en muntlig beskjed. Ingen signerte at brikka faktisk var levert.",
+                "§8[PROXMIOZZ] §fJeg kalte det en administrativ snarvei. Det var en jævla unnlatelse.",
+                "§8[PROXMIOZZ] §fFinn vitnet som var ute i snøen. Jeg vil vite om loggens tidspunkt stemmer.");
+            case "lfpsas:vitne_notat" -> List.of(
+                "§8[LFPSAS] §fDet er mitt notat. Jeg så lyset og en skikkelse ved servicegangen.",
+                "§8[LFPSAS] §fJeg så ikke ansiktet. Vær så snill, ikke skriv at jeg gjorde det.",
+                "§8[LFPSAS] §fXapham kjenner servicegangen. Han kan forklare den røde ruta.");
+            case "xapham:skisse" -> List.of(
+                "§8[XAPHAM] §fDen røde ruta finnes ikke i originalfilen. Den ble lagt til etterpå.",
+                "§8[XAPHAM] §fJeg burde ha spurt hvem som ba meg flytte den pakken.",
+                "§8[XAPHAM] §fFinn kvitteringen i varemottaket. Jeg kan sammenligne vekten med den senere frakten.");
+            case "xapham:leveranse" -> List.of(
+                "§8[XAPHAM] §fJa. Det var denne pakken jeg flyttet. Forseglingen var hel, og jeg åpnet den aldri.",
+                "§8[XAPHAM] §fDen veide 17,4 kilo. Jeg husker den blå tauenden fordi den hang fast i tralla.",
+                "§8[XAPHAM] §fManifestet på sjørøverskipet har samme vekt og emballasjespor. Sjekk om det er samme kasse.");
+            case "proximozz:sjopiratskip_manifest" -> List.of(
+                "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Dette er sannsynligvis den samme jævla kassa.",
+                "§8[PROXMIOZZ] §fMottakerfeltet er skåret bort. NORDLYS-17 ble holdt utenfor vanlig protokoll.",
+                "§8[PROXMIOZZ] §fRegnskapet på casinoet kan vise hvem som betalte for å skjule transporten.");
+            case "nerdomega:casino_regnskap" -> List.of(
+                "§8[NERDOMEGA] §fTo delbetalinger, samme referanse. Noen ville at lasten skulle forsvinne fra papirene.",
+                "§8[NERDOMEGA] §fR.K. er en kode. Det er ikke et navn, og det er faen ikke en tilståelse.",
+                "§8[NERDOMEGA] §fHMS skrev NORDLYS-17 i loggen. Han må ha begynt å undersøke dette.");
+            case "nerdomega:clockwork_note" -> List.of(
+                "§8[NERDOMEGA] §fTre streker. Samme merke som i loggen. Se på kretsen – den kan stoppe veggklokka uten å stoppe serveren.",
+                "§8[NERDOMEGA] §fDet forklarer hvordan tidslinjen kunne manipuleres. Det forteller ikke hvem som sto bak.",
+                "§8[NERDOMEGA] §fNå trenger du operatørprotokollen. Den gamle nøkkelen kan fortelle hvem som hadde tilgang.");
+            case "hms:operator_ledger" -> List.of(
+                "§8[ROCKTHATCLOCK] §f04-17 var en overgangsnøkkel. Ikke forveksle en nøkkel med et menneske.",
+                "§8[ROCKTHATCLOCK] §fProtokollen viser en overføring før den varslede gjennomgangen. Det er ikke bevis på drap.",
+                "§8[ROCKTHATCLOCK] §fDu har fortsatt ikke sett hele bildet. Finn meldingen som advarer om det første klokkeslettet.");
+            case "hms:melding" -> List.of(
+                "§8[ROCKTHATCLOCK] §fEn avbrutt melding. Den ber deg kontrollere tidsstempelet, ikke anklage noen.",
+                "§8[ROCKTHATCLOCK] §fJeg vil gjerne se hva du mener at dette beviser.",
+                "§8[ROCKTHATCLOCK] §fNår du har satt sammen tidslinjen, kan vi snakke uten flere mellomledd.");
+            default -> List.of("§8[" + npcId.toUpperCase(java.util.Locale.ROOT) + "] §fJeg har lest dokumentet. Det bekrefter et spor, men ikke hele forklaringen.");
+        };
+        ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
+            player.serverLevel().dimension().location().toString(), player.blockPosition()));
+    }
+
     public static boolean startFinale(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return false;
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
