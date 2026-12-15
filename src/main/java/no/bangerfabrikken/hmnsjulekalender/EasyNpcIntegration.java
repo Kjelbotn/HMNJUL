@@ -201,7 +201,7 @@ public final class EasyNpcIntegration {
         if (configured > 0) {
             source.sendSuccess(() -> Component.literal(
                 "§aKoblet " + configured + " Easy NPC-karakter(er) til Julemysteriet. "
-                    + "De er nå skjult for spillere uten aktiv /jul-modus, og har fått en startdialog dersom de manglet dialog."), false);
+                    + "Gamle mysteriedialoger er erstattet med den aktive historien. Figurene er skjult uten aktiv /jul-modus."), false);
         }
         if (ignored > 0 || configured == 0) {
             source.sendFailure(Component.literal(
