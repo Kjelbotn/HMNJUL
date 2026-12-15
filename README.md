@@ -1,6 +1,6 @@
 # HMNs Julekalender – Hvem drepte HMS?
 
-**Versjon 1.0.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
+**Versjon 1.1.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
 Full administratorhåndbok ligger i [`docs/ADMIN_HANDBOOK.md`](docs/ADMIN_HANDBOOK.md). Den kan også gis i spillet med `/jul admin bok oppsett`.
 
@@ -17,7 +17,7 @@ De åtte tidligere tilleggsstedene er nå flettet inn i hovedhistorien: politist
 - Easy NPC Config UI 7.22.2 anbefales
 - FTB Chunks er valgfritt
 
-Byggfil: `hmns_julekalender-1.0.0.jar`.
+Byggfil: `hmns_julekalender-1.1.0.jar`.
 
 ## Spillerflyt
 
