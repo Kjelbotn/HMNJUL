@@ -3,7 +3,7 @@
 **HMNs Julekalender 1.1.0**  
 Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Easy NPC Core 7.22.2
 
-Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg.
+Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg. Historien har sju dramatiske akter, men spillet viser seks progresjonskapitler. Se den kanoniske historien for koblingen mellom dem.
 
 > **Viktig:** Ta backup av verden før du setter opp bevis, props eller NPC-er. Gjør først hele oppsettet i en kopi av produksjonsverdenen.
 
@@ -158,7 +158,7 @@ Ekstra NPC-kopier er ikke nødvendige. Hvis du vil redusere løping, kan du plas
 3. Gi den gjerne paper eller written_book som synlig rekvisitt, eller legg en papirlapp på skrivebordet.
 4. Bind den med `/jul admin npc bind <targets>`.
 
-Når en Easy NPC med navnet HMS bindes, setter modden automatisk sovende/liggende pose, slår av AI, gjør figuren taus og skjuler den for spillere uten aktiv mysterimodus. HMS-kroppen er **ikke** en samtale-NPC. Ikke bind kroppen som RockThatClock.
+Når en Easy NPC med navnet HMS bindes, setter modden automatisk sovende/liggende pose, slår av AI, gjør figuren taus og skjuler den for spillere uten aktiv mysterimodus. Dette er en **stedfortrederfigur** som skal se ut som åstedets kropp. Den er ikke en separat drept HMS-person: i fasiten avsløres det at RockThatClock var HMS, og at han iscenesatte identitetens død. HMS-figuren er **ikke** en samtale-NPC. Ikke bind den som RockThatClock.
 
 Det virkelige hovedbeviset ved åstedet er den virtuelle bevismarkøren for **hms_logg**. En fysisk papirrekvisitt er bare visuell scenografi og skal ikke erstatte bevismarkøren.
 
@@ -202,7 +202,7 @@ Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesif
 
 ## 8. Plasser de 10 obligatoriske hovedbevisene
 
-Den omarbeidede historien bruker **ti obligatoriske hovedbevis**. Eldre bevis-ID-er finnes fortsatt i katalogen av hensyn til bakoverkompatibilitet, men de er valgfrie ekstraspor og skal ikke kreves for å fullføre saken.
+Den omarbeidede historien bruker **nøyaktig ti bevis-ID-er totalt**. Den gamle beviskatalogen og de gamle samleoppdragene er fjernet fra den aktive modden. Det finnes ingen valgfrie ekstraspor eller ekstra bevis-ID-er i denne historien. Bruk bare de ti ID-ene i tabellen nedenfor.
 
 Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige kistemarkører. De vises bare for spillere som har låst opp det aktuelle sporet.
 
