@@ -335,4 +335,22 @@ public final class MysteryHardeningGameTests {
     }
 
 
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "chat_transcript")
+    public static void playerChatTranscriptSurvivesSavedDataRoundTrip(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        var level = helper.getLevel();
+        MysterySavedData data = MysterySavedData.get(level);
+        data.recordChatLine(player, "§8[NERDOMEGA] §fDette er et lagret samtalespor.");
+        CompoundTag serialized = data.save(new CompoundTag(), level.registryAccess());
+        MysterySavedData reloaded = MysterySavedData.load(serialized, level.registryAccess());
+        if (!reloaded.chatTranscriptFor(player).contains(
+            "§8[NERDOMEGA] §fDette er et lagret samtalespor.")) {
+            throw new AssertionError("The player's NPC conversation transcript was not saved.");
+        }
+        helper.succeed();
+    }
+
+
 }
