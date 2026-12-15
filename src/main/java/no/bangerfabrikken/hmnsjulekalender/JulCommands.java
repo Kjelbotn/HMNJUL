@@ -18,7 +18,11 @@ public final class JulCommands {
             .then(Commands.literal("luke").executes(c -> MysteryService.showEpisode(c.getSource())))
             .then(Commands.literal("koordinater").executes(c -> MysteryService.showNextCoordinates(c.getSource())))
             .then(Commands.literal("tips").executes(c -> MysteryService.tips(c.getSource())))
-            .then(Commands.literal("samtaler").executes(c -> MysteryService.showConversationLog(c.getSource())))
+            .then(Commands.literal("samtaler")
+                .executes(c -> MysteryService.showConversationLog(c.getSource()))
+                .then(Commands.argument("side", IntegerArgumentType.integer(1, 4))
+                    .executes(c -> MysteryService.showConversationLog(
+                        c.getSource(), IntegerArgumentType.getInteger(c, "side")))))
             .then(Commands.literal("back").executes(c -> ArenaTravelService.back(c.getSource())))
             .then(Commands.literal("bp")
                 .then(Commands.literal("classic").executes(c -> ArenaTravelService.travel(c.getSource(), "classic")))
