@@ -85,13 +85,14 @@ public final class EasyNpcIntegration {
             String[] pair = condition.customData().split(":", 2);
             if (pair.length != 2) return false;
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            return data.hasEvidence(player, pair[1])
+            return JulModeService.isActive(player)
+                && data.hasEvidence(player, pair[1])
                 && !data.hasEvidenceDelivery(player, pair[0], pair[1]);
         });
         ConditionRegistry.register(PRESENTED_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
             String[] pair = condition.customData().split(":", 2);
-            return pair.length == 2
+            return JulModeService.isActive(player) && pair.length == 2
                 && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
         });
         ConditionRegistry.register(SCENE_WAYPOINT_CONDITION, (condition, player, npcContext) -> {
@@ -128,6 +129,11 @@ public final class EasyNpcIntegration {
         });
         ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.size() < 2) return;
+            if (!JulModeService.isActive(player)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Start etterforskningen med /jul før du leverer dokumenter."), true);
+                return;
+            }
             String npcId = arguments.get(0);
             String evidenceId = arguments.get(1);
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
