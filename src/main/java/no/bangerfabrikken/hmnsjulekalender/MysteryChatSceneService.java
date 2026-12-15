@@ -85,11 +85,11 @@ public final class MysteryChatSceneService {
         List<String> lines = switch (npcId + ":" + topicIndex) {
             case "proximozz:0" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør hvorfor klagen fra celle to ble lukket.",
-                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. Klagen beskrev en inspeksjon uten dokumentert grunnlag.",
+                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. En svært effektiv prosedyre – hvis målet var å gjøre alt feil.",
                 "§8[PROXMIOZZ] §fJeg visste at HMS gikk for langt, men lot saken dø. Det var korrupsjon forkledd som effektiv saksbehandling.");
             case "proximozz:1" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om rakettene mot HMS HQ.",
-                "§8[PROXMIOZZ] §fJeg skjøt dem mot ytterveggen etter en av inspeksjonene. Jeg ville skremme ham og markere at folk var lei.",
+                "§8[PROXMIOZZ] §fJeg skjøt dem mot ytterveggen etter en av inspeksjonene. Jeg kalte det en kontrollert demonstrasjon. Det var en elendig unnskyldning.",
                 "§8[PROXMIOZZ] §fJeg rapporterte det ikke og ryddet opp etterpå. Det var mitt ansvar. Men rakettene beviser ikke at jeg var i fjerde etasje da HMS døde.");
             case "proximozz:2" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om nøkkel 04-17.",
@@ -97,16 +97,16 @@ public final class MysteryChatSceneService {
                 "§8[PROXMIOZZ] §fDet betyr at vi ikke kan stole på at nøkkelen faktisk var levert tilbake – men det forteller oss ikke hvem som bar den.");
             case "nerdomega:0" -> List.of(
                 "§8[NERDOMEGA] §fDu ber ham skille mellom fakta og teorier.",
-                "§8[NERDOMEGA] §fFakta er det vi kan kontrollere: klagen, loggen, pakken og betalingene. Teorien min er hvem som sto bak.",
+                "§8[NERDOMEGA] §fFakta er det vi kan kontrollere: klagen, loggen, pakken og betalingene. Faen heller, teorien min er hvem som sto bak.",
                 "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke la meg – eller noen andre – hoppe fra et spor til en dom.");
             case "nerdomega:1" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
                 "§8[NERDOMEGA] §fHan teleporterte meg inn til inspeksjoner, åpnet kistene mine og gikk gjennom inventaret uten å vise til et konkret regelbrudd.",
-                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige.");
+                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var faen meg ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige.");
             case "nerdomega:2" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hva NORDLYS-17 betyr.",
                 "§8[NERDOMEGA] §fDet går igjen i loggen, manifestet og regnskapet. Det er en dokumentert forbindelse mellom transporten og betalingen.",
-                "§8[NERDOMEGA] §fR.K. står i regnskapet, men det er en kode – ikke et navn. Vi trenger nøkkelprotokollen før vi peker på noen.");
+                "§8[NERDOMEGA] §fR.K. står i regnskapet, men det er en kode – ikke et navn. Jeg nekter å kalle initialer for en jævla tilståelse.");
             case "lfpsas:0" -> List.of(
                 "§8[LFPSAS] §fDu spør hva hun så den kvelden.",
                 "§8[LFPSAS] §fJeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen.",
