@@ -174,6 +174,8 @@ public final class MysterySavedData extends SavedData {
 
     public UUID evidenceFrame(String evidenceId) { return evidenceFrames.get(evidenceId); }
 
+    public Set<String> evidenceFrameIds() { return Set.copyOf(evidenceFrames.keySet()); }
+
     public boolean clearEvidenceFrame(String evidenceId) {
         boolean changed = evidenceFrames.remove(evidenceId) != null;
         if (changed) setDirty();
@@ -622,7 +624,7 @@ public final class MysterySavedData extends SavedData {
             CompoundTag entry = evidenceFrameList.getCompound(i);
             String evidenceId = entry.getString("Id");
             try {
-                if (!migrateStory && EvidenceCatalog.get(evidenceId).isPresent()) {
+                if (!entry.getString("Frame").isBlank()) {
                     data.evidenceFrames.put(evidenceId, UUID.fromString(entry.getString("Frame")));
                 }
             } catch (IllegalArgumentException ignored) { }
