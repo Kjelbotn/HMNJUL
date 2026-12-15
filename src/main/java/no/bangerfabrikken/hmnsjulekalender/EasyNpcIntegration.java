@@ -126,10 +126,9 @@ public final class EasyNpcIntegration {
             }
         });
         ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
-            if (player == null || arguments.size() < 3) return;
+            if (player == null || arguments.size() < 2) return;
             String npcId = arguments.get(0);
             String evidenceId = arguments.get(1);
-            String interviewId = arguments.get(2);
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
             String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
             if (expectedRecipient == null || !expectedRecipient.equals(npcId)) {
@@ -140,7 +139,6 @@ public final class EasyNpcIntegration {
             if (!data.hasEvidence(player, evidenceId)) return;
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
-            data.recordInterview(player, interviewId);
             // The named Easy NPC dialog only confirms registration and points to chat.
             // The full reaction is delivered as timed, replayable chat messages.
             notifyChapterAdvance(player, previousChapter);
@@ -721,51 +719,31 @@ public final class EasyNpcIntegration {
         switch (npcId) {
             case "proximozz" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "cell_report",
-                    "Jeg fant klagen fra celle to.",
-                    
-                    "cell_report");
+                    "Jeg fant klagen fra celle to.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "sjopiratskip_manifest",
-                    "Jeg fant manifestet fra sjørøverskipet.",
-                    
-                    "sjopiratskip_manifest");
+                    "Jeg fant manifestet fra sjørøverskipet.");
             }
             case "nerdomega" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.",
-                    
-                    "hms_logg");
+                    "Jeg fant vedlikeholdsloggen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "casino_regnskap",
-                    "Jeg fant regnskapssiden fra casinoet.",
-                    
-                    "casino_regnskap");
+                    "Jeg fant regnskapssiden fra casinoet.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "clockwork_note",
-                    "Jeg fant kalibreringslappen bak veggklokken.",
-                    
-                    "clockwork_note");
+                    "Jeg fant kalibreringslappen bak veggklokken.");
             }
             case "lfpsas" -> addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
-                "Jeg fant vitnenotatet ditt.",
-                
-                "vitne_notat");
+                "Jeg fant vitnenotatet ditt.");
             case "xapham" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
-                    "Jeg fant skissen av servicegangen.",
-                    
-                    "skisse");
+                    "Jeg fant skissen av servicegangen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "leveranse",
-                    "Jeg fant leveringskvitteringen.",
-                    
-                    "leveranse");
+                    "Jeg fant leveringskvitteringen.");
             }
             case "hms" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "operator_ledger",
-                    "Jeg fant operatørprotokollen.",
-                    
-                    "operator_ledger");
+                    "Jeg fant operatørprotokollen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
-                    "Jeg fant den avbrutte meldingen.",
-                    
-                    "melding");
+                    "Jeg fant den avbrutte meldingen.");
             }
             default -> { }
         }
@@ -801,7 +779,7 @@ public final class EasyNpcIntegration {
 
     private static void addEvidenceTopic(
         DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
-        String evidenceId, String question, String interviewSuffix) {
+        String evidenceId, String question) {
         String label = "jul_evidence_" + evidenceId;
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
 
@@ -832,8 +810,7 @@ public final class EasyNpcIntegration {
         ActionDataSet actions = new ActionDataSet();
         actions.add(new ActionDataEntry(
             ActionDataType.CUSTOM,
-            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId + " "
-                + npcId + "_" + interviewSuffix));
+            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId));
         actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
         DialogButtonEntry deliver = new DialogButtonEntry(
             "Legg fram dokument: " + question.replace("Jeg fant ", ""),
