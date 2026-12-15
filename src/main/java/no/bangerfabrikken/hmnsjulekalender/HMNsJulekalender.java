@@ -27,6 +27,7 @@ public final class HMNsJulekalender {
         @SubscribeEvent
         public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
+                ClaimAccessService.recoverTemporaryBypass(player);
                 JulModeService.recoverTemporaryWorldChanges(player.getServer());
                 JulModeService.recoverInventory(player);
                 MysteryService.grantFinalReward(player);
