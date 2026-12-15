@@ -58,7 +58,7 @@ public final class MysteryChatSceneService {
         }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
-                "§7En annen samtale pågår. Vent til den er ferdig før du starter en bevisreaksjon."), false);
+                "§7En annen samtale pågår. Vent til den er ferdig."), false);
             return;
         }
         List<String> lines = switch (npcId + ":" + evidenceId) {
@@ -114,12 +114,12 @@ public final class MysteryChatSceneService {
         if (player == null || !JulModeService.isActive(player)) return false;
         if (!EasyNpcIntegration.isNpcUnlocked(player, npcId)) {
             player.displayClientMessage(Component.literal(
-                "§7Du har ikke kommet langt nok i etterforskningen til å stille dette spørsmålet."), true);
+                "§7Du har ikke låst opp denne personen ennå."), true);
             return false;
         }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
-                "§7En annen samtale pågår. Vent til den er ferdig før du stiller et nytt spørsmål."), false);
+                "§7En annen samtale pågår. Vent før du spør igjen."), false);
             return false;
         }
         List<String> lines = switch (npcId + ":" + topicIndex) {
@@ -185,12 +185,12 @@ public final class MysteryChatSceneService {
         if (player == null || !JulModeService.isActive(player)) return false;
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             player.displayClientMessage(Component.literal(
-                "§7RockThatClock ser på bevisene dine. «Du har fortsatt ikke satt sammen hele tidslinjen.»"), false);
+                "§7RockThatClock: «Du mangler fortsatt deler av tidslinjen.»"), false);
             return false;
         }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
-                "§7En annen samtale pågår. Vent til den er ferdig før du starter finalekonfrontasjonen."), false);
+                "§7En annen samtale pågår. Vent før finalen starter."), false);
             return false;
         }
         List<String> lines = List.of(
