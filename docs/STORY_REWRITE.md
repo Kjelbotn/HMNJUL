@@ -1,66 +1,99 @@
-# Ny historie: Hvem drepte HMS?
+# Hvem drepte HMS? – full omarbeiding
 
-## Kanon
-RockThatClock drepte HMS. RockThatClock var selv HMS; han tok livet av HMS-identiteten/personen som kunne avsløre maktmisbruket, iscenesatte åstedet og skjulte forbindelsen for å beholde rettigheter og kontroll. Dette er et faktisk drap i historien, ikke bare en profiloverføring. I finalen skal han si rett ut: «Jeg drepte HMS.»
+Dette dokumentet er den kanoniske fortellingen for ombyggingen. Det erstatter tidligere utkast som krevde 20 hovedbevis, 21 leveringer og 20 deduksjoner. Slike mengdekrav er ikke en del av den nye historien.
 
-## Premiss og tone
-HMS var korrupt. Han brukte administratorrettigheter som privat politi: ugyldige inspeksjoner, teleportering inn i spilleres baser, gjennomgang av kister og inventar, trusler om å stenge tilganger og selektiv håndheving av regler. En varslet gjennomgang av gamle inspeksjonslogger truet med å avsløre ham. RockThatClock valgte å drepe HMS og skjule hvem han var.
+## Premiss og fasit
 
-NerdOmega hadde rett i hovedsaken, men ikke i alle teoriene sine. Proxmiozz visste om maktmisbruket og lot det skje; han er selv korrupt. Han sendte raketter mot HMS HQ og forsøkte å skjule det. Xapham flyttet en pakke uten å vite hva den inneholdt. LFPSAS, som er kvinne, observerte lys, en skikkelse og en metallport, men kan ikke identifisere noen.
+HMS er funnet død på kontoret sitt i fjerde etasje på HMS HQ. HMS misbrukte administratorrettighetene sine systematisk: han teleporterte spillere til inspeksjoner, åpnet baser og inventar, truet med å fjerne tilganger og brukte uklare regler selektivt. Klager ble lagt bort.
 
-## Karakterbuer
-- **HMS:** autoritær, manipulerende, overbevist om at maktmisbruk var nødvendig orden.
-- **RockThatClock:** rolig og beregnende; forsvarer HMS fordi han forsvarer seg selv. I finalen tilstår han drapet uten anger.
-- **NerdOmega:** paranoid, konspiratorisk, grov i språket, men skarp og med reelle bevis. Spilleren må skille fakta fra teorier. Han innrømmer å ha hentet logger ulovlig.
-- **Proxmiozz:** selvhøytidelig, litt dum og glad i store ord; misbruker politimakten, dekker over rakettangrepet og lot HMS fortsette.
-- **LFPSAS:** varm, forsiktig og observant. HMS gjorde også små, ydmykende «inspeksjoner» hos henne. Hun forteller bare det hun faktisk så.
-- **Xapham:** teknisk, nøktern og samvittighetsfull. Han ble brukt som uvitende mellomledd og må velge å fortelle sannheten.
+RockThatClock var HMS – mannen bak HMS-navnet og kontrollsystemet. Da en uavhengig gjennomgang truet med å avsløre overgrepene og ta fra ham makten, drepte han HMS og iscenesatte dødsfallet for å skjule forbindelsen og beholde kontrollen. Dette skal behandles som et faktisk drap i fortellingen, ikke bare en profiloverføring. I finalen sier han tydelig: **«Jeg drepte HMS.»**
 
-## Historie i sju akter
-1. **Et dødsfall med hull:** Proxmiozz presenterer saken, men en endret vaktliste og en lukket klage viser at politiets versjon ikke er pålitelig.
-2. **Mannen ingen trodde:** NerdOmega viser en konkret ugyldig inspeksjon. En uavhengig logg bekrefter at den fant sted. Han skiller mellom det han kan bevise og det han mistenker.
-3. **Politiet var ikke uskyldig:** Proxmiozz innrømmer at han lot HMS fortsette og manipulerte rapporter. Rakettangrepet var ikke en legitim operasjon.
-4. **Vitnet i snøen:** LFPSAS beskriver lys, skikkelse, metallport og usikkert klokkeslett. Hun gir retning og tidsrom, aldri et ansikt.
-5. **Forsendelsen:** Xaphams skisse, kvittering, manifest og delbetalinger viser en planlagt skjult transport. Xapham var uvitende; Proxmiozz kjente til deler av den.
-6. **Den gamle identiteten:** Nøkkel 04-17, R.K.-merket, profiloverføringen og klokkekretsen peker mot RockThatClock. Han forsøker å så tvil og skyve mistanken mot NerdOmega.
-7. **Tilståelsen:** Spillerne legger fram tidslinjen. RockThatClock innrømmer at han drepte HMS for å hindre at inspeksjonene ble avslørt og for å beholde kontrollen. Han mener fortsatt at HMS hadde rett i måten serveren ble styrt på.
+Han angrer ikke. Han mener fortsatt at HMS hadde rett i måten serveren ble styrt på. Han tok livet av HMS, men forsøkte å bevare makten og ideologien.
 
-Siste linje: **«HMS er død. Men makten han bygde, døde ikke med ham.»**
+## Karakterer
 
-## Foreslått kjernebevis (maks 12)
-1. NerdOmegas inspeksjonsklage – konkret overtramp.
-2. Original serverlogg – bekrefter inspeksjonen og viser endringer i rapporten.
-3. Proxmiozz sin lukkede politisak – viser at klagen ble lagt bort.
-4. LFPSAS sitt vitnenotat – lys, lyd og retning, ingen identifikasjon.
-5. Xaphams endrede plantegning – servicegangsruten ble lagt til senere.
-6. Forsendelseskvittering og manifest – samme pakke via vekt, tau og rute.
-7. Casinoets delbetalinger – transporten ble skjult fra ordinær protokoll.
-8. Proxmiozz sin rakettrapport/fjernede rester – viser hans korrupsjon og tilstedeværelse.
-9. Klokkekretsens kalibreringsnotat – forklarer hvordan tidslinjen kunne manipuleres.
-10. Operatørprotokoll 04-17 – knytter HMS-profilen til R.K. og overføringen før kontrollen.
-11. NerdOmegas backup med endringshistorikk – viser hva som ble fjernet, men også hans ulovlige innhenting.
-12. RockThatClocks siste motsetning/melding – lukker identitets- og motivkjeden; tilståelsen kommer i scenen.
+- **RockThatClock:** kontrollert, høflig og beregnende. Forsvarer HMS sine metoder fordi han forsvarer seg selv. Avviser mistanker og forsøker å få spilleren til å tvile. Ingen tilståelse før finalescenen.
+- **NerdOmega:** konspiratorisk, mistenksom og grov i språket. Banner fritt. Har rett i at HMS misbrukte makten og at klagen ble begravd, men flere av teoriene hans går lenger enn bevisene. Han må skille mellom fakta og mistanke.
+- **Proxmiozz:** selvhøytidelig, pompøs og ikke spesielt smart. Bruker politisjargong feil og forsøker å gjøre tabber til «operative vurderinger». Han er likevel reelt korrupt: kjente til HMS sitt maktmisbruk, lukket klager og skjulte rakettangrepet mot HMS HQ.
+- **LFPSAS:** kvinne. Varm, forsiktig og observant. Hun så lys, en skikkelse, hørte metall mot metall og la merke til feil klokkeslett. Hun så ikke ansiktet og skal aldri identifisere morderen.
+- **Xapham:** teknisk, presis og konfliktsky. Han flyttet en forseglet pakke etter en beskjed, uten å vite innholdet. Han må få en troverdig grunn til å innrømme det, og spillerne må skille mellom handling og kunnskap.
 
-Gamle ID-er kan gjenbrukes, men ubrukte gamle funn må gjøres valgfrie eller fjernes fra setup-kravene.
+## Historien i sju akter
+
+1. **Et åsted som ikke stemmer:** Proxmiozz vil lukke saken raskt. HMS-loggen viser aktivitet i fjerde etasje, NORDLYS-17 og en administrativ overføring.
+2. **Klagen som ble begravd:** NerdOmega viser en konkret ugyldig inspeksjon. Serverloggen bekrefter den. Proxmiozz lukket klagen etter muntlig beskjed og må konfronteres.
+3. **Vitnet i snøen:** LFPSAS beskriver lys, en urørlig skikkelse, metallisk lyd og en klokke som gikk feil. Hun kan gi et tidsrom og en retning, ikke et navn.
+4. **Pakken ingen ville eie:** Xapham innrømmer å ha flyttet en forseglet pakke. Kvittering og skipsmanifest kobles gjennom vekt og blå tauende. Manifestet nevner HMS-navneplate, operatørnøkkel og NORDLYS-17.
+5. **Pengene og rakettene:** Casinoets delbetalinger viser skjult betaling til «R.K.», men koden identifiserer ingen alene. Proxmiozz må innrømme at han skjøt raketter mot HMS HQ og skjulte rapporten.
+6. **Klokken og den gamle nøkkelen:** Kalibreringslappen viser hvordan veggklokken kunne stoppes mens serverloggen fortsatte. Operatørprotokollen knytter 04-17 til HMS og R.K., viser overføring før etterkontroll og inneholder navnefragmentet «Rock…Clock». RockThatClock blir konfrontert, men tilstår ikke.
+7. **Den siste forklaringen:** Spilleren legger fram tidslinjen. RockThatClock innrømmer drapet og forklarer motivet. Han forsvarer fortsatt HMS sitt autoritære styre.
+
+Siste replikk: **«HMS er død. Men makten han bygde, døde ikke med ham.»**
+
+## Obligatoriske bevis – ti, ikke tjue
+
+| ID | Funksjon i historien |
+|---|---|
+| `hms_logg` | Starter saken. Viser aktivitet, NORDLYS-17 og overføring. |
+| `cell_report` | NerdOmegas konkrete klage og politiets tildekking. |
+| `vitne_notat` | LFPSAS sin observasjon og usikre tidsrom. |
+| `skisse` | Xaphams endrede rute gjennom servicegangen. |
+| `leveranse` | Kvittering for pakken på 17,4 kg og blått tau. |
+| `sjopiratskip_manifest` | Samme pakke, innhold og NORDLYS-17. |
+| `casino_regnskap` | Skjult betaling og R.K.-merket. |
+| `clockwork_note` | Metoden for å manipulere veggklokken. |
+| `operator_ledger` | Nøkkel 04-17, HMS/R.K. og overføring før kontrollen. |
+| `melding` | Siste tidsadvarsel som får spillerne til å kontrollere tidslinjen. |
+
+Andre eksisterende bevis kan beholdes som valgfrie ekstraspor. De skal ikke blokkere kapitler, NPC-opplåsing, teorilevering eller finalen.
 
 ## Bevisjournal
-- Funn registreres automatisk per spiller.
-- `/jul bevis` grupperer bevis etter tema: maktmisbruk, politi, vitner, transport og identitet.
-- `/jul bevis <id>` viser hva dokumentet beviser, hva det ikke beviser og mulige koblinger.
-- NPC-leveringer registreres i journalen og gir karakterspesifikke reaksjoner.
-- Spilleren kobler bevis i en «Sammenhenger»-del. Systemet gir tilbakemelding på støttet, mulig eller spekulativ forbindelse.
-- Feil teori sletter ingenting og låser ikke spilleren ute.
-- Viktig informasjon skal kunne leses på nytt; den skal ikke bare finnes i forbigående chat.
 
-## Sekvensiell chat
-Dialogscener skal vises som separate chatmeldinger i fast rekkefølge, spiller-spesifikt, med **4 500 ms** mellom meldingene. Bruk serverens tick-planlegging, aldri Thread.sleep eller blokkering av servertråden. Bare én scene per spiller kan kjøre om gangen. Avbryt trygt ved logout, dimensjonsbytte, for stor avstand eller /jul leave. Ingen kø skal overleve en avbrutt scene. Spilleren må kunne lese siste scene på nytt fra journal/kommando.
+Hvert bevis lagres per spiller. Spilleren skal kunne lese det på nytt og se:
+- hva dokumentet faktisk viser,
+- hva det ikke beviser,
+- hvilke andre funn det kan sammenlignes med,
+- hvem det skal leveres til og hvorfor.
 
-Eksempel NerdOmega:
-1. «Lukk døra. Helt igjen. Jeg vil ikke at den jævla korridoren skal høre dette.»
-2. «HMS kalte det inspeksjoner. Jeg kaller det at en fyr med OP gikk gjennom livet mitt som om han eide det.»
-3. «Han teleporterte meg inn, åpnet kistene mine og krevde at jeg forklarte ting som ikke var regelbrudd.»
-4. «Og da jeg klagde? Proxmiozz lukket saken. To korrupte idioter som passet på hverandre.»
-5. «Jeg har bevis. Jeg har også teorier. Ikke bland de to, for faen.»
+Levering til NPC skal utløse en særskilt reaksjon som gir ny informasjon, innrømmer noe, motsier en tidligere forklaring eller gir en konkret neste handling. «Takk for dokumentet» er ikke en tilstrekkelig reaksjon.
 
-## Akseptanse
-Maks 12 obligatoriske hovedbevis; alle leder til en konkret handling. LFPSAS omtales konsekvent som kvinne. RockThatClock tilstår eksplisitt drapet. Chat bruker fast rekkefølge og 4,5 sekunders pause, kan avbrytes og gjenopptas trygt. Journalen viser funn, leveringer og uløste koblinger. Alt kan fullføres samme dag.
+Feil teori eller kobling sletter ingenting og låser ikke spilleren ute. Gi et hint og la spilleren prøve igjen.
+
+Saksoversikten skal være en enkel tidslinje og vise fem hovedkoblinger:
+1. klage → tildekking,
+2. vitne → tidsrom,
+3. pakke → manifest,
+4. betaling → R.K.-merke,
+5. klokke/nøkkel → RockThatClock.
+
+Ikke krev 20 deduksjonsquizzer eller seks obligatoriske avhørsvalg.
+
+## Sekvensielle chat-scener
+
+Hovedhistorien skal vises som separate chatmeldinger, ikke én lang NPC-dialogboks. Det skal være 4 500 ms mellom meldingene. Bruk serverens tick-planlegging; aldri `Thread.sleep` eller blokkering av servertråden.
+
+- Én aktiv scene per spiller.
+- Avbryt ved logout, `/jul leave`, dimensjonsbytte eller for stor avstand fra scenestedet.
+- En avbrutt scene skal kunne startes på nytt.
+- Viktige scener skal kunne leses igjen i saksjournalen.
+- Vanlige spørsmål og valg kan fortsatt være i EasyNPC-menyen; hovedfortellingen skal gå i chat.
+
+## Krav til implementasjonen
+
+1. Endre progresjonen til de ti obligatoriske bevisene over.
+2. Fjern gamle 20/21/20/6-krav fra status, saksmappe, teorilevering, NPC-opplåsing og oppsettssjekk.
+3. Behold gamle clue-ID-er som valgfrie der det er bakoverkompatibelt; de skal ikke være nødvendige for fullføring.
+4. Oppdater alle bevisbeskrivelser, leveringsreaksjoner, objective-tekster og admin-oppsett så de beskriver samme historie.
+5. Implementer sceneavspilling i chat med 4,5 sekunders intervall og sikker avbrytelse.
+6. Finalen må være en faktisk scene med RockThatClocks eksplisitte tilståelse.
+7. Test med ny spiller, eksisterende SavedData, flere spillere samtidig, avbrutt scene, gjentatt scene, alle clue-placeringer og full gjennomspilling.
+
+## Viktig kontinuitet
+
+- Ikke avslør RockThatClock før siste akt.
+- Ikke la NerdOmega vite mer enn bevisene hans støtter.
+- Ikke la LFPSAS identifisere noen hun ikke så.
+- Ikke gjør Xapham til medskyldig; han flyttet pakken uten å vite innholdet.
+- Ikke reduser Proxmiozz til ren komikk; korrupsjonen hans må få konsekvenser.
+- Ikke gjør gamle valgfrie lokasjoner til obligatoriske henteoppdrag.
+- Hele mysteriet skal kunne spilles samme dag.
