@@ -323,14 +323,15 @@ public final class ClaimAccessService {
      * block-break callback runs. Keep the narrowly-scoped bypass alive until the
      * virtual evidence handler consumes the break event, or expire it after 40 ticks.
      */
-    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onLeftClickBuriedEvidence(PlayerInteractEvent.LeftClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
         BlockState state = player.serverLevel().getBlockState(pos);
         if (!isShovel(player) || !isSupportedBuriedCover(state)
             || !isBuriedSearchBlock(player, pos)) return;
-        temporarilyEnableFtbBypass(player);
+        // Run after claim protection and allow the mining attempt to reach BreakEvent.
+        // BreakEvent is canceled below, so the shared cover block is never changed.
         event.setCanceled(false);
     }
 
@@ -360,9 +361,8 @@ public final class ClaimAccessService {
             return;
         }
 
-        // The short-lived bypass was enabled when the player began mining. FTB's
-        // protection listener has therefore already accepted this specific action.
-        // We still cancel the real block break below: the world cover is never removed.
+        // The left-click event was allowed after claim protection. Cancel the actual
+        // break here so the shared world cover remains intact for every player.
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.revealBuriedCache(player, evidenceId)) {
