@@ -214,7 +214,6 @@ public final class EasyNpcIntegration {
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
                 MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
-                notifyNextObjective(player);
             }
             notifyDeductionReactions(player);
         });
