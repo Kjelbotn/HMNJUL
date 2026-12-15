@@ -314,9 +314,8 @@ public final class ClaimAccessService {
     }
 
     /**
-     * FTB checks block-breaking protection when mining starts as well as when the
-     * block-break callback runs. Keep the narrowly-scoped bypass alive until the
-     * virtual evidence handler consumes the break event, or expire it after 40 ticks.
+     * Allow the mining attempt for a registered clue cover after claim protection runs.
+     * The later BreakEvent is canceled, so the shared world block is never removed.
      */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onLeftClickBuriedEvidence(PlayerInteractEvent.LeftClickBlock event) {
