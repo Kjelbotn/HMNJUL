@@ -353,7 +353,7 @@ Test `/bp` på en vanlig spillerkonto før arrangementet. BlockParty-reiser er i
 | `/jul bevis` | Viser bevisene spilleren har funnet. |
 | `/jul bevis <id>` | Leser et funnet dokument. |
 | `/jul sak` | Viser saksoversikten og de fem hovedkoblingene. |
-| `/jul samtaler` | Leser de siste NPC-meldingene fra din personlige samtalelogg. | |
+| `/jul samtaler [side]` | Leser NPC-meldingene fra din personlige samtalelogg, 40 per side. | |
 | `/jul sak velg <kobling> <a|b|c>` | Registrerer en av de fem hovedkoblingene. Spillerne kan også velge i chatten. |
 | `/jul teori` | Viser spillerens teori. |
 | `/jul teori <navn> <begrunnelse>` | Leverer en begrunnet teori når alle krav er fullført. |
