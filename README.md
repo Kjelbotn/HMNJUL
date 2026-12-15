@@ -100,7 +100,7 @@ Se [administratorhåndboken](docs/ADMIN_HANDBOOK.md) for nøyaktig romfordeling,
 
 Første oppstart med denne versjonen utfører en engangsmigrering av eldre SavedData:
 
-- Gamle bevisplasseringer, NPC-følgeruter, spillerprogresjon og tidligere fasit nullstilles.
+- Gamle bevisplasseringer, NPC-følgeruter, spillerprogresjon og tidligere fasit nullstilles. De fem historiske NPC-ene får nye dialogtrær når de lastes/bindes.
 - Gamle clue-ID-er og sesongoppdrag fjernes fra den aktive katalogen.
 - Gamle bevisrammer ryddes bort når verden synkroniseres.
 - Inventarbackup for gjenoppretting beholdes.
