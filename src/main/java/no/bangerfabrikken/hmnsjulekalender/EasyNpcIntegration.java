@@ -783,17 +783,7 @@ public final class EasyNpcIntegration {
     private static void addEvidenceTopic(
         DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
         String evidenceId, String question) {
-        String label = "jul_evidence_" + evidenceId;
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
-
-        String guidedAnswer = "<gold><bold>DOKUMENTET ER REGISTRERT</bold></gold>\n<dark_gray>"
-            + "Se chatten. " + npcName + " svarer i flere meldinger, med litt tid mellom hver. "
-            + "Reaksjonen blir lagret i saksjournalen. Bruk /jul luke hvis du trenger neste steg.";
-        DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
-        answer.setDialogButton(openDialogButton("Tilbake til listen over funn og dokumenter", "jul_evidence"));
-        answer.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(answer);
 
         DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
@@ -814,7 +804,8 @@ public final class EasyNpcIntegration {
         actions.add(new ActionDataEntry(
             ActionDataType.CUSTOM,
             RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
+        // Close the menu immediately so the timed NPC response is readable in chat.
+        actions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
         DialogButtonEntry deliver = new DialogButtonEntry(
             "Legg fram dokument: " + question.replace("Jeg fant ", ""),
             "jul_present_" + evidenceId, actions);
