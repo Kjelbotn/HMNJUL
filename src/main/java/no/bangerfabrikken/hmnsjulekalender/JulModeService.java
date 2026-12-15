@@ -80,6 +80,7 @@ public final class JulModeService {
         if (player == null) return;
         ACTIVE_PLAYERS.remove(player.getUUID());
         NPCSceneService.cancel(player);
+        MysteryChatSceneService.cancel(player);
         ClaimAccessService.onDisconnect(player);
         if (ACTIVE_PLAYERS.isEmpty()) {
             SESSION_DOOR_KEYS.clear();
