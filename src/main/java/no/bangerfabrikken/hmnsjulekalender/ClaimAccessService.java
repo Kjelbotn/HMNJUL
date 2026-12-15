@@ -345,8 +345,8 @@ public final class ClaimAccessService {
         // a chest packet for this player only; everyone else keeps seeing the original cover.
         event.setCanceled(true);
         player.displayClientMessage(Component.literal(
-            "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig kiste kommer til syne bare for deg. "
-                + "Høyreklikk kisten for å undersøke innholdet."), false);
+            "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig beviskasse kommer til syne bare for deg. "
+                + "Høyreklikk beviskassen for å undersøke innholdet."), false);
         VirtualEvidenceService.sync(player, true);
         VirtualEvidenceService.requestRefresh(player);
     }
