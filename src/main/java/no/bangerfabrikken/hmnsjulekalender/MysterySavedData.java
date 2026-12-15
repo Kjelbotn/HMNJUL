@@ -1,6 +1,5 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -40,9 +39,6 @@ public final class MysterySavedData extends SavedData {
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
-        private int unlockedEpisode = 1;
-        private String nextEpisodeDate = "";
-        private int lastEpisodeTeaser;
         private ListTag originalInventory;
         private int originalSelectedSlot = -1;
     }
@@ -155,34 +151,13 @@ public final class MysterySavedData extends SavedData {
      * Legacy-compatible progress mirror. Chapters are evidence-driven and may all be
      * completed in one session; the finale date is enforced separately by MysteryService.
      */
-    public int refreshUnlockedEpisode(ServerPlayer player, int storyEpisode, LocalDate today) {
-        if (player == null) return 1;
-        PlayerFile playerFile = file(player.getUUID());
-        int unlocked = Math.max(1, Math.min(5, storyEpisode));
-        if (unlocked > playerFile.unlockedEpisode || !playerFile.nextEpisodeDate.isBlank()) {
-            playerFile.unlockedEpisode = Math.max(playerFile.unlockedEpisode, unlocked);
-            playerFile.nextEpisodeDate = "";
-            setDirty();
-        }
-        return playerFile.unlockedEpisode;
-    }
 
-    public int unlockedEpisodeFor(ServerPlayer player) {
-        return player == null ? 1 : file(player.getUUID()).unlockedEpisode;
-    }
 
-    public String nextEpisodeDateFor(ServerPlayer player) {
-        return player == null ? "" : file(player.getUUID()).nextEpisodeDate;
-    }
 
-    public boolean markEpisodeTeaserShown(ServerPlayer player, int episode) {
-        if (player == null) return false;
-        PlayerFile playerFile = file(player.getUUID());
-        if (episode <= playerFile.lastEpisodeTeaser) return false;
-        playerFile.lastEpisodeTeaser = episode;
-        setDirty();
-        return true;
-    }
+
+
+
+
 
 
 
@@ -728,10 +703,6 @@ public final class MysterySavedData extends SavedData {
                 file.theory = entry.getString("Theory");
                 file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
-                int unlockedEpisode = entry.getInt("UnlockedEpisode");
-                file.unlockedEpisode = unlockedEpisode <= 0 ? 1 : Math.min(unlockedEpisode, 5);
-                file.nextEpisodeDate = entry.getString("NextEpisodeDate");
-                file.lastEpisodeTeaser = entry.getInt("LastEpisodeTeaser");
                 if (entry.contains("OriginalInventory", Tag.TAG_LIST)) {
                     file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
                     if (entry.contains("OriginalSelectedSlot", Tag.TAG_INT)) {
@@ -862,9 +833,6 @@ public final class MysterySavedData extends SavedData {
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
-            if (file.unlockedEpisode > 1) entry.putInt("UnlockedEpisode", file.unlockedEpisode);
-            if (!file.nextEpisodeDate.isBlank()) entry.putString("NextEpisodeDate", file.nextEpisodeDate);
-            if (file.lastEpisodeTeaser > 0) entry.putInt("LastEpisodeTeaser", file.lastEpisodeTeaser);
             if (file.originalInventory != null) {
                 entry.put("OriginalInventory", file.originalInventory.copy());
                 if (file.originalSelectedSlot >= 0 && file.originalSelectedSlot < 9) {
