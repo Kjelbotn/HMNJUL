@@ -2,7 +2,7 @@
 
 **Versjon 1.1.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
-Et julekrim-mysterium for FTB: HMN. Spillerne undersøker dødsfallet til HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
+Et julekrim-mysterium for FTB: HMN. Spillerne undersøker det tilsynelatende drapet på HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
 
 Den gamle clue-katalogen, de gamle samleoppdragene og de tidligere avhørsgrenene er fjernet. Det finnes bare én aktiv historie.
 
@@ -83,7 +83,7 @@ Byggfil: `hmns_julekalender-1.1.0.jar`.
 
 ## Administratoroppsett
 
-Ta backup av verden først. Opprett de fem samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Opprett HMS-kroppen separat i kontoret i fjerde etasje.
+Ta backup av verden først. Opprett de fem samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Opprett sceneskikkelsen HMS separat i kontoret i fjerde etasje.
 
 Plasser nøyaktig de ti bevisene i tabellen over med:
 
