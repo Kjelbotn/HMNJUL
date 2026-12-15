@@ -60,6 +60,7 @@ public final class JulModeService {
         ClaimAccessService.leave(player);
         restoreInventory(player);
         MysteryPropService.sync(player, true);
+        ObjectiveHudService.clear(player);
 
         // Mystery doors are the only registered world objects whose real block state
         // changes during play. Restore their original open/closed state after the last
