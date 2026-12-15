@@ -62,7 +62,7 @@ public final class MysteryChatSceneService {
             case "proximozz:cell_report" -> List.of(
                 "§8[PROXMIOZZ] §fFaen. Jeg lukket saken etter en muntlig beskjed. Ingen signerte returen.",
                 "§8[PROXMIOZZ] §fJeg kalte det en administrativ snarvei. Det var en jævla unnlatelse.",
-                "§8[PROXMIOZZ] §fFinn vitnet som var ute i snøen. Jeg vil vite om loggens tidspunkt stemmer.");
+                "§8[PROXMIOZZ] §fFinn vitnet i snøen. Sjekk om loggens tid stemmer.");
             case "lfpsas:vitne_notat" -> List.of(
                 "§8[LFPSAS] §fDet er mitt notat. Jeg så lys, hørte et klikk og så en skikkelse.",
                 "§8[LFPSAS] §fJeg så ikke ansiktet. Vær så snill, ikke skriv at jeg gjorde det.",
@@ -70,14 +70,14 @@ public final class MysteryChatSceneService {
             case "xapham:skisse" -> List.of(
                 "§8[XAPHAM] §fDen røde ruta finnes ikke i originalfilen. Den ble lagt til etterpå.",
                 "§8[XAPHAM] §fJeg burde ha spurt hvem som ba meg flytte den pakken.",
-                "§8[XAPHAM] §fFinn kvitteringen i varemottaket. Jeg kan sammenligne vekten med den senere frakten.");
+                "§8[XAPHAM] §fFinn kvitteringen. Jeg kan sammenligne vekten med manifestet.");
             case "xapham:leveranse" -> List.of(
-                "§8[XAPHAM] §fJa. Det var denne pakken jeg flyttet. Forseglingen var hel, og jeg åpnet den aldri.",
+                "§8[XAPHAM] §fJa, jeg flyttet pakken. Forseglingen var hel. Jeg åpnet den aldri.",
                 "§8[XAPHAM] §fDen veide 17,4 kilo. Jeg husker den blå tauenden fordi den hang fast i tralla.",
                 "§8[XAPHAM] §fManifestet har samme vekt og tau. Sjekk om det er samme kasse.");
             case "proximozz:sjopiratskip_manifest" -> List.of(
                 "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Dette er sannsynligvis den samme jævla kassa.",
-                "§8[PROXMIOZZ] §fMottakerfeltet er skåret bort. NORDLYS-17 ble holdt utenfor vanlig protokoll.",
+                "§8[PROXMIOZZ] §fMottakeren er fjernet. NORDLYS-17 ble skjult.",
                 "§8[PROXMIOZZ] §fRegnskapet på casinoet kan vise hvem som betalte for å skjule transporten.");
             case "nerdomega:casino_regnskap" -> List.of(
                 "§8[NERDOMEGA] §fTo delbetalinger, én referanse. Noen skjulte lasten.",
@@ -92,9 +92,9 @@ public final class MysteryChatSceneService {
                 "§8[ROCKTHATCLOCK] §fOverføringen skjedde før kontrollen. Det beviser ikke et drap.",
                 "§8[ROCKTHATCLOCK] §fDu mangler meldingen som advarer om det første klokkeslettet.");
             case "hms:melding" -> List.of(
-                "§8[ROCKTHATCLOCK] §fEn avbrutt melding. Den ber deg kontrollere tidsstempelet, ikke anklage noen.",
+                "§8[ROCKTHATCLOCK] §fMeldingen ber deg sjekke tidsstempelet – ikke anklage noen.",
                 "§8[ROCKTHATCLOCK] §fJeg vil gjerne se hva du mener at dette beviser.",
-                "§8[ROCKTHATCLOCK] §fNår du har satt sammen tidslinjen, kan vi snakke uten flere mellomledd.");
+                "§8[ROCKTHATCLOCK] §fSett sammen tidslinjen. Så snakker vi uten mellomledd.");
             default -> List.of("§8[" + npcId.toUpperCase(java.util.Locale.ROOT) + "] §fJeg har lest dokumentet. Det bekrefter et spor, men ikke hele forklaringen.");
         };
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
@@ -116,23 +116,23 @@ public final class MysteryChatSceneService {
                 "§8[PROXMIOZZ] §fJeg visste HMS gikk for langt. Jeg lot klagen dø. Det var korrupsjon.");
             case "proximozz:1" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om rakettene mot HMS HQ.",
-                "§8[PROXMIOZZ] §fJeg skjøt dem mot HMS HQ etter en inspeksjon. Jeg kalte det en demonstrasjon.",
+                "§8[PROXMIOZZ] §fJeg skjøt mot HMS HQ etter en inspeksjon. Kalte det en demonstrasjon.",
                 "§8[PROXMIOZZ] §fJeg skjulte det. Men rakettene plasserer meg ikke i fjerde etasje.");
             case "proximozz:2" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om nøkkel 04-17.",
-                "§8[PROXMIOZZ] §fJeg har sett nummeret i den gamle adgangssaken. Returen ble registrert uten signatur.",
+                "§8[PROXMIOZZ] §fJeg så nummeret i adgangssaken. Returen mangler signatur.",
                 "§8[PROXMIOZZ] §fReturen mangler signatur. Vi vet ikke hvem som bar nøkkelen.");
             case "nerdomega:0" -> List.of(
                 "§8[NERDOMEGA] §fDu ber ham skille mellom fakta og teorier.",
-                "§8[NERDOMEGA] §fFakta er klagen, loggen, pakken og betalingene. Hvem sto bak? Det er teorien min.",
+                "§8[NERDOMEGA] §fKlagen, loggen, pakken og betalingen er fakta. Resten er teori.",
                 "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke gjør et spor om til en dom.");
             case "nerdomega:1" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
                 "§8[NERDOMEGA] §fHMS teleporterte meg inn og åpnet kistene uten å vise et regelbrudd.",
-                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia. Men jeg kan ta feil om personen.");
+                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia – men jeg kan ta feil.");
             case "nerdomega:2" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hva NORDLYS-17 betyr.",
-                "§8[NERDOMEGA] §fNORDLYS-17 står i logg, manifest og regnskap. Det knytter transport og betaling.",
+                "§8[NERDOMEGA] §fNORDLYS-17 knytter loggen, manifestet og betalingen sammen.",
                 "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn. Det er ingen tilståelse.");
             case "lfpsas:0" -> List.of(
                 "§8[LFPSAS] §fDu spør hva hun så den kvelden.",
@@ -148,12 +148,12 @@ public final class MysteryChatSceneService {
                 "§8[XAPHAM] §fJeg åpnet den ikke. Jeg burde kontrollert avsenderen.");
             case "xapham:1" -> List.of(
                 "§8[XAPHAM] §fDu spør hvem som endret skissen.",
-                "§8[XAPHAM] §fDen røde ruta er ikke i originalfila. Den ble lagt til etter at jeg lagret grunnskissen.",
+                "§8[XAPHAM] §fDen røde ruta ble lagt til etter at jeg lagret originalskissen.",
                 "§8[XAPHAM] §fJeg kan vise forskjellen. Filhistorikken avslører ikke hvem som endret den.");
             case "hms:0" -> List.of(
                 "§8[ROCKTHATCLOCK] §fDu spør hvorfor han forsvarer HMS sine inspeksjoner.",
                 "§8[ROCKTHATCLOCK] §fServeren trengte kontroll. Reglene måtte håndheves.",
-                "§8[ROCKTHATCLOCK] §fHMS kunne være hard. Jeg mener fortsatt at serveren trengte den styringen.");
+                "§8[ROCKTHATCLOCK] §fHMS var hard. Jeg mener fortsatt at serveren trengte kontroll.");
             case "hms:1" -> List.of(
                 "§8[ROCKTHATCLOCK] §fDu spør om nøkkel 04-17.",
                 "§8[ROCKTHATCLOCK] §fGamle nøkler kan overleve en profiloverføring.",
@@ -182,18 +182,18 @@ public final class MysteryChatSceneService {
         List<String> lines = List.of(
             "§8[ROCKTHATCLOCK] §fDu har samlet papirene. Det betyr ikke at du forstår hva de viser.",
             "§8[ROCKTHATCLOCK] §fHMS holdt serveren samlet. Folk likte resultatene, ikke metodene.",
-            "§8[ROCKTHATCLOCK] §fInspeksjonene? De var nødvendige. Noen måtte sørge for at reglene betydde noe.",
+            "§8[ROCKTHATCLOCK] §fInspeksjonene var nødvendige. Noen måtte håndheve reglene.",
             "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Men ikke alle teoriene hans stemmer.",
             "§8[ROCKTHATCLOCK] §fProxmiozz skjulte sine handlinger. Xapham flyttet pakken uten å åpne den.",
             "§8[ROCKTHATCLOCK] §fDu fant pakken, betalingen, klokken og nøkkelen. Overføringen skjulte HMS.",
             "§8[ROCKTHATCLOCK] §fDu tror noen tok over et navn. Du er nær sannheten.",
             "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet, bygde systemet og ga ordrene.",
             "§8[ROCKTHATCLOCK] §fKroppen på kontoret var en stedfortreder. Den skulle lure dere.",
-            "§8[ROCKTHATCLOCK] §fIngen annen person døde. Jeg avsluttet HMS-identiteten og iscenesatte et drap.",
+            "§8[ROCKTHATCLOCK] §fIngen døde. Jeg avsluttet HMS-identiteten og iscenesatte et drap.",
             "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt inspeksjonene. Jeg kunne miste makten.",
             "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg manipulerte klokken og åstedet.",
-            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – navnet jeg selv hadde brukt. Jeg lot dere lete etter en annen.",
-            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte identiteten. Xapham flyttet pakken uten å kjenne innholdet.",
+            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS-navnet jeg selv brukte. Jeg lot dere lete etter en annen.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte identiteten. Xapham visste ikke hva pakken inneholdt.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trengte kontroll. Den trenger det fortsatt.",
             "§8[ROCKTHATCLOCK] §fKall meg morder. Det endrer ikke hva jeg mener.",
             "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten han bygde, døde ikke med ham."
@@ -228,7 +228,7 @@ public final class MysteryChatSceneService {
                 || player.blockPosition().distSqr(scene.origin()) > MAX_DISTANCE_SQR) {
                 ACTIVE.remove(entry.getKey());
                 player.displayClientMessage(Component.literal(
-                    "§7Samtalen avbrutt. Start på nytt hos NPC-en. Reaksjoner kan spilles av fra dokumentlisten."), false);
+                    "§7Samtalen avbrutt. Snakk med NPC-en igjen for å starte på nytt."), false);
                 continue;
             }
             if (scene.ticks() > 0) {
