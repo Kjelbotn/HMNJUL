@@ -64,8 +64,8 @@ final class EvidenceCatalogStoryTest {
 
         assertTrue(fitted.length() <= 40);
         assertFalse(fitted.contains("\n"));
-        assertEquals("Finn vedlikeholdsloggen · HMS HQ, 4. etg.",
-            ObjectiveHudService.fit("Finn vedlikeholdsloggen · HMS HQ, 4. etg."));
+        assertEquals("Finn loggen · HMS HQ, 4. etg.",
+            ObjectiveHudService.fit("Finn loggen · HMS HQ, 4. etg."));
         assertEquals("", ObjectiveHudService.fit(null));
         assertEquals("", ObjectiveHudService.fit("   "));
     }
