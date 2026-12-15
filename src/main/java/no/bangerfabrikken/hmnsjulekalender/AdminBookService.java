@@ -233,7 +233,7 @@ public final class AdminBookService {
         /jul bevis – liste funn.
         /jul bevis <id> – les funn.
         /jul sak – saksoversikt og de fem hovedkoblingene.
-        /jul samtaler – les de siste NPC-meldingene på nytt fra din personlige logg.
+        /jul samtaler [side] – les NPC-meldingene på nytt fra din personlige logg, 40 per side.
         /jul teori – vis egen teori.
         /jul teori <navn> <begrunnelse> – lever teori når saken er komplett.
         /jul tips – få et kontekstuelt hint om neste handling.\n        /jul bp classic|xmas – reis til en konfigurert BlockParty-arena.\n        /jul back – returner til posisjonen du hadde før arena-reisen.\n        /jul leave – avslutt /jul; fremdriften beholdes.
