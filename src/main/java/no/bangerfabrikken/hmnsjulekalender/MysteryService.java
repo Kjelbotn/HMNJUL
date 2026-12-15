@@ -46,146 +46,36 @@ public final class MysteryService {
     ) {}
 
     private static final List<EvidenceLink> REQUIRED_LINKS = List.of(
-        new EvidenceLink("access", "vaktliste", "hms_logg", "Hvem var egentlig på fjerde etasje?",
-            "Vaktlisten sier at etasjen skulle være tom, men loggen registrerer aktivitet. Hva kan du konkludere med?",
-            "Vaktlisten beviser at ingen kom inn.",
-            "Minst én registrering gir et ufullstendig bilde. Loggen viser aktivitet, men ikke hvem som var der.",
-            "Vedlikeholdsloggen må være falsk fordi vaktlisten sier noe annet.", "b",
-            "Du kan ikke bruke vaktlisten til å utelukke noen. Loggen viser aktivitet i etasjen, men identifiserer ikke personen.",
-            "Se forskjellen mellom planlagt adgang og registrert aktivitet. Ingen av dokumentene navngir personen."),
-        new EvidenceLink("time", "hms_logg", "vitne_notat", "Hva vet vi om tidspunktet?",
-            "Loggen viser aktivitet, mens vitnet så lys og en urørlig skikkelse som kan ha vært en person eller en utstillingsfigur. Klokkene viser ulike tider. Hva er den tryggeste tolkningen?",
-            "Systemstempelet viser nøyaktig når handlingen skjedde.",
-            "Vitnet kan identifisere personen ved trappen.",
-            "Vitnet bekrefter lyset og en urørlig skikkelse, men kan ikke si om det var en person. Klokkeslettet er usikkert fordi tidskildene kan ha vist ulik tid.", "c",
-            "Riktig. Strømblinket kan ha påvirket gangklokken, mens systemet registrerte sin egen tid. Du har et tidsrom – ikke et sikkert minutt eller et navn.",
-            "Vitnet så lys og en urørlig skikkelse, men kunne verken se ansikt eller avgjøre om det var en person eller en figur. Sammenlign hva klokkene faktisk målte."),
-        new EvidenceLink("entry", "inventar", "skisse", "Hvordan kunne noen komme inn?",
-            "Inventarlisten har en brikke uten signert retur. Skissen viser en servicegang. Hva forteller kombinasjonen?",
-            "En brikke kan ha vært ute av kontroll, og servicegangen gir en mulig rute utenom hovedinngangen – men dokumentene navngir ikke den som brukte den.",
-            "Den som hadde ansvar for inventaret, brukte brikken.",
-            "Den røde markeringen beviser at servicegangen var åpen den kvelden.", "a",
-            "Du har funnet en mulig adgangsvei som ikke nødvendigvis vises i den vanlige oversikten. Det er en mulighet, ikke en identifikasjon.",
-            "Inventarlisten sier ikke hvem som hadde brikken. Skissen viser en rute, ikke hvem som gikk den."),
-        new EvidenceLink("parcel", "skisse", "leveranse", "Hvor ble pakken flyttet?",
-            "Xapham flyttet en forseglet pakke, og skissen viser en rød rute fra varemottaket. Hva kan dette bevise?",
-            "Pakken inneholdt noe ulovlig.",
-            "Kvitteringen beviser hvem som bestilte pakken.",
-            "Pakken kan ha blitt flyttet via servicegangen, men innhold og mottaker er fortsatt ukjent.", "c",
-            "Dette gir en konkret mulig bevegelse gjennom bygget. Du må fortsatt finne ut hvem som ba om flyttingen, og hva pakken hadde med saken å gjøre.",
-            "Kvitteringen sier ikke hva pakken inneholdt. Xapham bekrefter flyttingen, ikke bestilleren eller mottakeren."),
-        new EvidenceLink("cargo_route", "leveranse", "sjopiratskip_manifest", "Gikk pakken fra HMS HQ til sjørøverskipet?",
-            "Kvitteringen viser 17,4 kilo og en mørkeblå tauende. Manifestet viser samme vekt og emballasjespor, men en annen referanse. Hva er den mest forsvarlige konklusjonen?",
-            "Manifestet beviser hvem som fraktet pakken og hva den inneholdt.",
-            "Det er to forskjellige pakker fordi referansen mangler på kvitteringen.",
-            "Vekt og emballasjespor støtter at dokumentene gjelder samme forsendelse, som ble ført videre til sentrum. Mottaker og innhold er fortsatt ukjent.", "c",
-            "Riktig. To uavhengige kjennetegn peker mot samme kasse. Det viser en sannsynlig rute – ikke hvem som bar den eller hva den inneholdt.",
-            "Se etter hva som faktisk kan sammenlignes: vekten og tauet. Et manglende referansefelt beviser ikke at det er en annen pakke."),
-        new EvidenceLink("hidden_payment", "sjopiratskip_manifest", "casino_regnskap", "Hva ble skjult med NORDLYS-17?",
-            "Manifestet ber om at lasten ikke føres i vanlig varemottak. Casinoets bok viser to betalinger med samme referanse og en merknad om å holde lasten ute av protokollen. Hva viser dette?",
-            "R.K. er med sikkerhet personen som drepte HMS.",
-            "Det finnes et pengespor knyttet til å skjule lasten, men «R.K.» er ikke nok til å identifisere mottakeren.",
-            "Casinoet eide pakken og beviste at den inneholdt ulovlige gjenstander.", "b",
-            "Riktig. Du har dokumentert en skjult betaling knyttet til lasten. Men forkortelsen kan være en kontokode eller initialer – den er ikke en identifikasjon eller en drapstilståelse.",
-            "Ikke hopp fra en forkortelse til en person. Hva er det regnskapssiden faktisk dokumenterer?"),
-        new EvidenceLink("audit_motive", "hms_logg", "casino_regnskap", "Hvorfor undersøkte HMS NORDLYS-17?",
-            "Vedlikeholdsloggen har HMS sitt notat om å avstemme NORDLYS-17 før jul. Casinoets regnskap viser en skjult betaling med samme referanse. Hva kan vi konkludere?",
-            "HMS hadde identifisert R.K. og ble drept for å hindre en avsløring.",
-            "Casinoets betaling er bevist å være helt uten forbindelse til HMS.",
-            "HMS kan ha begynt å undersøke den skjulte lasten eller betalingen. Det gir en mulig grunn til at noen ville stoppe ham, men identifiserer verken mottakeren eller morderen.", "c",
-            "Riktig. Nå har du en mulig motivlinje: HMS hadde notert samme referanse som dukker opp i en skjult betaling. Det er et mulig motiv – ikke bevis for hvem som handlet eller hvorfor.",
-            "Hold deg til det dokumentene viser. Den samme referansen tyder på at HMS undersøkte lasten, men sier ikke hvem som sto bak eller hvem som drepte ham."),
-        new EvidenceLink("clock_calibration", "hms_logg", "clockwork_note", "Kan noen ha styrt hva klokken viste?",
-            "Vedlikeholdsloggen viser aktivitet og et klokkesymbol med tre korte streker. Kalibreringslappen viser en krets som kan stanse veggklokken mens serverloggen fortsetter. Hva kan vi si?",
-            "Det beviser at RockThatClock manipulerte klokken.",
-            "Loggen og lappen bruker samme kalibreringsmerke. Noen hadde en metode for å skape ulike tidsvisninger, men vi vet ikke hvem som brukte den.",
-            "Veggklokken må ha vært ødelagt av strømbruddet.", "b",
-            "Riktig. Du har en konkret metode og et gjentatt merke. Det viser at klokkejusteringen kan være del av saken, men identifiserer ikke personen ved kretsen.",
-            "Se etter det samme tre-strek-merket. Det knytter dokumentene sammen, men ikke til et navn."),
-        new EvidenceLink("clock_signature", "casino_regnskap", "clockwork_note", "Hvem står bak R.K.-merket?",
-            "Casinoets regnskap bruker R.K. ved NORDLYS-17. Kalibreringslappen har samme merke og tre korte streker. Hva er den tryggeste konklusjonen?",
-            "R.K. er definitivt morderen.",
-            "Betalingen og klokkejusteringen kan knyttes til samme merking eller operatør, men det identifiserer ikke personen.",
-            "Casinoet eide klokkesystemet.", "b",
-            "Riktig. Du har en forbindelse mellom pengesporet og klokkejusteringen. Men R.K. er fortsatt en kode – ikke et bevist navn.",
-            "Se etter den samme merkingen i begge dokumentene. En lik kode viser en forbindelse, ikke automatisk hvem som brukte den."),
-        new EvidenceLink("operator_identity", "hms_logg", "operator_ledger", "Hvorfor ble HMS-profilen overført før etterkontrollen?",
-            "Vedlikeholdsloggen og operatørprotokollen viser en overføring før den varslede gjennomgangen av gamle inspeksjonskommandoer. Begge dokumentene knytter nøkkel 04-17 til HMS og R.K. Hva er den best støttede konklusjonen?",
-            "Det beviser at RockThatClock drepte HMS og utførte hver eneste inspeksjon.",
-            "HMS-profilen kan ha blitt flyttet til en ny visningsidentitet før kontrollen. Det gir et mulig motiv for å skjule hvem som sto bak gamle rettigheter, men nøkkelen alene identifiserer ikke personen.",
-            "HMS døde garantert på vanlig måte, og nøkkel 04-17 ble trukket tilbake.", "b",
-            "Riktig. Tidspunktet for overføringen gir et mulig motiv: å unngå ansvar for gamle inspeksjoner og beholde tilgang under en annen identitet. Det er et viktig spor, men ikke alene et bevis på hvem som utførte overføringen.",
-            "Se på rekkefølgen: etterkontrollen var planlagt, men profiloverføringen ble registrert før den var signert. Hva kunne noen ha ønsket å unngå?"),
-        new EvidenceLink("identity_alias", "clockwork_note", "operator_ledger", "Hvilket visningsnavn kan ha overtatt R.K.-nøkkelen?",
-            "Kalibreringslappen bruker R.K.-merket. Operatørprotokollen har samme merke ved en nøkkel som tidligere sto under HMS, og den avrevne navnelinjen viser «Rock…Clock». Hvilken forklaring passer best?",
-            "Navnelinjen beviser at RockThatClock drepte HMS.",
-            "R.K.-merket og navnefragmentet kan peke mot RockThatClock som nytt visningsnavn for HMS-nøkkelen, men en delt nøkkel eller en overføring til en annen bruker er fortsatt mulig.",
-            "R.K. viser bare til casinoets regnskapsfører og kan ikke ha noe med tekniske nøkler å gjøre.", "b",
-            "Riktig. Du har et konkret identitetsspor mot RockThatClock, men ikke en tilståelse eller et selvstendig bevis på hvem som utførte den iscenesatte døden.",
-            "Koble den samme R.K.-merkingen med det delvise navnefragmentet. Det antyder en ny profil, men sier ikke hvem som brukte den."),
-        new EvidenceLink("clock_warning", "hms_logg", "melding", "Hvorfor kom advarselen om klokkeslettet?",
-            "Meldingen ber oss kontrollere det første klokkeslettet. Hva betyr den sammen med vedlikeholdsloggen?",
-            "Meldingen viser at noen visste at tidsopplysningene kunne villede, men avsenderen er ukjent.",
-            "Avsenderen har innrømmet å ha manipulert loggen.",
-            "Meldingen beviser nøyaktig når HMS døde.", "a",
-            "Advarselen er et spor om mulig feil i tidslinjen – ikke en tilståelse. Avsenderen og motivet er fortsatt ukjent.",
-            "Meldingen mangler avsender og gir ikke et nytt klokkeslett. Den ber deg kontrollere om tidskilden er pålitelig."),
-        new EvidenceLink("cell_access", "cell_report", "inventar", "Hvorfor ble brikken aldri levert tilbake?",
-            "Avhørsnotatet sier at brikke 04-17 ble meldt tilbake, men mottaket mangler signatur. Inventarlisten viser samme nummer ført som returnert uten signatur. Hva viser dette?",
-            "Det finnes et hull i kontrollkjeden, men ingen av kildene identifiserer brukeren.",
-            "Proxmiozz tok brikken.",
-            "Alt var i orden.", "a",
-            "Riktig. En melding om retur og en administrativ lukking er ikke det samme som et signert, fysisk mottak.",
-            "Se forskjellen mellom lukket sak og signert retur."),
-        new EvidenceLink("lab_corroboration", "lab_samples", "hms_logg", "Hva bekrefter laboratoriet?",
-            "Hva kan sammenligningen av tråd, symbol og tid støtte?",
-            "Flere detaljer peker mot samme transport- og klokkespor, men sier ikke hvem som håndterte dem.",
-            "NerdOmega beviser at RockThatClock var der.",
-            "Alle tidsstempler er falske.", "a",
-            "Riktig. Flere spor støtter hverandre, men analysen identifiserer ingen person.",
-            "En sammenligning styrker en forbindelse, ikke en identifikasjon."),
-        new EvidenceLink("reactor_timing", "reactor_report", "clockwork_note", "Hva forklarer strømrapporten?",
-            "Hva kan strømfallet og kalibreringslappen sammen fortelle?",
-            "Strømfallet kan ha påvirket veggklokken, men kretsen viser også en mulig manuell metode.",
-            "Reaktoren ble sabotert.",
-            "Heisloggen identifiserer brukeren.", "a",
-            "Riktig. Rapporten gir teknisk kontekst, ikke et navn.",
-            "Skill strømavvik, heisbruk og klokkemekanisme."),
-        new EvidenceLink("operator_code", "museum_catalog", "casino_regnskap", "Hva betyr R.K. i regnskapet?",
-            "Museet sier at R.K. var en kode brukt av flere. Hva er tryggest?",
-            "R.K. kan være en teknisk kode, ikke et entydig personnavn.",
-            "Initialene beviser mottakeren.",
-            "Museet eide casinoet.", "a",
-            "Riktig. Koden alene identifiserer ingen.",
-            "En kode brukt av flere peker ikke ut én person."),
-        new EvidenceLink("planned_cargo", "brewery_ledger", "sjopiratskip_manifest", "Var transporten planlagt på forhånd?",
-            "Fraktboken viser betaling før flyttingen og samme vekt som manifestet. Hva støtter dette?",
-            "Transporten kan ha vært planlagt før Xapham fikk beskjed, men betaleren er ukjent.",
-            "Proxmiozz bestilte drapet.",
-            "Vekten beviser innholdet.", "a",
-            "Riktig. Dato og vekt støtter planlagt transport, ikke identiteten til bestilleren.",
-            "Ikke gjør tidsmessig sammenheng om til identifikasjon."),
-        new EvidenceLink("warning_context", "pub_note", "analyse", "Hva visste NerdOmega før hendelsen?",
-            "Notatet viser en advarsel til HMS. Hva kan det fortelle?",
-            "NerdOmega kjente til risikoen og forsøkte å advare HMS, men mottak er ikke bekreftet.",
-            "NerdOmega tilstår å ha vært på åstedet.",
-            "HMS ignorerte alle advarsler.", "a",
-            "Riktig. Notatet gir bakgrunn, ikke en tilståelse.",
-            "Det mangler bekreftelse på at meldingen ble lest."),
-        new EvidenceLink("symbol_history", "xmas_symbol", "clockwork_note", "Hvor gammelt er tre-strek-symbolet?",
-            "Kortet er merket før overføringen. Hva støtter det?",
-            "Merket var i bruk før hendelsen og knytter den gamle modulen til kalibreringssporet.",
-            "Kortet beviser hvem som laget kretsen.",
-            "XMAS var åstedet.", "a",
-            "Riktig. Kortet daterer symbolet, ikke brukeren.",
-            "Kortet sier når merket fantes, ikke hvem som brukte det."),
-        new EvidenceLink("classic_key", "classic_token", "operator_ledger", "Hva knytter Classic-kortet til protokollen?",
-            "Kortet og protokollen har samme serienummer. Hva er konklusjonen?",
-            "CLASSIC-kortet er en arkivkopi med samme serienummer og begrenset lesetilgang. Det knytter arkivtilgangen til den gamle nøkkelen, men beviser ikke hvem som bar kortet eller hadde aktiv operatørtilgang.",
-            "Alle Classic-spillere hadde adgang til HMS HQ.",
-            "NerdOmega flyttet pakken.", "a",
-            "Riktig. Serienummeret binder systemene sammen, ikke en bestemt person.",
-            "Et serienummer følger utstyret, ikke nødvendigvis personen.")
+        new EvidenceLink("time", "hms_logg", "vitne_notat", "Vitnet og tidsrommet",
+            "Loggen viser aktivitet, og LFPSAS så lys og en skikkelse. Hva kan dette fastslå?",
+            "Vitnet identifiserte morderen.", "Kildene avgrenser et tidsrom, men gir ikke et sikkert minutt eller et ansikt.",
+            "Systemloggen viser nøyaktig dødstid.", "b",
+            "Riktig. Du har et tidsrom, ikke en identifikasjon.",
+            "LFPSAS så ikke ansiktet. Skill observasjon fra konklusjon."),
+        new EvidenceLink("cargo_route", "leveranse", "sjopiratskip_manifest", "Pakken og manifestet",
+            "Kvitteringen og manifestet har samme vekt og blå tauende. Hva støtter dette?",
+            "Det er sannsynligvis samme forsendelse.", "Det er umulig å vite om pakkene henger sammen.",
+            "Manifestet beviser hvem som bestilte.", "a",
+            "Riktig. To fysiske kjennetegn knytter dokumentene sammen, men ikke mottakeren.",
+            "Sammenlign vekt og emballasje, ikke antakelser om bestiller."),
+        new EvidenceLink("hidden_payment", "sjopiratskip_manifest", "casino_regnskap", "Betalingen bak lasten",
+            "Manifestet ber om at lasten holdes utenfor vanlig mottak. Regnskapet viser delbetalinger og R.K. Hva vet vi?",
+            "R.K. er morderen.", "Betalingen knytter seg til skjult transport, men R.K. er ikke et sikkert navn.",
+            "Casinoet eide pakken.", "b",
+            "Riktig. Du har dokumentert tildekking, ikke identiteten til mottakeren.",
+            "Ikke gjør en kode om til et navn uten støtte."),
+        new EvidenceLink("clock_calibration", "hms_logg", "clockwork_note", "Klokken som kunne lyve",
+            "Loggen og kalibreringslappen viser samme merke. Hva kan kretsen gjøre?",
+            "Den kan stanse veggklokken mens serverloggen fortsetter.", "Den kan slette serverloggen.",
+            "Den identifiserer den som sto ved åstedet.", "a",
+            "Riktig. Den forklarer tidsavviket, men ikke hvem som brukte kretsen.",
+            "Metoden er ikke det samme som personen som brukte den."),
+        new EvidenceLink("identity_alias", "clockwork_note", "operator_ledger", "Den gamle nøkkelen",
+            "R.K.-merket går igjen ved klokkemekanismen og nøkkel 04-17. Protokollen viser HMS og profiloverføring. Hva peker helheten mot?",
+            "Det beviser alene drapet.", "Det peker mot at HMS-nøkkelen ble videreført under RockThatClock-identiteten, men tilståelsen må fortsatt komme.",
+            "R.K. er en tilfeldig regnskapskode uten teknisk forbindelse.", "b",
+            "Riktig. Du har et sterkt identitetsspor, men ikke selve tilståelsen.",
+            "Koble merket og nøkkelsporet, men ikke forveksle spor med tilståelse.")
     );
 
     private MysteryService() {}
@@ -258,23 +148,16 @@ public final class MysteryService {
     }
 
     private static final String[][] REQUIRED_DELIVERIES = {
-        {"proximozz", "vaktliste"},
         {"nerdomega", "hms_logg"},
-        {"nerdomega", "analyse"},
+        {"proximozz", "cell_report"},
         {"lfpsas", "vitne_notat"},
-        {"lfpsas", "inventar"},
         {"xapham", "skisse"},
         {"xapham", "leveranse"},
         {"proximozz", "sjopiratskip_manifest"},
         {"nerdomega", "casino_regnskap"},
         {"nerdomega", "clockwork_note"},
         {"hms", "operator_ledger"},
-        {"hms", "melding"},
-        {"hms", "hms_logg"},
-        {"proximozz", "cell_report"}, {"nerdomega", "lab_samples"},
-        {"xapham", "reactor_report"}, {"proximozz", "museum_catalog"},
-        {"proximozz", "brewery_ledger"}, {"nerdomega", "pub_note"},
-        {"nerdomega", "xmas_symbol"}, {"nerdomega", "classic_token"}
+        {"hms", "melding"}
     };
 
     private static int completedDeliveryCount(MysterySavedData data, ServerPlayer player) {
@@ -390,17 +273,15 @@ public final class MysteryService {
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int found = (int) data.evidenceFor(player).stream()
-            .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count();
-        int total = EvidenceCatalog.storyEvidence().size();
-        int deliveries = completedDeliveryCount(data, player);
+            .filter(id -> List.of("hms_logg","cell_report","vitne_notat","skisse","leveranse",
+                "sjopiratskip_manifest","casino_regnskap","clockwork_note","operator_ledger","melding").contains(id)).count();
         int bells = gardenBellCount(data, player);
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
-                + "\n§7Kapittel: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
-                + "\n§7Bevis: §f" + found + "§7/" + total
-                + " §8| §7Leveringer: §f" + deliveries + "§7/" + REQUIRED_DELIVERIES.length
-                + "\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/" + REQUIRED_LINKS.size()
-                + " §8| §7Avhørsvalg: §f" + EasyNpcIntegration.interrogationChoiceNotes(player).size() + "§7/§f6"
+                + "\n§7Akt: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
+                + "\n§7Kjernebevis: §f" + found + "§7/§f10"
+                + " §8| §7Leveringer: §f" + completedDeliveryCount(data, player) + "§7/§f10"
+                + "\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/§f5"
                 + (bells > 0 ? "\n§dValgfrie julebjeller: §f" + bells + "§7/§f3" : "")
                 + "\n§7Skriv §f/jul luke §7for neste oppgave eller §f/jul sak §7for saksoversikten."),
             false);
@@ -909,106 +790,43 @@ public final class MysteryService {
             source.sendFailure(Component.literal("Etterforskningsbildet kan bare åpnes av en spiller."));
             return 0;
         }
-
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        MysterySavedData d = MysterySavedData.get(player.serverLevel());
         StringBuilder report = new StringBuilder("§6§lSAKSMAPPEN – HVEM DREPTE HMS?\n");
-        report.append("§7Dette er én samlet rekonstruksjon av én hendelse. Spor fra alle stedene inngår i samme tidslinje.\n");
-        report.append("§7Funn: §f").append(data.evidenceFor(player).stream()
-                .filter(id -> !id.startsWith("julebjelle_") && !id.startsWith("bonus_")).count())
-            .append("§7/§f20 §8| §7Leveringer: §f").append(completedDeliveryCount(data, player))
-            .append("§7/§f").append(REQUIRED_DELIVERIES.length)
-            .append(" §8| §7Deduksjoner: §f").append(completedLinkCount(data, player))
-            .append("§7/§f20 §8| §7Avhørsvalg: §f").append(EasyNpcIntegration.interrogationChoiceNotes(player).size())
-            .append("§7/§f6\n\n");
-
-        report.append("§e§l1. ADGANG OG KONTROLLKJEDE\n");
-        if (data.hasEvidence(player, "vaktliste"))
-            report.append("§f• Vaktlisten ble endret etter utskrift, uten initialer.\n");
-        if (data.hasEvidence(player, "cell_report"))
-            report.append("§f• Avhørsnotatet viser at brikke 04-17 ble meldt tilbake uten fysisk signatur.\n");
-        if (data.hasEvidence(player, "inventar"))
-            report.append("§f• Inventarlisten viser at brikken ble lukket administrativt, ikke dokumentert fysisk levert.\n");
-        report.append("§7Betydning: Noen kan ha hatt tilgang lenger enn papirene tilsier. Ingen av dokumentene navngir brukeren.\n");
-
-        report.append("\n§e§l2. TID, VITNER OG TEKNISKE MÅLINGER\n");
-        if (data.hasEvidence(player, "hms_logg"))
-            report.append("§f• Vedlikeholdsloggen registrerer aktivitet i fjerde etasje etter planlagt stengetid.\n");
-        if (data.hasEvidence(player, "analyse"))
-            report.append("§f• NerdOmegas tidslinje har to mulige klokkesett og mangler en uavhengig bekreftelse.\n");
-        if (data.hasEvidence(player, "lab_samples"))
-            report.append("§f• Laboratoriet fant samme trådtype, tre-strek-merke og et avvik på tre minutter.\n");
-        if (data.hasEvidence(player, "vitne_notat"))
-            report.append("§f• LFPSAS så lys og en urørlig skikkelse ved servicegangen, men kunne ikke avgjøre om det var en person eller en utstillingsfigur.\n");
-        if (data.hasEvidence(player, "reactor_report"))
-            report.append("§f• Reaktoren hadde et kort spenningsfall, og heisen tok en tur uten registrert bruker.\n");
-        if (data.hasEvidence(player, "pub_note"))
-            report.append("§f• NerdOmega skrev en advarsel til HMS, men kan ikke bevise at den ble sendt eller lest.\n");
-        if (data.hasEvidence(player, "melding"))
-            report.append("§f• Den avbrutte meldingen ber etterforskeren kontrollere det første klokkeslettet.\n");
-        report.append("§7Betydning: Serverlogg, veggklokke, strømrapport og menneskelig observasjon må vurderes hver for seg.\n");
-
-        report.append("\n§e§l3. RUTE OG FORFLYTNING AV PAKKEN\n");
-        if (data.hasEvidence(player, "skisse"))
-            report.append("§f• En rød rute er lagt til i en senere versjon av HMS HQ-skissen.\n");
-        if (data.hasEvidence(player, "leveranse"))
-            report.append("§f• Xapham flyttet en forseglet pakke uten vanlig mottakskvittering.\n");
-        if (data.hasEvidence(player, "sjopiratskip_manifest"))
-            report.append("§f• Skipsmanifestet viser en 17,4 kilos NORDLYS-17-kasse med HMS-navneplate og R.K.-operatørnøkkel. Mottakerfeltet er skåret bort.\n");
-        if (data.hasEvidence(player, "brewery_ledger"))
-            report.append("§f• Bryggeriets fraktbok viser en betaling og samme vekt før den offisielle flyttingen.\n");
-        report.append("§7Betydning: Sporene støtter en planlagt rute fra HMS HQ via et mellomledd til sentrum. Kassens oppførte innhold er kjent, men mottaker og formålet med navneplaten og nøkkelen er fortsatt åpne spørsmål.\n");
-
-        report.append("\n§e§l4. PENGESPOR OG GAMLE MERKER\n");
-        if (data.hasEvidence(player, "casino_regnskap"))
-            report.append("§f• Casinoet delte en betaling i to poster for å holde NORDLYS-17 ute av protokollen.\n");
-        if (data.hasEvidence(player, "museum_catalog"))
-            report.append("§f• Museet viser at R.K. var en roterende kontrollkode brukt av flere, ikke et sikkert navn.\n");
-        if (data.hasEvidence(player, "xmas_symbol"))
-            report.append("§f• XMAS-arkivet viser at tre-strek-merket eksisterte før profiloverføringen.\n");
-        report.append("§7Betydning: Koder og serienummer kan knytte dokumenter sammen, men må ikke forveksles med en bestemt person.\n");
-
-        report.append("\n§e§l5. KLOKKEVERK OG OPERATØRIDENTITET\n");
-        if (data.hasEvidence(player, "clockwork_note"))
-            report.append("§f• Kalibreringslappen viser en redstone-krets som kan stoppe veggklokken mens serverloggen fortsetter.\n");
-        if (data.hasEvidence(player, "operator_ledger"))
-            report.append("§f• Operatørprotokollen knytter nøkkel 04-17 til HMS og en senere profiloverføring før den planlagte etterkontrollen av gamle inspeksjoner.\n");
-        if (data.hasEvidence(player, "classic_token"))
-            report.append("§f• CLASSIC-kortet er en arkivkopi med serienummer 04-17 og begrenset lesetilgang til eldre logger – ikke den aktive operatørnøkkelen.\n");
-        if (data.hasEvidence(player, "operator_ledger"))
-            report.append("§f• Etterkontrollen kunne ha avdekket hvordan gamle operatørrettigheter var brukt. Tidspunktet for profiloverføringen gir derfor et mulig motiv for å skjule identiteten – men navngir ikke den som utførte den.\n");
-        report.append("§7Betydning: Den gamle HMS-identiteten kan ha blitt flyttet eller gjenbrukt. Tilgang er ikke det samme som handling.\n");
-
-        report.append("\n§e§lETTERFORSKNINGSBRETT – 20 DEDUKSJONER\n");
+        report.append("§7En samlet rekonstruksjon. Hvert funn har en begrensning; ikke gjør spor om til bevis for mer enn de viser.\n\n");
+        report.append("§e§lTIDSLINJE OG KJERNEFUNN\n");
+        appendEvidenceState(report,d,player,"hms_logg","Åstedets logg viser aktivitet i fjerde etasje, NORDLYS-17 og en operatøroverføring.");
+        appendEvidenceState(report,d,player,"cell_report","NerdOmegas klage ble lukket uten signert kontroll. Proxmiozz lot det skje.");
+        appendEvidenceState(report,d,player,"vitne_notat","LFPSAS så lys og en skikkelse, men kunne ikke se ansikt eller fastslå identitet.");
+        appendEvidenceState(report,d,player,"skisse","Xaphams skisse viser en senere tegnet servicegangsrute.");
+        appendEvidenceState(report,d,player,"leveranse","Kvitteringen beskriver en forseglet pakke på 17,4 kg med blå tauende.");
+        appendEvidenceState(report,d,player,"sjopiratskip_manifest","Manifestet har samme vekt og emballasjespor, samt NORDLYS-17.");
+        appendEvidenceState(report,d,player,"casino_regnskap","To delbetalinger knyttes til lasten. R.K. er en kode, ikke et sikkert navn.");
+        appendEvidenceState(report,d,player,"clockwork_note","Kretsen kunne stoppe veggklokken mens serverloggen fortsatte.");
+        appendEvidenceState(report,d,player,"operator_ledger","Nøkkel 04-17 knyttes til HMS og en senere profiloverføring.");
+        appendEvidenceState(report,d,player,"melding","Den avbrutte meldingen ber etterforskeren kontrollere det første klokkeslettet.");
+        report.append("\n§e§lFEM SAMMENHENGER\n");
         for (EvidenceLink link : REQUIRED_LINKS) {
-            if (data.hasEvidenceConnection(player, link.first(), link.second())) {
-                report.append("§a✓ §f").append(link.title()).append("\n");
-            } else if (data.hasEvidence(player, link.first()) && data.hasEvidence(player, link.second())) {
-                report.append("§6• §f").append(link.title()).append(" §8– §7klar til å vurderes\n");
-            }
+            boolean done=d.hasEvidenceConnection(player,link.first(),link.second());
+            report.append(done ? "§a✓ " : "§7○ ").append("§f").append(link.title()).append("\n");
         }
-
-        report.append("\n§e§lAVHØR – DINE SEKS VALG\n");
-        List<String> notes = EasyNpcIntegration.interrogationChoiceNotes(player);
-        if (notes.isEmpty()) {
-            report.append("§8Du har ennå ikke valgt avhørsretning. Etter relevante leveringer må du åpne NPC-samtalen igjen og velge hvordan du vil følge opp.\n");
-        } else {
-            for (String note : notes) report.append("§b• §f").append(note).append("\n");
-            report.append("§7Valgene viser hva du presset fram – de erstatter ikke dokumentbevis.\n");
-        }
-
-        report.append("\n§e§lHVA MANGLER FØR EN KONKLUSJON?\n");
+        report.append("\n§e§lHVA MANGLER?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aAlle tjue hovedbevis er funnet, alle tjueen leveringer er gjort, alle tjue deduksjoner er løst og alle seks avhørsvalg er tatt.\n");
-            report.append("§fDu har rekonstruert adgang, tidslinje, transport, betaling, tekniske spor og identitetsoverføring. Nå må du selv vurdere hvilken forklaring som best passer helheten.\n");
-            report.append("§fLever anklagen med §e/jul teori <navn> <begrunnelse>§f. Fasiten kan avsløres når som helst.");
+            report.append("§aKjernebevisene og de fem sentrale sammenhengene er på plass.\n")
+                .append("§fDu kan nå levere en begrunnet teori med §e/jul teori RockThatClock <begrunnelse>§f. ")
+                .append("Fasiten blir ikke avslørt før finalen.");
         } else {
             report.append("§7Neste konkrete handling: §f").append(EasyNpcIntegration.objectiveFor(player));
-            report.append("\n§7Hvis du gikk glipp av et spørsmål, åpne §f/jul sak §7på nytt. Bruk §f/jul koordinater §7når du skal finne neste dokument.");
+            report.append("\n§7Bruk §f/jul koordinater §7for neste søkepunkt.");
         }
-
         source.sendSuccess(() -> Component.literal(report.toString()), false);
         notifyAvailableDeductions(player);
         return 1;
+    }
+
+    private static void appendEvidenceState(StringBuilder report, MysterySavedData data,
+        ServerPlayer player, String id, String description) {
+        report.append(data.hasEvidence(player,id) ? "§a✓ " : "§8○ ")
+            .append("§f").append(id).append(" §8– §7").append(description).append("\n");
     }
 
     public static int showTheory(CommandSourceStack source) {
@@ -1065,13 +883,13 @@ public final class MysteryService {
         }
         if (EasyNpcIntegration.chapterFor(player) < 6) {
             source.sendFailure(Component.literal(
-                "§cKapittel 6 – den siste gjesten – er ikke åpnet ennå. Følg den sammenhengende historien gjennom XMAS-arkivet og de siste sporene om operatørnøkkelen."));
+                "§cDen siste konfrontasjonen er ikke åpnet ennå. Følg tidslinjen og oppsøk RockThatClock når kjernebevisene er på plass."));
             return 0;
         }
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             source.sendFailure(Component.literal(
-                "§cDu er ikke ferdig med etterforskningen. Alle tjue hovedbevis må finnes, alle tjueen nødvendige leveringer må gjøres, alle tjue deduksjoner må løses og alle seks avhørsvalg må tas før du kan levere en endelig teori."));
+                "§cDu er ikke ferdig med etterforskningen. Du trenger de ti kjernebevisene, ti leveringer og fem sentrale sammenhenger før du kan levere en endelig teori."));
             source.sendSuccess(() -> Component.literal(
                 "§7Neste steg: §f" + EasyNpcIntegration.objectiveFor(player)
                     + "\n§7Skriv §f/jul sak §7for å se hva du har funnet ut så langt."),
