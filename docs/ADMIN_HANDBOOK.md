@@ -427,12 +427,12 @@ Kontrollen kan ikke vite om en dør du har glemt faktisk trengs i ditt bygg, om 
 2. Start med `/jul`; kontroller at første oppgave peker til åstedet i fjerde etasje på HMS HQ.
 3. Finn, les og lever alle ti dokumentene til riktig NPC i oppgitt rekkefølge.
 4. Registrer de fem koblingene. Feil svar skal gi et hint og la spilleren prøve igjen.
-5. Kontroller at hver første dokumentlevering utløser en sekvensiell chatreaksjon.
+5. Kontroller at alle NPC-spørsmål og dokumentleveringer utløser separate chatmeldinger med 4,5 sekunder mellom hver melding.
 6. Test surface- og buried-markører, både før og etter opplåsing.
 7. Test alle dører, falluker og porter i `/jul`.
-8. Test heis, teleport og eventuell XMAS-reise separat fra hovedhistorien.
+8. Test eventuell heis og teleport separat fra hovedhistorien.
 9. Kontroller at HMS-kroppen og props forsvinner når du bruker `/jul leave`, og at de vises igjen ved ny start.
-10. Fullfør alle kapitlene og kontroller at RockThatClock først da tilbyr finalescenen.en etter `/jul`.
+10. Fullfør alle kapitlene og kontroller at RockThatClock først da tilbyr finalescenen. Spill gjennom hele scenen og kontroller at han sier «Jeg drepte HMS.»
 11. Fullfør alle krav og lever en teori. Ikke avslør fasiten før spillerne er ferdige.
 
 ### Flerpersontest
