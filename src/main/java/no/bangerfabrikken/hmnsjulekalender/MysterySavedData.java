@@ -261,10 +261,7 @@ public final class MysterySavedData extends SavedData {
     public int mysteryDoorCount() { return mysteryDoorPositions.size(); }
 
     public boolean removeMysteryDoor(String dimension, BlockPos position) {
-        boolean changed = false;
-        for (BlockPos candidate : List.of(position, position.above(), position.below())) {
-            changed |= mysteryDoorPositions.remove(dimension + "|" + candidate.asLong());
-        }
+        boolean changed = mysteryDoorPositions.remove(dimension + "|" + position.asLong());
         if (changed) setDirty();
         return changed;
     }
