@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ObjectiveHudService {
     private static final int REFRESH_INTERVAL_TICKS = 40;
-    private static final int MAX_OBJECTIVE_CHARS = 56;
+    private static final int MAX_OBJECTIVE_CHARS = 40;
 
     private ObjectiveHudService() {}
 
