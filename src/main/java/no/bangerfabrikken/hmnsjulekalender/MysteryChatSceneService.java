@@ -231,27 +231,38 @@ public final class MysteryChatSceneService {
                 continue;
             }
             if (scene.nextLine() >= scene.lines().size()) {
-                ACTIVE.remove(entry.getKey());
-                MysterySavedData data = MysterySavedData.get(player.serverLevel());
-                if (scene.recordsInterviewOnCompletion()) {
-                    // A question is only marked as answered after every line has been delivered.
-                    // If the player walks away or disconnects, the same topic remains available.
-                    data.recordInterview(player, scene.interviewId());
-                }
-                if (scene.revealsSolutionOnCompletion()) {
-                    // Only the actual finale may reveal the world's solution or award the keepsake.
-                    data.revealFinale();
-                    player.displayClientMessage(Component.literal(
-                        "§6§lSAKEN ER AVSLUTTET §8» §fRockThatClock har tilstått. Skriv /jul sak."), false);
-                    MysteryService.grantFinalReward(player);
-                }
+                completeScene(player, scene);
                 continue;
             }
             String line = scene.lines().get(scene.nextLine());
             MysterySavedData.get(player.serverLevel()).recordChatLine(player, line);
             player.displayClientMessage(Component.literal(line), false);
-            ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine() + 1, TICKS_BETWEEN_LINES,
-                scene.dimension(), scene.origin(), scene.kind(), scene.interviewId()));
+
+            int nextLine = scene.nextLine() + 1;
+            if (nextLine >= scene.lines().size()) {
+                // Finish on the final line; do not make the player wait another 4.5 seconds.
+                completeScene(player, scene);
+            } else {
+                ACTIVE.put(entry.getKey(), new Scene(scene.lines(), nextLine, TICKS_BETWEEN_LINES,
+                    scene.dimension(), scene.origin(), scene.kind(), scene.interviewId()));
+            }
         }
+    }
+
+    private static void completeScene(ServerPlayer player, Scene scene) {
+        ACTIVE.remove(player.getUUID());
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (scene.recordsInterviewOnCompletion()) {
+            // A question is only marked as answered after every line has been delivered.
+            data.recordInterview(player, scene.interviewId());
+        }
+        if (scene.revealsSolutionOnCompletion()) {
+            // Only the actual finale may reveal the world's solution or award the keepsake.
+            data.revealFinale();
+            player.displayClientMessage(Component.literal(
+                "§6§lSAKEN ER AVSLUTTET §8» §fRockThatClock har tilstått. Skriv /jul sak."), false);
+            MysteryService.grantFinalReward(player);
+        }
+        ObjectiveHudService.showNow(player);
     }
 }
