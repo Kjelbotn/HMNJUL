@@ -275,20 +275,18 @@ public final class MysteryService {
         int found = (int) data.evidenceFor(player).stream()
             .filter(id -> List.of("hms_logg","cell_report","vitne_notat","skisse","leveranse",
                 "sjopiratskip_manifest","casino_regnskap","clockwork_note","operator_ledger","melding").contains(id)).count();
-        int bells = gardenBellCount(data, player);
         source.sendSuccess(() -> Component.literal(
             "§c§lJULEMYSTERIET §8» §f" + (JulModeService.isActive(player) ? "Aktivt" : "Ikke aktivt")
                 + "\n§7Akt: §f" + EasyNpcIntegration.chapterFor(player) + "§7/§f6"
                 + "\n§7Kjernebevis: §f" + found + "§7/§f10"
                 + " §8| §7Leveringer: §f" + completedDeliveryCount(data, player) + "§7/§f10"
                 + "\n§7Sammenhenger: §f" + completedLinkCount(data, player) + "§7/§f5"
-                + (bells > 0 ? "\n§dValgfrie julebjeller: §f" + bells + "§7/§f3" : "")
                 + "\n§7Skriv §f/jul luke §7for neste oppgave eller §f/jul sak §7for saksoversikten."),
             false);
         return 1;
     }
 
-    /** Shows the current advent episode, its cliffhanger and the next opening date. */
+    /** Shows the current chapter and the next concrete investigation objective. */
     public static int showEpisode(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Julekalenderen må åpnes av en spiller."));
@@ -301,26 +299,16 @@ public final class MysteryService {
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         int episode = EasyNpcIntegration.chapterFor(player);
         String title = EasyNpcIntegration.episodeTitle(episode);
-        StringBuilder message = new StringBuilder("§c§lJULEKALENDEREN – HVEM DREPTE HMS?\n");
+        StringBuilder message = new StringBuilder("§c§lJULEMYSTERIET – HVEM DREPTE HMS?\n");
         message.append("§6§lKAPITTEL ").append(episode).append(" AV 6 §8» §f").append(title).append("\n");
         message.append("§7Status: §aEtterforskningen er åpen.\n")
             .append("§eNeste oppgave: §f").append(EasyNpcIntegration.objectiveFor(player));
-        if (data.hasInterview(player, "lfpsas_topic_5")) {
-            message.append("\n\n§d§lVALGFRITT JULEOPPDRAG §8» §fHjelp LFPSAS med å finne julebjellene: ")
-                .append(gardenBellCount(data, player)).append("/3 funnet.");
-        }
         message.append("\n\n§8Alle kapitler og fasiten kan fullføres samme dag. Bruk /jul tips hvis du står fast, eller /jul koordinater for nøyaktig søkepunkt.");
         source.sendSuccess(() -> Component.literal(message.toString()), false);
         return 1;
     }
 
-    private static int gardenBellCount(MysterySavedData data, ServerPlayer player) {
-        int count = 0;
-        for (String id : List.of("julebjelle_1", "julebjelle_2", "julebjelle_3")) {
-            if (data.hasEvidence(player, id)) count++;
-        }
-        return count;
-    }
+    
 
     /** Shows the exact placement of the next currently available main clue, if configured. */
     public static int showNextCoordinates(CommandSourceStack source) {
@@ -411,7 +399,7 @@ public final class MysteryService {
         if (found.isEmpty()) {
             source.sendSuccess(() -> Component.literal(
                 "§6§lETTERFORSKNINGSMAPPEN\n§7Du har ikke registrert noen bevis ennå. "
-                    + "Start hos Proxmiozz på politistasjonen. Han ber deg finne vaktlisten på stasjonen og legge den fram for ham. Først etterpå låses vedlikeholdsloggen ved HMS HQ opp."),
+                    + "Start på åstedet i fjerde etasje på HMS HQ. Finn vedlikeholdsloggen og ta den med til NerdOmega."),
                 false);
             return 1;
         }
@@ -481,8 +469,7 @@ public final class MysteryService {
             MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidence.id());
             boolean placed = placement != null;
             String mode = placed ? placement.mode() : "ikke plassert";
-            String clueType = evidence.id().startsWith("bonus_") ? "§8[ELDRE SIDESPOR] "
-                : evidence.id().startsWith("julebjelle_") ? "§d[VALGFRITT] " : "§6[HOVEDSPOR] ";
+            String clueType = "§6[HOVEDSPOR] ";
             String position = placed
                 ? placement.anchor().getX() + " " + placement.anchor().getY() + " " + placement.anchor().getZ()
                     + " §8(" + placement.dimension() + ")"
@@ -647,10 +634,9 @@ public final class MysteryService {
             + "§6VALGFRITT – MER LIV I VERDENEN\n"
             + "§7NPC-ruter er bare en visuell bonus. Hvis du vil at NPC-ene skal gå foran spillerne, bruk §f/jul admin npc path start <scene>§7, stå på hvert punkt og bruk §f/jul admin npc path add <scene>§7. Hopp over dette hvis du vil ha enklest mulig oppsett.\n"
             + "§7Viktig: Spillere i /jul kan bare åpne dører/falluker/porter som er registrert med §f/jul admin door add§7. Registrer alle dører som trengs for å utforske historien, også når NPC-rutene er slått av. NPC-rutene bruker den samme listen og åpner registrerte dører automatisk. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
-            + "§7De tre julebjellene hos LFPSAS er valgfrie. De påvirker ikke hovedhistorien.\n\n"
             + "§6FASITEN\n"
             + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
-            + "§8Scene-ID-er hvis du bruker valgfrie ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
+            + "§8Scene-ID-er for NPC-ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
             + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TI OBLIGATORISKE KJERNEBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
@@ -916,37 +902,10 @@ public final class MysteryService {
     }
 
     /** True only after all three optional bells have been found and handed back to LFPSAS. */
-    public static boolean isGardenQuestComplete(ServerPlayer player) {
-        if (player == null) return false;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        for (String id : List.of("julebjelle_1", "julebjelle_2", "julebjelle_3")) {
-            if (!data.hasEvidence(player, id) || !data.hasEvidenceDelivery(player, "lfpsas", id)) return false;
-        }
-        return true;
-    }
+    
 
     /** One-time seasonal reward for completing LFPSAS's optional garden quest. */
-    public static void grantGardenReward(ServerPlayer player) {
-        if (player == null) return;
-        MysterySavedData data = MysterySavedData.get(player.serverLevel());
-        if (!isGardenQuestComplete(player) || data.hasGardenRewardClaimed(player)) return;
-
-        net.minecraft.world.item.ItemStack cookies =
-            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COOKIE, 8);
-        cookies.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-            Component.literal("§6LFPSAS' hjemmelagde pepperkaker"));
-        net.minecraft.world.item.ItemStack bell =
-            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BELL);
-        bell.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-            Component.literal("§eLFPSAS' lille julebjelle"));
-
-        if (!player.getInventory().add(cookies.copy())) player.drop(cookies, false);
-        if (!player.getInventory().add(bell.copy())) player.drop(bell, false);
-        data.markGardenRewardClaimed(player);
-        player.displayClientMessage(Component.literal(
-            "§a§lLFPSAS' JULEOVERRASKELSE! §fDu får åtte hjemmelagde pepperkaker og en liten julebjelle. "
-                + "«Tusen takk for at du hjalp meg. Nå blir det ordentlig jul i hagen!»"), false);
-    }
+    
 
     /**
      * Gives a one-time keepsake to players who completed the investigation and submitted
