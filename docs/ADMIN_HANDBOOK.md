@@ -338,6 +338,15 @@ Spilleren må starte mysteriet først. Deretter kan spilleren bruke:
 
 Test `/bp` på en vanlig spillerkonto før arrangementet. BlockParty-reiser er ikke en del av hovedmysteriets beviskjede og skal ikke være nødvendige for å fullføre historien.
 
+## Objective-feltet over hotbaren
+
+Når spilleren er i `/jul`, vises én kort **OBJECTIVE**-linje over hotbaren. Den er personlig for hver spiller og oppdateres ved nye bevis, dokumentleveringer og løste beviskoblinger. Den skjules mens en tidsstyrt NPC-scene spiller.
+
+- Hold målet kort: én handling om gangen.
+- Bruk `/jul luke` for full forklaring.
+- Bruk `/jul koordinater` for nøyaktig søkepunkt.
+- Ikke legg lange fortellingsavsnitt i HUD-en.
+
 ## 12. Admin- og spillerkommandoer
 
 ### Spillerkommandoer
