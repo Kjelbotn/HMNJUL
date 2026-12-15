@@ -37,6 +37,7 @@ public final class MysterySavedData extends SavedData {
         private final Map<String, Set<Long>> buriedSearches = new HashMap<>();
         private final Set<String> revealedBuriedCaches = new LinkedHashSet<>();
         private final Set<String> evidenceConnections = new LinkedHashSet<>();
+        private final List<String> chatTranscript = new ArrayList<>();
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
@@ -420,6 +421,19 @@ public final class MysterySavedData extends SavedData {
         return Set.copyOf(file(player.getUUID()).evidence);
     }
 
+    /** Stores a player's recent story dialogue so it can be reread after a scene ends. */
+    public void recordChatLine(ServerPlayer player, String line) {
+        if (player == null || line == null || line.isBlank()) return;
+        PlayerFile playerFile = file(player.getUUID());
+        playerFile.chatTranscript.add(line);
+        while (playerFile.chatTranscript.size() > 160) playerFile.chatTranscript.remove(0);
+        setDirty();
+    }
+
+    public List<String> chatTranscriptFor(ServerPlayer player) {
+        return player == null ? List.of() : List.copyOf(file(player.getUUID()).chatTranscript);
+    }
+
     public boolean recordInterview(ServerPlayer player, String interviewId) {
         if (interviewId == null || interviewId.isBlank()) return false;
         boolean added = file(player.getUUID()).interviews.add(interviewId);
@@ -693,6 +707,11 @@ public final class MysterySavedData extends SavedData {
                 readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
                 readStringSet(entry.getList("RevealedBuriedCaches", Tag.TAG_STRING), file.revealedBuriedCaches);
                 readStringSet(entry.getList("EvidenceConnections", Tag.TAG_STRING), file.evidenceConnections);
+                ListTag chatTranscript = entry.getList("ChatTranscript", Tag.TAG_STRING);
+                for (int lineIndex = 0; lineIndex < chatTranscript.size(); lineIndex++) {
+                    file.chatTranscript.add(chatTranscript.getString(lineIndex));
+                }
+                while (file.chatTranscript.size() > 160) file.chatTranscript.remove(0);
 
                 // Strip retired story progress when loading a world from an older build.
                 file.evidence.removeIf(clueId -> EvidenceCatalog.get(clueId).isEmpty());
@@ -739,6 +758,7 @@ public final class MysterySavedData extends SavedData {
                     file.buriedSearches.clear();
                     file.revealedBuriedCaches.clear();
                     file.evidenceConnections.clear();
+                    file.chatTranscript.clear();
                     file.theory = "";
                     file.theoryExplanation = "";
                     file.finalRewardClaimed = false;
@@ -853,6 +873,9 @@ public final class MysterySavedData extends SavedData {
             entry.put("EvidenceDeliveries", stringList(file.evidenceDeliveries));
             entry.put("RevealedBuriedCaches", stringList(file.revealedBuriedCaches));
             entry.put("EvidenceConnections", stringList(file.evidenceConnections));
+            ListTag chatTranscript = new ListTag();
+            file.chatTranscript.forEach(line -> chatTranscript.add(net.minecraft.nbt.StringTag.valueOf(line)));
+            entry.put("ChatTranscript", chatTranscript);
             ListTag buriedSearches = new ListTag();
             file.buriedSearches.forEach((evidenceId, searchedPositions) -> {
                 CompoundTag search = new CompoundTag();
