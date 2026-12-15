@@ -159,7 +159,8 @@ public final class EasyNpcIntegration {
         EasyNPCEventRegistry.registerEntityLifecycleListener(new EntityLifecycleListener() {
             @Override
             public void onNPCSpawned(EasyNPC<?> easyNPC) {
-                if (easyNPC.getEntity().getTags().contains(NPC_TAG)) {
+                if (easyNPC.getEntity().getTags().contains(NPC_TAG)
+                    || easyNPC.getEntity().getTags().contains(PROP_TAG)) {
                     configure(easyNPC);
                 }
             }
