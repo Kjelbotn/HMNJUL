@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class ObjectiveHudService {
     private static final int REFRESH_INTERVAL_TICKS = 40;
+    private static final int MAX_OBJECTIVE_CHARS = 56;
 
     private ObjectiveHudService() {}
 
@@ -28,7 +29,16 @@ public final class ObjectiveHudService {
         String objective = EasyNpcIntegration.objectiveHudFor(player);
         if (objective == null || objective.isBlank()) return;
         player.displayClientMessage(
-            Component.literal("§6OBJECTIVE §8» §f" + objective), true);
+            Component.literal("§6OBJECTIVE §8» §f" + fit(objective)), true);
+    }
+
+    static String fit(String objective) {
+        if (objective == null || objective.isBlank()) return "";
+        String clean = objective.strip();
+        if (clean.length() <= MAX_OBJECTIVE_CHARS) return clean;
+        int cut = clean.lastIndexOf(' ', MAX_OBJECTIVE_CHARS - 1);
+        if (cut < 24) cut = MAX_OBJECTIVE_CHARS - 1;
+        return clean.substring(0, cut).stripTrailing() + "…";
     }
 
     public static void clear(ServerPlayer player) {
