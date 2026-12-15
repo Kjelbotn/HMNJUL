@@ -245,4 +245,89 @@ public final class MysteryHardeningGameTests {
         helper.succeed();
     }
 
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "story_migration")
+    public static void legacyStoryMigrationClearsOldProgressButPreservesInventoryRecovery(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        var level = helper.getLevel();
+        CompoundTag legacy = new CompoundTag();
+
+        ListTag placements = new ListTag();
+        CompoundTag placement = new CompoundTag();
+        placement.putString("Id", "hms_logg");
+        placement.putString("Dimension", level.dimension().location().toString());
+        placement.putLong("Position", new BlockPos(1, 1, 1).asLong());
+        placement.putString("Mode", "surface");
+        placements.add(placement);
+        legacy.put("EvidencePlacements", placements);
+
+        ListTag doors = new ListTag();
+        CompoundTag door = new CompoundTag();
+        door.putString("Dimension", level.dimension().location().toString());
+        door.putLong("Position", new BlockPos(2, 1, 2).asLong());
+        doors.add(door);
+        legacy.put("MysteryDoors", doors);
+
+        ListTag temporaryDoors = new ListTag();
+        CompoundTag temporaryDoor = new CompoundTag();
+        temporaryDoor.putString("Dimension", level.dimension().location().toString());
+        temporaryDoor.putString("Block", "minecraft:oak_trapdoor");
+        temporaryDoor.putLong("Position", new BlockPos(3, 1, 3).asLong());
+        temporaryDoor.putBoolean("WasOpen", true);
+        temporaryDoors.add(temporaryDoor);
+        legacy.put("TemporaryDoorStates", temporaryDoors);
+
+        ListTag props = new ListTag();
+        CompoundTag prop = new CompoundTag();
+        prop.putString("Dimension", level.dimension().location().toString());
+        prop.putLong("Position", new BlockPos(4, 1, 4).asLong());
+        props.add(prop);
+        legacy.put("MysteryProps", props);
+
+        legacy.putBoolean("FinaleRevealed", true);
+        legacy.putString("SolutionName", "OldStoryCulprit");
+        legacy.putString("FinaleText", "Old fake-death explanation.");
+
+        ListTag playerFiles = new ListTag();
+        CompoundTag playerFile = new CompoundTag();
+        playerFile.putString("Player", player.getUUID().toString());
+        ListTag evidence = new ListTag();
+        evidence.add(net.minecraft.nbt.StringTag.valueOf("hms_logg"));
+        evidence.add(net.minecraft.nbt.StringTag.valueOf("vaktliste"));
+        playerFile.put("Evidence", evidence);
+        ListTag interviews = new ListTag();
+        interviews.add(net.minecraft.nbt.StringTag.valueOf("proximozz_topic_0"));
+        playerFile.put("Interviews", interviews);
+        ListTag deliveries = new ListTag();
+        deliveries.add(net.minecraft.nbt.StringTag.valueOf("nerdomega:hms_logg"));
+        playerFile.put("EvidenceDeliveries", deliveries);
+        playerFile.put("OriginalInventory", new ListTag());
+        playerFile.putInt("OriginalSelectedSlot", 3);
+        playerFiles.add(playerFile);
+        legacy.put("PlayerFiles", playerFiles);
+
+        MysterySavedData migrated = MysterySavedData.load(legacy, level.registryAccess());
+        if (!migrated.evidencePlacements().isEmpty()) {
+            throw new AssertionError("Legacy clue placements must be cleared for the new story.");
+        }
+        if (migrated.isFinaleRevealed() || !migrated.solutionName().isBlank()
+            || !migrated.finaleText().isBlank()) {
+            throw new AssertionError("The old finale must not remain revealed after story migration.");
+        }
+        if (migrated.mysteryPropCount() != 1 || migrated.temporaryDoorStates().isEmpty()) {
+            throw new AssertionError("World props and in-progress door recovery must survive migration.");
+        }
+        if (!migrated.evidenceFor(player).isEmpty()
+            || !migrated.evidenceDeliveriesFor(player).isEmpty()
+            || !migrated.interviewsFor(player).isEmpty()) {
+            throw new AssertionError("Old player progress and dialogue choices must be reset.");
+        }
+        if (!migrated.hasOriginalInventory(player)) {
+            throw new AssertionError("Inventory recovery data must survive story migration.");
+        }
+        helper.succeed();
+    }
+
+
 }
