@@ -831,7 +831,7 @@ public final class EasyNpcIntegration {
         // Close the menu immediately so the timed NPC response is readable in chat.
         actions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
         DialogButtonEntry deliver = new DialogButtonEntry(
-            "Legg fram dokument: " + question.replace("Jeg fant ", ""),
+            "Legg fram: " + question.replace("Jeg fant ", ""),
             "jul_present_" + evidenceId, actions);
         deliver = deliver.withConditions(Set.of(
             new ConditionDataEntry(PRESENTABLE_EVIDENCE_CONDITION).withCustomData(pair)));
@@ -841,7 +841,7 @@ public final class EasyNpcIntegration {
         repeatActions.add(new ActionDataEntry(
             ActionDataType.OPEN_NAMED_DIALOG, repeatLabel));
         DialogButtonEntry revisit = new DialogButtonEntry(
-            "Snakk videre om: " + question.replace("Jeg fant ", ""),
+            "Gjenta: " + question.replace("Jeg fant ", ""),
             "jul_repeat_" + evidenceId, repeatActions);
         revisit = revisit.withConditions(Set.of(
             new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
