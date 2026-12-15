@@ -68,6 +68,15 @@ final class EvidenceCatalogStoryTest {
     }
 
     @Test
+    void objectiveHudTextRemainsShortAndSingleLine() {
+        String fitted = ObjectiveHudService.fit("Finn vedlikeholdsloggen · HMS HQ, 4. etg.");
+        assertTrue(fitted.length() <= 56);
+        assertFalse(fitted.contains("\\n"));
+        assertEquals("", ObjectiveHudService.fit(null));
+        assertEquals("", ObjectiveHudService.fit("   "));
+    }
+
+    @Test
     void everyRequiredClueHasPlayerFacingInvestigationGuidance() {
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             assertFalse(evidence.title().isBlank(), evidence.id() + " has no title");
