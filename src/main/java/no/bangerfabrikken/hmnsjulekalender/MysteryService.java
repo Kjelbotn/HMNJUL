@@ -343,7 +343,7 @@ public final class MysteryService {
         BlockPos pos = placement.displayPosition();
         String method = placement.isBuried()
             ? "Grav opp akkurat denne dekkblokken med en spade. En personlig beviskasse vises i hullet."
-            : "Se etter den midlertidige kisten over ankerblokken. Den vises bare i /jul; høyreklikk den.";
+            : "Se etter den midlertidige beviskassen over ankerblokken. Den vises bare i /jul; høyreklikk den.";
         source.sendSuccess(() -> Component.literal(
             "§6§lNESTE SØKEPUNKT §8» §f" + evidence.title()
                 + "\n§7Sted: §f" + evidence.location()
@@ -481,9 +481,9 @@ public final class MysteryService {
         }
         source.sendSuccess(() -> Component.literal(
             "§7For §fsurface§7: se på en solid støtteblokk med luft rett over og bruk §f/jul admin evidence place <id> surface§7. "
-                + "En midlertidig kiste vises over støtten for spillere som har låst opp sporet. "
+                + "En midlertidig beviskasse vises over støtten for spillere som har låst opp sporet. "
                 + "For §fburied§7: se på en egnet jord-/sand-/snøblokk og bruk §f/jul admin evidence place <id> buried§7. "
-                + "Spilleren graver opp akkurat denne blokken med spade; en personlig kiste vises i hullet. Ingen permanent beviskiste eller item frame plasseres."),
+                + "Spilleren graver opp akkurat denne blokken med spade; en personlig beviskasse vises i hullet. Ingen permanent beviskasse eller item frame plasseres."),
             false);
         return 1;
     }
@@ -672,7 +672,7 @@ public final class MysteryService {
 
     /**
      * Registers a clue anchor. Both surface and buried clues use temporary, player-specific
-     * chest block overlays; no permanent item frame or chest is placed in the world.
+     * barrel-model evidence overlays; no permanent item frame or block is placed in the world.
      */
     public static int adminPlaceEvidence(CommandSourceStack source, String id, String requestedMode) {
         String mode = requestedMode == null ? "surface" : requestedMode.toLowerCase(Locale.ROOT);
