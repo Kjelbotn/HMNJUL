@@ -853,9 +853,13 @@ public final class MysteryService {
         }
         report.append("\n§e§lHVA MANGLER?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aKjernebevisene og de fem sentrale sammenhengene er på plass.\n")
-                .append("§fLever din egen teori med §e/jul teori <mistenkt> <begrunnelse>§f. ")
-                .append("Velg selv hvem du tror står bak. Fasiten kommer først i finalen.");
+            report.append("§aKjernebevisene og de fem sentrale sammenhengene er på plass.\n");
+            if (d.isFinaleRevealed()) {
+                report.append("§fFasiten er allerede avslørt. Lever teorien din med §e/jul teori <mistenkt> <begrunnelse>§f for å få den vurdert.");
+            } else {
+                report.append("§fLever din egen teori med §e/jul teori <mistenkt> <begrunnelse>§f. ")
+                    .append("Velg selv hvem du tror står bak. Fasiten kommer først i finalen.");
+            }
         } else {
             report.append("§7Neste konkrete handling: §f").append(EasyNpcIntegration.objectiveFor(player));
             report.append("\n§7Bruk §f/jul koordinater §7for neste søkepunkt.");
