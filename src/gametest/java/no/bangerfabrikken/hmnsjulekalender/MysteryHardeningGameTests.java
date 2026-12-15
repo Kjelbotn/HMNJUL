@@ -303,6 +303,9 @@ public final class MysteryHardeningGameTests {
         ListTag deliveries = new ListTag();
         deliveries.add(net.minecraft.nbt.StringTag.valueOf("nerdomega:hms_logg"));
         playerFile.put("EvidenceDeliveries", deliveries);
+        ListTag chatTranscript = new ListTag();
+        chatTranscript.add(net.minecraft.nbt.StringTag.valueOf("§8[OLD NPC] §fRetired story line"));
+        playerFile.put("ChatTranscript", chatTranscript);
         playerFile.put("OriginalInventory", new ListTag());
         playerFile.putInt("OriginalSelectedSlot", 3);
         playerFiles.add(playerFile);
@@ -321,7 +324,8 @@ public final class MysteryHardeningGameTests {
         }
         if (!migrated.evidenceFor(player).isEmpty()
             || !migrated.evidenceDeliveriesFor(player).isEmpty()
-            || !migrated.interviewsFor(player).isEmpty()) {
+            || !migrated.interviewsFor(player).isEmpty()
+            || !migrated.chatTranscriptFor(player).isEmpty()) {
             throw new AssertionError("Old player progress and dialogue choices must be reset.");
         }
         if (!migrated.hasOriginalInventory(player)) {
