@@ -867,8 +867,13 @@ public final class MysteryService {
 
     private static void appendEvidenceState(StringBuilder report, MysterySavedData data,
         ServerPlayer player, String id, String description) {
-        report.append(data.hasEvidence(player,id) ? "§a✓ " : "§8○ ")
-            .append("§f").append(id).append(" §8– §7").append(description).append("\n");
+        String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
+        if (data.hasEvidence(player, id)) {
+            report.append("§a✓ §f").append(title).append(" §8– §7").append(description).append("\n");
+        } else {
+            // Keep unrecovered clue details out of the case file so it does not spoil later chapters.
+            report.append("§8○ §f").append(title).append(" §8– §7Ikke funnet ennå.\n");
+        }
     }
 
     public static int showTheory(CommandSourceStack source) {
