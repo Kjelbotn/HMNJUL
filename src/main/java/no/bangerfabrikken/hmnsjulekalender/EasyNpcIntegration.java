@@ -568,7 +568,6 @@ public final class EasyNpcIntegration {
     public static String objectiveHudFor(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return "";
         MysterySavedData d = MysterySavedData.get(player.serverLevel());
-        if (d.isFinaleRevealed()) return "Saken er løst · /jul sak";
         if (isInvestigationComplete(player) && d.isFinaleRevealed())
             return "Saken er løst · /jul sak";
         if (!d.hasEvidence(player, "hms_logg")) return "Finn vedlikeholdsloggen · HMS HQ, 4. etg.";
