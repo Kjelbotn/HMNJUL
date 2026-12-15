@@ -645,7 +645,7 @@ public final class MysteryService {
     public static int adminSetupGuide(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
             + "§eOBLIGATORISK – 4 STEG\n"
-            + "§e1. §fOpprett og bind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f.\n"
+            + "§e1. §fBind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f. Bind også HMS-stedfortrederfiguren med §7/jul admin npc bind <targets>§f.\n"
             + "§e2. §fPlasser de ti obligatoriske kjernebevisene som virtuelle funn. Se på en støtteblokk og bruk §7/jul admin evidence place <id> surface§f, eller velg en egnet jord-/sandblokk for §7buried§f. Ingen permanente item frames eller beviskister skal brukes.\n"
             + "§e3. §fBygg scenedekor av gjennomtrengelige Minecraft-blokker og registrer dem med §7/jul admin prop add§f. Bind stille Easy NPC-modeller med §7/jul admin npc bind-prop <targets>§f.\n"
             + "§e4. §fKjør §7/jul admin setup§f og test hele historien med en vanlig spillerkonto før arrangementet.\n\n"
