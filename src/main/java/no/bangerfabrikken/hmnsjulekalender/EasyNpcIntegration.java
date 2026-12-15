@@ -487,7 +487,7 @@ public final class EasyNpcIntegration {
         MysterySavedData d = MysterySavedData.get(player.serverLevel());
         if (isInvestigationComplete(player) && d.isFinaleRevealed())
             return "Saken er løst · /jul sak";
-        if (!d.hasEvidence(player, "hms_logg")) return "Finn vedlikeholdsloggen · HMS HQ, 4. etg.";
+        if (!d.hasEvidence(player, "hms_logg")) return "Finn loggen · HMS HQ, 4. etg.";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return "Lever loggen til NerdOmega";
         if (!d.hasEvidence(player, "cell_report")) return "Finn klagen · politistasjon, celle 2";
         if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Vis klagen til Proxmiozz";
@@ -512,7 +512,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return "Koble klokkesporet og nøkkelprotokollen";
         if (!d.hasEvidence(player, "melding")) return "Finn den avbrutte meldingen · stasjonen";
         if (!d.hasEvidenceDelivery(player, "hms", "melding")) return "Vis meldingen til RockThatClock";
-        if (isInvestigationComplete(player)) return "Åpne /jul sak · fullfør tidslinjen og finalen";
+        if (isInvestigationComplete(player)) return "Åpne /jul sak · fullfør finalen";
         return "Åpne /jul sak · løs manglende koblinger";
     }
 
