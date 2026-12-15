@@ -64,42 +64,42 @@ public final class MysteryChatSceneService {
         List<String> lines = switch (npcId + ":" + evidenceId) {
             case "nerdomega:hms_logg" -> List.of(
                 "§8[NERDOMEGA] §fDer er den. Den jævla logglinja jeg har mast om.",
-                "§8[NERDOMEGA] §fSystemtid viser når systemet logget – ikke når noen faktisk sto der.",
+                "§8[NERDOMEGA] §fSystemtid viser når serveren logget – ikke hvor folk sto.",
                 "§8[NERDOMEGA] §fTa klagen fra celle to. Da ser du hva politiet valgte å begrave.");
             case "proximozz:cell_report" -> List.of(
-                "§8[PROXMIOZZ] §fFaen. Jeg lukket saken etter en muntlig beskjed. Ingen signerte returen.",
-                "§8[PROXMIOZZ] §fJeg kalte det en administrativ snarvei. Det var en jævla unnlatelse.",
+                "§8[PROXMIOZZ] §fFaen. Jeg lukket saken på muntlig beskjed. Ingen signerte.",
+                "§8[PROXMIOZZ] §fJeg kalte det snarvei. Det var en jævla unnlatelse.",
                 "§8[PROXMIOZZ] §fFinn vitnet i snøen. Sjekk om loggens tid stemmer.");
             case "lfpsas:vitne_notat" -> List.of(
-                "§8[LFPSAS] §fDet er mitt notat. Jeg så lys, hørte et klikk og så en skikkelse.",
-                "§8[LFPSAS] §fJeg så ikke ansiktet. Vær så snill, ikke skriv at jeg gjorde det.",
+                "§8[LFPSAS] §fDet er mitt notat. Jeg så lys, et klikk og en skikkelse.",
+                "§8[LFPSAS] §fJeg så ikke ansiktet. Ikke skriv at jeg gjorde det.",
                 "§8[LFPSAS] §fXapham kjenner servicegangen. Han kan forklare den røde ruta.");
             case "xapham:skisse" -> List.of(
-                "§8[XAPHAM] §fDen røde ruta finnes ikke i originalfilen. Den ble lagt til etterpå.",
+                "§8[XAPHAM] §fDen røde ruta finnes ikke i originalfilen. Den kom senere.",
                 "§8[XAPHAM] §fJeg burde ha spurt hvem som ba meg flytte den pakken.",
                 "§8[XAPHAM] §fFinn kvitteringen. Jeg kan sammenligne vekten med manifestet.");
             case "xapham:leveranse" -> List.of(
-                "§8[XAPHAM] §fJa, jeg flyttet pakken. Forseglingen var hel. Jeg åpnet den aldri.",
-                "§8[XAPHAM] §fDen veide 17,4 kilo. Jeg husker den blå tauenden fordi den hang fast i tralla.",
+                "§8[XAPHAM] §fJa, jeg flyttet pakken. Forseglingen var hel. Jeg åpnet den ikke.",
+                "§8[XAPHAM] §f17,4 kilo. Den blå tauenden hang fast i tralla.",
                 "§8[XAPHAM] §fManifestet har samme vekt og tau. Sjekk om det er samme kasse.");
             case "proximozz:sjopiratskip_manifest" -> List.of(
-                "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Dette er sannsynligvis den samme jævla kassa.",
+                "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Sannsynligvis samme kasse.",
                 "§8[PROXMIOZZ] §fMottakeren er fjernet. NORDLYS-17 ble skjult.",
                 "§8[PROXMIOZZ] §fRegnskapet på casinoet kan vise hvem som betalte for å skjule transporten.");
             case "nerdomega:casino_regnskap" -> List.of(
                 "§8[NERDOMEGA] §fTo delbetalinger, én referanse. Noen skjulte lasten.",
-                "§8[NERDOMEGA] §fR.K. er en kode. Det er ikke et navn, og det er faen ikke en tilståelse.",
+                "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn. Det er ingen tilståelse.",
                 "§8[NERDOMEGA] §fHMS skrev NORDLYS-17 i loggen. Han må ha begynt å undersøke dette.");
             case "nerdomega:clockwork_note" -> List.of(
-                "§8[NERDOMEGA] §fTre streker – samme merke som i loggen. Kretsen kan stoppe veggklokka.",
+                "§8[NERDOMEGA] §fTre streker – samme merke som i loggen. Kretsen stopper klokka.",
                 "§8[NERDOMEGA] §fDet forklarer tidsavviket, men ikke hvem som sto bak.",
                 "§8[NERDOMEGA] §fFinn operatørprotokollen. Den gamle nøkkelen viser hvem som hadde tilgang.");
             case "hms:operator_ledger" -> List.of(
-                "§8[ROCKTHATCLOCK] §f04-17 var en overgangsnøkkel. Ikke forveksle en nøkkel med et menneske.",
-                "§8[ROCKTHATCLOCK] §fOverføringen skjedde før kontrollen. Det beviser ikke et drap.",
+                "§8[ROCKTHATCLOCK] §f04-17 var en overgangsnøkkel. Ikke et menneske.",
+                "§8[ROCKTHATCLOCK] §fOverføringen skjedde før kontrollen. Det beviser ikke drap.",
                 "§8[ROCKTHATCLOCK] §fDu mangler meldingen som advarer om det første klokkeslettet.");
             case "hms:melding" -> List.of(
-                "§8[ROCKTHATCLOCK] §fMeldingen ber deg sjekke tidsstempelet – ikke anklage noen.",
+                "§8[ROCKTHATCLOCK] §fMeldingen ber deg sjekke tidsstempelet. Ikke anklag noen.",
                 "§8[ROCKTHATCLOCK] §fJeg vil gjerne se hva du mener at dette beviser.",
                 "§8[ROCKTHATCLOCK] §fSett sammen tidslinjen. Så snakker vi uten mellomledd.");
             default -> List.of();
@@ -125,11 +125,11 @@ public final class MysteryChatSceneService {
         List<String> lines = switch (npcId + ":" + topicIndex) {
             case "proximozz:0" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør hvorfor klagen fra celle to ble lukket.",
-                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed. Ingen signerte at nøkkelen var levert.",
+                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed. Ingen signerte returen.",
                 "§8[PROXMIOZZ] §fJeg visste HMS gikk for langt. Jeg lot klagen dø. Det var korrupsjon.");
             case "proximozz:1" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om rakettene mot HMS HQ.",
-                "§8[PROXMIOZZ] §fJeg skjøt mot HMS HQ etter en inspeksjon. Kalte det en demonstrasjon.",
+                "§8[PROXMIOZZ] §fJeg skjøt mot HMS HQ etter en inspeksjon. Kalte det en demo.",
                 "§8[PROXMIOZZ] §fJeg skjulte det. Men rakettene plasserer meg ikke i fjerde etasje.");
             case "proximozz:2" -> List.of(
                 "§8[PROXMIOZZ] §fDu spør om nøkkel 04-17.",
@@ -141,7 +141,7 @@ public final class MysteryChatSceneService {
                 "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke gjør et spor om til en dom.");
             case "nerdomega:1" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
-                "§8[NERDOMEGA] §fHMS teleporterte meg inn og åpnet kistene uten å vise et regelbrudd.",
+                "§8[NERDOMEGA] §fHMS teleporterte meg inn og åpnet kistene uten grunn.",
                 "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia – men jeg kan ta feil.");
             case "nerdomega:2" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hva NORDLYS-17 betyr.",
@@ -153,7 +153,7 @@ public final class MysteryChatSceneService {
                 "§8[LFPSAS] §fJeg så ikke ansiktet. Det kan ha vært en person – eller en figur.");
             case "lfpsas:1" -> List.of(
                 "§8[LFPSAS] §fDu spør hvor sikker hun er på tidspunktet.",
-                "§8[LFPSAS] §fIkke særlig. Gangklokken viste noe som ikke stemte etter et strømblink.",
+                "§8[LFPSAS] §fIkke særlig. Klokken viste feil etter et strømblink.",
                 "§8[LFPSAS] §fJeg husker lyset bedre enn tiden. Notatet er en observasjon, ikke en fasit.");
             case "xapham:0" -> List.of(
                 "§8[XAPHAM] §fDu spør hvorfor han flyttet pakken.",
@@ -197,13 +197,13 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fDu har samlet sporene. Men forstår du dem?",
             "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet og bygde systemet.",
             "§8[ROCKTHATCLOCK] §fJeg misbrukte rettighetene. Klager ble begravd.",
-            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Proxmiozz hjalp meg å skjule dem.",
+            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Proxmiozz skjulte dem.",
             "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt alt. Jeg måtte skjule sporene.",
             "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
             "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Klokken ble manipulert.",
             "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham kjente ikke innholdet.",
             "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – identiteten jeg selv hadde brukt.",
-            "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trengte kontroll. Det gjør den ennå.",
+            "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trenger kontroll.",
             "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten hans lever videre."
         );
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
