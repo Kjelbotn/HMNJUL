@@ -65,6 +65,10 @@ Alle karakterreplikker vises som separate chatmeldinger. NPC-spørsmål, reaksjo
 
 Byggfil: `hmns_julekalender-1.1.0.jar`.
 
+## Objective HUD
+
+Når `/jul` er aktiv, vises én kort, personlig **OBJECTIVE**-linje over hotbaren. Den oppdateres når spilleren finner bevis, leverer dokumenter eller løser en kobling. Lange forklaringer ligger i `/jul luke`, og nøyaktige søkepunkter i `/jul koordinater`. HUD-en pauses mens en tidsstyrt NPC-scene spiller.
+
 ## Spillerkommandoer
 
 - `/jul` – start eller gjenoppta etterforskningen.
