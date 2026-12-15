@@ -22,10 +22,14 @@ public final class ObjectiveHudService {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!JulModeService.isActive(player)) return;
         if (player.tickCount % REFRESH_INTERVAL_TICKS != 0) return;
+        showNow(player);
+    }
 
+    /** Shows the current short objective immediately after a progress change. */
+    public static void showNow(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return;
         // Do not compete with timed NPC dialogue or the finale for the action bar.
         if (MysteryChatSceneService.isActive(player)) return;
-
         String objective = EasyNpcIntegration.objectiveHudFor(player);
         if (objective == null || objective.isBlank()) return;
         player.displayClientMessage(
