@@ -20,16 +20,26 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class MysteryChatSceneService {
     private static final int TICKS_BETWEEN_LINES = 90;
     private static final double MAX_DISTANCE_SQR = 32.0D * 32.0D;
-    enum SceneKind { EVIDENCE_REACTION, QUESTION, FINALE }
+    enum SceneKind {
+        EVIDENCE_REACTION, QUESTION, FINALE;
+
+        boolean revealsSolutionOnCompletion() {
+            return this == FINALE;
+        }
+
+        boolean recordsInterviewOnCompletion(String interviewId) {
+            return this == QUESTION && interviewId != null && !interviewId.isBlank();
+        }
+    }
 
     record Scene(List<String> lines, int nextLine, int ticks,
                  String dimension, BlockPos origin, SceneKind kind, String interviewId) {
         boolean revealsSolutionOnCompletion() {
-            return kind == SceneKind.FINALE;
+            return kind.revealsSolutionOnCompletion();
         }
 
         boolean recordsInterviewOnCompletion() {
-            return kind == SceneKind.QUESTION && interviewId != null && !interviewId.isBlank();
+            return kind.recordsInterviewOnCompletion(interviewId);
         }
     }
 
