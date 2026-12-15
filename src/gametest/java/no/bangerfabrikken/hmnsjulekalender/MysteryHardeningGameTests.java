@@ -26,6 +26,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MysteryHardeningGameTests {
     private MysteryHardeningGameTests() {}
 
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "door_allowlist")
+    public static void eitherHalfOfRegisteredVanillaDoorCanBeOpened(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        BlockPos lower = helper.absolutePos(new BlockPos(2, 1, 2));
+        String dimension = helper.getLevel().dimension().location().toString();
+        MysterySavedData.get(helper.getLevel()).addMysteryDoor(dimension, lower);
+        BlockState doorState = Blocks.OAK_DOOR.defaultBlockState();
+
+        if (!ClaimAccessService.isAllowedMysteryDoor(player, lower, doorState)) {
+            throw new AssertionError("The registered lower door half was not allowed.");
+        }
+        if (!ClaimAccessService.isAllowedMysteryDoor(player, lower.above(), doorState)) {
+            throw new AssertionError("The upper half of a registered door was not allowed.");
+        }
+        if (ClaimAccessService.isAllowedMysteryDoor(
+            player, lower.above(2), Blocks.AIR.defaultBlockState())) {
+            throw new AssertionError("A block above the door was incorrectly allow-listed.");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100, batch = "rollback_restore")
     public static void restoresTemporaryTrapdoorState(GameTestHelper helper) {
         var level = helper.getLevel();
