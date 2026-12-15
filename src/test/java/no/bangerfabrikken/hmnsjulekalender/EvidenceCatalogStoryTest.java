@@ -57,6 +57,17 @@ final class EvidenceCatalogStoryTest {
     }
 
     @Test
+    void objectiveHudTextStaysShortAndSingleLine() {
+        String longObjective = "Finn den svært lange og detaljerte forklaringen i arkivrommet bak politistasjonen";
+        String fitted = ObjectiveHudService.fit(longObjective);
+
+        assertTrue(fitted.length() <= 56);
+        assertFalse(fitted.contains("\\n"));
+        assertEquals("", ObjectiveHudService.fit(null));
+        assertEquals("", ObjectiveHudService.fit("   "));
+    }
+
+    @Test
     void everyRequiredClueHasPlayerFacingInvestigationGuidance() {
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             assertFalse(evidence.title().isBlank(), evidence.id() + " has no title");
