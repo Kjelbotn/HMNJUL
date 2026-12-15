@@ -59,7 +59,7 @@ public final class AdminBookService {
         Neste handling: oppsøk LFPSAS og få henne til å bekrefte hva hun faktisk så – og hva hun ikke kunne se.
 
         AKT 3 – VITNET I SNØEN
-        LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte et kort metallisk klikk og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun så også at gangklokken viste et tidspunkt som ikke stemte med det hun hørte fra kirkeklokken.
+        LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte et kort metallisk klikk og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun la merke til at gangklokken viste et tidspunkt som ikke stemte etter et strømblink.
         Spillerne finner vitnenotatet og sammenholder det med vedlikeholdsloggen. Det gir et tidsrom, ikke et navn.
         Neste handling: oppsøk Xapham med observasjonen av servicegangen. Han kjenner igjen en rute han selv ble bedt om å bruke.
 
@@ -99,17 +99,17 @@ public final class AdminBookService {
         Den gamle bevisrekken er fjernet. Bare disse ti dokumentene finnes i den nye hovedhistorien; ikke plasser eller bruk eldre bevis-ID-er.
 
         BEVISJOURNAL OG SPILLERENS ARBEID
-        Hvert funn registreres automatisk i spillerens egen saksmappe. /jul bevis viser funnene gruppert etter tema. /jul bevis <id> viser:
+        Hvert funn registreres automatisk i spillerens egen saksmappe. /jul bevis viser alle registrerte dokumenter. /jul bevis <id> viser:
         • Hva dokumentet faktisk viser.
         • Hva dokumentet ikke beviser.
         • Hvilket annet funn det kan sammenlignes med.
         • Hvem spilleren bør oppsøke og hvorfor.
-        Spilleren skal kunne lese funnene på nytt. Å levere et dokument til en NPC skal lagre leveringen og utløse en unik reaksjon. NPC-en skal ikke bare si «takk»; den skal enten gi ny informasjon, innrømme noe, motsi et tidligere utsagn eller peke på en konkret neste handling.
+        Spilleren skal kunne lese funnene på nytt med /jul bevis <id> og lese samtaler på nytt med /jul samtaler [side]. Å levere et dokument til en NPC skal lagre leveringen og utløse en unik reaksjon. NPC-en skal ikke bare si «takk»; den skal enten gi ny informasjon, innrømme noe, motsi et tidligere utsagn eller peke på en konkret neste handling.
         Feil teori eller feil kobling skal aldri slette bevis eller låse progresjonen. Gi et hint og la spilleren prøve igjen.
         /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev deduksjonsquizzer utover de fem hovedkoblingene: `hms_logg` ↔ `vitne_notat` (tidsrom), `leveranse` ↔ `sjopiratskip_manifest` (samme pakke), `sjopiratskip_manifest` ↔ `casino_regnskap` (skjult betaling), `hms_logg` ↔ `clockwork_note` (klokkeavvik), `clockwork_note` ↔ `operator_ledger` (nøkkel/identitet). `cell_report` dokumenterer klagen og tildekkingen separat.
 
         SCENEDIALOG I CHAT
-        Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. Viktige scener skal kunne leses igjen i saksjournalen.
+        Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. NPC-meldinger og scener skal kunne leses igjen med /jul samtaler [side].
         NPC-menyen skal bare brukes til å velge spørsmål eller dokument. Alle svar, reaksjoner og hovedscener skal vises som separate chatmeldinger.
 
         VIKTIG FOR ARRANGØREN
