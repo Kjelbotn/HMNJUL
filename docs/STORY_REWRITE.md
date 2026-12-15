@@ -78,7 +78,7 @@ Hovedhistorien skal vises som separate chatmeldinger, ikke én lang NPC-dialogbo
 - Avbryt ved logout, `/jul leave`, dimensjonsbytte eller for stor avstand fra scenestedet.
 - En avbrutt scene skal kunne startes på nytt.
 - Viktige scener skal kunne leses igjen i saksjournalen.
-- Vanlige spørsmål og valg kan fortsatt være i EasyNPC-menyen; hovedfortellingen skal gå i chat.
+- Både NPC-spørsmål, bevisreaksjoner og finalen skal vises som separate chatmeldinger. EasyNPC-menyen skal bare brukes til å velge spørsmål eller dokument.
 
 ## Krav til implementasjonen
 
