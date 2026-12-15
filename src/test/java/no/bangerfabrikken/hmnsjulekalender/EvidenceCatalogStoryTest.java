@@ -77,6 +77,21 @@ final class EvidenceCatalogStoryTest {
     }
 
     @Test
+    void everyRequiredDocumentHasOneCanonicalNpcRecipient() {
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("hms_logg").orElseThrow());
+        assertEquals("proximozz", EvidenceCatalog.recipientNpcId("cell_report").orElseThrow());
+        assertEquals("lfpsas", EvidenceCatalog.recipientNpcId("vitne_notat").orElseThrow());
+        assertEquals("xapham", EvidenceCatalog.recipientNpcId("skisse").orElseThrow());
+        assertEquals("xapham", EvidenceCatalog.recipientNpcId("leveranse").orElseThrow());
+        assertEquals("proximozz", EvidenceCatalog.recipientNpcId("sjopiratskip_manifest").orElseThrow());
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("casino_regnskap").orElseThrow());
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("clockwork_note").orElseThrow());
+        assertEquals("hms", EvidenceCatalog.recipientNpcId("operator_ledger").orElseThrow());
+        assertEquals("hms", EvidenceCatalog.recipientNpcId("melding").orElseThrow());
+        assertTrue(EvidenceCatalog.recipientNpcId("unknown").isEmpty());
+    }
+
+    @Test
     void everyRequiredClueHasPlayerFacingInvestigationGuidance() {
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             assertFalse(evidence.title().isBlank(), evidence.id() + " has no title");
