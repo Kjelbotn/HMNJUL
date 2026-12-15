@@ -462,27 +462,15 @@ public final class MysterySavedData extends SavedData {
 
     public boolean hasEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
         if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
-        PlayerFile playerFile = file(player.getUUID());
-        if (playerFile.evidenceDeliveries.contains(deliveryKey(npcId, evidenceId))) return true;
-
-        // Older builds only saved the conversation/interview ID. Recognize those IDs
-        // so existing player files do not lose already completed chapter progress.
-        String legacyInterview = legacyDeliveryInterview(npcId, evidenceId);
-        return legacyInterview != null && playerFile.interviews.contains(legacyInterview);
+        return file(player.getUUID()).evidenceDeliveries.contains(deliveryKey(npcId, evidenceId));
     }
 
     public Set<String> evidenceDeliveriesFor(ServerPlayer player) {
-        PlayerFile playerFile = file(player.getUUID());
-        Set<String> result = new LinkedHashSet<>(playerFile.evidenceDeliveries);
-        for (String npcId : List.of("proximozz", "nerdomega", "lfpsas", "xapham", "hms")) {
-            for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.all()) {
-                String legacyInterview = legacyDeliveryInterview(npcId, evidence.id());
-                if (legacyInterview != null && playerFile.interviews.contains(legacyInterview)) {
-                    result.add(deliveryKey(npcId, evidence.id()));
-                }
-            }
-        }
-        return Set.copyOf(result);
+        return Set.copyOf(file(player.getUUID()).evidenceDeliveries);
+    }
+
+    private static String deliveryKey(String npcId, String evidenceId) {
+        return npcId + ":" + evidenceId;
     }
 
     private static boolean isKnownNpc(String npcId) {
