@@ -342,7 +342,7 @@ public final class ClaimAccessService {
         }
 
         // Do not break the shared world block. VirtualEvidenceService replaces it with
-        // a chest packet for this player only; everyone else keeps seeing the original cover.
+        // a client-only evidence marker; everyone else keeps seeing the original cover.
         event.setCanceled(true);
         player.displayClientMessage(Component.literal(
             "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig beviskasse kommer til syne bare for deg. "
