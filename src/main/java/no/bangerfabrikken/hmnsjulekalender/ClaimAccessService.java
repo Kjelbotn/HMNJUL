@@ -391,11 +391,5 @@ public final class ClaimAccessService {
             // Let modded doors/gates with vanilla interaction handling proceed after FTB.
             event.setCanceled(false);
         }
-        restoreTemporaryBypass(player);
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-    public static void onBreakBlockEnd(BlockEvent.BreakEvent event) {
-        if (event.getPlayer() instanceof ServerPlayer player) restoreTemporaryBypass(player);
     }
 }
