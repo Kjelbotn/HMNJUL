@@ -38,8 +38,8 @@ jobs:
         run: |
           set -o pipefail
           gradle runGameTestServer --no-daemon 2>&1 | tee gametest.log
-          grep -Eq '8 tests are now running' gametest.log
-          grep -Fq 'All 8 required tests passed' gametest.log
+          grep -Eq '9 tests are now running' gametest.log
+          grep -Fq 'All 9 required tests passed' gametest.log
           ! grep -q 'No test functions were given' gametest.log
           ! grep -q 'Missing test structure' gametest.log
           ! grep -q 'There are failed tests' gametest.log
