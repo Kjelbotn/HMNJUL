@@ -50,9 +50,8 @@ public final class AdminBookService {
         HISTORIEN – SJU AKTER, ÉN SAMMENHENGENDE ETTERFORSKNING
 
         AKT 1 – ET ÅSTED SOM IKKE STEMMER
-        Start ved HMS HQ. Proxmiozz møter spillerne og vil ha saken lukket før juleavslutningen. Han peker dem mot åstedet og ber dem finne ut om HMS faktisk var alene.
-        På kontoret finner spillerne vedlikeholdsloggen. Den viser aktivitet i fjerde etasje i en periode som skulle være tom, et notat om NORDLYS-17 og at en operatørøkt ble avsluttet med administrativ overføring. Det mangler en vanlig dødsregistrering i akkurat dette uttrekket, men det er ikke nok til å konkludere.
-        Neste handling: ta loggen til NerdOmega. Han ber om originalen og viser at politiets tidslinje ikke stemmer med serverloggen.
+        Spillerne starter på HMS HQ, ved åstedet i fjerde etasje. På kontoret finner de vedlikeholdsloggen. Den viser aktivitet i fjerde etasje i en periode som skulle være tom, et notat om NORDLYS-17 og at en operatørøkt ble avsluttet med administrativ overføring. Det mangler en vanlig dødsregistrering i akkurat dette uttrekket, men det er ikke nok til å konkludere.
+        Neste handling: ta loggen til NerdOmega. Han ber om originalen og viser at systemtid ikke nødvendigvis er det samme som faktisk hendelsestid. Proxmiozz blir viktig når spillerne senere finner klagen i celle to.
 
         AKT 2 – KLAGEN SOM BLE BEGRAVD
         Spillerne finner én samlet saksmappe i celle to: NerdOmegas konkrete klage på en inspeksjon uten dokumentert grunnlag, nattvaktens notat om nøkkel 04-17 som ble meldt tilbake uten signatur, og registreringen av at saken ble lukket etter muntlig beskjed.
