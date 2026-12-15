@@ -688,6 +688,21 @@ public final class MysterySavedData extends SavedData {
                 readStringSet(entry.getList("EvidenceDeliveries", Tag.TAG_STRING), file.evidenceDeliveries);
                 readStringSet(entry.getList("RevealedBuriedCaches", Tag.TAG_STRING), file.revealedBuriedCaches);
                 readStringSet(entry.getList("EvidenceConnections", Tag.TAG_STRING), file.evidenceConnections);
+
+                // Strip retired story progress when loading a world from an older build.
+                file.evidence.removeIf(id -> EvidenceCatalog.get(id).isEmpty());
+                file.evidenceDeliveries.removeIf(key -> {
+                    String[] parts = key.split(":", 2);
+                    return parts.length != 2 || !isKnownNpc(parts[0])
+                        || EvidenceCatalog.get(parts[1]).isEmpty();
+                });
+                file.revealedBuriedCaches.removeIf(id -> EvidenceCatalog.get(id).isEmpty());
+                file.evidenceConnections.removeIf(key -> {
+                    String[] parts = key.split(":", 2);
+                    return parts.length != 2 || EvidenceCatalog.get(parts[0]).isEmpty()
+                        || EvidenceCatalog.get(parts[1]).isEmpty();
+                });
+
                 ListTag buriedSearches = entry.getList("BuriedSearches", Tag.TAG_COMPOUND);
                 for (int searchIndex = 0; searchIndex < buriedSearches.size(); searchIndex++) {
                     CompoundTag search = buriedSearches.getCompound(searchIndex);
