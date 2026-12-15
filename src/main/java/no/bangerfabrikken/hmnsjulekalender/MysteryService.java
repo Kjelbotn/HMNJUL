@@ -604,17 +604,6 @@ public final class MysteryService {
                 + (routePointCount > 0 ? "§a" + routePointCount + " path-punkt(er)"
                     : hasLegacy ? "§eeldre enkelt-veipunkt" : "§8ikke satt opp")), false);
         }
-        List<MysterySavedData.ScenePathNode> cityPath = data.scenePath("proximozz_city");
-        int cityPathPoints = cityPath.size();
-        boolean shipStopReady = cityPathPoints >= 1 && !cityPath.get(0).instruction().isBlank();
-        boolean casinoStopReady = cityPathPoints >= 3 && !cityPath.get(2).instruction().isBlank();
-        boolean cityPathSameDimension = cityPath.isEmpty()
-            || cityPath.stream().allMatch(node -> node.dimension().equals(cityPath.get(0).dimension()));
-        source.sendSuccess(() -> Component.literal("§7proximozz_city: "
-            + (cityPathPoints >= 4 ? "§a" + cityPathPoints + "/10 punkter" : "§e" + cityPathPoints + "/10 punkter – trenger minst fire")
-            + (shipStopReady ? " §a| stopp ved skip OK" : " §c| mangler stopptekst på punkt 1")
-            + (casinoStopReady ? " §a| stopp ved casino OK" : " §c| mangler stopptekst på punkt 3")
-            + (cityPathSameDimension ? "" : " §c| punktene er i ulike dimensjoner")), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte mysteriprops: §f" + data.mysteryPropCount()
             + " §8| §7skjules for spillere uten /jul. Bruk /jul admin prop list for oversikt."), false);
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
@@ -636,7 +625,7 @@ public final class MysteryService {
             + "§7Viktig: Spillere i /jul kan bare åpne dører/falluker/porter som er registrert med §f/jul admin door add§7. Registrer alle dører som trengs for å utforske historien, også når NPC-rutene er slått av. NPC-rutene bruker den samme listen og åpner registrerte dører automatisk. Proxmiozz sin tur til sjørøverskipet og casinoet kan også tas på egen hånd.\n"
             + "§6FASITEN\n"
             + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
-            + "§8Scene-ID-er for NPC-ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor, proximozz_city\n"
+            + "§8Scene-ID-er for NPC-ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor\n"
             + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TI OBLIGATORISKE KJERNEBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
@@ -644,7 +633,7 @@ public final class MysteryService {
                 + " §8| §7/jul admin evidence place " + evidence.id() + " surface"), false);
         }
         source.sendSuccess(() -> Component.literal(
-            "§7Bruk §fburied §7i stedet for §fsurface §7for nedgravde funn. Julebjellene er valgfrie og trenger ikke plasseres for at saken skal kunne fullføres."), false);
+            "§7Bruk §fburied §7i stedet for §fsurface §7for nedgravde funn. "), false);
         return 1;
     }
 
@@ -900,12 +889,6 @@ public final class MysteryService {
         }
         return 1;
     }
-
-    /** True only after all three optional bells have been found and handed back to LFPSAS. */
-    
-
-    /** One-time seasonal reward for completing LFPSAS's optional garden quest. */
-    
 
     /**
      * Gives a one-time keepsake to players who completed the investigation and submitted
