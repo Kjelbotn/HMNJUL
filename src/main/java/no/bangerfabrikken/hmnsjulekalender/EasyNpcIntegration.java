@@ -79,10 +79,16 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_scene");
     private static final ResourceLocation SCENE_WAYPOINT_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "scene_waypoint_available");
+    private static final ResourceLocation INVESTIGATION_COMPLETE_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "investigation_complete");
+    private static final ResourceLocation START_FINALE_CHAT_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_finale_chat");
 
     private EasyNpcIntegration() {}
 
     public static void register() {
+        ConditionRegistry.register(INVESTIGATION_COMPLETE_CONDITION,
+            (condition, player, npcContext) -> player != null && isInvestigationComplete(player));
         ConditionRegistry.register(JUL_ACTIVE_CONDITION,
             (condition, player, npcContext) -> JulModeService.isActive(player));
         ConditionRegistry.register(EVIDENCE_CONDITION, (condition, player, npcContext) ->
@@ -156,6 +162,9 @@ public final class EasyNpcIntegration {
             if (player != null && !arguments.isEmpty()) {
                 NPCSceneService.start(easyNPC.getEntity(), player, arguments.get(0));
             }
+        });
+        ActionRegistry.register(START_FINALE_CHAT_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player != null) MysteryChatSceneService.startFinale(player);
         });
         ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
@@ -1140,6 +1149,16 @@ public final class EasyNpcIntegration {
                 "Vis ham at den endrede ruta passer med pakkeflyttingen",
                 "Xapham sammenligner skissen med kvitteringen. «Den røde ruta ble lagt til etter at grunnskissen var lagret, og pakken ble flyttet uten vanlig mottak. Sammen gir det oss en planlagt rute og et hull i kontrollkjeden. Men ruta viser hvor noen kunne gå – ikke hvem som faktisk gikk der. Jeg kan stå inne for den forskjellen.»");
             default -> { }
+        }
+
+        if ("hms".equals(npcId)) {
+            ActionDataSet finaleActions = new ActionDataSet();
+            finaleActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_FINALE_CHAT_ACTION.toString()));
+            DialogButtonEntry finaleButton = new DialogButtonEntry(
+                "Konfronter RockThatClock – legg fram hele tidslinjen", "jul_finale_chat", finaleActions);
+            finaleButton = finaleButton.withConditions(Set.of(
+                new ConditionDataEntry(INVESTIGATION_COMPLETE_CONDITION)));
+            main.setDialogButton(finaleButton);
         }
 
         dialogs.addDialog(evidenceMenu);
