@@ -498,22 +498,22 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceDelivery(player, "xapham", "skisse")) return "Vis skissen til Xapham";
         if (!d.hasEvidence(player, "leveranse")) return "Finn pakkekvitteringen · HMS HQ";
         if (!d.hasEvidenceDelivery(player, "xapham", "leveranse")) return "Vis kvitteringen til Xapham";
-        if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifestet · sjørøverskipets lasterom";
+        if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifestet · sjørøverskipet";
         if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifestet til Proxmiozz";
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) return "Koble kvitteringen og manifestet";
         if (!d.hasEvidence(player, "casino_regnskap")) return "Finn regnskapet · casinoets bakrom";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) return "Vis regnskapet til NerdOmega";
         if (!d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) return "Koble manifestet og betalingen";
-        if (!d.hasEvidence(player, "clockwork_note")) return "Finn kalibreringslappen · HMS HQ, kjelleren";
+        if (!d.hasEvidence(player, "clockwork_note")) return "Finn kalibreringslappen · kjelleren";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")) return "Vis lappen til NerdOmega";
         if (!d.hasEvidenceConnection(player, "hms_logg", "clockwork_note")) return "Koble loggen og klokkesporet";
         if (!d.hasEvidence(player, "operator_ledger")) return "Finn operatørprotokollen · teknisk rom";
-        if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger")) return "Konfronter RockThatClock med nøkkel 04-17";
+        if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger")) return "Konfronter RockThatClock · nøkkel 04-17";
         if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return "Koble klokkesporet og nøkkelprotokollen";
-        if (!d.hasEvidence(player, "melding")) return "Finn den avbrutte meldingen · politistasjonen";
+        if (!d.hasEvidence(player, "melding")) return "Finn den avbrutte meldingen · stasjonen";
         if (!d.hasEvidenceDelivery(player, "hms", "melding")) return "Vis meldingen til RockThatClock";
         if (isInvestigationComplete(player)) return "Åpne /jul sak · fullfør tidslinjen og finalen";
-        return "Åpne /jul sak · kontroller manglende beviskoblinger";
+        return "Åpne /jul sak · løs manglende koblinger";
     }
 
     /** Returns the optional interrogation outcomes recorded by this player's own case file. */
