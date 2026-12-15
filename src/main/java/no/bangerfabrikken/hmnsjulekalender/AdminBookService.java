@@ -55,9 +55,9 @@ public final class AdminBookService {
         Neste handling: ta loggen til NerdOmega. Han ber om originalen og viser at politiets tidslinje ikke stemmer med serverloggen.
 
         AKT 2 – KLAGEN SOM BLE BEGRAVD
-        NerdOmega ber spillerne finne klagen sin i politiets arkiv. Den viser en konkret inspeksjon: HMS teleporterte ham inn, åpnet kister og krevde forklaring uten et dokumentert regelbrudd. En serverlogg bekrefter at inspeksjonen fant sted. Klagen ble lukket etter muntlig beskjed.
-        Spilleren må legge klagen fram for Proxmiozz. Først tuller han det bort. Når spilleren viser loggen og den manglende signaturen, innrømmer han at han lukket saken. Han hevder at han «beskyttet stabiliteten».
-        Neste handling: undersøk celle to og finn avhørsnotatet om nøkkel 04-17. Det knytter politiets manglende kontroll til den samme adgangskjeden som dukker opp senere.
+        Spillerne finner én samlet saksmappe i celle to: NerdOmegas konkrete klage på en inspeksjon uten dokumentert grunnlag, nattvaktens notat om nøkkel 04-17 som ble meldt tilbake uten signatur, og registreringen av at saken ble lukket etter muntlig beskjed.
+        Spilleren legger dette ene dokumentet fram for Proxmiozz. Først tuller han det bort. Når spilleren peker på den manglende signaturen, innrømmer han at han lukket saken. Han hevder at han «beskyttet stabiliteten».
+        Neste handling: oppsøk LFPSAS og få henne til å bekrefte hva hun faktisk så – og hva hun ikke kunne se.
 
         AKT 3 – VITNET I SNØEN
         LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte metall mot metall og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun så også at gangklokken viste et tidspunkt som ikke stemte med det hun hørte fra kirkeklokken.
@@ -71,7 +71,7 @@ public final class AdminBookService {
 
         AKT 5 – PENGENE OG RAKETTENE
         Casinoets regnskap viser at betalingen for NORDLYS-17 ble delt i to og ført til «R.K.». Det beviser skjult betaling, ikke hvem R.K. er.
-        Samtidig finner spillerne spor etter Proxmiozz sitt rakettangrep og en rapport som er endret etter hendelsen. Proxmiozz innrømmer at han skjøt mot HMS HQ, men hevder at det var for å «sikre området». Han visste at HMS brukte makt ulovlig og valgte å dekke over det.
+        Proxmiozz innrømmer i samtalen at han skjøt raketter mot HMS HQ etter en av HMS sine inspeksjoner, og at han skjulte hendelsen fordi han ikke ville ha en rapport på seg. Dette viser korrupsjonen hans, men plasserer ham ikke ved åstedet.
         NerdOmega får regnskapet og skiller mellom fakta og teori: samme referanse, skjult betaling, ukjent mottaker. Han advarer spillerne mot å kalle R.K. morderen før de har mer.
 
         AKT 6 – KLOKKEN OG DEN GAMLE NØKKELEN
@@ -133,14 +133,13 @@ public final class AdminBookService {
         Bevismarkører er virtuelle kister. Ikke plasser permanente item frames, bøker eller kister som bevis.
 
         3. BYGG ALLE STEDENE
-        Politistasjon: vaktkontor, fengselsceller i første etasje (celle to), arkivskap.
+        Politistasjon: fengselsceller i første etasje (celle to) og arkivskap.
         HMS HQ: HMS sitt kontor og åsted i fjerde etasje, varemottak, kjeller med veggklokke og redstone-krets, samt låst teknisk rom ved fjerde etasje.
-        NerdOmegas base: arbeidsbord og lab med tre teststasjoner.
+        NerdOmegas base: arbeidsbord og et sted der han kan sammenligne loggene.
         LFPSAS sitt hus: hage og snøsti mellom huset og NerdOmegas bygg.
-        Xaphams base: planleggingsbord og heis ned til reaktorkontrollrom.
-        Sentrum: sjørøverskip med lasterom, casino med regnskapsområde, Militærmuseum med kataloghylle, Proxmiozz bryggeri med jetpack-kjeller og Ye Old Bitch.
-        BlockParty: XMAS-lobby med stor gran; CLASSIC-lobby med arkivterminal.
-        Test at alle rom er tilgjengelige. Test heis, jetpack, dører og /bp før arrangementet.
+        Xaphams base: planleggingsbord.
+        Sentrum: sjørøverskip med lasterom og casino med regnskapsområde.
+        Test at disse stedene er tilgjengelige. Test dører og eventuell heis før arrangementet.
 
         4. OPPRETT DE FEM SAMTALE-NPC-ENE
         Opprett Easy NPC-er med nøyaktige navn:
@@ -148,10 +147,10 @@ public final class AdminBookService {
         NerdOmega – basen.
         LFPSAS – huset/hagen.
         Xapham – serverbasen.
-        RockThatClock – HMS HQ, kjelleren ved veggklokken og redstone-mekanismen.
+        RockThatClock – HMS HQ, fjerde etasje.
         Stå ved hver figur og kjør /jul admin npc bind-nearest.
         NPC-dialoger opprettes automatisk hvis figuren ikke har en egen samtale. Kontroller at moddens spørsmål og «Legg fram dokument»-meny vises.
-        Anbefalte kopier for å redusere løping: Proxmiozz ved skip, museum og bryggeri; NerdOmega i lab, casino og pub; Xapham i reaktorkontrollrommet. Kopier med samme navn deler spillerens fremdrift. Bind hver kopi.
+        Ikke opprett ekstra NPC-kopier som peker til gamle lokasjoner. De fem hovedfigurene er nok; kopier kan brukes kun dersom de står ved et av de ti hovedbevisene og har samme navn.
 
         VALGFRIE FØLGE-RUTER FOR NPC-ER
         Dialogknappen «Følg meg langs den oppsatte ruten» vises først når den aktuelle NPC-en har en gyldig rute. Rutene er valgfrie; spillerne kan alltid gå til stedene selv.
@@ -160,7 +159,7 @@ public final class AdminBookService {
         nerdomega_bunker – NerdOmegas base.
         lfpsas_garden – LFPSAS sin hage/notatsted.
         xapham_serverroom – Xaphams serverrom.
-        rockthatclock_basement – RockThatClock i kjelleren ved veggklokken.
+        rockthatclock_fourth_floor – RockThatClock i fjerde etasje.
         Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
         En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
         Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
@@ -203,7 +202,6 @@ public final class AdminBookService {
         Ikke plasser gamle ekstrabevis. De er fjernet fra den nye historien.
 
         8. KONTROLLER OPPSETTET
-        9. KONTROLLER OPPSETTET
         Kjør /jul admin setup. Du skal se 10/10 kjernebevis og 5/5 samtale-NPC-er. Kontrollen viser også antall registrerte props.
         Kjør /jul admin evidence list og /jul admin prop list.
         NPC-er i chunks som ikke er lastet kan vises som manglende. Reis til området og kjør kontrollen på nytt.
@@ -223,7 +221,7 @@ public final class AdminBookService {
         Fortsett gjennom de ti kjernebevisene. Etter hvert funn: les journalen, lever til riktig NPC og løs de fem sentrale sammenhengene når de blir tilgjengelige.
         Test alle fem sentrale sammenhenger. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
         Test /jul koordinater på surface og buried. Test at markøren bare vises for spilleren som har låst opp beviset.
-        Test alle registrerte dører og falluker med en vanlig spillerkonto i /jul, både med og uten NPC-ruter. Test heisen, jetpack, BlockParty XMAS og CLASSIC-reserven.
+        Test alle registrerte dører og falluker med en vanlig spillerkonto i /jul, både med og uten NPC-ruter. Test eventuell heis og alle dører som brukes i hovedhistorien.
         Test at RockThatClock ikke vises før kapittel 6. Test at alle props skjules utenfor /jul.
         Teori skal først kunne leveres etter ti kjernebevis, ti leveringer og fem sentrale sammenhenger. Finalen skal deretter kunne startes hos RockThatClock.
 
