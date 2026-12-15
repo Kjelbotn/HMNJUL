@@ -27,10 +27,10 @@ public final class EvidenceCatalog {
             "Vedlikeholdsloggen",
             "HMS HQ – kontoret i fjerde etasje",
             "NerdOmega og RockThatClock",
-            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode vaktlisten sier at området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol og tre korte streker. Nederst står signaturen HMS. Den siste systemlinjen sier «operatørøkt avsluttet – administrativ overføring». I uttrekket finnes ingen vanlig spiller-dødshendelse. Et kontrollnotat sier at eldre operatørinspeksjoner skulle gjennomgås etter juleavslutningen, og at profilendringer måtte vente til gjennomgangen var signert.",
+            "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol og tre korte streker. Nederst står signaturen HMS. Den siste systemlinjen sier «operatørøkt avsluttet – administrativ overføring». I uttrekket finnes ingen vanlig spiller-dødshendelse. Et kontrollnotat sier at eldre operatørinspeksjoner skulle gjennomgås etter juleavslutningen, og at profilendringer måtte vente til gjennomgangen var signert.",
             "Loggen viser aktivitet i fjerde etasje, et notat om NORDLYS-17 og en planlagt etterkontroll av gamle operatørinspeksjoner. Den administrative profiloverføringen ble registrert før kontrollen var signert. Det kan tyde på at noen ønsket å endre sporene før gjennomgangen, men loggen identifiserer ikke hvem.",
             "Dette er bare et logguttrekk. En manglende dødsoppføring beviser ikke alene at ingen døde; linjer kan mangle eller ha blitt flyttet. Notatet beviser heller ikke hvem som sto bak betalingen.",
-            "Sammenlign med vaktlisten, NerdOmegas analyse, vitnenotatet, NORDLYS-17 i casinoets regnskap og den avbrutte meldingen.",
+            "Sammenlign med vitnenotatet, NORDLYS-17 i casinoets regnskap, kalibreringslappen og den avbrutte meldingen.",
             "Legg loggen fram for NerdOmega utenfor basen. Han kan sammenligne registreringene og vise hvorfor klokkeslettene ikke er entydige."
         )),
         Map.entry("cell_report", new Evidence(
@@ -85,8 +85,8 @@ public final class EvidenceCatalog {
             "Bak en løs planke i lasterommet ligger et manifest som ikke hører hjemme blant skipets vanlige papirer. Det beskriver en forseglet kasse på 17,4 kilo. Mottakerfeltet er skåret bort. På kanten sitter en kort stump mørkeblått tau – samme type som henger igjen på leveringskvitteringen fra HMS HQ. Under varelinjen står det en pakkemerknad: «1 eldre navneplate: HMS. 1 operatørnøkkel: R.K.». Referansen er skrevet med hard hånd: NORDLYS-17. Nederst står det: «Ikke før dette i vanlig varemottak.»",
             "Manifestet knytter en kasse med samme vekt og emballasjespor til en transport videre fra HMS HQ til sentrum. Referansen NORDLYS-17 gir oss et søkbart spor.",
             "Manifestet viser hva som ble pakket, men ikke hvem som fraktet kassen eller hvem som tok imot den. En navneplate og en operatørnøkkel kan ha blitt flyttet av flere grunner – det er ikke bevis for at HMS var død eller at R.K. drepte ham.",
-            "Sammenlign med leveringskvitteringen. Fraktboken i Proxmiozz sitt bryggeri kan vise om vekten og datoen ble registrert før flyttingen.",
-            "Legg manifestet fram for Proxmiozz. Be ham kontrollere vekten og patruljens observasjon. Deretter undersøker du fraktboken i bryggerikjelleren."
+            "Sammenlign med leveringskvitteringen og regnskapssiden fra casinoet. Vekt og emballasje knytter lasten sammen; referansen viser betalingen.",
+            "Legg manifestet fram for Proxmiozz. Be ham kontrollere vekten og patruljens observasjon. Deretter undersøker du casinoets regnskap for samme referanse."
         )),
         Map.entry("casino_regnskap", new Evidence(
             "casino_regnskap",
@@ -116,9 +116,9 @@ public final class EvidenceCatalog {
             "Et låst teknisk rom ved fjerde etasje på HMS HQ",
             "RockThatClock",
             "I en tønne bak jernstengene ligger en bok og fjærpenn sammen med en navnelapp som er skrapt ren på den ene siden. Boken er en eldre operatørprotokoll. Nøkkelidentifikator 04-17 står først ved visningsnavnet «HMS», senere ved etiketten «R.K.». En merknad sier: «Visningsnavn kan byttes. Operatørnøkkel og rettigheter består til nøkkelen trekkes tilbake.» En egen statuslinje sier: «HMS-avatar fjernet ved administrativ overføring. Dødsoppføring: ikke registrert i dette uttrekket.» Et kontrollfelt viser at en gjennomgang av eldre inspeksjonskommandoer var planlagt etter juleavslutningen. Profiloverføringen er registrert før denne kontrollen ble signert. På en revet linje under R.K. er bare starten og slutten av et nyere visningsnavn leselig: «Rock…Clock». Feltet for hvem som godkjente endringen er revet bort. På innsiden av omslaget er de tre korte strekene fra kalibreringslappen tegnet på nytt.",
-            "Protokollen viser at HMS og R.K. brukte samme operatørnøkkel 04-17, og at HMS-avatarens profil ble fjernet gjennom en administrativ overføring før den varslede etterkontrollen var signert. Det gir et mulig motiv for å skjule forbindelsen til gamle rettigheter, men identifiserer ikke personen bak overføringen.",
-            "En delt eller gjenbrukt operatørnøkkel beviser ikke alene at to visningsnavn tilhørte samme person. Logguttrekket er ufullstendig og viser ikke hvem som brukte nøkkelen da HMS ble meldt død, eller hva som faktisk skjedde med figuren som ble funnet.",
-            "Sammenlign nøkkelidentifikatoren og tre-strek-merket med kalibreringslappen, vedlikeholdsloggen og casinoets regnskap. Undersøk hvem som fortsatt hadde tilgang til den gamle nøkkelen.",
+            "Protokollen viser at HMS-profilen og R.K.-etiketten var knyttet til samme operatørnøkkel 04-17, og at profiloverføringen skjedde før den varslede etterkontrollen var signert. Det gir et mulig motiv for å skjule forbindelsen til gamle rettigheter, men identifiserer ikke personen bak overføringen.",
+            "En delt eller gjenbrukt operatørnøkkel beviser ikke alene hvem som brukte den. Protokollen viser heller ikke selve drapshandlingen. Logguttrekket er ufullstendig og viser ikke hvem som brukte nøkkelen da HMS ble meldt død, eller hva som faktisk skjedde med figuren som ble funnet.",
+            "Sammenlign nøkkelidentifikatoren og tre-strek-merket med kalibreringslappen, vedlikeholdsloggen og casinoets regnskap. Se hvem som hadde grunn til å skjule forbindelsen før etterkontrollen.",
             "Legg protokollen fram for RockThatClock. Spør hvorfor den gamle operatørnøkkelen fortsatt var aktiv – og hvorfor navneendringen aldri ble signert."
         )),
         Map.entry("melding", new Evidence(
@@ -132,7 +132,7 @@ public final class EvidenceCatalog {
             "Sammenlign med gangklokken i vitnenotatet og de automatiske tidsstemplene i vedlikeholdsloggen.",
             "Gå til fjerde etasje i HMS HQ og vis meldingen til RockThatClock. Be ham forklare klokkesystemet, og sammenlign svaret med de andre sporene."
         ))
-    );;
+    );
 
     private EvidenceCatalog() {}
 
