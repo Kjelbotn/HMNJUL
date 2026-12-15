@@ -165,8 +165,16 @@ public final class ClaimAccessService {
         if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.FENCE_GATES))) {
             return false;
         }
-        return MysterySavedData.get(player.serverLevel()).isMysteryDoor(
-            player.serverLevel().dimension().location().toString(), pos);
+        String dimension = player.serverLevel().dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (state.getBlock() instanceof DoorBlock) {
+            // Minecraft doors occupy two blocks. Registering either half must allow
+            // interaction with both halves, regardless of which half the player clicks.
+            return data.isMysteryDoor(dimension, pos)
+                || data.isMysteryDoor(dimension, pos.above())
+                || data.isMysteryDoor(dimension, pos.below());
+        }
+        return data.isMysteryDoor(dimension, pos);
     }
 
     private static boolean isBuriedSearchBlock(ServerPlayer player, BlockPos pos) {
