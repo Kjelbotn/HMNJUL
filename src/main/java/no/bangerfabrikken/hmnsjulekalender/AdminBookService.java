@@ -124,7 +124,8 @@ public final class AdminBookService {
         Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Mod 1.1.0
 
         1. FØR DU STARTER
-        Ta backup av verden. Installer Minecraft 1.21.1, NeoForge 21.1.265, Java 21, HMNs Julekalender 1.1.0 og Easy NPC Core 7.22.2 på server og klienter. Easy NPC Config UI 7.22.2 anbefales. FTB Chunks er valgfritt.
+        Ta backup av verden. Ved første oppstart med denne versjonen migreres eldre mysteridata automatisk: gamle bevisplasseringer, NPC-ruter, spillerprogresjon og tidligere fasit nullstilles. Inventarbackup, registrerte dører og blokkprops beholdes. Du må plassere de ti nye bevisene og eventuelt lage NPC-ruter på nytt.
+        Installer Minecraft 1.21.1, NeoForge 21.1.265, Java 21, HMNs Julekalender 1.1.0 og Easy NPC Core 7.22.2 på server og klienter. Easy NPC Config UI 7.22.2 anbefales. FTB Chunks er valgfritt.
         Start serveren én gang og kontroller at den laster uten feil.
 
         2. FAST BYGG ELLER MIDLERTIDIG PROP?
