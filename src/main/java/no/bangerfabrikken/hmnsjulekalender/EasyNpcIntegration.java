@@ -442,7 +442,7 @@ public final class EasyNpcIntegration {
         return storyChapterFor(player);
     }
 
-    /** Six chapters weave all twenty clues into one continuous investigation. */
+    /** Six chapters weave the ten required clues into one continuous investigation. */
     private static int storyChapterFor(ServerPlayer player) {
         MysterySavedData d = MysterySavedData.get(player.serverLevel());
         if (!d.hasEvidence(player, "hms_logg") || !d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")
