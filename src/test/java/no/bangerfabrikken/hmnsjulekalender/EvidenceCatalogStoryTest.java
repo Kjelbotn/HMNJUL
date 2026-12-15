@@ -62,7 +62,7 @@ final class EvidenceCatalogStoryTest {
             + "i arkivrommet bak politistasjonen";
         String fitted = ObjectiveHudService.fit(longObjective);
 
-        assertTrue(fitted.length() <= 40);
+        assertTrue(fitted.length() <= 32);
         assertFalse(fitted.contains("\n"));
         assertEquals("Finn loggen · HMS HQ, 4. etg.",
             ObjectiveHudService.fit("Finn loggen · HMS HQ, 4. etg."));
