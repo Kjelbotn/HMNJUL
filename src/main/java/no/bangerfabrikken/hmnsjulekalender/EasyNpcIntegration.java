@@ -86,6 +86,7 @@ public final class EasyNpcIntegration {
             if (pair.length != 2) return false;
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
             return JulModeService.isActive(player)
+                && isNpcUnlocked(player, pair[0])
                 && data.hasEvidence(player, pair[1])
                 && !data.hasEvidenceDelivery(player, pair[0], pair[1]);
         });
@@ -93,6 +94,7 @@ public final class EasyNpcIntegration {
             if (player == null || !condition.hasCustomData()) return false;
             String[] pair = condition.customData().split(":", 2);
             return JulModeService.isActive(player) && pair.length == 2
+                && isNpcUnlocked(player, pair[0])
                 && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
         });
         ConditionRegistry.register(SCENE_WAYPOINT_CONDITION, (condition, player, npcContext) -> {
@@ -141,6 +143,11 @@ public final class EasyNpcIntegration {
             if (expectedRecipient == null || !expectedRecipient.equals(npcId)) {
                 player.displayClientMessage(Component.literal(
                     "§7Dette dokumentet hører ikke hjemme hos denne personen."), true);
+                return;
+            }
+            if (!isNpcUnlocked(player, npcId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Denne personen er ikke en del av etterforskningen ennå."), true);
                 return;
             }
             if (!data.hasEvidence(player, evidenceId)) return;
