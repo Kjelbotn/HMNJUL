@@ -685,7 +685,7 @@ public final class EasyNpcIntegration {
             npcId = "lfpsas";
             greeting = "Hei. Kom inn, men pass på isen ved trappa. Jeg vil gjerne hjelpe, men jeg vil ikke at noen skal bli beskyldt for noe jeg ikke faktisk så. Jeg skrev ned det jeg husket samme kveld. Det er ikke alt, og jeg kan ikke fylle inn hullene med gjetting.";
             topics = new String[][] {
-                {"Hva så du den kvelden?", "Jeg så et varmt lys i fjerde etasje og en skikkelse ved servicegangen. Den sto helt stille da lyset blinket. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en figur. Jeg vil ikke at notatet mitt skal brukes til å late som jeg identifiserte noen."},
+                {"Hva så du den kvelden?", "Jeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen. Den sto helt stille da lyset blinket. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en figur. Jeg vil ikke at notatet mitt skal brukes til å late som jeg identifiserte noen."},
                 {"Hvor sikker er du på tidspunktet?", "Ikke særlig. Gangklokken viste noe som ikke stemte etter et strømblink. Jeg husker lyset og lyden av metall mot metall bedre enn klokkeslettet. Jeg skrev ned det jeg så, ikke en fasit på når det skjedde."}
             };
         } else if (normalized.contains("xapham")) {
