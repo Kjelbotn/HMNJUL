@@ -178,14 +178,14 @@ public final class EvidenceCatalog {
         )),
         Map.entry("cell_report", new Evidence(
             "cell_report",
-            "Avhørsnotatet fra celle to",
+            "Klagen fra celle to",
             "Politistasjonen – fengselscellene, første etasje",
             "Proxmiozz",
-            "Mellom to gamle saksmapper i celle to ligger et avhørsnotat fra en nattvakt. En ansatt meldte at adgangsbrikke 04-17 var levert tilbake, men vakten som skulle signere mottaket var aldri til stede. Nederst står det «sak lukket etter muntlig beskjed». Ved siden av er det tegnet tre korte streker. Notatet er datert to dager før HMS døde.",
-            "En konkret adgangsbrikke ble meldt tilbake uten fysisk kontroll. Saken ble lukket på muntlig beskjed, ikke med en signert overlevering.",
-            "Notatet navngir ikke personen som hadde brikken, den som ga beskjeden eller hvem som lukket saken. Det viser heller ikke at brikken faktisk ble brukt på åstedet.",
-            "Sammenlign brikkenummeret og den manglende signaturen med inventarlisten fra HMS HQ. Se etter om kontrollkjeden har samme hull.",
-            "Ta notatet til Proxmiozz. Be ham åpne den gamle saken på nytt og forklare hvem som godkjente at den ble lukket."
+            "I en mappe fra celle to ligger NerdOmegas klage på en inspeksjon HMS gjennomførte. Klagen beskriver hvordan HMS teleporterte ham inn på kontroll, åpnet kistene hans og gikk gjennom inventaret uten å vise til et konkret regelbrudd. Nederst har nattvakten lagt ved et avhørsnotat: adgangsbrikke 04-17 ble meldt tilbake, men vakten som skulle signere mottaket var aldri til stede. Saken ble lukket etter muntlig beskjed. Ved siden av står tre korte streker. Dokumentene er samlet i samme sak, datert to dager før HMS døde.",
+            "NerdOmega klaget på en konkret inspeksjon som manglet dokumentert grunnlag. Samme sak viser at brikke 04-17 ble meldt tilbake uten fysisk kontroll, og at klagen ble lukket på muntlig beskjed.",
+            "Klagen dokumenterer NerdOmegas opplevelse og politiets mangelfulle saksbehandling. Den navngir ikke hvem som senere brukte brikken eller hvem som drepte HMS.",
+            "Sammenlign den muntlige lukkebeskjeden med Proxmiozz sin forklaring. Brikkenummeret og de tre strekene kan senere kontrolleres mot operatørprotokollen.",
+            "Ta klagen til Proxmiozz. Be ham forklare hvorfor han lukket saken og hvorfor ingen krevde en signert retur."
         )),
         Map.entry("lab_samples", new Evidence(
             "lab_samples",
