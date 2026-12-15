@@ -266,6 +266,16 @@ public final class EasyNpcIntegration {
     }
 
     private static void configure(EasyNPC<?> easyNPC) {
+        boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
+        boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
+        if (sceneryProp) {
+            if (easyNPC.getEntity() instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
+            easyNPC.getEntity().setSilent(true);
+            easyNPC.getEntity().setCustomNameVisible(true);
+            if (sceneryCorpse) {
+                ModelPoseAPI.setVanillaPose(easyNPC, net.minecraft.world.entity.Pose.SLEEPING);
+            }
+        }
         // These characters must never damage, attack, or physically shove normal players.
         EasyNPCAttributeHandler.setCombatAttribute(
             easyNPC, CombatAttributeType.IS_INVULNERABLE, true);
@@ -296,8 +306,6 @@ public final class EasyNpcIntegration {
             // an NPC or prop after an upgrade.
             conditions.removeIf(entry -> entry.customConditionId() != null
                 && HMNsJulekalender.MOD_ID.equals(entry.customConditionId().getNamespace()));
-            boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
-            boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
             conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
             if (!sceneryProp) {
                 String npcKey = npcKey(easyNPC.getEntity().getName().getString());
