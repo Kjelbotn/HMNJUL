@@ -77,7 +77,7 @@ Hovedhistorien skal vises som separate chatmeldinger, ikke én lang NPC-dialogbo
 - Én aktiv scene per spiller.
 - Avbryt ved logout, `/jul leave`, dimensjonsbytte eller for stor avstand fra scenestedet.
 - En avbrutt scene skal kunne startes på nytt.
-- Viktige scener skal kunne leses igjen i saksjournalen.
+- Alle NPC-meldinger lagres per spiller og kan leses igjen med `/jul samtaler`.
 - Både NPC-spørsmål, bevisreaksjoner og finalen skal vises som separate chatmeldinger. EasyNPC-menyen skal bare brukes til å velge spørsmål eller dokument.
 
 ## Krav til implementasjonen
