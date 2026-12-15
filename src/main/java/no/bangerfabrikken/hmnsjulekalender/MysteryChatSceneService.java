@@ -124,56 +124,54 @@ public final class MysteryChatSceneService {
         }
         List<String> lines = switch (npcId + ":" + topicIndex) {
             case "proximozz:0" -> List.of(
-                "§8[PROXMIOZZ] §fDu spør hvorfor klagen fra celle to ble lukket.",
-                "§8[PROXMIOZZ] §fJeg godtok en muntlig beskjed. Ingen signerte returen.",
-                "§8[PROXMIOZZ] §fJeg visste HMS gikk for langt. Jeg lot klagen dø. Det var korrupsjon.");
+                "§8[PROXMIOZZ] §fKlagen fra celle to? Jeg fikk en muntlig beskjed.",
+                "§8[PROXMIOZZ] §fIngen signerte returen. Jeg visste HMS gikk for langt.",
+                "§8[PROXMIOZZ] §fJeg lot klagen dø. Det var korrupsjon.");
             case "proximozz:1" -> List.of(
-                "§8[PROXMIOZZ] §fDu spør om rakettene mot HMS HQ.",
-                "§8[PROXMIOZZ] §fJeg skjøt mot HMS HQ etter en inspeksjon. Kalte det en demo.",
-                "§8[PROXMIOZZ] §fJeg skjulte det. Men rakettene plasserer meg ikke i fjerde etasje.");
+                "§8[PROXMIOZZ] §fRakettene? Ja, jeg skjøt mot HMS HQ.",
+                "§8[PROXMIOZZ] §fJeg kalte det en demo etter inspeksjonen.",
+                "§8[PROXMIOZZ] §fJeg skjulte det. Men jeg var ikke i fjerde etasje.");
             case "proximozz:2" -> List.of(
-                "§8[PROXMIOZZ] §fDu spør om nøkkel 04-17.",
-                "§8[PROXMIOZZ] §fJeg så nummeret i adgangssaken. Returen mangler signatur.",
-                "§8[PROXMIOZZ] §fReturen mangler signatur. Vi vet ikke hvem som bar nøkkelen.");
+                "§8[PROXMIOZZ] §fNøkkel 04-17? Jeg så nummeret i adgangssaken.",
+                "§8[PROXMIOZZ] §fReturen mangler signatur.",
+                "§8[PROXMIOZZ] §fVi vet ikke hvem som bar nøkkelen.");
             case "nerdomega:0" -> List.of(
-                "§8[NERDOMEGA] §fDu ber ham skille mellom fakta og teorier.",
-                "§8[NERDOMEGA] §fKlagen, loggen, pakken: fakta. Resten er teori.",
+                "§8[NERDOMEGA] §fFakta først. Klagen, loggen og pakken er ekte.",
+                "§8[NERDOMEGA] §fResten er teorier.",
                 "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke gjør et spor om til en dom.");
             case "nerdomega:1" -> List.of(
-                "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
                 "§8[NERDOMEGA] §fHMS teleporterte meg inn og åpnet kistene uten grunn.",
-                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant. Det var ikke paranoia – men jeg kan ta feil.");
+                "§8[NERDOMEGA] §fJeg klaget. Saken forsvant.",
+                "§8[NERDOMEGA] §fDet var faen ikke paranoia – men jeg kan ta feil.");
             case "nerdomega:2" -> List.of(
-                "§8[NERDOMEGA] §fDu spør hva NORDLYS-17 betyr.",
                 "§8[NERDOMEGA] §fNORDLYS-17 knytter loggen, manifestet og betalingen sammen.",
-                "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn. Det er ingen tilståelse.");
+                "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn.",
+                "§8[NERDOMEGA] §fDet er ingen tilståelse.");
             case "lfpsas:0" -> List.of(
-                "§8[LFPSAS] §fDu spør hva hun så den kvelden.",
-                "§8[LFPSAS] §fJeg så lys, hørte et klikk og så en skikkelse ved servicegangen.",
+                "§8[LFPSAS] §fJeg så lys ved servicegangen.",
+                "§8[LFPSAS] §fEt klikk. En skikkelse i snøen.",
                 "§8[LFPSAS] §fJeg så ikke ansiktet. Det kan ha vært en person – eller en figur.");
             case "lfpsas:1" -> List.of(
-                "§8[LFPSAS] §fDu spør hvor sikker hun er på tidspunktet.",
-                "§8[LFPSAS] §fIkke særlig. Klokken viste feil etter et strømblink.",
-                "§8[LFPSAS] §fJeg husker lyset bedre enn tiden. Notatet er en observasjon, ikke en fasit.");
+                "§8[LFPSAS] §fJeg er ikke sikker på tidspunktet.",
+                "§8[LFPSAS] §fKlokken viste feil etter et strømblink.",
+                "§8[LFPSAS] §fJeg husker lyset bedre enn tiden. Notatet er ingen fasit.");
             case "xapham:0" -> List.of(
-                "§8[XAPHAM] §fDu spør hvorfor han flyttet pakken.",
-                "§8[XAPHAM] §fJeg stolte på den interne kontoen. Derfor flyttet jeg pakken.",
-                "§8[XAPHAM] §fJeg åpnet den ikke. Jeg burde kontrollert avsenderen.");
+                "§8[XAPHAM] §fJeg stolte på den interne kontoen.",
+                "§8[XAPHAM] §fJeg flyttet pakken. Jeg åpnet den ikke.",
+                "§8[XAPHAM] §fJeg burde kontrollert avsenderen.");
             case "xapham:1" -> List.of(
-                "§8[XAPHAM] §fDu spør hvem som endret skissen.",
-                "§8[XAPHAM] §fDen røde ruta ble lagt til etter at jeg lagret originalskissen.",
-                "§8[XAPHAM] §fJeg kan vise forskjellen. Filhistorikken avslører ikke hvem som endret den.");
+                "§8[XAPHAM] §fDen røde ruta ble lagt til etter originalskissen.",
+                "§8[XAPHAM] §fJeg kan vise forskjellen.",
+                "§8[XAPHAM] §fFilhistorikken avslører ikke hvem som endret den.");
             case "hms:0" -> List.of(
-                "§8[ROCKTHATCLOCK] §fDu spør hvorfor han forsvarer HMS sine inspeksjoner.",
-                "§8[ROCKTHATCLOCK] §fServeren trengte kontroll. Reglene måtte håndheves.",
-                "§8[ROCKTHATCLOCK] §fHMS var hard. Jeg mener fortsatt at serveren trengte kontroll.");
+                "§8[ROCKTHATCLOCK] §fInspeksjonene var nødvendige. Reglene måtte håndheves.",
+                "§8[ROCKTHATCLOCK] §fHMS var hard. Serveren trengte kontroll.");
             case "hms:1" -> List.of(
-                "§8[ROCKTHATCLOCK] §fDu spør om nøkkel 04-17.",
                 "§8[ROCKTHATCLOCK] §fGamle nøkler kan overleve en profiloverføring.",
-                "§8[ROCKTHATCLOCK] §fDet beviser ikke hvem som brukte nøkkelen. Les protokollen nøye.");
+                "§8[ROCKTHATCLOCK] §fDet beviser ikke hvem som brukte nøkkelen.",
+                "§8[ROCKTHATCLOCK] §fLes protokollen nøye.");
             default -> List.of();
         };
-        if (lines.isEmpty()) return false;
         if (lines.isEmpty()) return false;
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
             player.serverLevel().dimension().location().toString(), player.blockPosition(),
