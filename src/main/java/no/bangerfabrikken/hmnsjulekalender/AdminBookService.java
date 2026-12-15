@@ -138,7 +138,7 @@ public final class AdminBookService {
         2. FAST BYGG ELLER MIDLERTIDIG PROP?
         Vegger, gulv, tak, trapper, dører, fengselsceller, skip og casino er permanent verdensbygg. De blir stående utenfor /jul.
         Midlertidige sceneting registreres som props. De skjules for spillere uten /jul og vises for spillere som har startet mysteriet.
-        Bevismarkører er virtuelle kister. Ikke plasser permanente item frames, bøker eller kister som bevis.
+        Bevismarkører er virtuelle beviskasser med tønneutseende. Ikke plasser permanente item frames, bøker eller kister som bevis.
 
         3. BYGG ALLE STEDENE
         Politistasjon: fengselsceller i første etasje (celle to) og arkivskap.
@@ -182,7 +182,7 @@ public final class AdminBookService {
         Kommandoen /jul admin prop add registrerer blokken du ser på som skjult prop. Blokken må være gjennomtrengelig, uten kollisjon og uten block entity. Dette hindrer usynlige vegger.
         Gode vanilla-blokker å bruke: redstone dust, torch, redstone torch, soul torch, glow lichen, vine, short grass, fern, dead bush og små blomster. De må være uten kollisjon og uten block entity. En plassert bell-blokk kan ikke skjules, men bell-itemet kan brukes som utstyrsrekvisitt på en Easy NPC.
         Bruk dem til små scenedetaljer: redstoneledning ved kontrollpanelet, lysmarkør ved servicegangen eller vegetasjon ved skjulte søkepunkter.
-        Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props. I /jul er vanlige blokkinteraksjoner sperret, bortsett fra beviskister og registrerte dører/falluker/porter. Ikke bygg nødvendige oppgaver rundt knapper eller spaker.
+        Ikke registrer chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fence, stair eller andre blokker med kollisjon eller block entity. De kan være permanent del av arkitekturen, men ikke skjulte props. I /jul er vanlige blokkinteraksjoner sperret, bortsett fra beviskasser og registrerte dører/falluker/porter. Ikke bygg nødvendige oppgaver rundt knapper eller spaker.
         VIKTIG – BYGG FØRST, REGISTRER ETTERPÅ:
         Du kan IKKE bygge eller plassere blokker mens /jul er aktiv. Modden sperrer vanlig blokkplassering og blokkbrudd for å beskytte mysteriet.
         1) La /jul være AV. Bygg ferdig dekorblokken i verden på vanlig måte.
@@ -216,7 +216,7 @@ public final class AdminBookService {
 
         10. TEST PROP-SYNLIGHET
         Bruk to kontoer. Konto A skriver /jul. Konto B står utenfor /jul.
-        • Konto A skal se HMS-kroppen, Easy NPC-props, registrerte blokkprops og tilgjengelige beviskister.
+        • Konto A skal se HMS-kroppen, Easy NPC-props, registrerte blokkprops og tilgjengelige beviskasser.
         • Konto B skal ikke se registrerte props eller virtuelle bevismarkører.
         • Når A skriver /jul leave, skal props forsvinne igjen.
         • Når A logger ut, skal /jul-modus ikke bli hengende.
