@@ -4,11 +4,11 @@ Dette dokumentet beskriver den eneste aktive historien i modden: én etterforskn
 
 ## Premiss og fasit
 
-HMS er funnet død på kontoret sitt i fjerde etasje på HMS HQ. HMS misbrukte administratorrettighetene sine systematisk: han teleporterte spillere til inspeksjoner, åpnet baser og inventar, truet med å fjerne tilganger og brukte uklare regler selektivt. Klager ble lagt bort.
+HMS blir funnet i en tilsynelatende død tilstand på kontoret sitt i fjerde etasje på HMS HQ. Kroppen er en stedfortrederfigur, men dette skal spillerne ikke vite i starten. HMS misbrukte administratorrettighetene systematisk: han teleporterte spillere til inspeksjoner, åpnet baser og inventar, truet med å fjerne tilganger og brukte uklare regler selektivt. Klager ble lagt bort.
 
-RockThatClock var HMS – mannen bak HMS-navnet og kontrollsystemet. Da en uavhengig gjennomgang truet med å avsløre overgrepene og ta fra ham makten, drepte han HMS og iscenesatte dødsfallet for å skjule forbindelsen og beholde kontrollen. Dette skal behandles som et faktisk drap i fortellingen, ikke bare en profiloverføring. I finalen sier han tydelig: **«Jeg drepte HMS.»**
+RockThatClock var personen bak HMS-navnet og kontrollsystemet. Da en uavhengig gjennomgang truet med å avsløre overgrepene og ta fra ham makten, avsluttet han HMS-identiteten, fjernet avataren og iscenesatte et drap for å få alle til å lete etter en annen gjerningsperson. Det finnes ikke en separat drept HMS-person: «Jeg drepte HMS» betyr at han drepte identiteten han selv hadde bygget og brukt. Finalen skal gjøre dette helt tydelig uten å svekke tilståelsen.
 
-Han angrer ikke. Han mener fortsatt at HMS hadde rett i måten serveren ble styrt på. Han tok livet av HMS, men forsøkte å bevare makten og ideologien.
+Han angrer ikke. Han mener fortsatt at HMS hadde rett i måten serveren ble styrt på. Han forsøkte å begrave identiteten, men beholde makten og ideologien.
 
 ## Karakterer
 
@@ -18,17 +18,28 @@ Han angrer ikke. Han mener fortsatt at HMS hadde rett i måten serveren ble styr
 - **LFPSAS:** kvinne. Varm, forsiktig og observant. Hun så lys og en skikkelse, hørte et kort metallisk klikk og la merke til feil klokkeslett. Hun så ikke ansiktet og skal aldri identifisere morderen.
 - **Xapham:** teknisk, presis og konfliktsky. Han flyttet en forseglet pakke etter en beskjed, uten å vite innholdet. Han må få en troverdig grunn til å innrømme det, og spillerne må skille mellom handling og kunnskap.
 
-## Historien i sju akter
+## Historien i sju dramatiske akter
+
+De sju aktene er fortellingens dramaturgiske inndeling. Selve spillprogresjonen viser **seks kapitler**, fordi første kapittel samler åstedet og den begravde klagen, mens de siste avsløringene ligger i kapittel seks:
+
+| Spillkapittel | Dramatiske akter | Hva må være gjort før neste kapittel |
+|---|---|---|
+| 1. Åstedet og den begravde klagen | Akt 1–2 | Finn og lever `hms_logg` til NerdOmega og `cell_report` til Proxmiozz. |
+| 2. Vitnet i snøen | Akt 3 | Finn og lever `vitne_notat` til LFPSAS, og løs tidskoblingen. |
+| 3. Den røde ruten og pakken | Akt 4, første del | Finn og lever `skisse` og `leveranse` til Xapham. |
+| 4. Manifestet fra sjørøverskipet | Akt 4, siste del | Finn og lever manifestet til Proxmiozz, og koble det til leveringskvitteringen. |
+| 5. Pengene og den falske tiden | Akt 5 og første del av akt 6 | Finn og lever casino-regnskapet og kalibreringslappen til NerdOmega; løs de to tilhørende koblingene. |
+| 6. Den gamle nøkkelen og konfrontasjonen | Siste del av akt 6 og akt 7 | Finn og lever operatørprotokollen og meldingen til RockThatClock, løs siste kobling og fullfør finalescenen. |
 
 1. **Et åsted som ikke stemmer:** Proxmiozz vil lukke saken raskt. HMS-loggen viser aktivitet i fjerde etasje, NORDLYS-17 og en administrativ overføring.
 2. **Klagen som ble begravd:** Spillerne finner én samlet saksmappe i celle to. Den dokumenterer NerdOmegas klage, nøkkel 04-17 som ble meldt tilbake uten signatur, og at Proxmiozz lukket saken etter muntlig beskjed. Han må konfronteres.
 3. **Vitnet i snøen:** LFPSAS beskriver lys, en urørlig skikkelse, metallisk lyd og en klokke som gikk feil. Hun kan gi et tidsrom og en retning, ikke et navn.
 4. **Pakken ingen ville eie:** Xapham innrømmer å ha flyttet en forseglet pakke. Kvittering og skipsmanifest kobles gjennom vekt og blå tauende. Manifestet nevner HMS-navneplate, operatørnøkkel og NORDLYS-17.
-5. **Pengene og rakettene:** Casinoets delbetalinger viser skjult betaling til «R.K.», men koden identifiserer ingen alene. Proxmiozz må innrømme i samtalen at han skjøt raketter mot HMS HQ og skjulte hendelsen. Rakettene er ikke et eget obligatorisk bevis.
-6. **Klokken og den gamle nøkkelen:** Kalibreringslappen viser hvordan veggklokken kunne stoppes mens serverloggen fortsatte. Operatørprotokollen knytter 04-17 til HMS og R.K., viser overføring før etterkontroll og inneholder navnefragmentet «Rock…Clock». RockThatClock blir konfrontert, men tilstår ikke.
-7. **Den siste forklaringen:** Spilleren legger fram tidslinjen. RockThatClock innrømmer drapet og forklarer motivet. Han forsvarer fortsatt HMS sitt autoritære styre.
+5. **Pengene og rakettene:** Casinoets delbetalinger viser skjult betaling til «R.K.», men koden identifiserer ingen alene. Proxmiozz innrømmer at han skjøt raketter mot HMS HQ og skjulte hendelsen. Rakettene er ikke et eget obligatorisk bevis.
+6. **Klokken og den gamle nøkkelen:** Kalibreringslappen viser hvordan veggklokken kunne stoppes mens serverloggen fortsatte. Operatørprotokollen knytter 04-17 til HMS og R.K. og viser en overføring før etterkontrollen. RockThatClock blir konfrontert, men tilstår ikke.
+7. **Den siste forklaringen:** Spilleren legger fram tidslinjen. RockThatClock avslører at han var HMS, at kroppen var en stedfortrederfigur, og at han iscenesatte dødsfallet for å skjule at han selv hadde avsluttet HMS-identiteten. Han sier tydelig: **«Jeg drepte HMS.»** Han forsvarer fortsatt kontrollsystemet.
 
-Siste replikk: **«HMS er død. Men makten han bygde, døde ikke med ham.»**
+Siste replikk: **«HMS er borte som navn. Men makten han bygde, døde ikke med ham.»**
 
 ## Obligatoriske bevis – ti, ikke tjue
 
