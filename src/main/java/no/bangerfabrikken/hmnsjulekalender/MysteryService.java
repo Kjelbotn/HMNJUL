@@ -537,8 +537,32 @@ public final class MysteryService {
     }
 
     /** Audits missing and invalid clue placements before a player reaches them. */
+    private static int pruneInvalidDoorRegistrations(MysterySavedData data,
+        net.minecraft.server.MinecraftServer server) {
+        int removed = 0;
+        for (ServerLevel level : server.getAllLevels()) {
+            String dimension = level.dimension().location().toString();
+            for (BlockPos pos : data.mysteryDoorsIn(dimension)) {
+                // Only inspect loaded chunks. An unloaded door must not be mistaken for air.
+                if (!level.hasChunkAt(pos)) continue;
+                BlockState state = level.getBlockState(pos);
+                if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS)
+                    || state.is(BlockTags.FENCE_GATES))) {
+                    if (data.removeMysteryDoor(dimension, pos)) removed++;
+                }
+            }
+        }
+        return removed;
+    }
+
     public static int adminSetupCheck(CommandSourceStack source) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
+        int staleDoorRegistrations = pruneInvalidDoorRegistrations(data, source.getServer());
+        if (staleDoorRegistrations > 0) {
+            final int cleaned = staleDoorRegistrations;
+            source.sendSuccess(() -> Component.literal(
+                "§eRyddet " + cleaned + " gamle dørregistreringer som ikke lenger peker på dører."), false);
+        }
         List<EvidenceCatalog.Evidence> mainEvidence = EvidenceCatalog.storyEvidence();
         int valid = 0;
         int invalid = 0;
