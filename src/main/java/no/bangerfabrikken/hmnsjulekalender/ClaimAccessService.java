@@ -291,7 +291,7 @@ public final class ClaimAccessService {
                 level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, !state.getValue(FenceGateBlock.OPEN)), 3);
                 return;
             }
-            temporarilyEnableFtbBypass(player);
+            // Non-vanilla tagged doors are allowed through at LOWEST priority below.
             return;
         }
 
@@ -301,18 +301,13 @@ public final class ClaimAccessService {
         boolean revealedBuried = placement != null && placement.isBuried()
             && data.isBuriedCacheRevealed(player, marker);
         if (marker != null && (state.isAir() || revealedBuried)) {
-            temporarilyEnableFtbBypass(player);
+            // EvidenceEvents handles this marker at LOWEST priority, even if FTB canceled first.
             event.setCanceled(false);
             return;
         }
 
-        if (isShovel(player) && event.getFace() == Direction.UP
-            && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
-            && isBuriedSearchBlock(player, pos)) {
-            temporarilyEnableFtbBypass(player);
-            event.setCanceled(false);
-            return;
-        }
+        // Right-clicking dirt with a shovel can turn it into a path block. Do not allow
+        // that here: buried evidence is revealed by left-click mining, then BreakEvent is canceled.
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
@@ -384,7 +379,16 @@ public final class ClaimAccessService {
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onRightClickBlockEnd(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        BlockState state = player.serverLevel().getBlockState(event.getPos());
+        if (JulModeService.isActive(player) && isAllowedMysteryDoor(player, event.getPos(), state)
+            && !(state.getBlock() instanceof DoorBlock)
+            && !(state.getBlock() instanceof TrapDoorBlock)
+            && !(state.getBlock() instanceof FenceGateBlock)) {
+            // Let modded doors/gates with vanilla interaction handling proceed after FTB.
+            event.setCanceled(false);
+        }
+        restoreTemporaryBypass(player);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
