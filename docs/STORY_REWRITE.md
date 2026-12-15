@@ -59,12 +59,14 @@ Levering til NPC skal utløse en særskilt reaksjon som gir ny informasjon, innr
 
 Feil teori eller kobling sletter ingenting og låser ikke spilleren ute. Gi et hint og la spilleren prøve igjen.
 
-Saksoversikten skal være en enkel tidslinje og vise fem hovedkoblinger:
-1. klage → tildekking,
-2. vitne → tidsrom,
-3. pakke → manifest,
-4. betaling → R.K.-merke,
-5. klokke/nøkkel → RockThatClock.
+Saksoversikten skal vise de fem koblingene som faktisk kreves i spillets progresjon:
+1. `hms_logg` ↔ `vitne_notat`: logg og vitne avgrenser et tidsrom, men identifiserer ikke en person.
+2. `leveranse` ↔ `sjopiratskip_manifest`: vekt og blå tauende knytter dokumentene til samme forsendelse.
+3. `sjopiratskip_manifest` ↔ `casino_regnskap`: referansen og delbetalingene viser skjult transport, men R.K. er ikke et sikkert navn.
+4. `hms_logg` ↔ `clockwork_note`: merket og kretsen forklarer hvordan veggklokken kunne stoppes mens serverloggen fortsatte.
+5. `clockwork_note` ↔ `operator_ledger`: merket, nøkkel 04-17 og profiloverføringen peker mot forbindelsen mellom HMS-systemet og RockThatClock.
+
+`cell_report` er et selvstendig obligatorisk bevis på klagen og Proxmiozz sin tildekking. Det skal leveres til Proxmiozz, men krever ikke en egen deduksjonskobling.
 
 Ikke krev 20 deduksjonsquizzer eller seks obligatoriske avhørsvalg.
 
