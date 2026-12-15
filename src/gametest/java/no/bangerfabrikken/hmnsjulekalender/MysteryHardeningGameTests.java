@@ -353,4 +353,104 @@ public final class MysteryHardeningGameTests {
     }
 
 
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "story_progression")
+    public static void tenClueInvestigationUnlocksInTheIntendedOrder(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        if (!JulModeService.enter(player)) {
+            throw new AssertionError("Could not start the mystery for progression test.");
+        }
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+
+        String[] clues = {
+            "hms_logg", "cell_report", "vitne_notat", "skisse", "leveranse",
+            "sjopiratskip_manifest", "casino_regnskap", "clockwork_note",
+            "operator_ledger", "melding"
+        };
+        if (!VirtualEvidenceService.isAvailableFor(player, clues[0])) {
+            throw new AssertionError("The crime-scene log must be the first available clue.");
+        }
+        for (int i = 1; i < clues.length; i++) {
+            if (VirtualEvidenceService.isAvailableFor(player, clues[i])) {
+                throw new AssertionError("Clue unlocked too early: " + clues[i]);
+            }
+        }
+
+        data.collectEvidence(player, "hms_logg");
+        data.recordEvidenceDelivery(player, "nerdomega", "hms_logg");
+        assertOnlyNextClueAvailable(player, clues, 1);
+
+        data.collectEvidence(player, "cell_report");
+        data.recordEvidenceDelivery(player, "proximozz", "cell_report");
+        assertOnlyNextClueAvailable(player, clues, 2);
+
+        data.collectEvidence(player, "vitne_notat");
+        data.recordEvidenceDelivery(player, "lfpsas", "vitne_notat");
+        if (VirtualEvidenceService.isAvailableFor(player, "skisse")) {
+            throw new AssertionError("The service-corridor sketch must wait for the log/witness link.");
+        }
+        data.recordEvidenceConnection(player, "hms_logg", "vitne_notat");
+        assertOnlyNextClueAvailable(player, clues, 3);
+
+        data.collectEvidence(player, "skisse");
+        data.recordEvidenceDelivery(player, "xapham", "skisse");
+        assertOnlyNextClueAvailable(player, clues, 4);
+
+        data.collectEvidence(player, "leveranse");
+        data.recordEvidenceDelivery(player, "xapham", "leveranse");
+        assertOnlyNextClueAvailable(player, clues, 5);
+
+        data.collectEvidence(player, "sjopiratskip_manifest");
+        data.recordEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest");
+        if (VirtualEvidenceService.isAvailableFor(player, "casino_regnskap")) {
+            throw new AssertionError("The casino ledger must wait for the package link.");
+        }
+        data.recordEvidenceConnection(player, "leveranse", "sjopiratskip_manifest");
+        assertOnlyNextClueAvailable(player, clues, 6);
+
+        data.collectEvidence(player, "casino_regnskap");
+        data.recordEvidenceDelivery(player, "nerdomega", "casino_regnskap");
+        if (VirtualEvidenceService.isAvailableFor(player, "clockwork_note")) {
+            throw new AssertionError("The clock calibration note must wait for the payment link.");
+        }
+        data.recordEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap");
+        assertOnlyNextClueAvailable(player, clues, 7);
+
+        data.collectEvidence(player, "clockwork_note");
+        data.recordEvidenceDelivery(player, "nerdomega", "clockwork_note");
+        if (VirtualEvidenceService.isAvailableFor(player, "operator_ledger")) {
+            throw new AssertionError("The operator ledger must wait for the log/clock link.");
+        }
+        data.recordEvidenceConnection(player, "hms_logg", "clockwork_note");
+        assertOnlyNextClueAvailable(player, clues, 8);
+
+        data.collectEvidence(player, "operator_ledger");
+        data.recordEvidenceDelivery(player, "hms", "operator_ledger");
+        if (VirtualEvidenceService.isAvailableFor(player, "melding")) {
+            throw new AssertionError("The final message must wait for the key/clock link.");
+        }
+        data.recordEvidenceConnection(player, "clockwork_note", "operator_ledger");
+        assertOnlyNextClueAvailable(player, clues, 9);
+
+        data.collectEvidence(player, "melding");
+        data.recordEvidenceDelivery(player, "hms", "melding");
+        if (!EasyNpcIntegration.isInvestigationComplete(player)) {
+            throw new AssertionError("All ten clues, deliveries, and five links should complete the investigation.");
+        }
+        JulModeService.leave(player);
+        helper.succeed();
+    }
+
+    private static void assertOnlyNextClueAvailable(ServerPlayer player, String[] clues, int nextIndex) {
+        for (int i = 0; i < clues.length; i++) {
+            boolean available = VirtualEvidenceService.isAvailableFor(player, clues[i]);
+            if (available != (i == nextIndex)) {
+                throw new AssertionError("Unexpected availability for " + clues[i]
+                    + " while expecting index " + nextIndex + ".");
+            }
+        }
+    }
+
+
 }
