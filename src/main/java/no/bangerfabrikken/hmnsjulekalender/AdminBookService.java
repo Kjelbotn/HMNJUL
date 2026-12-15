@@ -187,38 +187,28 @@ public final class AdminBookService {
         Hvis du vil ENDRE en registrert prop: gå inn i /jul, se på den og bruk /jul admin prop remove. Skriv /jul leave, bygg om blokken, gå inn i /jul igjen og registrer den på nytt med /jul admin prop add.
         Oversikt: /jul admin prop list. Modden sletter aldri den ekte blokkposisjonen; den sender bare en spiller-spesifikk visning: luft utenfor /jul og den ekte blokken i /jul.
 
-        7. PLASSER DE TJUE BEVISENE
+        7. PLASSER DE TI KJERNEBEVISENE
         Surface: se på en solid støtteblokk med luft rett over. Kjør /jul admin evidence place <id> surface. En virtuell kiste vises i luftblokken over støtten når sporet låses opp.
         Buried: se på en dekkblokk og kjør /jul admin evidence place <id> buried. Spilleren bruker spade på akkurat den blokken. Klienten viser en virtuell kiste på stedet bare for den spilleren; den delte verdensblokken brytes ikke, så andre spillere ser ingen hull.
         Dekkblokker: gressblokk, jord, grov jord, rotfestet jord, podsol, mycel, sand, rød sand, grus, snø eller snøblokk. Sørg for luft over ankeret. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
-        Plasser:
-        vaktliste – politistasjonens vaktkontor, surface.
-        cell_report – celle to, under benken, buried.
-        hms_logg – HMS HQ, kontoret i fjerde etasje ved åstedet/skrivebordet, surface eller buried.
-        analyse – NerdOmegas arbeidsbord, surface.
-        lab_samples – NerdOmegas lab, ved teststasjonene, surface.
-        vitne_notat – snøen mellom LFPSAS sitt hus og NerdOmegas bygg, buried.
-        inventar – HMS HQ, lager/inventar, surface.
+        Plasser kun disse ti obligatoriske sporene:
+        hms_logg – HMS HQ, kontoret i fjerde etasje ved åstedet, surface eller buried.
+        cell_report – politistasjonens celle to, under benken, buried.
+        vitne_notat – snøstien ved LFPSAS sitt hus, buried.
         skisse – Xaphams planleggingsbord, surface.
         leveranse – HMS HQ, varemottaket, buried.
-        reactor_report – Xaphams kontrollrom ved reaktoren, surface.
         sjopiratskip_manifest – sjørøverskipets lasterom, buried.
-        brewery_ledger – bryggerikjelleren ved pakkebenken, buried.
         casino_regnskap – casinoets regnskapsområde, surface.
-        museum_catalog – Militærmuseets kataloghylle, surface.
-        pub_note – NerdOmegas pub, bak disken, buried.
         clockwork_note – bak veggklokken i kjelleren på HMS HQ, buried.
-        xmas_symbol – XMAS-lobbyen bak julegrana, surface.
         operator_ledger – HMS HQ, teknisk rom, buried.
-        classic_token – CLASSIC-lobbyen ved arkivterminalen, surface.
         melding – politistasjonens arkivskap, buried.
-        Rekkefølgen her er for plassering, ikke spillprogresjon. Modden styrer når hvert bevis blir tilgjengelig.
+        Andre gamle spor kan fortsatt plasseres som valgfrie ekstrabevis, men de låser ikke opp kapitler eller finalen.
 
         8. BLOCKPARTY CLASSIC – RESERVE
         Test /bp med vanlig spillerkonto. Hvis lobbyen starter kamp eller låser spilleren inne, ikke tving dem til å bryte BlockParty. Fjern/unngå CLASSIC-plasseringen og plasser classic_token som reserve i NerdOmegas lab. Bruk én aktiv plassering om gangen.
 
         9. KONTROLLER OPPSETTET
-        Kjør /jul admin setup. Du skal se 20/20 hovedbevis og 5/5 samtale-NPC-er. Kontrollen viser også antall registrerte props.
+        Kjør /jul admin setup. Du skal se 10/10 kjernebevis og 5/5 samtale-NPC-er. Kontrollen viser også antall registrerte props.
         Kjør /jul admin evidence list og /jul admin prop list.
         NPC-er i chunks som ikke er lastet kan vises som manglende. Reis til området og kjør kontrollen på nytt.
 
@@ -233,13 +223,13 @@ public final class AdminBookService {
 
         11. TEST HELE HISTORIEN
         Kjør /jul admin reset <spiller> for testkontoen. Testkontoen skriver /jul.
-        Test første oppgave hos Proxmiozz, vaktliste, første avhørsvalg, celle to, avhørsnotat, HMS-logg og NerdOmega.
-        Fortsett i oppgitt rekkefølge. Etter hvert funn: les boka, løs deduksjonen når den dukker opp, lever til riktig NPC og ta ett avhørsvalg når det blir bedt om.
-        Test alle tjue deduksjoner. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
+        Test åstedet og HMS-loggen først, deretter NerdOmega, klagen i celle to og Proxmiozz.
+        Fortsett gjennom de ti kjernebevisene. Etter hvert funn: les journalen, lever til riktig NPC og løs de fem sentrale sammenhengene når de blir tilgjengelige.
+        Test alle fem sentrale sammenhenger. Feil svar skal gi hint og nytt forsøk. /jul sak viser brettet igjen hvis spilleren gikk glipp av et spørsmål.
         Test /jul koordinater på surface og buried. Test at markøren bare vises for spilleren som har låst opp beviset.
         Test alle registrerte dører og falluker med en vanlig spillerkonto i /jul, både med og uten NPC-ruter. Test heisen, jetpack, BlockParty XMAS og CLASSIC-reserven.
         Test at RockThatClock ikke vises før kapittel 6. Test at alle props skjules utenfor /jul.
-        Teori skal først kunne leveres etter 20 funn, 21 leveringer, 20 deduksjoner og 6 avhørsvalg.
+        Teori skal først kunne leveres etter ti kjernebevis, ti leveringer og fem sentrale sammenhenger. Finalen skal deretter kunne startes hos RockThatClock.
 
         12. SPILLERKOMMANDOER
         /jul – start/gjenoppta.
