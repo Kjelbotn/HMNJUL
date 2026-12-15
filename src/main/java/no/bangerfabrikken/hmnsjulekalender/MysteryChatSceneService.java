@@ -201,7 +201,7 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fGjennomgangen ville avslørt alt. Jeg skjulte sporene.",
             "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
             "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg stanset klokken.",
-            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham visste ingenting.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte sporet. Xapham visste ikke innholdet.",
             "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – identiteten jeg selv hadde brukt.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trenger kontroll.",
             "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten hans lever videre."
