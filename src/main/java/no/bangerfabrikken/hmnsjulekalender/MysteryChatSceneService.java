@@ -180,23 +180,17 @@ public final class MysteryChatSceneService {
             return false;
         }
         List<String> lines = List.of(
-            "§8[ROCKTHATCLOCK] §fDu har samlet papirene. Det betyr ikke at du forstår hva de viser.",
-            "§8[ROCKTHATCLOCK] §fHMS holdt serveren samlet. Folk likte resultatene, ikke metodene.",
-            "§8[ROCKTHATCLOCK] §fInspeksjonene var nødvendige. Noen måtte håndheve reglene.",
-            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Men ikke alle teoriene hans stemmer.",
-            "§8[ROCKTHATCLOCK] §fProxmiozz skjulte sine handlinger. Xapham flyttet pakken uten å åpne den.",
-            "§8[ROCKTHATCLOCK] §fDu fant pakken, betalingen, klokken og nøkkelen. Overføringen skjulte HMS.",
-            "§8[ROCKTHATCLOCK] §fDu tror noen tok over et navn. Du er nær sannheten.",
-            "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet, bygde systemet og ga ordrene.",
-            "§8[ROCKTHATCLOCK] §fKroppen på kontoret var en stedfortreder. Den skulle lure dere.",
-            "§8[ROCKTHATCLOCK] §fIngen døde. Jeg avsluttet HMS-identiteten og iscenesatte et drap.",
-            "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt inspeksjonene. Jeg kunne miste makten.",
-            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg manipulerte klokken og åstedet.",
-            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS-navnet jeg selv brukte. Jeg lot dere lete etter en annen.",
-            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte identiteten. Xapham visste ikke hva pakken inneholdt.",
+            "§8[ROCKTHATCLOCK] §fDu har samlet sporene. Men forstår du dem?",
+            "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet og bygde systemet.",
+            "§8[ROCKTHATCLOCK] §fJeg misbrukte rettighetene. Klager ble begravd.",
+            "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om overgrepene. Proxmiozz hjalp meg å skjule dem.",
+            "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt alt. Jeg måtte skjule forbindelsen.",
+            "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
+            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg manipulerte klokken.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte identiteten. Xapham kjente ikke pakkens innhold.",
+            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – identiteten jeg selv hadde brukt.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trengte kontroll. Den trenger det fortsatt.",
-            "§8[ROCKTHATCLOCK] §fKall meg morder. Det endrer ikke hva jeg mener.",
-            "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten han bygde, døde ikke med ham."
+            "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten hans lever videre."
         );
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
             player.serverLevel().dimension().location().toString(), player.blockPosition(),
