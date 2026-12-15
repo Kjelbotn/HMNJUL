@@ -206,12 +206,12 @@ public final class MysteryChatSceneService {
                 || player.blockPosition().distSqr(scene.origin()) > MAX_DISTANCE_SQR) {
                 ACTIVE.remove(entry.getKey());
                 player.displayClientMessage(Component.literal(
-                    "§7Samtalen ble avbrutt før den var ferdig. Spørsmålet er ikke registrert som fullført; åpne samme NPC igjen for å spille det på nytt. Bevisreaksjoner kan spilles av igjen fra dokumentlisten."), false);
+                    "§7Samtalen ble avbrutt før den var ferdig. Gå tilbake til samme NPC for å starte den på nytt. Bevisreaksjoner kan spilles av igjen fra dokumentlisten."), false);
                 continue;
             }
             if (scene.ticks() > 0) {
-                ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine(),
-                    scene.ticks() - 1, scene.dimension(), scene.origin()));
+                ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine(), scene.ticks() - 1,
+                    scene.dimension(), scene.origin(), scene.kind(), scene.interviewId()));
                 continue;
             }
             if (scene.nextLine() >= scene.lines().size()) {
@@ -234,8 +234,8 @@ public final class MysteryChatSceneService {
             String line = scene.lines().get(scene.nextLine());
             MysterySavedData.get(player.serverLevel()).recordChatLine(player, line);
             player.displayClientMessage(Component.literal(line), false);
-            ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine() + 1,
-                TICKS_BETWEEN_LINES, scene.dimension(), scene.origin()));
+            ACTIVE.put(entry.getKey(), new Scene(scene.lines(), scene.nextLine() + 1, TICKS_BETWEEN_LINES,
+                scene.dimension(), scene.origin(), scene.kind(), scene.interviewId()));
         }
     }
 }
