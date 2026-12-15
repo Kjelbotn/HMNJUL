@@ -111,7 +111,7 @@ public final class AdminBookService {
 
         SCENEDIALOG I CHAT
         Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. Viktige scener skal kunne leses igjen i saksjournalen.
-        Vanlige spørsmål og valg kan fortsatt ligge i NPC-menyen, men hovedhistorien skal fortelles gjennom disse scenene.
+        NPC-menyen skal bare brukes til å velge spørsmål eller dokument. Alle svar, reaksjoner og hovedscener skal vises som separate chatmeldinger.
 
         VIKTIG FOR ARRANGØREN
         Ikke avslør RockThatClock før siste akt. Ikke la NerdOmega vite mer enn bevisene hans gir dekning for. Ikke la LFPSAS identifisere en person hun ikke så. Ikke gjør Xapham til medskyldig når han bare flyttet pakken. Ikke la Proxmiozz bli en tilfeldig komisk figur uten konsekvenser. Og ikke la RockThatClock tilstå før spillerne faktisk har satt sammen tidslinjen.
