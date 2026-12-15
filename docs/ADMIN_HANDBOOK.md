@@ -46,7 +46,7 @@ Her skal spillerne møte det som ser ut som åstedet.
 
 - Plasser HMS-kroppen i HMS sitt kontor, gjerne på gulvet ved skrivebordet.
 - Bruk en papirlapp eller en bok som ren scenografi ved kroppen eller på skrivebordet.
-- Plasser **hms_logg** like ved skrivebordet/åstedet. Dette er et ekte hovedbevis i spillets beviskjede, og skal derfor registreres som en virtuell beviskiste.
+- Plasser **hms_logg** like ved skrivebordet/åstedet. Dette er et ekte hovedbevis i spillets beviskjede, og skal derfor registreres som en virtuell beviskasse.
 - Det låste tekniske rommet med **operator_ledger** kan fortsatt ligge ved fjerde etasje.
 
 ### Kjelleren: klokkemekanismen
@@ -455,7 +455,7 @@ Fremdrift og bevis er lagret per spiller, og markører er designet for å være 
 
 | Problem | Kontroller |
 |---|---|
-| Beviskisten vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
+| Beviskassen vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
 | Buried-bevis kan ikke graves opp | Bruk spade på nøyaktig dekkblokk. Kontroller at blokken er en av de støttede cover-blokkene og at beviset er tilgjengelig for spilleren. |
 | Beviset er synlig for feil spiller | Ikke bruk permanente kister/item frames. Bruk bare bevisplassering via `/jul admin evidence place`. |
 | Blokkprop vises ikke | Kontroller at den er registrert, at blokken har tom kollisjonsform og ingen block entity, og at spilleren har startet `/jul`. |
