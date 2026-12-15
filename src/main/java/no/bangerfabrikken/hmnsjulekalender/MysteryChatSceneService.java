@@ -79,7 +79,7 @@ public final class MysteryChatSceneService {
                 "§8[XAPHAM] §fJeg burde ha spurt hvem som ba meg flytte den pakken.",
                 "§8[XAPHAM] §fFinn kvitteringen. Jeg kan sammenligne vekten med manifestet.");
             case "xapham:leveranse" -> List.of(
-                "§8[XAPHAM] §fJa, jeg flyttet pakken. Forseglingen var hel. Jeg åpnet den ikke.",
+                "§8[XAPHAM] §fJeg flyttet pakken. Forseglingen var hel. Jeg åpnet den ikke.",
                 "§8[XAPHAM] §f17,4 kilo. Den blå tauenden hang fast i tralla.",
                 "§8[XAPHAM] §fManifestet har samme vekt og tau. Sjekk om det er samme kasse.");
             case "proximozz:sjopiratskip_manifest" -> List.of(
@@ -91,12 +91,12 @@ public final class MysteryChatSceneService {
                 "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn. Det er ingen tilståelse.",
                 "§8[NERDOMEGA] §fHMS skrev NORDLYS-17 i loggen. Han må ha begynt å undersøke dette.");
             case "nerdomega:clockwork_note" -> List.of(
-                "§8[NERDOMEGA] §fTre streker – samme merke som i loggen. Kretsen stopper klokka.",
+                "§8[NERDOMEGA] §fTre streker. Samme merke som i loggen. Klokken kan stoppes.",
                 "§8[NERDOMEGA] §fDet forklarer tidsavviket, men ikke hvem som sto bak.",
                 "§8[NERDOMEGA] §fFinn operatørprotokollen. Den gamle nøkkelen viser hvem som hadde tilgang.");
             case "hms:operator_ledger" -> List.of(
                 "§8[ROCKTHATCLOCK] §f04-17 var en overgangsnøkkel. Ikke et menneske.",
-                "§8[ROCKTHATCLOCK] §fOverføringen skjedde før kontrollen. Det beviser ikke drap.",
+                "§8[ROCKTHATCLOCK] §fOverføringen kom før kontrollen. Det beviser ikke drap.",
                 "§8[ROCKTHATCLOCK] §fDu mangler meldingen som advarer om det første klokkeslettet.");
             case "hms:melding" -> List.of(
                 "§8[ROCKTHATCLOCK] §fMeldingen ber deg sjekke tidsstempelet. Ikke anklag noen.",
@@ -137,7 +137,7 @@ public final class MysteryChatSceneService {
                 "§8[PROXMIOZZ] §fReturen mangler signatur. Vi vet ikke hvem som bar nøkkelen.");
             case "nerdomega:0" -> List.of(
                 "§8[NERDOMEGA] §fDu ber ham skille mellom fakta og teorier.",
-                "§8[NERDOMEGA] §fKlagen, loggen, pakken og betalingen er fakta. Resten er teori.",
+                "§8[NERDOMEGA] §fKlagen, loggen, pakken: fakta. Resten er teori.",
                 "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke gjør et spor om til en dom.");
             case "nerdomega:1" -> List.of(
                 "§8[NERDOMEGA] §fDu spør hvorfor han ikke stolte på HMS.",
@@ -157,7 +157,7 @@ public final class MysteryChatSceneService {
                 "§8[LFPSAS] §fJeg husker lyset bedre enn tiden. Notatet er en observasjon, ikke en fasit.");
             case "xapham:0" -> List.of(
                 "§8[XAPHAM] §fDu spør hvorfor han flyttet pakken.",
-                "§8[XAPHAM] §fMeldingen kom fra en intern konto jeg stolte på. Jeg flyttet pakken.",
+                "§8[XAPHAM] §fJeg stolte på den interne kontoen. Derfor flyttet jeg pakken.",
                 "§8[XAPHAM] §fJeg åpnet den ikke. Jeg burde kontrollert avsenderen.");
             case "xapham:1" -> List.of(
                 "§8[XAPHAM] §fDu spør hvem som endret skissen.",
@@ -198,10 +198,10 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet og bygde systemet.",
             "§8[ROCKTHATCLOCK] §fJeg misbrukte rettighetene. Klager ble begravd.",
             "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Proxmiozz skjulte dem.",
-            "§8[ROCKTHATCLOCK] §fEn gjennomgang ville avslørt alt. Jeg måtte skjule sporene.",
+            "§8[ROCKTHATCLOCK] §fGjennomgangen ville avslørt alt. Jeg måtte skjule sporene.",
             "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
-            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Klokken ble manipulert.",
-            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham kjente ikke innholdet.",
+            "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg stanset klokken.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham visste ingenting.",
             "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS – identiteten jeg selv hadde brukt.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. Serveren trenger kontroll.",
             "§c§l[ROCKTHATCLOCK] §fHMS er borte som navn. Men makten hans lever videre."
