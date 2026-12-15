@@ -154,12 +154,16 @@ public final class NPCSceneService {
         }
         if (targetLevel == null) return "dimensjonen mangler";
         BlockPos pos = node.blockPos();
-        if (!targetLevel.hasChunkAt(pos) || !targetLevel.hasChunkAt(pos.above())) {
+        if (!targetLevel.hasChunkAt(pos) || !targetLevel.hasChunkAt(pos.above())
+            || !targetLevel.hasChunkAt(pos.below())) {
             return "chunk ikke lastet – reis dit og kjør path list igjen";
         }
         if (!targetLevel.getBlockState(pos).getCollisionShape(targetLevel, pos).isEmpty()
             || !targetLevel.getBlockState(pos.above()).getCollisionShape(targetLevel, pos.above()).isEmpty()) {
             return "blokkert ståplass eller takhøyde";
+        }
+        if (targetLevel.getBlockState(pos.below()).getCollisionShape(targetLevel, pos.below()).isEmpty()) {
+            return "mangler gulv under ståpunktet";
         }
         return null;
     }
