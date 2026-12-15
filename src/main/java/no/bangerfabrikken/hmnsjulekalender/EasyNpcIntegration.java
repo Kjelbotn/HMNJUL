@@ -473,25 +473,25 @@ public final class EasyNpcIntegration {
 
     public static String episodeTitle(int episode) {
         return switch (episode) {
-            case 1 -> "En liste med hull";
-            case 2 -> "Lys i snøværet";
-            case 3 -> "Den glemte brikken";
-            case 4 -> "NORDLYS-17";
-            case 5 -> "Julelys og gamle navn";
-            case 6 -> "Den siste gjesten";
-            default -> "Et nytt spor";
+            case 1 -> "Et åsted som ikke stemmer";
+            case 2 -> "Klagen som ble begravd";
+            case 3 -> "Vitnet i snøen";
+            case 4 -> "Pakken ingen ville eie";
+            case 5 -> "Pengene og rakettene";
+            case 6 -> "Klokken og den gamle nøkkelen";
+            default -> "Den siste forklaringen";
         };
     }
 
     private static String episodeCliffhanger(int episode) {
         return switch (episode) {
-            case 1 -> "Vaktlisten sier at fjerde etasje var tom. En annen rapport sier noe annet – og en brikke ble aldri levert tilbake.";
-            case 2 -> "Tre tester peker mot samme kasse. LFPSAS så lys i snøværet, men nekter å late som hun så et ansikt.";
-            case 3 -> "Pakken hadde en rute, en vekt og et strømavvik. Ingen av rapportene sier hvem som ga den siste beskjeden.";
-            case 4 -> "NORDLYS-17 dukker opp på skipet, i bryggeriet, på casinoet og i et gammelt museumskartotek. Pengesporet begynner å ligne en plan.";
-            case 5 -> "NerdOmega holdt tilbake en advarsel. Et symbol fra julelobbyen dukker opp ved klokkemekanismen – og en gammel nøkkel har aldri blitt sperret.";
-            case 6 -> "Et gammelt kort og en avbrutt melding peker mot samme identitet. Nå må du konfrontere den som fortsatt kan forklare den gamle nøkkelen.";
-            default -> "Saken tar en ny vending. Følg neste steg i etterforskningen.";
+            case 1 -> "HMS-loggen viser aktivitet i fjerde etasje. En klage ble lukket uten signert kontroll.";
+            case 2 -> "LFPSAS så lys ved servicegangen, men hun så ikke ansiktet. Xapham kjenner ruten.";
+            case 3 -> "En forseglet pakke på 17,4 kilo ble flyttet uten vanlig mottakskontroll.";
+            case 4 -> "Manifestet og regnskapet viser en skjult forsendelse. R.K. er fremdeles bare en kode.";
+            case 5 -> "En mekanisme kunne stoppe veggklokken. Den gamle operatørnøkkelen peker mot en ny identitet.";
+            case 6 -> "RockThatClock forsvarer HMS. Nå må spilleren legge fram tidslinjen og kreve et svar.";
+            default -> "Den siste forklaringen venter.";
         };
     }
 
