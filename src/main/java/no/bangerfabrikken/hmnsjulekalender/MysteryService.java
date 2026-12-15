@@ -24,10 +24,6 @@ import net.minecraft.world.phys.HitResult;
 /** Player-facing mystery commands and administrator tools. */
 public final class MysteryService {
     private static final String CANONICAL_SOLUTION = "RockThatClock";
-    // Worlds may already have persisted the previous built-in text. Upgrade that default,
-    // but preserve any different explanation an administrator explicitly configured.
-    private static final String LEGACY_DEFAULT_FINALE_TEXT =
-        "Det var ingen ukjent person som drepte HMS. RockThatClock var HMS hele tiden, og det påståtte dødsfallet var iscenesatt. Han fikk den gamle HMS-avataren fjernet gjennom en administrativ overføring og lot en HMS-liknende figur bli stående som avledningsspor. Deretter fortsatte han under visningsnavnet RockThatClock, mens operatørnøkkelen 04-17 og de gamle rettighetene fortsatt var aktive. NORDLYS-17 var en kasse som fraktet HMS-navneplaten og operatørnøkkelen ut av HMS HQ. Casinoet delte betalingen for å holde transporten utenfor den vanlige protokollen, og Xapham ble brukt som uvitende mellomledd da han flyttet pakken. Redstone-kretsen kunne stanse veggklokken ved midnatt mens serverloggen fortsatte, og skapte dermed et falskt tidsbilde. Operatørprotokollen viser at HMS og R.K. brukte samme nøkkel, mens CLASSIC-kortet bekrefter at den gamle nøkkelen fortsatt kunne lese historiske logger. R.K. var en operatørkode, ikke navnet på en annen morder. RockThatClock var både personen bak HMS-identiteten og den som planla den iscenesatte døden for å skjule identiteten sin.";
     private static final String DEFAULT_FINALE_TEXT =
         "RockThatClock drepte HMS. Det var ikke en metafor, en profiloverføring eller et administrativt triks: HMS døde den natten. "
             + "RockThatClock var mannen bak HMS-identiteten, og han tok livet av den personen som kunne avsløre hva han hadde gjort. "
@@ -992,9 +988,7 @@ public final class MysteryService {
     private static void ensureCanonicalFinale(MysterySavedData data) {
         if (data == null || data.isFinaleRevealed()) return;
         String storedText = data.finaleText();
-        boolean isLegacyDefault = storedText.equals(LEGACY_DEFAULT_FINALE_TEXT);
-        String explanation = storedText.isBlank() || isLegacyDefault
-            ? DEFAULT_FINALE_TEXT : storedText;
+        String explanation = storedText.isBlank() ? DEFAULT_FINALE_TEXT : storedText;
         if (!CANONICAL_SOLUTION.equals(data.solutionName()) || !explanation.equals(storedText)) {
             data.configureFinale(CANONICAL_SOLUTION, explanation);
         }
