@@ -161,7 +161,7 @@ public final class ClaimAccessService {
             || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
     }
 
-    private static boolean isAllowedMysteryDoor(ServerPlayer player, BlockPos pos, BlockState state) {
+    static boolean isAllowedMysteryDoor(ServerPlayer player, BlockPos pos, BlockState state) {
         if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.FENCE_GATES))) {
             return false;
         }
