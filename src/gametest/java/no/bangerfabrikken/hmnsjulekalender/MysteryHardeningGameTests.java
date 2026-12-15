@@ -444,7 +444,8 @@ public final class MysteryHardeningGameTests {
 
     private static void assertOnlyNextClueAvailable(ServerPlayer player, String[] clues, int nextIndex) {
         for (int i = 0; i < clues.length; i++) {
-            boolean available = VirtualEvidenceService.isAvailableFor(player, clues[i]);
+            boolean available = !MysterySavedData.get(player.serverLevel()).hasEvidence(player, clues[i])
+                && VirtualEvidenceService.isAvailableFor(player, clues[i]);
             if (available != (i == nextIndex)) {
                 throw new AssertionError("Unexpected availability for " + clues[i]
                     + " while expecting index " + nextIndex + ".");
