@@ -34,7 +34,7 @@ public final class ObjectiveHudService {
 
     static String fit(String objective) {
         if (objective == null || objective.isBlank()) return "";
-        String clean = objective.strip();
+        String clean = objective.replaceAll("\\s+", " ").strip();
         if (clean.length() <= MAX_OBJECTIVE_CHARS) return clean;
         int cut = clean.lastIndexOf(' ', MAX_OBJECTIVE_CHARS - 1);
         if (cut < 24) cut = MAX_OBJECTIVE_CHARS - 1;
