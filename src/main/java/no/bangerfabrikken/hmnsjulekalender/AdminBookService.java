@@ -18,55 +18,104 @@ public final class AdminBookService {
     private static final String STORY = """
         HVEM DREPTE HMS?
         REGIBOK – KUN FOR ARRANGØREN
-        Versjon 1.0.0
+        NY HOVEDHISTORIE
 
         PREMISS
-        En melding hevder at HMS ble funnet død i fjerde etasje på HMS HQ natten før juleavslutningen. En kroppslik figur ligger i rommet, men ingen har bekreftet identiteten. Etasjen skulle være tom. Vaktlisten sier én ting, serverloggen noe annet. En forseglet pakke er flyttet uten vanlig kvittering. Et vitne så lys og en urørlig skikkelse i snøværet, men ikke et ansikt.
-        Etterforskningen starter som en adgangssak og blir gradvis en rekonstruksjon av en planlagt transport, en skjult betaling, en manipulert tidslinje og en gammel operatørnøkkel.
-        Alle tjue bevissteder er én hovedhistorie. Ikke presenter åtte av dem som en ekstra etterforskning.
+        HMS er funnet død i kontoret sitt på fjerde etasje i HMS HQ. Politiet vil lukke saken raskt. Det offisielle klokkeslettet passer ikke med vitneobservasjonen, adgangsloggen eller det som faktisk ligger igjen på åstedet.
 
-        SPILLERROLLEN
-        Spillerne skal rekonstruere hendelsesforløpet. De må lete i verden, lese dokumenter, levere dem til riktige personer, velge seks avhørsretninger og løse tjue deduksjoner. NPC-ene gir informasjon, men de skal ikke fortelle spillerne hva de skal mene.
-        Ikke bekreft eller avkreft teorier før spillerne har levert en fullstendig begrunnet anklage og administratoren har valgt å avsløre fasiten. Ikke la en kode, et serienummer eller et adgangsspor bli omtalt som bevis på en bestemt person.
+        HMS styrte serveren gjennom frykt. Han kalte det orden: teleporterte spillere inn til inspeksjoner, åpnet baser og inventar, truet med å fjerne tilganger og håndhevet reglene etter hvem han likte. Klager ble borte. Noen ble redde. Andre begynte å samle dokumentasjon.
 
-        KAPITTEL 1 – EN LISTE MED HULL
-        Start hos Proxmiozz på politistasjonen. Finn vaktlisten i vaktkontoret og legg den fram for ham. Velg én oppfølging: konfronter ham med at han lot HMS sine inspeksjoner fortsette, eller spør om rakettene han sendte mot HMS sin base.
-        Finn deretter avhørsnotatet i celle to. Det viser at adgangsbrikke 04-17 ble meldt tilbake uten fysisk signatur. Lever notatet til Proxmiozz.
-        Nå åpnes vedlikeholdsloggen på HMS HQ. Koble den til vaktlisten: loggen viser aktivitet, men ikke hvem som var i rommet. Lever den til NerdOmega ved basen.
+        RockThatClock var HMS – mannen bak navnet og systemet. Da en uavhengig gjennomgang ville avdekke gamle overtramp, valgte han å drepe HMS og iscenesette dødsfallet som en fremmed handling. Han ville fjerne den delen av historien som kunne felle ham, men beholde makten, rettighetene og ideologien. Dette er et faktisk drap i mysteriets fortelling. I finalen skal han si ordrett: «Jeg drepte HMS.»
 
-        KAPITTEL 2 – LYS I SNØVÆRET
-        NerdOmega ber deg velge mellom å kreve rådata eller å få se den eldre backupkopien. Finn den uferdige analysen på arbeidsbordet og lever den til ham. Gå så til labben. Tre teststasjoner sammenligner mørkeblå tråd, tre-strek-merket og to tidskilder. Koble laboratoriearket til HMS-loggen og lever det til NerdOmega.
-        Finn LFPSAS sitt vitnenotat ute i snøen mellom huset hennes og NerdOmegas bygg. Hun så lys og en urørlig skikkelse, men ikke ansiktet. Hun kan ikke avgjøre om det var en person eller en utstillingsfigur. Koble notatet til loggen og lever det til henne. Velg om du vil bygge tillit og spørre hva hun hørte, eller spørre hvorfor hun ventet med å fortelle. Hun kan fortelle om en metallport som smalt, men ikke identifisere personen.
+        SANNHETEN ARRANGØREN MÅ HOLDE FAST VED
+        • HMS misbrukte administratorrettigheter over lang tid.
+        • NerdOmega ble utsatt for reelle, ugyldige inspeksjoner. Han har rett i dette, men trekker også slutninger han ikke kan bevise.
+        • Proxmiozz visste at HMS misbrukte makten. Han lot det skje, lukket klager og brukte politiet til å dekke over egne handlinger. Rakettangrepet mot HMS HQ var ikke en legitim inspeksjon.
+        • LFPSAS er kvinne. Hun ble utsatt for små, ydmykende inspeksjoner og så lys og en skikkelse ved HMS HQ. Hun så ikke ansiktet og skal aldri late som hun gjorde det.
+        • Xapham flyttet en forseglet pakke etter en beskjed. Han visste ikke hva den inneholdt. Han må få en troverdig grunn til å innrømme dette: han fryktet å miste tilgang til serverrommet og arbeidet sitt.
+        • RockThatClock forsvarer HMS fordi han forsvarer seg selv. Han mener fortsatt at HMS sin kontroll var nødvendig.
+        • Ingen enkelt kvittering, initial eller klokke kan alene bevise drapet. Spillerne må bygge en tidslinje og konfrontere motsigelsene.
 
-        KAPITTEL 3 – DEN GLEMTE BRIKKEN
-        Finn inventarlisten ved HMS HQ. Koble den til avhørsnotatet: administrativ lukking er ikke fysisk retur. Lever inventarlisten til LFPSAS.
-        Finn den opprinnelige skissen på Xaphams planleggingsbord. Koble den til inventarlisten. Den røde servicegangsruten er lagt til senere; det er en mulig adgangsvei, ikke et navn. Lever skissen til Xapham.
-        Velg om du vil kreve originalfilen og versjonshistorikken eller konfrontere Xapham med at han flyttet pakken uten signatur.
-        Finn leveringskvitteringen ved HMS HQ. Koble den til skissen og lever den til Xapham. Ta heisen ned til reaktorkontrollrommet. Strøm- og heisrapporten viser et kort spenningsfall og én tur uten registrert bruker. Reaktorsikkerheten ble ikke brutt. Lever rapporten til Xapham.
+        KARAKTERENE
+        PROXMIOZZ – Politimester med altfor stor tro på egen genialitet. Snakker pompøst, misforstår detaljer, bruker politisjargong feil og prøver å gjøre enhver tabbe til en «operativ vurdering». Under humoren ligger reell feighet og korrupsjon. Han lukket klagen mot HMS og skjulte rakettangrepet. Når spilleren legger fram bevis, begynner han å spøke; når bevisene blir konkrete, blir han sint og til slutt redd.
+        
+        NERDOMEGA – Konspiratorisk, mistenksom og jævlig grov i kjeften. Han tror først at alle er ute etter ham, og han banner fritt. Men han er ikke en komisk idiot: han har lagret logger, sett mønstre og oppdaget at HMS sine inspeksjoner ikke var lovlige. Han må lære spilleren forskjellen på «jeg vet» og «jeg tror». Han innrømmer at han hentet enkelte logger uten tillatelse og holdt tilbake en kopi fordi han ikke stolte på politiet.
+        
+        LFPSAS – Kvinne, varm og observant, men ikke naiv. Hun husker små detaljer: lyset i vinduet, en metallisk lyd, snø som var tråkket ned og at gangklokken gikk feil. Hun er redd for å bli dratt inn i saken fordi HMS tidligere brukte «rutinekontroller» til å ydmyke henne. Hun skal aldri bli redusert til en tilfeldig bjelle- eller henteoppgave.
+        
+        XAPHAM – Teknisk, presis og konfliktsky. Han dokumenterer alt, men slettet først en del av meldingshistorikken fordi han trodde han hadde brutt en rutine. Han flyttet pakken uten å kjenne innholdet. Spillerne må vise ham at de kan skille mellom det han gjorde og det han visste.
+        
+        ROCKTHATCLOCK – Behersket, høflig og nesten ubehagelig rolig. Han svarer med spørsmål, retter på ordvalg og forsøker å få spilleren til å tvile på egne konklusjoner. Han forsvarer HMS sine metoder som «nødvendige». Før finalen skal han aldri innrømme drapet eller gi bort fasiten. I siste scene slutter han å spille rollen: han innrømmer drapet, forklarer motivet og viser at han fortsatt mener kontrollen var verdt prisen.
 
-        KAPITTEL 4 – NORDLYS-17
-        Gå tilbake til Proxmiozz og spør hva patruljen så ved sjørøverskipet etter stengetid. Finn manifestet i lasterommet. Vekt og tau knytter det til leveringskvitteringen. Lever manifestet til Proxmiozz.
-        Bruk jetpack for å komme ned i Proxmiozz bryggerikjeller. Fraktboken viser en betaling ført som vedlikehold før den offisielle flyttingen, med samme vekt. Koble den til manifestet og lever den til Proxmiozz.
-        Finn casinoets regnskapsside. Den viser to delbetalinger med NORDLYS-17 for å holde lasten ute av protokollen. Koble den til manifestet og HMS-loggen. Lever den til NerdOmega. Han understreker at R.K. kan være en kode, ikke et navn.
-        Finn katalogen i Proxmiozz Militærmuseum. Den viser at R.K. var en roterende kontrollkode brukt av flere, og at serienummeret fulgte nøkkelbrikken – ikke personen. Koble katalogen til casino-regnskapet og lever den til Proxmiozz.
+        HISTORIEN – SJU AKTER, ÉN SAMMENHENGENDE ETTERFORSKNING
 
-        KAPITTEL 5 – JULELYS OG GAMLE NAVN
-        Finn karbonkopien av NerdOmegas advarsel bak disken i puben. Den advarer HMS mot servicegangen og NORDLYS-17, men beviser ikke at meldingen ble sendt. Koble den til analysen og lever den til NerdOmega. Han innrømmer at han holdt opplysningen tilbake.
-        Gå ned i kjelleren på HMS HQ. Bak veggklokken finner du kalibreringslappen og redstone-mekanismen som kan forklare avviket i gangklokken. Redstone-kretsen kunne stoppe veggklokken mens serverloggen fortsatte. Koble den til HMS-loggen, casino-regnskapet og reaktorrapporten. Lever den til NerdOmega.
-        Finn arkivkortet bak julegrana i BlockParty XMAS-lobbyen. Tre-strek-merket var arkivert før profiloverføringen. Koble kortet til kalibreringslappen og lever det til NerdOmega.
+        AKT 1 – ET ÅSTED SOM IKKE STEMMER
+        Start ved HMS HQ. Proxmiozz møter spillerne og vil ha saken lukket før juleavslutningen. Han peker dem mot åstedet og ber dem finne ut om HMS faktisk var alene.
+        På kontoret finner spillerne vedlikeholdsloggen. Den viser aktivitet i fjerde etasje i en periode som skulle være tom, et notat om NORDLYS-17 og at en operatørøkt ble avsluttet med administrativ overføring. Det mangler en vanlig dødsregistrering i akkurat dette uttrekket, men det er ikke nok til å konkludere.
+        Neste handling: ta loggen til NerdOmega. Han ber om originalen og viser at politiets tidslinje ikke stemmer med serverloggen.
 
-        KAPITTEL 6 – DEN SISTE GJESTEN
-        Finn operatørprotokollen i det låste tekniske rommet på HMS HQ. Nøkkel 04-17 står ved både HMS og R.K. Protokollen viser at profiloverføringen skjedde før en varslet etterkontroll av gamle inspeksjonskommandoer var signert. Koble den til vedlikeholdsloggen og kalibreringslappen. Lever den til RockThatClock.
-        Velg én oppfølging: spør rolig hvorfor nøkkelen fortsatt var aktiv, eller konfronter ham med navnefragmentet «Rock…Clock». Han skal være defensiv, særlig hvis han blir beskyldt for korrupsjon eller admin abuse, men ikke avsløre fasiten. Etterkontrollen gir spillerne et mulig motivspor: noen kunne ha ønsket å skjule hvem som sto bak gamle rettigheter før kontrollen startet. Ikke bekreft at dette motivet peker på én bestemt person.
-        Finn arkivkortet ved arkivterminalen i BlockParty CLASSIC-lobbyen. Serienummer 04-17 matcher protokollen, men kortet er bare en read-only arkivkopi – ikke den aktive operatørnøkkelen. Koble kortet til protokollen og lever det til NerdOmega. Hvis /bp låser spilleren i en kamp eller hindrer uttak, brukes reservekopien i NerdOmegas lab.
-        Siste dokument ligger i politistasjonens arkiv: en avbrutt melding som ber etterforskeren kontrollere det første klokkeslettet. Koble den til HMS-loggen og lever den til RockThatClock. Velg én siste oppfølging: konfronter ham med loggene eller la ham forklare inspeksjonene. Lever også vedlikeholdsloggen til ham.
+        AKT 2 – KLAGEN SOM BLE BEGRAVD
+        NerdOmega ber spillerne finne klagen sin i politiets arkiv. Den viser en konkret inspeksjon: HMS teleporterte ham inn, åpnet kister og krevde forklaring uten et dokumentert regelbrudd. En serverlogg bekrefter at inspeksjonen fant sted. Klagen ble lukket etter muntlig beskjed.
+        Spilleren må legge klagen fram for Proxmiozz. Først tuller han det bort. Når spilleren viser loggen og den manglende signaturen, innrømmer han at han lukket saken. Han hevder at han «beskyttet stabiliteten».
+        Neste handling: undersøk celle to og finn avhørsnotatet om nøkkel 04-17. Det knytter politiets manglende kontroll til den samme adgangskjeden som dukker opp senere.
 
-        AVSLUTNING
-        Spilleren åpner /jul sak. Alle tjue hovedbevis må være funnet, tjueen dokumentleveringer gjort, tjue deduksjoner løst og seks avhørsvalg tatt. Deretter leverer spilleren en begrunnet teori med /jul teori <navn> <begrunnelse>.
-        Fasiten kan avsløres når etterforskningen er ferdig. Ikke skriv morderens navn i spillerbøker, NPC-dialog, skilt eller props.
+        AKT 3 – VITNET I SNØEN
+        LFPSAS forteller at hun så et varmt lys i fjerde etasje etter at bygget skulle være tomt. Hun hørte metall mot metall og så en urørlig skikkelse ved servicegangen. Hun kunne ikke se ansiktet. Hun så også at gangklokken viste et tidspunkt som ikke stemte med det hun hørte fra kirkeklokken.
+        Spillerne finner vitnenotatet og sammenholder det med vedlikeholdsloggen. Det gir et tidsrom, ikke et navn.
+        Neste handling: oppsøk Xapham med observasjonen av servicegangen. Han kjenner igjen en rute han selv ble bedt om å bruke.
 
-        VALGFRITT
-        LFPSAS kan be om tre messingbjeller i hagen. De gir en liten belønning, men er ikke del av drapssaken.
+        AKT 4 – PAKKEN SOM INGEN VILLE EIE
+        Xapham viser den opprinnelige plantegningen og innrømmer at han la til en rød rute etter en melding fra en ukjent bestiller. Han flyttet en forseglet pakke på 17,4 kilo fra varemottaket. Han vet ikke hva den inneholdt.
+        Spillerne finner kvitteringen og manifestet på sjørøverskipet. Vekten og den blå tauenden viser at det er samme pakke. Manifestet nevner en HMS-navneplate, en operatørnøkkel og NORDLYS-17.
+        Neste handling: ta manifestet til Proxmiozz. Han kjenner igjen formuleringen «utenfor protokollen», men prøver å skylde på en underordnet.
+
+        AKT 5 – PENGENE OG RAKETTENE
+        Casinoets regnskap viser at betalingen for NORDLYS-17 ble delt i to og ført til «R.K.». Det beviser skjult betaling, ikke hvem R.K. er.
+        Samtidig finner spillerne spor etter Proxmiozz sitt rakettangrep og en rapport som er endret etter hendelsen. Proxmiozz innrømmer at han skjøt mot HMS HQ, men hevder at det var for å «sikre området». Han visste at HMS brukte makt ulovlig og valgte å dekke over det.
+        NerdOmega får regnskapet og skiller mellom fakta og teori: samme referanse, skjult betaling, ukjent mottaker. Han advarer spillerne mot å kalle R.K. morderen før de har mer.
+
+        AKT 6 – KLOKKEN OG DEN GAMLE NØKKELEN
+        I kjelleren finner spillerne kalibreringslappen bak veggklokken. Mekanismen kunne stoppe veggklokken mens serverloggen fortsatte. Merket R.K. og tre streker går igjen på regnskapet.
+        I det tekniske rommet finner de operatørprotokollen: nøkkel 04-17 ble brukt under HMS-navnet og senere under R.K. En profiloverføring skjedde før den varslede gjennomgangen av gamle inspeksjoner var signert. Et revet navnefragment viser «Rock…Clock».
+        RockThatClock blir konfrontert. Han forsvarer HMS, bagatelliserer klagene og prøver å få spillerne til å tro at NerdOmega fabrikerte alt. Han skal ikke tilstå ennå. Spilleren må levere en tidslinje som setter sammen klagen, vitneobservasjonen, pakken, betalingen, klokkekretsen og nøkkelprotokollen.
+        
+        AKT 7 – DEN SISTE FORKLARINGEN
+        Når spillerne har funnet og koblet kjernebevisene, åpnes den siste samtalen med RockThatClock. Ikke gjør dette til en vanlig dialogmeny med en knapp som avslører alt. La scenen starte i chat, én melding av gangen, med 4,5 sekunder mellom hver.
+        RockThatClock begynner rolig: han sier at spillerne har forstått papirene, men ikke menneskene bak dem. Han forsvarer HMS sine inspeksjoner som nødvendig orden. Spilleren får legge fram tidslinjen.
+        Når motsigelsene er lagt fram, slutter han å benekte. Han sier tydelig: «Jeg drepte HMS.» Han forklarer at han var mannen bak HMS-navnet, at en gjennomgang ville avsløre overgrepene og ta fra ham kontrollen, og at han derfor drepte HMS og arrangerte sporene for å få det til å se ut som om noen andre sto bak. Han angrer ikke. Han mener fortsatt at HMS hadde rett i hvordan serveren skulle styres.
+        Siste replikk: «HMS er død. Men makten han bygde, døde ikke med ham.»
+
+        BEVIS – MAKS 10 OBLIGATORISKE
+        1. hms_logg – åstedets server-/vedlikeholdslogg. Starter saken og viser avviket.
+        2. cell_report – NerdOmegas konkrete klage og politiets lukkede sak. Viser maktmisbruk og tildekking.
+        3. vitne_notat – LFPSAS sin observasjon. Gir tidsrom og retning, ikke identitet.
+        4. skisse – Xaphams opprinnelige og endrede rute. Viser hvordan servicegangen ble brukt.
+        5. leveranse – kvitteringen for 17,4 kg og blått tau. Identifiserer pakken fysisk.
+        6. sjopiratskip_manifest – pakkeinnholdet og NORDLYS-17. Knytter pakken til HMS-navneplaten og nøkkelen.
+        7. casino_regnskap – skjult betaling og R.K.-merket. Viser motiv/tildekking, ikke identitet alene.
+        8. clockwork_note – manipulert veggklokke. Forklarer tidsavviket.
+        9. operator_ledger – nøkkel 04-17, HMS/R.K. og profiloverføring før kontrollen.
+        10. melding – siste tidsadvarsel som får spillerne til å kontrollere tidslinjen på nytt.
+
+        Andre gamle spor kan beholdes som valgfrie tillegg. De skal aldri være krav for å fullføre historien, låse opp RockThatClock eller levere teori. Ikke lag nye lokasjoner eller dokumenter uten at de fyller et konkret hull i årsakskjeden.
+
+        BEVISJOURNAL OG SPILLERENS ARBEID
+        Hvert funn registreres automatisk i spillerens egen saksmappe. /jul bevis viser funnene gruppert etter tema. /jul bevis <id> viser:
+        • Hva dokumentet faktisk viser.
+        • Hva dokumentet ikke beviser.
+        • Hvilket annet funn det kan sammenlignes med.
+        • Hvem spilleren bør oppsøke og hvorfor.
+        Spilleren skal kunne lese funnene på nytt. Å levere et dokument til en NPC skal lagre leveringen og utløse en unik reaksjon. NPC-en skal ikke bare si «takk»; den skal enten gi ny informasjon, innrømme noe, motsi et tidligere utsagn eller peke på en konkret neste handling.
+        Feil teori eller feil kobling skal aldri slette bevis eller låse progresjonen. Gi et hint og la spilleren prøve igjen.
+        /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev tjue deduksjonsquizzer. Maks fem sentrale koblinger er nok: klage→tildekking, vitne→tidsrom, pakke→manifest, betaling→R.K.-merke, klokke/nøkkel→RockThatClock.
+
+        SCENEDIALOG I CHAT
+        Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. Viktige scener skal kunne leses igjen i saksjournalen.
+        Vanlige spørsmål og valg kan fortsatt ligge i NPC-menyen, men hovedhistorien skal fortelles gjennom disse scenene.
+
+        VIKTIG FOR ARRANGØREN
+        Ikke avslør RockThatClock før siste akt. Ikke la NerdOmega vite mer enn bevisene hans gir dekning for. Ikke la LFPSAS identifisere en person hun ikke så. Ikke gjør Xapham til medskyldig når han bare flyttet pakken. Ikke la Proxmiozz bli en tilfeldig komisk figur uten konsekvenser. Og ikke la RockThatClock tilstå før spillerne faktisk har satt sammen tidslinjen.
+        Hele mysteriet skal kunne spilles på én dag. Juletemaet skal ligge i miljø, språk og kontrasten mellom varme lys og kald makt – ikke i tilfeldige bjelleoppdrag.
         """;
 
     private static final String SETUP = """
