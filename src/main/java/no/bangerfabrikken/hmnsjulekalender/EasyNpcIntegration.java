@@ -400,14 +400,14 @@ public final class EasyNpcIntegration {
         MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
         if (placement == null) return surfaceObjective;
         if (!placement.isBuried()) {
-            return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig kiste over funnstedet. "
+            return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig beviskasse over funnstedet. "
                 + "Den er bare synlig i /jul. Høyreklikk kisten for å hente dokumentet.";
         }
         String location = EvidenceCatalog.get(evidenceId)
             .map(EvidenceCatalog.Evidence::location).orElse("området");
         return surfaceObjective + " §6Beviset er gravd ned ved " + location
             + ". Finn dekkblokken og grav akkurat denne blokken opp med spade. "
-            + "En kiste vises i hullet bare for deg. Høyreklikk den for å hente dokumentet.";
+            + "En beviskasse vises i hullet bare for deg. Høyreklikk den for å hente dokumentet.";
     }
 
     /** A single concrete next step for the player's own investigation. */
