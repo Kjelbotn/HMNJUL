@@ -73,11 +73,21 @@ public final class ClaimAccessService {
     }
 
     private static void temporarilyEnableFtbBypass(ServerPlayer player) {
-        Boolean original = getFtbBypass(player);
-        if (original == null) return;
-        // Preserve the first value when multiple handlers touch the same action.
-        EVENT_BYPASS.putIfAbsent(player.getUUID(), original);
-        BYPASS_EXPIRY_TICK.put(player.getUUID(), player.tickCount + 40);
+        UUID playerId = player.getUUID();
+        if (!EVENT_BYPASS.containsKey(playerId)) {
+            Boolean original = getFtbBypass(player);
+            if (original == null) return;
+            // Persist a recovery marker before changing FTB's team-level property.
+            // If the server crashes during this short window, login recovery restores false.
+            EVENT_BYPASS.put(playerId, original);
+            if (!original) {
+                MysterySavedData data = MysterySavedData.get(player.serverLevel());
+                if (data.markFtbBypassRestorePending(player)) {
+                    player.getServer().overworld().getDataStorage().save();
+                }
+            }
+        }
+        BYPASS_EXPIRY_TICK.put(playerId, player.tickCount + 40);
         setFtbBypass(player, true);
     }
 
@@ -95,9 +105,29 @@ public final class ClaimAccessService {
     }
 
     private static void restoreTemporaryBypass(ServerPlayer player) {
-        BYPASS_EXPIRY_TICK.remove(player.getUUID());
-        Boolean original = EVENT_BYPASS.remove(player.getUUID());
-        if (original != null) setFtbBypass(player, original);
+        UUID playerId = player.getUUID();
+        BYPASS_EXPIRY_TICK.remove(playerId);
+        Boolean original = EVENT_BYPASS.remove(playerId);
+        if (original != null) {
+            setFtbBypass(player, original);
+            if (!original) {
+                MysterySavedData.get(player.serverLevel()).clearFtbBypassRestorePending(player);
+            }
+        }
+    }
+
+    /**
+     * FTB stores this bypass on the player's team. Recover it after a crash, when the
+     * in-memory original-value map no longer exists.
+     */
+    public static void recoverTemporaryBypass(ServerPlayer player) {
+        if (player == null || EVENT_BYPASS.containsKey(player.getUUID())) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasFtbBypassRestorePending(player)) return;
+        setFtbBypass(player, false);
+        if (Boolean.FALSE.equals(getFtbBypass(player))) {
+            data.clearFtbBypassRestorePending(player);
+        }
     }
 
     /** Called by the evidence handler after it consumes a right-click event. */
@@ -309,6 +339,7 @@ public final class ClaimAccessService {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Integer expiresAt = BYPASS_EXPIRY_TICK.get(player.getUUID());
         if (expiresAt != null && player.tickCount >= expiresAt) restoreTemporaryBypass(player);
+        if (player.tickCount % 40 == 0) recoverTemporaryBypass(player);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
