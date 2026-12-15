@@ -69,7 +69,7 @@ Dette er arkitekturen og alt som skal være synlig for alle, også når de ikke 
 - vegger, gulv, tak, trapper og korridorer
 - dører, fengselsceller og heiser
 - bord, pulter, bokhyller, kister og tønner
-- sjørøverskip, casino, museum, bryggeri, pub og laboratorier
+- sjørøverskip og casino
 - veggklokke, redstone-krets og juletrær
 
 Ikke registrer slike blokker som skjulte props. De skal være en del av verden.
@@ -118,9 +118,8 @@ Eksempler på vanilla Minecraft-items som passer som rekvisitter:
 - blue dye og red dye – fargekoder og merker
 - gold nugget – liten metallbrikke eller symbolsk token
 - glow berries – julelys eller dekor
-- bell-item – julebjelle
 
-Minecraft har ikke en standard julekule-item. Bruk for eksempel red dye, green dye eller gold nugget som symbolsk pynt. Bruk spruce leaves/logs og snø til et permanent juletre.
+Minecraft har ikke en standard julekule-item. Bruk red dye, green dye eller gold nugget som enkel scenografi. Bruk spruce leaves/logs og snø til et permanent juletre.
 
 Easy NPC-er som bindes som props får ingen samtale eller oppdragslogikk. De blir stille og vises bare for spillere med aktiv `/jul`.
 
@@ -150,7 +149,7 @@ Du kan også binde valgte entiteter med:
 /jul admin npc bind <targets>
 ```
 
-Kopier av samme navngitte NPC kan brukes ved skipet, museet, bryggeriet, labben, casinoet og puben for å redusere løping. **Kopier med samme navn deler samme spillerprogresjon.** Bind hver kopi. Kontrollen kan bare se NPC-er i chunks som er lastet; stå nær området når du kjører oppsettskontrollen.
+Ekstra NPC-kopier er ikke nødvendige. Hvis du vil redusere løping, kan du plassere en Proxmiozz-kopi ved sjørøverskipet eller en NerdOmega-kopi ved casinoet. **Kopier med samme navn deler samme spillerprogresjon.** Bind hver kopi. Kontrollen kan bare se NPC-er i chunks som er lastet; stå nær området når du kjører oppsettskontrollen.
 
 ## 5. Opprett HMS-kroppen
 
