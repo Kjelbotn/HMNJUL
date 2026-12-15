@@ -642,7 +642,7 @@ public final class MysterySavedData extends SavedData {
         for (int i = 0; i < scenePathList.size(); i++) {
             CompoundTag entry = scenePathList.getCompound(i);
             String sceneId = entry.getString("Id");
-            if (!sceneId.matches("[a-z0-9_]{3,48}")) continue;
+            if (migrateStory || !sceneId.matches("[a-z0-9_]{3,48}")) continue;
             ListTag nodes = entry.getList("Nodes", Tag.TAG_COMPOUND);
             List<ScenePathNode> path = new ArrayList<>();
             for (int n = 0; n < nodes.size() && n < 10; n++) {
