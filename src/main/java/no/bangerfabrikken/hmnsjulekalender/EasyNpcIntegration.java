@@ -714,43 +714,43 @@ public final class EasyNpcIntegration {
     private static DialogDataSet createConversation(String displayName) {
         String normalized = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
         String npcId;
-        String[][] topics;
+        String[] topics;
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            topics = new String[][] {
-                {"Hvorfor ble klagen fra celle to lukket?", "Fordi jeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. Klagen beskrev en inspeksjon uten dokumentert grunnlag. Jeg visste at HMS gikk for langt, men lot saken dø. Det var korrupsjon forkledd som effektiv saksbehandling."},
-                {"Hva skjedde med rakettene?", "Jeg skjøt dem mot ytterveggen på HMS HQ etter en av inspeksjonene. Jeg ville skremme ham og markere at folk var lei. Jeg rapporterte det ikke, og jeg ryddet opp etterpå. Det er mitt ansvar. Men rakettene beviser ikke at jeg var i fjerde etasje da HMS døde."},
-                {"Hva vet du om nøkkel 04-17?", "Jeg har sett nummeret i den gamle adgangssaken. Returen ble registrert uten signatur. Jeg lot det passere. Det betyr at vi ikke kan stole på at nøkkelen faktisk var levert tilbake – men det forteller oss ikke hvem som bar den."}
+            topics = new String[] {
+                "Hvorfor ble klagen fra celle to lukket?",
+                "Hva skjedde med rakettene?",
+                "Hva vet du om nøkkel 04-17?"
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            topics = new String[][] {
-                {"Hva er fakta, og hva er teoriene dine?", "Fakta er det som står i kilder vi kan kontrollere: klagen min, registreringene i loggen, pakken og betalingene. Teorien min er hvem som sto bak. Jeg har tatt feil før. Ikke la meg – eller noen andre – hoppe fra et spor til en dom."},
-                {"Hvorfor stolte du ikke på HMS?", "Fordi han teleporterte meg inn til inspeksjoner, åpnet kistene mine og gikk gjennom inventaret uten å vise til et konkret regelbrudd. Jeg klaget. Saken forsvant. Det var ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige."},
-                {"Hva betyr NORDLYS-17?", "Det går igjen i loggen, manifestet og regnskapet. Det er en dokumentert forbindelse mellom transporten og betalingen. R.K. står i regnskapet, men det er en kode – ikke et navn. Vi trenger nøkkelprotokollen før vi peker på noen."}
+            topics = new String[] {
+                "Hva er fakta, og hva er teoriene dine?",
+                "Hvorfor stolte du ikke på HMS?",
+                "Hva betyr NORDLYS-17?"
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
-            topics = new String[][] {
-                {"Hva så du den kvelden?", "Jeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen. Den sto helt stille da lyset blinket. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en figur. Jeg vil ikke at notatet mitt skal brukes til å late som jeg identifiserte noen."},
-                {"Hvor sikker er du på tidspunktet?", "Ikke særlig. Gangklokken viste noe som ikke stemte etter et strømblink. Jeg husker lyset og lyden av metall mot metall bedre enn klokkeslettet. Jeg skrev ned det jeg så, ikke en fasit på når det skjedde."}
+            topics = new String[] {
+                "Hva så du den kvelden?",
+                "Hvor sikker er du på tidspunktet?"
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            topics = new String[][] {
-                {"Hvorfor flyttet du pakken?", "Beskjeden så ut til å komme fra en intern konto jeg stolte på. Jeg flyttet pakken fra varemottaket og satte den fra meg der instruksen sa. Jeg åpnet den aldri. Det var uansvarlig å ikke kontrollere avsenderen, men jeg visste ikke hva jeg fraktet."},
-                {"Hvem endret skissen?", "Den røde ruta er ikke i originalfila. Jeg kan vise forskjellen mellom versjonene, men filhistorikken identifiserer ikke sikkert personen som gjorde endringen. Skissen viser en mulig rute – ikke et ansikt."}
+            topics = new String[] {
+                "Hvorfor flyttet du pakken?",
+                "Hvem endret skissen?"
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            topics = new String[][] {
-                {"Hvorfor forsvarer du HMS sine inspeksjoner?", "Fordi serveren trengte kontroll. Folk liker å kalle det maktmisbruk når noen undersøker dem. HMS kunne være hard, men han mente at reglene måtte håndheves. Jeg mener fortsatt at serveren trengte den styringen."},
-                {"Hva vet du om nøkkel 04-17?", "Gamle nøkler og profiler ble flyttet under systemendringer. En nøkkel kan overleve en profil. Det betyr ikke at den samme personen brukte den. Du bør være sikker på hva protokollen faktisk viser før du trekker konklusjoner."}
+            topics = new String[] {
+                "Hvorfor forsvarer du HMS sine inspeksjoner?",
+                "Hva vet du om nøkkel 04-17?"
             };
         } else {
             npcId = "vitne";
-            topics = new String[][] {{"Hva vet du?", "Vi må undersøke dokumentene og snakke med dem som var der."}};
+            topics = new String[] {"Hva vet du?"};
         }
 
         String sceneId = switch (npcId) {
@@ -850,9 +850,8 @@ public final class EasyNpcIntegration {
             default -> { }
         }
 
-        final int questionsPerPage = 4;
         DialogDataEntry questionMenu = createDialogEntry(
-            "jul_questions_1", displayName, "Velg et spørsmål. Du kan lese svaret på nytt senere.");
+            "jul_questions_1", displayName, "Velg et spørsmål. Svaret kommer i chat.");
         for (int i = 0; i < topics.length; i++) {
             String interviewId = "mystery_v2_" + npcId + "_topic_" + i;
             ActionDataSet questionActions = new ActionDataSet();
@@ -861,7 +860,7 @@ public final class EasyNpcIntegration {
                 START_QUESTION_CHAT_ACTION + " " + npcId + " " + i + " " + interviewId));
             questionActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
             questionMenu.setDialogButton(new DialogButtonEntry(
-                topics[i][0], "jul_ask_" + npcId + "_" + i, questionActions));
+                topics[i], "jul_ask_" + npcId + "_" + i, questionActions));
         }
         questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
         questionMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
