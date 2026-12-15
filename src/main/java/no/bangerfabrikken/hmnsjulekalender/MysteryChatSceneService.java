@@ -20,14 +20,22 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class MysteryChatSceneService {
     private static final int TICKS_BETWEEN_LINES = 90;
     private static final double MAX_DISTANCE_SQR = 32.0D * 32.0D;
-    private record Scene(List<String> lines, int nextLine, int ticks,
-                         String dimension, BlockPos origin) {}
+    enum SceneKind { EVIDENCE_REACTION, QUESTION, FINALE }
+
+    record Scene(List<String> lines, int nextLine, int ticks,
+                 String dimension, BlockPos origin, SceneKind kind, String interviewId) {}
+
     private static final Map<UUID, Scene> ACTIVE = new HashMap<>();
 
     private MysteryChatSceneService() {}
 
     public static void startEvidenceReaction(ServerPlayer player, String npcId, String evidenceId) {
-        if (player == null || !JulModeService.isActive(player) || ACTIVE.containsKey(player.getUUID())) return;
+        if (player == null || !JulModeService.isActive(player)) return;
+        if (ACTIVE.containsKey(player.getUUID())) {
+            player.displayClientMessage(Component.literal(
+                "§7En annen samtale pågår. Vent til den er ferdig før du starter en bevisreaksjon."), false);
+            return;
+        }
         List<String> lines = switch (npcId + ":" + evidenceId) {
             case "nerdomega:hms_logg" -> List.of(
                 "§8[NERDOMEGA] §fDer er den. Den jævla logglinja jeg har mast om.",
@@ -72,10 +80,11 @@ public final class MysteryChatSceneService {
             default -> List.of("§8[" + npcId.toUpperCase(java.util.Locale.ROOT) + "] §fJeg har lest dokumentet. Det bekrefter et spor, men ikke hele forklaringen.");
         };
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
-            player.serverLevel().dimension().location().toString(), player.blockPosition()));
+            player.serverLevel().dimension().location().toString(), player.blockPosition(),
+            SceneKind.EVIDENCE_REACTION, ""));
     }
 
-    public static boolean startQuestion(ServerPlayer player, String npcId, int topicIndex) {
+    public static boolean startQuestion(ServerPlayer player, String npcId, int topicIndex, String interviewId) {
         if (player == null || !JulModeService.isActive(player)) return false;
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
@@ -135,7 +144,8 @@ public final class MysteryChatSceneService {
         };
         if (lines.isEmpty()) return false;
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
-            player.serverLevel().dimension().location().toString(), player.blockPosition()));
+            player.serverLevel().dimension().location().toString(), player.blockPosition(),
+            SceneKind.QUESTION, interviewId == null ? "" : interviewId));
         return true;
     }
 
@@ -146,7 +156,11 @@ public final class MysteryChatSceneService {
                 "§7RockThatClock ser på bevisene dine. «Du har fortsatt ikke satt sammen hele tidslinjen.»"), false);
             return false;
         }
-        if (ACTIVE.containsKey(player.getUUID())) return false;
+        if (ACTIVE.containsKey(player.getUUID())) {
+            player.displayClientMessage(Component.literal(
+                "§7En annen samtale pågår. Vent til den er ferdig før du starter finalekonfrontasjonen."), false);
+            return false;
+        }
         List<String> lines = List.of(
             "§8[ROCKTHATCLOCK] §fDu har samlet papirene. Det betyr ikke at du forstår hva de viser.",
             "§8[ROCKTHATCLOCK] §fHMS holdt denne serveren samlet. Folk likte ikke metodene hans, men de likte resultatene.",
@@ -154,18 +168,21 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fNerdOmega kaller det korrupsjon. Han har rett i at klagene ble begravd. Han tar feil når han tror alle detaljene hans peker på én person.",
             "§8[ROCKTHATCLOCK] §fProxmiozz var feig. Xapham gjorde det han fikk beskjed om. LFPSAS så mindre enn hun tror – og mer enn hun ønsket.",
             "§8[ROCKTHATCLOCK] §fDu fant pakken, betalingen, klokken og nøkkelen. Du fant også overføringen som skulle skjule hvem HMS var.",
-            "§8[ROCKTHATCLOCK] §fDu tror du har funnet en mann som tok over et navn. Det er ikke hele sannheten.",
-            "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg bygde systemet. Jeg ga ordre. Jeg bestemte hvem som fikk bli, og hvem som skulle knele.",
-            "§8[ROCKTHATCLOCK] §fDa gjennomgangen nærmet seg, visste jeg at alt ville komme fram. Jeg kunne miste makten. Jeg kunne bli avslørt.",
-            "§8[ROCKTHATCLOCK] §fSå jeg gjorde det eneste jeg mente ville beskytte det jeg hadde bygget.",
-            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS.",
-            "§8[ROCKTHATCLOCK] §fJeg arrangerte åstedet, flyttet sporene og lot tidslinjen peke i feil retning. Jeg brukte NORDLYS-17 til å få det som kunne knytte meg til HMS ut av bygget.",
+            "§8[ROCKTHATCLOCK] §fDu tror du har funnet en mann som tok over et navn. Du har nesten forstått det.",
+            "§8[ROCKTHATCLOCK] §fJeg var HMS. Ikke en hjelper, ikke en arvtaker. Det var jeg som brukte navnet, bygde systemet og ga ordrene.",
+            "§8[ROCKTHATCLOCK] §fKroppen dere fant på kontoret, var en stedfortrederfigur. Den var der for at dere skulle tro at HMS var blitt drept av noen andre.",
+            "§8[ROCKTHATCLOCK] §fDet finnes ingen vanlig dødsregistrering fordi det ikke var en annen person som døde. Jeg avsluttet HMS-identiteten og lot som om den var et drap.",
+            "§8[ROCKTHATCLOCK] §fDa gjennomgangen nærmet seg, visste jeg at gamle inspeksjoner ville avsløre hva jeg hadde gjort. Jeg kunne miste makten og bli avslørt.",
+            "§8[ROCKTHATCLOCK] §fSå jeg flyttet navneplaten og nøkkelen, manipulerte klokken og bygde et åsted som skulle peke bort fra meg.",
+            "§c§l[ROCKTHATCLOCK] §fJeg drepte HMS. Jeg drepte navnet jeg selv hadde brukt – og jeg lot dere lete etter en annen morder.",
+            "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte forbindelsen mellom den gamle identiteten og navnet dere kjenner nå. Xapham flyttet pakken uten å vite hva han bar.",
             "§8[ROCKTHATCLOCK] §fJeg angrer ikke. HMS gikk for langt, kanskje. Men serveren trengte kontroll. Den trenger det fortsatt.",
             "§8[ROCKTHATCLOCK] §fDu kan kalle meg morder. Du kan kalle meg monster. Det forandrer ikke hva jeg mener.",
             "§c§l[ROCKTHATCLOCK] §fHMS er død. Men makten han bygde, døde ikke med ham."
         );
         ACTIVE.put(player.getUUID(), new Scene(lines, 0, 0,
-            player.serverLevel().dimension().location().toString(), player.blockPosition()));
+            player.serverLevel().dimension().location().toString(), player.blockPosition(),
+            SceneKind.FINALE, ""));
         player.displayClientMessage(Component.literal(
             "§8[SAKSMAPPEN] §7Den siste konfrontasjonen begynner. Ikke forlat rommet."), false);
         return true;
@@ -189,7 +206,7 @@ public final class MysteryChatSceneService {
                 || player.blockPosition().distSqr(scene.origin()) > MAX_DISTANCE_SQR) {
                 ACTIVE.remove(entry.getKey());
                 player.displayClientMessage(Component.literal(
-                    "§7Konfrontasjonen ble avbrutt. Snakk med RockThatClock igjen når du er klar."), false);
+                    "§7Samtalen ble avbrutt før den var ferdig. Spørsmålet er ikke registrert som fullført; åpne samme NPC igjen for å spille det på nytt. Bevisreaksjoner kan spilles av igjen fra dokumentlisten."), false);
                 continue;
             }
             if (scene.ticks() > 0) {
@@ -199,10 +216,19 @@ public final class MysteryChatSceneService {
             }
             if (scene.nextLine() >= scene.lines().size()) {
                 ACTIVE.remove(entry.getKey());
-                MysterySavedData.get(player.serverLevel()).revealFinale();
-                player.displayClientMessage(Component.literal(
-                    "§6§lSAKEN ER AVSLUTTET §8» §fRockThatClock har tilstått. Du kan nå levere eller oppdatere teorien din."), false);
-                MysteryService.grantFinalReward(player);
+                MysterySavedData data = MysterySavedData.get(player.serverLevel());
+                if (scene.kind() == SceneKind.QUESTION && !scene.interviewId().isBlank()) {
+                    // A question is only marked as answered after every line has been delivered.
+                    // If the player walks away or disconnects, the same topic remains available.
+                    data.recordInterview(player, scene.interviewId());
+                }
+                if (scene.kind() == SceneKind.FINALE) {
+                    // Only the actual finale may reveal the world's solution or award the keepsake.
+                    data.revealFinale();
+                    player.displayClientMessage(Component.literal(
+                        "§6§lSAKEN ER AVSLUTTET §8» §fRockThatClock har tilstått. Du kan nå levere eller oppdatere teorien din."), false);
+                    MysteryService.grantFinalReward(player);
+                }
                 continue;
             }
             String line = scene.lines().get(scene.nextLine());
