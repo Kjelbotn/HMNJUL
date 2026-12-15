@@ -25,16 +25,19 @@ import net.minecraft.world.phys.HitResult;
 public final class MysteryService {
     private static final String CANONICAL_SOLUTION = "RockThatClock";
     private static final String DEFAULT_FINALE_TEXT =
-        "RockThatClock drepte HMS. Det var ikke en metafor, en profiloverføring eller et administrativt triks: HMS døde den natten. "
-            + "RockThatClock var mannen bak HMS-identiteten, og han tok livet av den personen som kunne avsløre hva han hadde gjort. "
-            + "I årevis hadde HMS brukt administratorrettighetene som privat politi og personlig hevn. Han teleporterte spillere inn til inspeksjoner uten gyldig grunnlag, gikk gjennom baser og inventar, truet med å stenge tilganger og brukte uklare regler som våpen mot dem han mislikte. "
-            + "NerdOmega ble utsatt for gjentatte ugyldige inspeksjoner. Han ble kalt paranoid fordi han dokumenterte dem, men kjernen i anklagene hans var sann. HMS hadde også presset LFPSAS, brukt Xaphams tekniske arbeid uten ordentlig godkjenning og sørget for at klager forsvant i systemet. "
-            + "Da en uavhengig gjennomgang av gamle admin- og inspeksjonslogger nærmet seg, skjønte HMS at han kunne miste makten og bli avslørt. RockThatClock valgte å løse problemet ved å drepe HMS – og deretter skjule sin egen forbindelse til ham. "
-            + "Han arrangerte åstedet, brukte stedfortrederfiguren til å skape et falskt inntrykk av dødsfallet og manipulerte tidslinjen med den stoppede veggklokken. NORDLYS-17-forsendelsen flyttet bort gjenstander og dokumenter som kunne knytte ham til HMS. Xapham ble brukt som uvitende mellomledd. "
-            + "Nøkkel 04-17, R.K.-merkingen og operatørprotokollen viser forbindelsen mellom HMS-systemet og den nye identiteten. De beviser ikke drapet hver for seg; det er helheten, tidslinjen og RockThatClocks egne motsigelser som feller ham. "
-            + "Proxmiozz visste at HMS misbrukte makten, men lot det fortsette fordi det var enklere – og fordi han selv brukte politimakten til å true, dekke over og rydde opp etter egne handlinger. Rakettene mot HMS HQ var ikke en uskyldig inspeksjon. "
-            + "NerdOmega hadde rett om korrupsjonen, men ikke alle teoriene hans var riktige. LFPSAS sin observasjon hjalp med å avgrense hendelsesforløpet uten at hun kunne identifisere noen. Xapham leverte den tekniske forbindelsen han først ikke våget å stå for. "
-            + "I den siste konfrontasjonen innrømmer RockThatClock at han drepte HMS. Han ber ikke om tilgivelse. Han mener HMS måtte stoppes, men mener fortsatt at måten HMS styrte serveren på var nødvendig. Han drepte mannen – ikke ideologien. Og han forsøkte å beholde begge deler: makten og retten til å bestemme hvem som fortjente den.";
+        "RockThatClock var HMS. Det fantes ikke en annen person som hadde vært den virkelige HMS; navnet, rettighetene og kontrollsystemet tilhørte RockThatClock. "
+            + "Kroppen spillerne fant på kontoret var en stedfortrederfigur, plassert for å få det til å se ut som om HMS var blitt drept av en ukjent gjerningsperson. "
+            + "Da RockThatClock avsluttet HMS-identiteten og tok i bruk navnet sitt, iscenesatte han et drap som skulle skjule at han selv hadde vært mannen bak systemet. "
+            + "I årevis misbrukte han administratorrettighetene: han teleporterte spillere inn til inspeksjoner uten gyldig grunnlag, åpnet baser og inventar, truet med å fjerne tilganger og brukte uklare regler selektivt. Klager ble begravd. "
+            + "NerdOmega ble utsatt for reelle, ugyldige inspeksjoner. Kjernen i anklagene hans var sann, selv om flere av teoriene hans gikk lenger enn bevisene. "
+            + "Proxmiozz visste at HMS misbrukte makten, men lot det fortsette. Han lukket klager og skjulte egne handlinger, inkludert rakettangrepet mot HMS HQ. Det gjør ham korrupt, men ikke til morderen. "
+            + "LFPSAS så lys og en skikkelse, men ikke et ansikt. Hun kunne ikke identifisere noen; observasjonen hennes hjalp spillerne med å forstå at åstedet og tidspunktet ikke stemte. "
+            + "Xapham flyttet en forseglet pakke etter en beskjed uten å kjenne innholdet. Vekten, den blå tauenden, manifestet og NORDLYS-17 viser at pakken ble brukt til å flytte HMS-navneplaten og den gamle operatørnøkkelen. "
+            + "Casinoets delbetalinger viser at transporten ble holdt utenfor vanlig protokoll. R.K. er ikke et navn alene. Klokkekretsen forklarer hvordan veggklokken kunne stanses mens serverloggen fortsatte. "
+            + "Operatørprotokollen binder HMS-profilen, nøkkel 04-17 og R.K.-merkingen til samme tilgangshistorikk. Profiloverføringen skjedde før den varslede gjennomgangen av gamle inspeksjoner var signert. "
+            + "RockThatClock iscenesatte den falske døden for å få spillerne til å lete etter en fremmed morder, mens han selv beholdt kontrollen og skjulte sporene etter HMS-identiteten. "
+            + "I finalen innrømmer han: «Jeg drepte HMS.» Han mener at han måtte drepe identiteten han selv hadde bygget for å beskytte makten den ga ham. Han angrer ikke og forsvarer fortsatt autoritær kontroll. "
+            + "HMS er borte som navn. Men systemet og ideologien han bygde, forsøkte RockThatClock å ta med seg videre.";
 
     private record EvidenceLink(
         String id, String first, String second, String title, String question,
