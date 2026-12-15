@@ -26,7 +26,7 @@ public final class EvidenceCatalog {
             "hms_logg",
             "Vedlikeholdsloggen",
             "HMS HQ – kontoret i fjerde etasje",
-            "NerdOmega og RockThatClock",
+            "NerdOmega",
             "Dette er vedlikeholdsloggen fra kvelden julelysene ble tent i HMS HQ. En oppføring registrerer aktivitet i fjerde etasje i en periode området skulle være tomt. I margen står et ekstra notat med en annen type blekk: «NORDLYS-17 – avvik må avstemmes før jul.» Ved siden av er det tegnet et lite klokkesymbol og tre korte streker. Nederst står signaturen HMS. Den siste systemlinjen sier «operatørøkt avsluttet – administrativ overføring». I uttrekket finnes ingen vanlig spiller-dødshendelse. Et kontrollnotat sier at eldre operatørinspeksjoner skulle gjennomgås etter juleavslutningen, og at profilendringer måtte vente til gjennomgangen var signert.",
             "Loggen viser aktivitet i fjerde etasje, et notat om NORDLYS-17 og en planlagt etterkontroll av gamle operatørinspeksjoner. Den administrative profiloverføringen ble registrert før kontrollen var signert. Det kan tyde på at noen ønsket å endre sporene før gjennomgangen, men loggen identifiserer ikke hvem.",
             "Dette er bare et logguttrekk. En manglende dødsoppføring beviser ikke alene at ingen døde; linjer kan mangle eller ha blitt flyttet. Notatet beviser heller ikke hvem som sto bak betalingen.",
