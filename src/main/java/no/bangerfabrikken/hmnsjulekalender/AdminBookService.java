@@ -21,18 +21,18 @@ public final class AdminBookService {
         NY HOVEDHISTORIE
 
         PREMISS
-        HMS er funnet død i kontoret sitt på fjerde etasje i HMS HQ. Politiet vil lukke saken raskt. Det offisielle klokkeslettet passer ikke med vitneobservasjonen, adgangsloggen eller det som faktisk ligger igjen på åstedet.
+        HMS blir funnet i en tilsynelatende død tilstand på kontoret sitt i fjerde etasje i HMS HQ. Politiet vil lukke saken raskt. Kroppen er en stedfortrederfigur, men spillerne skal ikke vite det i starten. Det offisielle klokkeslettet passer ikke med vitneobservasjonen, adgangsloggen eller det som faktisk ligger igjen på åstedet.
 
         HMS styrte serveren gjennom frykt. Han kalte det orden: teleporterte spillere inn til inspeksjoner, åpnet baser og inventar, truet med å fjerne tilganger og håndhevet reglene etter hvem han likte. Klager ble borte. Noen ble redde. Andre begynte å samle dokumentasjon.
 
-        RockThatClock var HMS – mannen bak navnet og systemet. Da en uavhengig gjennomgang ville avdekke gamle overtramp, valgte han å drepe HMS og iscenesette dødsfallet som en fremmed handling. Han ville fjerne den delen av historien som kunne felle ham, men beholde makten, rettighetene og ideologien. Dette er et faktisk drap i mysteriets fortelling. I finalen skal han si ordrett: «Jeg drepte HMS.»
+        RockThatClock var personen bak HMS-navnet og kontrollsystemet. Da en uavhengig gjennomgang truet med å avsløre overgrepene og ta fra ham makten, avsluttet han HMS-identiteten, fjernet avataren og iscenesatte et drap for å få alle til å lete etter en annen gjerningsperson. Det finnes ikke en separat drept HMS-person: «Jeg drepte HMS» betyr at han drepte identiteten han selv hadde bygget og brukt.
 
         SANNHETEN ARRANGØREN MÅ HOLDE FAST VED
         • HMS misbrukte administratorrettigheter over lang tid.
         • NerdOmega ble utsatt for reelle, ugyldige inspeksjoner. Han har rett i dette, men trekker også slutninger han ikke kan bevise.
         • Proxmiozz visste at HMS misbrukte makten. Han lot det skje, lukket klager og brukte politiet til å dekke over egne handlinger. Rakettangrepet mot HMS HQ var ikke en legitim inspeksjon.
-        • LFPSAS er kvinne. Hun ble utsatt for små, ydmykende inspeksjoner og så lys og en skikkelse ved HMS HQ. Hun så ikke ansiktet og skal aldri late som hun gjorde det.
-        • Xapham flyttet en forseglet pakke etter en beskjed. Han visste ikke hva den inneholdt. Han må få en troverdig grunn til å innrømme dette: han fryktet å miste tilgang til serverrommet og arbeidet sitt.
+        • LFPSAS er kvinne, varm og observant. Hun så lys og en skikkelse ved HMS HQ, men ikke ansiktet. Hun skal aldri identifisere noen hun ikke så.
+        • Xapham er teknisk og konfliktsky. Han flyttet en forseglet pakke etter en beskjed som så ut til å komme fra en intern konto han stolte på. Han åpnet den ikke og visste ikke hva den inneholdt.
         • RockThatClock forsvarer HMS fordi han forsvarer seg selv. Han mener fortsatt at HMS sin kontroll var nødvendig.
         • Ingen enkelt kvittering, initial eller klokke kan alene bevise drapet. Spillerne må bygge en tidslinje og konfrontere motsigelsene.
 
@@ -47,7 +47,8 @@ public final class AdminBookService {
         
         ROCKTHATCLOCK – Behersket, høflig og nesten ubehagelig rolig. Han svarer med spørsmål, retter på ordvalg og forsøker å få spilleren til å tvile på egne konklusjoner. Han forsvarer HMS sine metoder som «nødvendige». Før finalen skal han aldri innrømme drapet eller gi bort fasiten. I siste scene slutter han å spille rollen: han innrømmer drapet, forklarer motivet og viser at han fortsatt mener kontrollen var verdt prisen.
 
-        HISTORIEN – SJU AKTER, ÉN SAMMENHENGENDE ETTERFORSKNING
+        HISTORIEN – SJU DRAMATISKE AKTER, SEKS SPILLKAPITLER
+        I spillet samles akt 1–2 i kapittel 1. Akt 3 er kapittel 2, akt 4 dekker kapittel 3–4, akt 5 og første del av akt 6 dekker kapittel 5, og resten av akt 6 sammen med akt 7 er kapittel 6. Dette følger de faktiske progresjonskravene.
 
         AKT 1 – ET ÅSTED SOM IKKE STEMMER
         Spillerne starter på HMS HQ, ved åstedet i fjerde etasje. På kontoret finner de vedlikeholdsloggen. Den viser aktivitet i fjerde etasje i en periode som skulle være tom, et notat om NORDLYS-17 og at en operatørøkt ble avsluttet med administrativ overføring. Det mangler en vanlig dødsregistrering i akkurat dette uttrekket, men det er ikke nok til å konkludere.
@@ -81,8 +82,8 @@ public final class AdminBookService {
         AKT 7 – DEN SISTE FORKLARINGEN
         Når spillerne har funnet og koblet kjernebevisene, åpnes den siste samtalen med RockThatClock. Ikke gjør dette til en vanlig dialogmeny med en knapp som avslører alt. La scenen starte i chat, én melding av gangen, med 4,5 sekunder mellom hver.
         RockThatClock begynner rolig: han sier at spillerne har forstått papirene, men ikke menneskene bak dem. Han forsvarer HMS sine inspeksjoner som nødvendig orden. Spilleren får legge fram tidslinjen.
-        Når motsigelsene er lagt fram, slutter han å benekte. Han sier tydelig: «Jeg drepte HMS.» Han forklarer at han var mannen bak HMS-navnet, at en gjennomgang ville avsløre overgrepene og ta fra ham kontrollen, og at han derfor drepte HMS og arrangerte sporene for å få det til å se ut som om noen andre sto bak. Han angrer ikke. Han mener fortsatt at HMS hadde rett i hvordan serveren skulle styres.
-        Siste replikk: «HMS er død. Men makten han bygde, døde ikke med ham.»
+        Når motsigelsene er lagt fram, slutter han å benekte. Han sier tydelig: «Jeg drepte HMS.» Han forklarer at RockThatClock var HMS, at en gjennomgang ville avsløre overgrepene og ta fra ham kontrollen, og at han derfor avsluttet HMS-identiteten og iscenesatte et falskt drap med stedfortrederfiguren på kontoret. Det finnes ikke en separat drept HMS-person. Han angrer ikke. Han mener fortsatt at kontrollsystemet var nødvendig.
+        Siste replikk: «HMS er borte som navn. Men makten han bygde, døde ikke med ham.»
 
         BEVIS – MAKS 10 OBLIGATORISKE
         1. hms_logg – åstedets server-/vedlikeholdslogg. Starter saken og viser avviket.
@@ -149,7 +150,7 @@ public final class AdminBookService {
         Xapham – serverbasen.
         RockThatClock – HMS HQ, fjerde etasje.
         Stå ved hver figur og kjør /jul admin npc bind-nearest.
-        NPC-dialoger opprettes automatisk hvis figuren ikke har en egen samtale. Kontroller at moddens spørsmål og «Legg fram dokument»-meny vises.
+        Når en av de fem story-NPC-ene bindes, erstatter modden dialogtreet med den kanoniske mysteriedialogen. Eventuelle tidligere dialoger på disse fem figurene blir overskrevet. Kontroller at moddens spørsmål og «Legg fram dokument»-meny vises.
         Ikke opprett ekstra NPC-kopier som peker til gamle lokasjoner. De fem hovedfigurene er nok; kopier kan brukes kun dersom de står ved et av de ti hovedbevisene og har samme navn.
 
         VALGFRIE FØLGE-RUTER FOR NPC-ER
@@ -165,7 +166,7 @@ public final class AdminBookService {
         Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
 
         5. LAG HMS-KROPPEN OG NPC-PROPS
-        Kroppen: opprett en Easy NPC med det nøyaktige navnet HMS. Velg en humanoid modell og sovende/liggende pose. Plasser kroppen i kontoret i fjerde etasje, slå av AI og bind den med /jul admin npc bind <targets>. Kommandoen setter automatisk sovende/liggende positur, slår av AI og gjør figuren taus. Legg gjerne en paper- eller written_book-rekvisitt på skrivebordet eller ved kroppen. Dette er ren scenografi; det faktiske hovedbeviset er den virtuelle hms_logg-kisten i nærheten. Ikke kall kroppen RockThatClock.
+        Stedfortrederfiguren: opprett en Easy NPC med det nøyaktige navnet HMS. Velg en humanoid modell og sovende/liggende pose. Plasser figuren i kontoret i fjerde etasje og bind den med /jul admin npc bind <targets>. Kommandoen setter automatisk sovende/liggende positur, slår av AI og gjør figuren taus. Figuren skal først se ut som et lik; den er ikke en separat drept person. I finalen avsløres det at RockThatClock var HMS og iscenesatte identitetens død. Legg gjerne en paper- eller written_book-rekvisitt på skrivebordet eller ved figuren. Det faktiske hovedbeviset er den virtuelle hms_logg-kisten i nærheten. Ikke bind stedfortrederfiguren som RockThatClock.
         Andre figurer/props: opprett Easy NPC-modeller, gi dem utstyr fra faktiske Minecraft-items og kjør /jul admin npc bind-prop <targets>. De får ingen dialog og vises bare i /jul.
         Gode items som rekvisitter: bell, paper, book, clock, map, compass, redstone, tripwire hook, string, blue dye, red dye, gold nugget og glow berries.
         Minecraft har ingen standard julekule-item. Bruk red dye, green dye eller gold nugget som symbolsk pynt på en Easy NPC-prop. Bruk spruce leaves/logs og snø som permanent juletre/omgivelser.
