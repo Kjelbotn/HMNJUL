@@ -105,6 +105,7 @@ Første oppstart med denne versjonen utfører en engangsmigrering av eldre Saved
 - Gamle bevisrammer ryddes bort når verden synkroniseres.
 - Inventarbackup for gjenoppretting beholdes.
 - Registrerte dører og blokkprops beholdes.
+- Permanente bygg og vanlige verdensblokker slettes ikke automatisk; gammel scenografi må fjernes manuelt dersom den ikke skal brukes videre.
 
 Etter migreringen må administratoren plassere de ti nye bevisene på nytt og eventuelt konfigurere NPC-ruter igjen.
 
