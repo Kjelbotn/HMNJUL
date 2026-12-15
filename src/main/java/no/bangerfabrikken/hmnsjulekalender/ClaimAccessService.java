@@ -92,7 +92,7 @@ public final class ClaimAccessService {
             }
             EVENT_BYPASS.put(playerId, original);
         }
-        BYPASS_EXPIRY_TICK.put(playerId, player.tickCount + 40);
+        BYPASS_EXPIRY_TICK.put(playerId, player.tickCount + 10);
         setFtbBypass(player, true);
     }
 
