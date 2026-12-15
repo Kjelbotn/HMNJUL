@@ -268,13 +268,11 @@ public final class EasyNpcIntegration {
     private static void configure(EasyNPC<?> easyNPC) {
         boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
         boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
-        if (sceneryProp) {
-            if (easyNPC.getEntity() instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
-            easyNPC.getEntity().setSilent(true);
-            easyNPC.getEntity().setCustomNameVisible(true);
-            if (sceneryCorpse) {
-                ModelPoseAPI.setVanillaPose(easyNPC, net.minecraft.world.entity.Pose.SLEEPING);
-            }
+        if (easyNPC.getEntity() instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(sceneryProp);
+        easyNPC.getEntity().setSilent(sceneryProp);
+        easyNPC.getEntity().setCustomNameVisible(true);
+        if (sceneryCorpse) {
+            ModelPoseAPI.setVanillaPose(easyNPC, net.minecraft.world.entity.Pose.SLEEPING);
         }
         // These characters must never damage, attack, or physically shove normal players.
         EasyNPCAttributeHandler.setCombatAttribute(
