@@ -56,6 +56,7 @@ public final class JulModeService {
         if (player == null) return false;
         boolean wasActive = ACTIVE_PLAYERS.remove(player.getUUID());
         NPCSceneService.cancel(player);
+        MysteryChatSceneService.cancel(player);
         ClaimAccessService.leave(player);
         restoreInventory(player);
         MysteryPropService.sync(player, true);
