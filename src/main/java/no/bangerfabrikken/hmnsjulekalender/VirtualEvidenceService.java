@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Sends player-only block-state overlays for mystery clues.
  *
  * <p>No real world block is placed, replaced, or removed. The server remains authoritative:
- * the marker is only a temporary chest block state sent to opted-in players near the clue.
+ * the marker is only a temporary barrel-model block state sent to opted-in players near the clue.
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class VirtualEvidenceService {
