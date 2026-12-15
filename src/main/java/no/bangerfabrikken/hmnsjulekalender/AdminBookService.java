@@ -210,7 +210,7 @@ public final class AdminBookService {
         Ikke plasser gamle ekstrabevis. De er fjernet fra den nye historien.
 
         8. KONTROLLER OPPSETTET
-        Kjør /jul admin setup. Du skal se 10/10 kjernebevis og 5/5 samtale-NPC-er. Kontrollen viser også antall registrerte props.
+        Kjør /jul admin setup. Du skal se 10/10 kjernebevis, 5/5 samtale-NPC-er og 1/1 HMS-stedfortreder. Kontrollen viser også props, dører og NPC-ruter.
         Kjør /jul admin evidence list og /jul admin prop list.
         NPC-er i chunks som ikke er lastet kan vises som manglende. Reis til området og kjør kontrollen på nytt.
 
