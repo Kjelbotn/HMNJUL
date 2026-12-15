@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Set;
-import java.util.List;
-import net.minecraft.core.BlockPos;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
@@ -39,31 +37,23 @@ final class EvidenceCatalogStoryTest {
 
     @Test
     void onlyTheFinaleCanRevealTheSolution() {
-        var evidence = scene(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION, "");
-        var question = scene(MysteryChatSceneService.SceneKind.QUESTION, "nerdomega_topic_0");
-        var finale = scene(MysteryChatSceneService.SceneKind.FINALE, "");
-
-        assertFalse(evidence.revealsSolutionOnCompletion());
-        assertFalse(question.revealsSolutionOnCompletion());
-        assertTrue(finale.revealsSolutionOnCompletion());
+        assertFalse(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION.revealsSolutionOnCompletion());
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION.revealsSolutionOnCompletion());
+        assertTrue(MysteryChatSceneService.SceneKind.FINALE.revealsSolutionOnCompletion());
     }
 
     @Test
-    void questionIsRecordedOnlyAfterItsSceneCompletes() {
-        var evidence = scene(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION, "");
-        var question = scene(MysteryChatSceneService.SceneKind.QUESTION, "nerdomega_topic_0");
-        var finale = scene(MysteryChatSceneService.SceneKind.FINALE, "");
-
-        assertFalse(evidence.recordsInterviewOnCompletion());
-        assertTrue(question.recordsInterviewOnCompletion());
-        assertFalse(finale.recordsInterviewOnCompletion());
-        assertFalse(scene(MysteryChatSceneService.SceneKind.QUESTION, "").recordsInterviewOnCompletion());
-    }
-
-    private static MysteryChatSceneService.Scene scene(
-        MysteryChatSceneService.SceneKind kind, String interviewId) {
-        return new MysteryChatSceneService.Scene(
-            List.of("line"), 0, 0, "minecraft:overworld", BlockPos.ZERO, kind, interviewId);
+    void onlyCompletedQuestionScenesAreEligibleToRecordAnInterview() {
+        assertFalse(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
+        assertTrue(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion(""));
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion(null));
+        assertFalse(MysteryChatSceneService.SceneKind.FINALE
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
     }
 
     @Test
