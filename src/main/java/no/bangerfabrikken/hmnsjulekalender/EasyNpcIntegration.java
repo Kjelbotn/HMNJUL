@@ -210,6 +210,8 @@ public final class EasyNpcIntegration {
             VirtualEvidenceService.sync(player, true);
             if (firstPresentation) {
                 MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
+            } else {
+                ObjectiveHudService.showNow(player);
             }
         });
         ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
