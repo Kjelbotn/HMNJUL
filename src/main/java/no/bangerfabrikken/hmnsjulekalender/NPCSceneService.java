@@ -94,7 +94,8 @@ public final class NPCSceneService {
 
     public static int setStop(net.minecraft.commands.CommandSourceStack source, String sceneId, int index, String instruction) {
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
-        if (instruction.length() > 180) return fail(source, "Instruksjonen kan maks være 180 tegn.");
+        instruction = instruction == null ? "" : instruction.replaceAll("\\s+", " ").strip();
+        if (instruction.length() > 80) return fail(source, "Instruksjonen kan maks være 80 tegn.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         String storageId = pathStorageId(data, sceneId);
         boolean changed = data.setScenePathInstruction(storageId, index, instruction);
@@ -337,11 +338,16 @@ public final class NPCSceneService {
 
         if (npc.blockPosition().distSqr(current.blockPos()) <= ARRIVAL_DISTANCE_SQR) {
             npc.getNavigation().stop();
-            if (!current.instruction().isBlank() && scene.nodeIndex() + 1 < path.size()) {
+            if (!current.instruction().isBlank()) {
                 showBubble(npc, current.instruction());
-                player.displayClientMessage(Component.literal("§e§l" + current.instruction()
-                    + " §7(NPC-en venter til du kommer til neste punkt.)"), false);
-                ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(scene.nodeIndex(), true));
+                if (scene.nodeIndex() + 1 < path.size()) {
+                    player.displayClientMessage(Component.literal("§e§l" + current.instruction()
+                        + " §7(NPC-en venter ved neste punkt.)"), false);
+                    ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(scene.nodeIndex(), true));
+                    return;
+                }
+                finish(player, scene, "§6" + npc.getName().getString()
+                    + " §8» §f" + current.instruction());
                 return;
             }
             int nextIndex = scene.nodeIndex() + 1;
