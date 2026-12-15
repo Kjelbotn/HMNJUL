@@ -48,7 +48,12 @@ public final class MysteryChatSceneService {
     private MysteryChatSceneService() {}
 
     public static void startEvidenceReaction(ServerPlayer player, String npcId, String evidenceId) {
-        if (player == null || !JulModeService.isActive(player)) return;
+        if (player == null) return;
+        if (!JulModeService.isActive(player)) {
+            player.displayClientMessage(Component.literal(
+                "§7Start etterforskningen med /jul først."), true);
+            return;
+        }
         String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
         if (expectedRecipient == null || !expectedRecipient.equals(npcId)
             || !MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, npcId, evidenceId)) {
@@ -111,7 +116,12 @@ public final class MysteryChatSceneService {
     }
 
     public static boolean startQuestion(ServerPlayer player, String npcId, int topicIndex, String interviewId) {
-        if (player == null || !JulModeService.isActive(player)) return false;
+        if (player == null) return false;
+        if (!JulModeService.isActive(player)) {
+            player.displayClientMessage(Component.literal(
+                "§7Start etterforskningen med /jul først."), true);
+            return false;
+        }
         if (!EasyNpcIntegration.isNpcUnlocked(player, npcId)) {
             player.displayClientMessage(Component.literal(
                 "§7Du har ikke låst opp denne personen ennå."), true);
@@ -180,7 +190,12 @@ public final class MysteryChatSceneService {
     }
 
     public static boolean startFinale(ServerPlayer player) {
-        if (player == null || !JulModeService.isActive(player)) return false;
+        if (player == null) return false;
+        if (!JulModeService.isActive(player)) {
+            player.displayClientMessage(Component.literal(
+                "§7Start etterforskningen med /jul først."), true);
+            return false;
+        }
         if (!EasyNpcIntegration.isInvestigationComplete(player)) {
             player.displayClientMessage(Component.literal(
                 "§7RockThatClock: «Du mangler fortsatt deler av tidslinjen.»"), false);
