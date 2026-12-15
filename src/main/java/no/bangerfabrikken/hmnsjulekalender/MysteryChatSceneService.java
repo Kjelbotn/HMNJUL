@@ -13,8 +13,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Per-player, non-blocking chat scenes for the mystery finale.
- * One line is emitted every 90 server ticks (4.5 seconds).
+ * Per-player, non-blocking chat scenes for NPC questions, evidence reactions, and the finale.
+ * One line is emitted every 90 server ticks (4.5 seconds). Only a completed finale reveals the solution.
  */
 @EventBusSubscriber(modid = HMNsJulekalender.MOD_ID)
 public final class MysteryChatSceneService {
