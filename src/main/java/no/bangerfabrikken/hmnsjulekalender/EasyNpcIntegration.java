@@ -55,8 +55,6 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_interview");
     private static final ResourceLocation UNASKED_INTERVIEW_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_not_asked_interview");
-    private static final ResourceLocation CHOICE_AVAILABLE_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "interrogation_choice_available");
     private static final ResourceLocation CHAPTER_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
     private static final ResourceLocation PRESENTABLE_EVIDENCE_CONDITION =
@@ -71,8 +69,6 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
     private static final ResourceLocation RECORD_EVIDENCE_DELIVERY_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_evidence_delivery");
-    private static final ResourceLocation RECORD_INTERROGATION_CHOICE_ACTION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interrogation_choice");
     private static final ResourceLocation SEND_CLUE_COORDINATES_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
     private static final ResourceLocation START_SCENE_ACTION =
@@ -100,14 +96,6 @@ public final class EasyNpcIntegration {
         ConditionRegistry.register(UNASKED_INTERVIEW_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && !MysterySavedData.get(player.serverLevel()).hasInterview(player, condition.customData()));
-        ConditionRegistry.register(CHOICE_AVAILABLE_CONDITION, (condition, player, npcContext) -> {
-            if (player == null || !condition.hasCustomData()) return false;
-            String[] pair = condition.customData().split(":", 2);
-            if (pair.length != 2) return false;
-            String prefix = "choice_" + pair[0] + "_" + pair[1] + "_";
-            return MysterySavedData.get(player.serverLevel()).interviewsFor(player).stream()
-                .noneMatch(interview -> interview.startsWith(prefix));
-        });
         ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && isNpcUnlocked(player, condition.customData()));
@@ -835,59 +823,7 @@ public final class EasyNpcIntegration {
         return dialogs;
     }
 
-    private static String evidenceReaction(String npcId, String evidenceId) {
-        return switch (npcId + ":" + evidenceId) {
-            case "proximozz:vaktliste" ->
-                "Han legger kopien ved siden av originalen og blir stille. «Den er endret etter utskrift. HMS krevde at alle andre fulgte reglene, men hans egne spor var tydeligvis ikke like ryddige.»";
-            case "nerdomega:hms_logg" ->
-                "Han griper arket med begge hender. «Der! Den jævla registreringen! HMS ba meg finne akkurat denne. Se på tidsstempelet. Det er tidspunktet systemet skrev linja, ikke nødvendigvis da noen sto der. Hvis vi blander de to, får vi en pen tidslinje som er fullstendig forbanna ubrukelig.»";
-            case "nerdomega:analyse" ->
-                "Han sprer arkene utover bordet. «Jeg har ikke blitt gal! To tidslinjer, to muligheter. Jeg trenger vitnet før noen kommer og sier at dette bare er enda en av NerdOmegas konspirasjoner.»";
-            case "lfpsas:vitne_notat" ->
-                "Hun stryker forsiktig over papiret. «Det er mitt notat. Jeg skulle ønske jeg hadde sagt fra med en gang. Jeg så lyset og en urørlig skikkelse, men jeg vet ikke om det var et menneske eller en figur. Jeg så ikke noe ansikt, og jeg vil ikke late som jeg vet mer enn det.»";
-            case "lfpsas:inventar" ->
-                "Hun ser bekymret mot hagen sin. «Jeg håper ikke dette betyr at noen blir urettferdig beskyldt. Men en brikke uten signatur er jo ikke særlig betryggende, er den vel?»";
-            case "xapham:skisse" ->
-                "Han finner fram en digital kopi på skjermen. «Se her. Den røde ruta finnes ikke i originalfila. Den er lagt til senere. Jeg kan vise deg forskjellen mellom versjonene.»";
-            case "xapham:leveranse" ->
-                "Han åpner servernotatene sine. «Dette er pakken jeg flyttet. Jeg finner ingen vanlig mottakskvittering. Det betyr at noen ba meg gjøre jobben uten å etterlate den vanlige tekniske sporrekken. Ta kvitteringen til Proxmiozz. En patrulje fant noe ved sjørøverskipet.»";
-            case "proximozz:sjopiratskip_manifest" ->
-                "Proxmiozz legger manifestet ved siden av kvitteringen. «Samme vekt, samme tau. Samme jævla kasse, vil jeg si. Men mottakeren er skåret bort, og noen har betalt for å holde lasten ute av protokollen. Sjekk casinoets interne regnskap. Og ikke kom tilbake med at R.K. må være et navn – jeg vil ha noe som faktisk holder i en avhørsrapport.»";
-            case "nerdomega:casino_regnskap" ->
-                "NerdOmega leser begge postene og slutter å fikle med blyanten. «HMS skrev NORDLYS-17 i loggen også. Han fulgte altså samme spor. Det kan gi noen et motiv, men det beviser ikke at betalingen hadde noe med drapet å gjøre. Og R.K. er fortsatt ikke et navn, så slutt å stirre på de bokstavene som om de skal tilstå av seg selv.»";
-            case "nerdomega:clockwork_note" ->
-                "NerdOmega holder kalibreringslappen opp mot lyset. «Tre streker. Samme trykk, samme plassering. Den som skrev dette, visste nøyaktig hvordan veggklokken kunne vise én ting mens serveren lagret noe annet. Men det forteller ikke hvem som sto ved kretsen den kvelden.»";
-            case "hms:operator_ledger" ->
-                "RockThatClock legger hånden over nøkkelnummeret. «04-17 var en overgangsnøkkel. Slike identifikatorer kunne følge en profil mellom systemer, og rettighetene skulle ryddes etter den planlagte etterkontrollen. Ikke bland et visningsnavn med en person.» Han stanser ved notatet om gjennomgangen og lukker boken rolig. «Hvor mange andre har sett den? Og har noen tatt kopi av siden?»";
-            case "hms:melding" ->
-                "RockThatClock leser meldingen to ganger. «Jeg skjønner hvorfor folk tolker dette som en anklage. Men den advarer om klokkeslett, ikke om admin abuse. Vi må holde oss til det den faktisk sier.»";
-            case "hms:hms_logg" ->
-                "Han peker på tidsstempelet. «Dette er når systemet skrev linjen. Jeg har sagt det før: en logg er ikke et øye som ser alt. Men det betyr ikke at jeg manipulerte den.»";
-            case "proximozz:cell_report" ->
-                "Proxmiozz blir rød i ansiktet. «Den saken skulle aldri vært lukket på en muntlig beskjed. Brikke 04-17 ble meldt tilbake, men mottaket ble aldri signert. Jeg lot papirene passere. Finn inventarlisten – jeg vil se om det samme nummeret dukker opp der også.»";
-            case "nerdomega:lab_samples" ->
-                "NerdOmega legger tre prøver på rekke. «Se på det her. Blå tråd, tre streker og tre minutter. Det er et mønster, ikke et fingeravtrykk. Jeg nekter å la noen gjøre en laboratorietest om til en tilståelse.»";
-            case "xapham:reactor_report" ->
-                "Xapham peker på den blanke brukerkolonnen. «Jeg kan forklare strømfallet. Jeg kan forklare heisen. Jeg kan ikke trylle fram et navn som aldri ble registrert. Men nå vet vi nøyaktig hvilket tidsrom vi må kontrollere.»";
-            case "proximozz:museum_catalog" ->
-                "Proxmiozz blar til en gammel side. «R.K. var en kode, ikke en fyr med de initialene. Jeg har sett folk bli arrestert på mindre grunnlag, og det skal ikke skje igjen. Følg serienummeret.»";
-            case "proximozz:brewery_ledger" ->
-                "Proxmiozz ser på datoen og banner lavt. «Betalingen kom før Xapham fikk beskjeden. Da var dette ikke en spontan flytting. Noen hadde lagt planen før pakken kom inn døra.»";
-            case "nerdomega:pub_note" ->
-                "NerdOmega blir stille. «Jeg skrev den advarselen. Jeg sendte den aldri. Jeg var redd for at HMS skulle bruke den som grunn til enda en inspeksjon. Det er min del av dette rotet, og jeg skal ikke pynte på det.»";
-            case "nerdomega:xmas_symbol" ->
-                "NerdOmega snur kortet mot lyset fra peisen. «Det er samme hakk i den tredje streken. Jeg trodde arkivet var kastet etter den gamle juleavslutningen. Noen har tatt vare på det – eller sørget for at vi skulle finne det.»";
-            case "nerdomega:classic_token" ->
-                "NerdOmega holder kortet mellom to fingre. «04-17. Samme serienummer, men dette er en arkivkopi med begrenset lesetilgang. Den aktive operatørnøkkelen er noe annet. Den gamle arkivtilgangen ble aldri ryddet ordentlig bort, og kortet forteller fortsatt ikke hvem som bar det.»";
-            case "lfpsas:julebjelle_1" ->
-                "LFPSAS smiler. «Den første! Se etter den neste ved lyslykten. Jeg håper ikke den har frosset fast.»";
-            case "lfpsas:julebjelle_2" ->
-                "«To av tre!» Hun ler lett. «Den siste må ligge ved det store grantreet. Der pleier jeg å henge fuglematen.»";
-            case "lfpsas:julebjelle_3" ->
-                "«Alle tre! Nå blir det jul i hagen. Kom tilbake med bjellene, så skal du få en liten overraskelse.»";
-            default -> "Han tar imot dokumentet og leser det nøye før han svarer.";
-        };
-    }
+    
 
     private static DialogDataEntry createDialogEntry(String label, String displayName, String text) {
         DialogDataEntry dialog = new DialogDataEntry(label, displayName, "<dark_gray>" + text);
