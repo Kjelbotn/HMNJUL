@@ -198,7 +198,7 @@ public final class MysteryChatSceneService {
             "§8[ROCKTHATCLOCK] §fJeg var HMS. Jeg brukte navnet og bygde systemet.",
             "§8[ROCKTHATCLOCK] §fJeg misbrukte rettighetene. Klager ble begravd.",
             "§8[ROCKTHATCLOCK] §fNerdOmega hadde rett om klagene. Proxmiozz skjulte dem.",
-            "§8[ROCKTHATCLOCK] §fGjennomgangen ville avslørt alt. Jeg måtte skjule sporene.",
+            "§8[ROCKTHATCLOCK] §fGjennomgangen ville avslørt alt. Jeg skjulte sporene.",
             "§8[ROCKTHATCLOCK] §fKroppen var en stedfortreder. Ingen annen person døde.",
             "§8[ROCKTHATCLOCK] §fJeg flyttet navneplaten og nøkkelen. Jeg stanset klokken.",
             "§8[ROCKTHATCLOCK] §fNORDLYS-17 skjulte koblingen. Xapham visste ingenting.",
