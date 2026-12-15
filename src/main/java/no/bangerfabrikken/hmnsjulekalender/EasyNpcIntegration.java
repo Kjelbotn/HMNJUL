@@ -677,12 +677,10 @@ public final class EasyNpcIntegration {
     private static DialogDataSet createConversation(String displayName) {
         String normalized = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
         String npcId;
-        String greeting;
         String[][] topics;
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            greeting = "Sett deg. Jeg skal spare deg for politisjargongen: HMS er død, og jeg har ikke gjort jobben min godt nok. Jeg lot klager forsvinne fordi det var enklere enn å utfordre ham. Og ja, jeg sendte raketter mot basen hans. Det var idiotisk. Men nå skal vi holde oss til det vi kan dokumentere.";
             topics = new String[][] {
                 {"Hvorfor ble klagen fra celle to lukket?", "Fordi jeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. Klagen beskrev en inspeksjon uten dokumentert grunnlag. Jeg visste at HMS gikk for langt, men lot saken dø. Det var korrupsjon forkledd som effektiv saksbehandling."},
                 {"Hva skjedde med rakettene?", "Jeg skjøt dem mot ytterveggen på HMS HQ etter en av inspeksjonene. Jeg ville skremme ham og markere at folk var lei. Jeg rapporterte det ikke, og jeg ryddet opp etterpå. Det er mitt ansvar. Men rakettene beviser ikke at jeg var i fjerde etasje da HMS døde."},
@@ -690,7 +688,6 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            greeting = "Lukk døra. HMS er død, men ikke lat som om det gjør alt han gjorde greit. Han brukte adminrettighetene som et våpen. Jeg har dokumentasjon på det. Jeg har også teorier som kan være fullstendig på trynet. Så vi gjør dette ordentlig: fakta først, mistanker etterpå. Og ja, jeg banner når jeg blir forbanna.";
             topics = new String[][] {
                 {"Hva er fakta, og hva er teoriene dine?", "Fakta er det som står i kilder vi kan kontrollere: klagen min, registreringene i loggen, pakken og betalingene. Teorien min er hvem som sto bak. Jeg har tatt feil før. Ikke la meg – eller noen andre – hoppe fra et spor til en dom."},
                 {"Hvorfor stolte du ikke på HMS?", "Fordi han teleporterte meg inn til inspeksjoner, åpnet kistene mine og gikk gjennom inventaret uten å vise til et konkret regelbrudd. Jeg klaget. Saken forsvant. Det var ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige."},
@@ -698,28 +695,24 @@ public final class EasyNpcIntegration {
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
-            greeting = "Hei. Kom inn, men pass på isen ved trappa. Jeg vil gjerne hjelpe, men jeg vil ikke at noen skal bli beskyldt for noe jeg ikke faktisk så. Jeg skrev ned det jeg husket samme kveld. Det er ikke alt, og jeg kan ikke fylle inn hullene med gjetting.";
             topics = new String[][] {
                 {"Hva så du den kvelden?", "Jeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen. Den sto helt stille da lyset blinket. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en figur. Jeg vil ikke at notatet mitt skal brukes til å late som jeg identifiserte noen."},
                 {"Hvor sikker er du på tidspunktet?", "Ikke særlig. Gangklokken viste noe som ikke stemte etter et strømblink. Jeg husker lyset og lyden av metall mot metall bedre enn klokkeslettet. Jeg skrev ned det jeg så, ikke en fasit på når det skjedde."}
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            greeting = "Jeg vil gjerne hjelpe, men vi må skille mellom hva jeg gjorde og hva jeg visste. Jeg flyttet en forseglet pakke etter en intern beskjed. Jeg åpnet den ikke, og jeg visste ikke hva den inneholdt. Jeg burde ha krevd en signert bestilling. Det gjorde jeg ikke.";
             topics = new String[][] {
                 {"Hvorfor flyttet du pakken?", "Beskjeden så ut til å komme fra en intern konto jeg stolte på. Jeg flyttet pakken fra varemottaket og satte den fra meg der instruksen sa. Jeg åpnet den aldri. Det var uansvarlig å ikke kontrollere avsenderen, men jeg visste ikke hva jeg fraktet."},
                 {"Hvem endret skissen?", "Den røde ruta er ikke i originalfila. Jeg kan vise forskjellen mellom versjonene, men filhistorikken identifiserer ikke sikkert personen som gjorde endringen. Skissen viser en mulig rute – ikke et ansikt."}
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            greeting = "Du har funnet flere spor enn jeg hadde ventet. Men ikke forveksle tilgang med skyld. HMS sine inspeksjoner var nødvendige for å holde orden, selv om enkelte mislikte dem. Legg fram det du har. Jeg svarer på det som kan dokumenteres.";
             topics = new String[][] {
                 {"Hvorfor forsvarer du HMS sine inspeksjoner?", "Fordi serveren trengte kontroll. Folk liker å kalle det maktmisbruk når noen undersøker dem. HMS kunne være hard, men han mente at reglene måtte håndheves. Jeg mener fortsatt at serveren trengte den styringen."},
                 {"Hva vet du om nøkkel 04-17?", "Gamle nøkler og profiler ble flyttet under systemendringer. En nøkkel kan overleve en profil. Det betyr ikke at den samme personen brukte den. Du bør være sikker på hva protokollen faktisk viser før du trekker konklusjoner."}
             };
         } else {
             npcId = "vitne";
-            greeting = "Vi må holde oss til det vi faktisk vet. Undersøk dokumentene og snakk med dem som var der.";
             topics = new String[][] {{"Hva vet du?", "Vi må undersøke dokumentene og snakke med dem som var der."}};
         }
 
