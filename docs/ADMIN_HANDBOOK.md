@@ -270,7 +270,7 @@ Aktuelle scene-ID-er:
 - `lfpsas_garden`
 - `xapham_serverroom`
 - `rockthatclock_fourth_floor`
-- `proximozz_city`
+
 
 Mens du står ved startpunktet for NPC-en:
 
@@ -304,7 +304,6 @@ NPC-en må stå nær første punkt når spilleren starter følgingen. NPC, spill
 
 `/jul admin npc path list <scene>` viser nå også om hvert punkt er klart: dimensjonen må finnes, chunken må være lastet for kontrollen, og NPC-en må ha fri plass ved føttene og over hodet. Hvis et punkt står som ikke lastet, reis til området og kjør kontrollen på nytt. Hvis det står blokkert ståplass eller takhøyde, flytt punktet til en fri blokk.
 
-**Spesialkrav til `proximozz_city`:** minst fire punkter i samme dimensjon. Punkt 1 og punkt 3 må ha ventetekst; ellers vises ikke by-ruteknappen i dialogen.
 
 ## 11. BlockParty-reiser
 
@@ -325,7 +324,7 @@ Spilleren må starte mysteriet først. Deretter kan spilleren bruke:
 
 `/jul back` returnerer spilleren til posisjonen som ble lagret før siste arena-reise. Returpunktet er én-gangs. Arena- og returteleporten støtter foreløpig bare samme dimensjon; den flytter ikke spilleren mellom separate servere eller dimensjoner. Sett destinasjonene på nytt for hver verden.
 
-Test `/bp` på en vanlig spillerkonto før arrangementet. Hvis CLASSIC starter en kamp eller låser spilleren i lobbyen, bruk reservekopien av `classic_token` i NerdOmegas lab. Ha bare én aktiv plassering av `classic_token` om gangen.
+Test `/bp` på en vanlig spillerkonto før arrangementet. BlockParty-reiser er ikke en del av hovedmysteriets beviskjede og skal ikke være nødvendige for å fullføre historien.
 
 ## 12. Admin- og spillerkommandoer
 
@@ -341,8 +340,8 @@ Test `/bp` på en vanlig spillerkonto før arrangementet. Hvis CLASSIC starter e
 | `/jul tips` | Gir et kontekstuelt hint om neste handling. |
 | `/jul bevis` | Viser bevisene spilleren har funnet. |
 | `/jul bevis <id>` | Leser et funnet dokument. |
-| `/jul sak` | Viser saksoversikten og uløste deduksjoner. |
-| `/jul sak velg <deduksjon> <a|b|c>` | Svarer på en deduksjon. Vanligvis kan spillerne klikke på alternativet i chatten. |
+| `/jul sak` | Viser saksoversikten og de fem hovedkoblingene. |
+| `/jul sak velg <kobling> <a|b|c>` | Registrerer en av de fem hovedkoblingene. Spillerne kan også velge i chatten. |
 | `/jul teori` | Viser spillerens teori. |
 | `/jul teori <navn> <begrunnelse>` | Leverer en begrunnet teori når alle krav er fullført. |
 | `/jul bp classic` | Reiser til konfigurert CLASSIC-destinasjon. |
@@ -382,12 +381,12 @@ Alle `/jul admin`-kommandoer krever permission level 2 (operator).
 
 ## 13. Fremdrift og fasit
 
-Hovedhistorien krever:
+Hovedhistorien krever nøyaktig:
 
-- 20 hovedbevis funnet
-- 21 nødvendige dokumentleveringer til NPC-er
-- 20 deduksjoner riktig løst
-- 6 avhørsvalg registrert
+- 10 hovedbevis funnet
+- 10 dokumentleveringer til riktig NPC
+- 5 hovedkoblinger registrert
+- Ingen obligatoriske avhørsvalg eller valgfrie samleoppdrag
 
 Alle kapitler kan gjennomføres samme dag. Det finnes ingen kalender- eller datolås. Spillerne leverer en begrunnet teori med `/jul teori <navn> <begrunnelse>`. Teorien lagres, men spillerne får ikke vite om den er riktig før administrator avslører fasiten.
 
@@ -406,22 +405,22 @@ Kjør først:
 /jul admin door list
 ```
 
-Oppsettskontrollen forventer **20/20 plasserte hovedbevis** og **5/5 bundne samtale-NPC-er**. Den viser også ruteinformasjon og antall props/dører. NPC-er i chunks som ikke er lastet kan vises som manglende; reis til området og kjør kontrollen på nytt.
+Oppsettskontrollen forventer **10/10 plasserte hovedbevis** og **5/5 bundne samtale-NPC-er**. Den viser også ruteinformasjon og antall props/dører. NPC-er i chunks som ikke er lastet kan vises som manglende; reis til området og kjør kontrollen på nytt.
 
 Kontrollen kan ikke vite om en dør du har glemt faktisk trengs i ditt bygg, om en heis virker, om en prop står pent, eller om alle NPC-dialogene fungerer i live server. Den erstatter derfor ikke en spilltest.
 
 ### Solo-smoketest før arrangementet
 
 1. Bruk en testkonto og kjør `/jul admin reset <spiller>`.
-2. Start med `/jul`; kontroller at første oppgave er hos Proxmiozz.
-3. Finn, les og lever hvert bevis til riktig NPC.
-4. Sjekk at riktig deduksjon vises når begge dokumentene er funnet. Feil svar skal gi hint og nytt forsøk.
-5. Velg ett av de to avhørsalternativene per gren, og kontroller at valget blir husket.
-6. Gå tilbake til NPC-er etter nye deduksjoner og kontroller at oppfølgingssamtalene vises.
-7. Test surface- og buried-markører, både før og etter opplåsing.
-8. Test alle dører, falluker og porter i `/jul`.
-9. Test heis, jetpack, XMAS-reise og CLASSIC-reserve.
-10. Kontroller at HMS-kroppen og props forsvinner når du bruker `/jul leave`, og at de vises igjen etter `/jul`.
+2. Start med `/jul`; kontroller at første oppgave peker til åstedet i fjerde etasje på HMS HQ.
+3. Finn, les og lever alle ti dokumentene til riktig NPC i oppgitt rekkefølge.
+4. Registrer de fem koblingene. Feil svar skal gi et hint og la spilleren prøve igjen.
+5. Kontroller at hver første dokumentlevering utløser en sekvensiell chatreaksjon.
+6. Test surface- og buried-markører, både før og etter opplåsing.
+7. Test alle dører, falluker og porter i `/jul`.
+8. Test heis, teleport og eventuell XMAS-reise separat fra hovedhistorien.
+9. Kontroller at HMS-kroppen og props forsvinner når du bruker `/jul leave`, og at de vises igjen ved ny start.
+10. Fullfør alle kapitlene og kontroller at RockThatClock først da tilbyr finalescenen.en etter `/jul`.
 11. Fullfør alle krav og lever en teori. Ikke avslør fasiten før spillerne er ferdige.
 
 ### Flerpersontest
