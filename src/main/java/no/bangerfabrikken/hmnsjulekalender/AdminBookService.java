@@ -109,6 +109,13 @@ public final class AdminBookService {
         Feil teori eller feil kobling skal aldri slette bevis eller låse progresjonen. Gi et hint og la spilleren prøve igjen.
         /jul sak skal vise en enkel tidslinje og hvilke sammenhenger som fortsatt mangler. Ikke krev deduksjonsquizzer utover de fem hovedkoblingene: `hms_logg` ↔ `vitne_notat` (tidsrom), `leveranse` ↔ `sjopiratskip_manifest` (samme pakke), `sjopiratskip_manifest` ↔ `casino_regnskap` (skjult betaling), `hms_logg` ↔ `clockwork_note` (klokkeavvik), `clockwork_note` ↔ `operator_ledger` (nøkkel/identitet). `cell_report` dokumenterer klagen og tildekkingen separat.
 
+        OBJECTIVE-FELT OVER HOTBAREN
+        Når /jul er aktiv, vises én kort OBJECTIVE-linje over hotbaren.
+        Den oppdateres ved nye bevis, dokumentleveringer og løste koblinger.
+        Hold teksten til én kort handling. Full forklaring vises med /jul luke,
+        og nøyaktige søkepunkter med /jul koordinater.
+        Skjul HUD-linjen mens en tidsstyrt NPC-scene spiller.
+
         SCENEDIALOG I CHAT
         Samtaler som er markert som scene skal vises som separate chatmeldinger, ikke som én lang tekstblokk i EasyNPC-dialogen. Vent 4 500 ms mellom meldingene. Bruk server-tick-planlegging; aldri Thread.sleep eller blokkering av servertråden. Én aktiv scene per spiller. Avbryt ved logout, /jul leave, dimensjonsbytte eller hvis spilleren går for langt fra scenestedet. En avbrutt scene skal kunne startes på nytt. NPC-meldinger og scener skal kunne leses igjen med /jul samtaler [side].
         NPC-menyen skal bare brukes til å velge spørsmål eller dokument. Alle svar, reaksjoner og hovedscener skal vises som separate chatmeldinger.
@@ -163,7 +170,7 @@ public final class AdminBookService {
         rockthatclock_fourth_floor – RockThatClock i fjerde etasje.
         Opprett rute mens du står ved startpunktet: /jul admin npc path start <scene>, gå til hvert ønsket punkt og bruk /jul admin npc path add <scene>. Sett en ventetekst på et punkt med /jul admin npc path stop <scene> <punkt> <instruksjon>. Se ruten med /jul admin npc path list <scene>.
         En ventetekst gjør at NPC-en stopper og venter til spilleren når neste punkt. Bruk dette ved heis eller andre overganger: legg ett punkt på inngangssiden, sett ventetekst der, og legg neste punkt der spilleren kommer ut. Alle punkter i samme rute må være i samme dimensjon. NPC-en må stå nær rutens første punkt når spilleren starter følgingen; fjernkopier kan ikke starte hoved-NPC-ens rute.
-        Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går; de blir ikke automatisk lukket igjen.
+        Dører må registreres for at spillere i /jul skal kunne åpne dem. Se på hver dør/falluke/port spillerne må bruke i mysteriet og bruk /jul admin door add. Registrer også dører NPC-rutene må passere. Uregistrerte dører blokkeres i /jul-modus. NPC-ruter åpner registrerte dører automatisk mens NPC-en går. Dørene kan stå åpne mens mysteriet pågår, men original tilstand gjenopprettes når siste spiller forlater mysteriet.
 
         5. LAG HMS-KROPPEN OG NPC-PROPS
         Stedfortrederfiguren: opprett en Easy NPC med det nøyaktige navnet HMS. Velg en humanoid modell og sovende/liggende pose. Plasser figuren i kontoret i fjerde etasje og bind den med /jul admin npc bind <targets>. Kommandoen setter automatisk sovende/liggende positur, slår av AI og gjør figuren taus. Figuren skal først se ut som et lik; den er ikke en separat drept person. I finalen avsløres det at RockThatClock var HMS og iscenesatte identitetens død. Legg gjerne en paper- eller written_book-rekvisitt på skrivebordet eller ved figuren. Det faktiske hovedbeviset er den virtuelle hms_logg-kisten i nærheten. Ikke bind stedfortrederfiguren som RockThatClock.
