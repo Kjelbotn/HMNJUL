@@ -731,7 +731,7 @@ public final class EasyNpcIntegration {
             case "hms" -> "rockthatclock_fourth_floor";
             default -> null;
         };
-        String openingText = greeting;
+        String openingText = "Velg et spørsmål, eller legg fram et dokument for " + displayName + ".";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
         DialogDataEntry evidenceMenu = createDialogEntry(
