@@ -339,7 +339,7 @@ public final class ClaimAccessService {
     }
 
     @SubscribeEvent
-    public static void expireAbandonedBreakBypass(PlayerTickEvent.Post event) {
+    public static void expireAbandonedBypass(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Integer expiresAt = BYPASS_EXPIRY_TICK.get(player.getUUID());
         if (expiresAt != null && player.tickCount >= expiresAt) restoreTemporaryBypass(player);
