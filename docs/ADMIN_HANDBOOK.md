@@ -11,7 +11,7 @@ Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og
 
 Første oppstart med denne historieversjonen oppdager automatisk eldre SavedData og utfører en engangsmigrering:
 
-- Gamle bevisplasseringer og gamle NPC-følgeruter nullstilles.
+- Gamle bevisplasseringer og gamle NPC-følgeruter nullstilles. De fem historiske NPC-ene får nye dialogtrær når de lastes/bindes.
 - Gammel spillerprogresjon, gamle avhørsvalg og tidligere avslørt fasit nullstilles.
 - Gamle bevis-ID-er fjernes fra den aktive katalogen.
 - Gamle item-frame-bevis som fortsatt finnes i verden, fjernes når området lastes og mysteriet synkroniseres.
@@ -141,7 +141,7 @@ Stå inntil riktig figur og bruk:
 /jul admin npc bind-nearest
 ```
 
-Kommandoen binder nærmeste Easy NPC innen tre blokker, men bare når navnet samsvarer med en av de fem samtale-NPC-ene. Den oppretter en startdialog dersom NPC-en mangler en egen samtale.
+Kommandoen binder nærmeste Easy NPC innen tre blokker, men bare når navnet samsvarer med en av de fem samtale-NPC-ene. Den erstatter alltid NPC-ens tidligere samtaletre med den nye mysteriedialogen. Eventuell egen dialog på disse fem figurene blir overskrevet.
 
 Du kan også binde valgte entiteter med:
 
