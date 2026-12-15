@@ -79,6 +79,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "investigation_complete");
     private static final ResourceLocation START_FINALE_CHAT_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_finale_chat");
+    private static final ResourceLocation START_QUESTION_CHAT_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_question_chat");
 
     private EasyNpcIntegration() {}
 
@@ -144,6 +146,18 @@ public final class EasyNpcIntegration {
         });
         ActionRegistry.register(START_FINALE_CHAT_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null) MysteryChatSceneService.startFinale(player);
+        });
+        ActionRegistry.register(START_QUESTION_CHAT_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player == null || arguments.size() < 3) return;
+            String npcId = arguments.get(0);
+            int topicIndex;
+            try {
+                topicIndex = Integer.parseInt(arguments.get(1));
+            } catch (NumberFormatException ignored) {
+                return;
+            }
+            MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(2));
+            MysteryChatSceneService.startQuestion(player, npcId, topicIndex);
         });
         ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
@@ -809,13 +823,14 @@ public final class EasyNpcIntegration {
         DialogDataEntry questionMenu = createDialogEntry(
             "jul_questions_1", displayName, "Velg et spørsmål. Du kan lese svaret på nytt senere.");
         for (int i = 0; i < topics.length; i++) {
-            String answerLabel = "jul_topic_" + i;
             String interviewId = "mystery_v2_" + npcId + "_topic_" + i;
-            questionMenu.setDialogButton(openDialogButton(topics[i][0], answerLabel, interviewId, null));
-            DialogDataEntry replay = createDialogEntry(answerLabel, displayName, topics[i][1]);
-            replay.setDialogButton(openDialogButton("Tilbake til spørsmålene", "jul_questions_1", null, null));
-            replay.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-            dialogs.addDialog(replay);
+            ActionDataSet questionActions = new ActionDataSet();
+            questionActions.add(new ActionDataEntry(
+                ActionDataType.CUSTOM,
+                START_QUESTION_CHAT_ACTION + " " + npcId + " " + i + " " + interviewId));
+            questionActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+            questionMenu.setDialogButton(new DialogButtonEntry(
+                topics[i][0], "jul_ask_" + npcId + "_" + i, questionActions));
         }
         questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
         questionMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
