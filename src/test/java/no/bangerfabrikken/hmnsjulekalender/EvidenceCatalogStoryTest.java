@@ -50,15 +50,14 @@ final class EvidenceCatalogStoryTest {
     }
 
     @Test
-    void optionalLegacyCluesRemainAvailableWithoutJoiningTheRequiredSpine() {
-        assertTrue(EvidenceCatalog.get("vaktliste").isPresent());
-        assertTrue(EvidenceCatalog.get("lab_samples").isPresent());
-        assertTrue(EvidenceCatalog.get("julebjelle_1").isPresent());
-
-        Set<String> requiredIds = EvidenceCatalog.storyEvidence().stream()
+    void retiredLegacyCluesAndSeasonalCollectiblesAreRemovedEntirely() {
+        assertTrue(EvidenceCatalog.get("vaktliste").isEmpty());
+        assertTrue(EvidenceCatalog.get("lab_samples").isEmpty());
+        assertTrue(EvidenceCatalog.get("reactor_report").isEmpty());
+        assertTrue(EvidenceCatalog.get("classic_token").isEmpty());
+        assertTrue(EvidenceCatalog.get("julebjelle_1").isEmpty());
+        assertEquals(REQUIRED_STORY_IDS, EvidenceCatalog.all().stream()
             .map(EvidenceCatalog.Evidence::id)
-            .collect(Collectors.toSet());
-        assertFalse(requiredIds.contains("vaktliste"));
-        assertFalse(requiredIds.contains("lab_samples"));
+            .collect(Collectors.toSet()));
     }
 }
