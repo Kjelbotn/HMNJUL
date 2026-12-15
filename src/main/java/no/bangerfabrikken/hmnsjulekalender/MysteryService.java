@@ -377,7 +377,7 @@ public final class MysteryService {
                 + "\n§f/jul luke §7viser hvilket kapittel du er på og neste oppgave"
                 + "\n§f/jul koordinater §7viser nøyaktig plassering av neste tilgjengelige hovedbevis"
                 + "\n§f/jul sak §7viser hva sporene samlet forteller"
-                + "\n§f/jul samtaler §7viser de siste NPC-meldingene på nytt"
+                + "\n§f/jul samtaler [side] §7viser NPC-meldingene på nytt (40 per side)"
                 + "\n§7Når to relevante dokumenter er funnet, får du et spørsmål i chatten. Klikk på forklaringen du mener stemmer. Hvis du gikk glipp av spørsmålet, bruk §f/jul sak §7for å få det vist på nytt."
                 + "\n§f/jul teori <navn> <begrunnelse> §7leverer din endelige anklage når saken er komplett"
                 + "\n§f/jul status §7viser fremdrift"
@@ -755,8 +755,12 @@ public final class MysteryService {
         return 0;
     }
 
-    /** Replays recent NPC dialogue lines saved in the player's personal case file. */
+    /** Replays a page of NPC dialogue saved in the player's personal case file. */
     public static int showConversationLog(CommandSourceStack source) {
+        return showConversationLog(source, 1);
+    }
+
+    public static int showConversationLog(CommandSourceStack source, int page) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Samtaleloggen kan bare åpnes av en spiller."));
             return 0;
@@ -767,12 +771,24 @@ public final class MysteryService {
                 "§6§lSAMTALELOGG\n§7Ingen NPC-samtaler er registrert ennå."), false);
             return 1;
         }
-        int start = Math.max(0, lines.size() - 40);
+        int pageSize = 40;
+        int pages = Math.max(1, (lines.size() + pageSize - 1) / pageSize);
+        if (page > pages) {
+            source.sendFailure(Component.literal("§cSamtaleloggen har bare " + pages + " sider."));
+            return 0;
+        }
+        int end = lines.size() - (page - 1) * pageSize;
+        int start = Math.max(0, end - pageSize);
         source.sendSuccess(() -> Component.literal(
-            "§6§lSAMTALELOGG §8(" + (lines.size() - start) + " siste meldinger)"), false);
-        for (int i = start; i < lines.size(); i++) {
+            "§6§lSAMTALELOGG §8| §fSide " + page + "/" + pages + " §7(nyeste først)"), false);
+        for (int i = start; i < end; i++) {
             String line = lines.get(i);
             source.sendSuccess(() -> Component.literal(line), false);
+        }
+        if (pages > 1) {
+            source.sendSuccess(() -> Component.literal(
+                "§7Bruk §f/jul samtaler " + (page < pages ? page + 1 : 1)
+                    + " §7for " + (page < pages ? "eldre" : "nyeste") + " meldinger."), false);
         }
         return 1;
     }
