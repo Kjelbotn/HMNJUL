@@ -583,6 +583,10 @@ public final class MysteryService {
         final int boundNpcCount = boundCount;
         source.sendSuccess(() -> Component.literal("§6NPC-er bundet: §f" + boundNpcCount + "§7/§f5"), false);
 
+        boolean hmsBodyBound = EasyNpcIntegration.hasBoundHmsBody(source.getServer().getAllLevels());
+        source.sendSuccess(() -> Component.literal((hmsBodyBound ? "§a[OK] " : "§c[MANGLER] ")
+            + "§fHMS-stedfortrederfigur" + (hmsBodyBound ? " §8– bundet" : " §8– bind en Easy NPC med navnet HMS")), false);
+
         String[] routeScenes = {
             "proxmiozz_office", "nerdomega_bunker", "lfpsas_garden",
             "xapham_serverroom", "rockthatclock_fourth_floor"
@@ -608,7 +612,8 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7VIKTIG: Spillere i /jul kan bare åpne registrerte dører/falluker/porter. Registrer alle som trengs i historien med §f/jul admin door add§7, også uten NPC-ruter."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
-        return validCount == mainEvidence.size() && invalidCount == 0 && boundNpcCount == requiredNpcs.size() ? 1 : 0;
+        return validCount == mainEvidence.size() && invalidCount == 0
+            && boundNpcCount == requiredNpcs.size() && hmsBodyBound ? 1 : 0;
     }
 
     /** Prints the recommended administrator setup sequence and route IDs. */
