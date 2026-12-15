@@ -26,11 +26,11 @@ public final class JulCommands {
             .then(Commands.literal("sak")
                 .executes(c -> MysteryService.showCaseSummary(c.getSource()))
                 .then(Commands.literal("velg")
-                    .then(Commands.argument("deduksjon", StringArgumentType.word())
+                    .then(Commands.argument("kobling", StringArgumentType.word())
                         .then(Commands.argument("valg", StringArgumentType.word())
                             .executes(c -> MysteryService.answerDeduction(
                                 c.getSource(),
-                                StringArgumentType.getString(c, "deduksjon"),
+                                StringArgumentType.getString(c, "kobling"),
                                 StringArgumentType.getString(c, "valg")))))))
             .then(Commands.literal("hjelp").executes(c -> MysteryService.help(c.getSource())));
 
