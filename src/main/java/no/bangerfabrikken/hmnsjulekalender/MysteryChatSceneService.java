@@ -206,6 +206,10 @@ public final class MysteryChatSceneService {
         return true;
     }
 
+    public static boolean isActive(ServerPlayer player) {
+        return player != null && ACTIVE.containsKey(player.getUUID());
+    }
+
     public static void cancel(ServerPlayer player) {
         if (player != null) ACTIVE.remove(player.getUUID());
     }
