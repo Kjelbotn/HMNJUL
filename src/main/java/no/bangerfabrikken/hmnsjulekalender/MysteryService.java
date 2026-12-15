@@ -341,7 +341,7 @@ public final class MysteryService {
 
         BlockPos pos = placement.displayPosition();
         String method = placement.isBuried()
-            ? "Grav opp akkurat denne dekkblokken med en spade. En personlig cache vises i hullet."
+            ? "Grav opp akkurat denne dekkblokken med en spade. En personlig beviskasse vises i hullet."
             : "Se etter den midlertidige kisten over ankerblokken. Den vises bare i /jul; høyreklikk den.";
         source.sendSuccess(() -> Component.literal(
             "§6§lNESTE SØKEPUNKT §8» §f" + evidence.title()
