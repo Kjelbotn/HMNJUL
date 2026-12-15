@@ -81,6 +81,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_finale_chat");
     private static final ResourceLocation START_QUESTION_CHAT_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_question_chat");
+    private static final ResourceLocation REPLAY_EVIDENCE_CHAT_ACTION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "replay_evidence_chat");
 
     private EasyNpcIntegration() {}
 
@@ -158,6 +160,11 @@ public final class EasyNpcIntegration {
             }
             if (MysteryChatSceneService.startQuestion(player, npcId, topicIndex)) {
                 MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(2));
+            }
+        });
+        ActionRegistry.register(REPLAY_EVIDENCE_CHAT_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player != null && arguments.size() >= 2) {
+                MysteryChatSceneService.startEvidenceReaction(player, arguments.get(0), arguments.get(1));
             }
         });
         ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
@@ -849,9 +856,13 @@ public final class EasyNpcIntegration {
 
         DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
-            "Vi har allerede lagt fram dette dokumentet. " + answerText
-                + " Sammenlign dette med forklaringene fra de andre før du trekker en konklusjon."
-                + "\n\nFor å se hva du bør gjøre videre nå, bruk /jul status.");
+            "Dette dokumentet er allerede registrert. Du kan spille av NPC-ens reaksjon på nytt; replikkene kommer i chat med 4,5 sekunder mellom hver melding.");
+        ActionDataSet replayActions = new ActionDataSet();
+        replayActions.add(new ActionDataEntry(
+            ActionDataType.CUSTOM, REPLAY_EVIDENCE_CHAT_ACTION + " " + npcId + " " + evidenceId));
+        replayActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
+        repeat.setDialogButton(new DialogButtonEntry(
+            "Spill av reaksjonen på nytt", "jul_replay_" + evidenceId, replayActions));
         repeat.setDialogButton(openDialogButton(
             "Tilbake til bevislisten", "jul_evidence", null, null));
         repeat.setDialogButton(new DialogButtonEntry(
