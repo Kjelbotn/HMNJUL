@@ -513,7 +513,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifest · Proxmiozz, skip";
         if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, HQ";
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) return "Sammenlign · Xapham, basen";
-        if (!d.hasEvidence(player, "casino_regnskap")) return "Finn regnskap · NerdOmega, casino";
+        if (!d.hasEvidence(player, "casino_regnskap")) return "Regnskap · NerdOmega, casino";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) return "Vis regnskap · NerdOmega, basen";
         if (!d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) return "Sammenlign · NerdOmega, basen";
         if (!d.hasEvidence(player, "clockwork_note")) return "Finn lappen · HMS HQ, kjelleren";
