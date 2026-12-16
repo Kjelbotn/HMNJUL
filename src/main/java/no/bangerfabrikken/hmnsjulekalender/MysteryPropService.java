@@ -42,6 +42,14 @@ public final class MysteryPropService {
 
     public static int add(net.minecraft.commands.CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Stå i spillet og marker et område med prop-wanden."));
+            return 0;
+        }
+        BlockPos[] selection = MysteryPropWandEvents.selection(player);
+        if (selection != null) {
+            return addRegion(source, player, selection[0], selection[1]);
+        }
+
             source.sendFailure(Component.literal("Stå i spillet og se direkte på blokken du vil bruke som prop."));
             return 0;
         }
@@ -98,6 +106,96 @@ public final class MysteryPropService {
             "§7Props er scenografi: de har lokal klientkollisjon, men ingen serverkollisjon, block entity, "
                 + "inventar eller redstone-funksjon. Ikke bruk dem som gulv eller nødvendige spillmekanismer."), false);
         return 1;
+    }
+
+    private static final int MAX_REGION_BLOCKS = 8192;
+
+    private static int addRegion(net.minecraft.commands.CommandSourceStack source, ServerPlayer player,
+                                 BlockPos first, BlockPos second) {
+        ServerLevel level = player.serverLevel();
+        int minX = Math.min(first.getX(), second.getX());
+        int minY = Math.min(first.getY(), second.getY());
+        int minZ = Math.min(first.getZ(), second.getZ());
+        int maxX = Math.max(first.getX(), second.getX());
+        int maxY = Math.max(first.getY(), second.getY());
+        int maxZ = Math.max(first.getZ(), second.getZ());
+        long volume = (long) (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1);
+        if (volume > MAX_REGION_BLOCKS) {
+            source.sendFailure(Component.literal("Området er for stort (" + volume
+                + " blokker). Maksgrensen er " + MAX_REGION_BLOCKS + ". Marker et mindre område."));
+            return 0;
+        }
+
+        String dimension = level.dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(level);
+        java.util.Map<BlockPos, BlockState> accepted = new java.util.LinkedHashMap<>();
+        int skippedAir = 0, skippedProtected = 0, skippedExisting = 0;
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (!level.hasChunkAt(pos)) {
+                        skippedProtected++;
+                        continue;
+                    }
+                    BlockState state = level.getBlockState(pos);
+                    if (state.isAir()) {
+                        skippedAir++;
+                        continue;
+                    }
+                    if (level.getBlockEntity(pos) != null || !state.getFluidState().isEmpty()
+                        || data.evidencePlacements().values().stream().anyMatch(p ->
+                            p.dimension().equals(dimension)
+                                && (p.anchor().equals(pos) || p.displayPosition().equals(pos)))) {
+                        skippedProtected++;
+                        continue;
+                    }
+                    if (data.mysteryPropsIn(dimension).contains(pos)) {
+                        skippedExisting++;
+                        continue;
+                    }
+                    accepted.put(pos.immutable(), state);
+                }
+            }
+        }
+        if (accepted.isEmpty()) {
+            source.sendFailure(Component.literal("Fant ingen gyldige blokker i markeringen. Ingen endringer ble gjort."));
+            return 0;
+        }
+
+        // Persist every original state before touching the shared world. The existing
+        // recovery journal can then safely finish the operation after an unexpected stop.
+        int recorded = 0;
+        for (var entry : accepted.entrySet()) {
+            BlockState state = entry.getValue();
+            String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            if (data.addMysteryProp(dimension, entry.getKey(), blockId, serializeProperties(state))) {
+                recorded++;
+            }
+        }
+        if (recorded == 0) {
+            source.sendFailure(Component.literal("Ingen blokker kunne registreres."));
+            return 0;
+        }
+        savePersistentData(level);
+        for (BlockPos pos : accepted.keySet()) {
+            if (data.mysteryPropsIn(dimension).contains(pos)) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            }
+        }
+        level.getChunkSource().save(true);
+        refreshAll(source.getServer().getPlayerList().getPlayers());
+        MysteryPropWandEvents.clear(player);
+
+        final int added = recorded;
+        final int air = skippedAir, protectedCount = skippedProtected, existing = skippedExisting;
+        source.sendSuccess(() -> Component.literal("§aRegistrerte §f" + added
+            + " §ablokker som props i området " + minX + " " + minY + " " + minZ
+            + " → " + maxX + " " + maxY + " " + maxZ + "."), false);
+        source.sendSuccess(() -> Component.literal("§7Hoppet over: " + air + " luft, "
+            + protectedCount + " beskyttede/ugyldige og " + existing + " allerede registrerte blokker."), false);
+        source.sendSuccess(() -> Component.literal("§7Props er scenografi uten serverkollisjon, block entities, inventar eller redstone-funksjon."), false);
+        return added;
     }
 
     public static int remove(net.minecraft.commands.CommandSourceStack source) {
