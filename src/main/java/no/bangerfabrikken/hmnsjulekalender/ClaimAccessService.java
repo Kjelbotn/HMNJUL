@@ -216,13 +216,20 @@ public final class ClaimAccessService {
         return VirtualEvidenceService.findBuriedEvidenceNear(player, pos) != null;
     }
 
-    /** Prevent buckets, flint-and-steel, food and other held-item actions while investigating. */
+    /**
+     * Prevent buckets, flint-and-steel, food and other held-item actions while investigating.
+     * Written evidence books are explicitly allowed so players can read documents they collect.
+     */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-        if (event.getEntity() instanceof ServerPlayer player && JulModeService.isActive(player)) {
-            event.setCanceled(true);
-            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
-        }
+        if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
+
+        // Evidence is delivered as a normal Written Book. Cancelling RightClickItem for
+        // every item also cancels Minecraft's book-open action, making collected clues unreadable.
+        if (player.getItemInHand(event.getHand()).is(Items.WRITTEN_BOOK)) return;
+
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
     }
 
     private static boolean isBoundMysteryNpc(Entity entity) {
