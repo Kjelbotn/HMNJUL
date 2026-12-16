@@ -51,6 +51,8 @@ public final class EasyNpcIntegration {
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "jul_active");
     private static final ResourceLocation CHAPTER_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
+    private static final ResourceLocation QUESTION_TOPIC_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "question_topic_unlocked");
     private static final ResourceLocation PRESENTABLE_EVIDENCE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_can_be_presented");
     private static final ResourceLocation PRESENTED_EVIDENCE_CONDITION =
@@ -80,6 +82,16 @@ public final class EasyNpcIntegration {
         ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && isNpcUnlocked(player, condition.customData()));
+        ConditionRegistry.register(QUESTION_TOPIC_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] topic = condition.customData().split(":", 2);
+            if (topic.length != 2) return false;
+            try {
+                return isQuestionUnlocked(player, topic[0], Integer.parseInt(topic[1]));
+            } catch (NumberFormatException ignored) {
+                return false;
+            }
+        });
         ConditionRegistry.register(PRESENTABLE_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
             String[] pair = condition.customData().split(":", 2);
@@ -590,16 +602,52 @@ public final class EasyNpcIntegration {
     }
 
     public static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
+        if (player == null || !JulModeService.isActive(player)) return false;
         int chapter = chapterFor(player);
         // chapterFor() returns the chapter whose requirements are still in progress.
-        // NPCs must therefore unlock at the START of the chapter that needs them,
-        // not after that chapter has already been completed.
+        // NPCs therefore unlock at the START of the chapter that needs them.
         return switch (npcId) {
             case "proximozz", "nerdomega" -> chapter >= 1;
             case "lfpsas" -> chapter >= 2;
             case "xapham" -> chapter >= 3;
             case "hms" -> chapter >= 6;
-            default -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * Question topics are gated by the discoveries that make them meaningful.
+     * A chapter unlock alone must never expose explanations for clues the player
+     * has not found yet. Keep these rules in one place for both menu visibility
+     * and the server-side action guard.
+     */
+    public static boolean isQuestionUnlocked(ServerPlayer player, String npcId, int topicIndex) {
+        if (player == null || !JulModeService.isActive(player) || !isNpcUnlocked(player, npcId)) return false;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        return switch (npcId + ":" + topicIndex) {
+            case "proximozz:0", "proximozz:2" ->
+                data.hasEvidence(player, "cell_report");
+            case "proximozz:1" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+            case "nerdomega:0" ->
+                data.hasEvidence(player, "hms_logg");
+            case "nerdomega:1" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+            case "nerdomega:2" ->
+                data.hasEvidence(player, "sjopiratskip_manifest")
+                    && data.hasEvidence(player, "casino_regnskap")
+                    && data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap");
+            case "lfpsas:0", "lfpsas:1" ->
+                data.hasEvidence(player, "vitne_notat");
+            case "xapham:0" ->
+                data.hasEvidence(player, "leveranse");
+            case "xapham:1" ->
+                data.hasEvidence(player, "skisse");
+            case "hms:0" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+            case "hms:1" ->
+                data.hasEvidence(player, "operator_ledger");
+            default -> false;
         };
     }
 
@@ -784,8 +832,11 @@ public final class EasyNpcIntegration {
                 ActionDataType.CUSTOM,
                 START_QUESTION_CHAT_ACTION + " " + npcId + " " + i + " " + interviewId));
             questionActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
-            questionMenu.setDialogButton(new DialogButtonEntry(
-                topics[i], "jul_ask_" + npcId + "_" + i, questionActions));
+            DialogButtonEntry questionButton = new DialogButtonEntry(
+                topics[i], "jul_ask_" + npcId + "_" + i, questionActions);
+            questionButton = questionButton.withConditions(Set.of(
+                new ConditionDataEntry(QUESTION_TOPIC_CONDITION).withCustomData(npcId + ":" + i)));
+            questionMenu.setDialogButton(questionButton);
         }
         questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default"));
         questionMenu.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
