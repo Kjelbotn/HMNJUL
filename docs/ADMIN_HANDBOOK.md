@@ -471,3 +471,19 @@ Fremdrift og bevis er lagret per spiller, og markører er designet for å være 
 ---
 
 **Releaseforbehold:** Et grønt GitHub Actions-bygg bekrefter kompilering og pakking av JAR-filen. Det bekrefter ikke en faktisk Minecraft-server-/klienttest, en komplett spillrunde eller samtidighet med flere spillere.
+
+
+## Prop-wand areas (1.0.04)
+
+Administrators can register an entire cuboid of scenery blocks with a wooden hoe:
+
+1. Hold a **Wooden Hoe**.
+2. Left-click the first corner block (corner 1).
+3. Right-click the opposite corner block (corner 2).
+4. Run `/jul admin prop add`.
+
+The command registers every eligible non-air block in the inclusive cuboid. The current safety limit is 8,192 blocks per operation. Air, existing props, evidence anchor/display blocks, blocks with block entities, and fluid-bearing blocks are skipped. The original block states are journaled before the shared-world blocks are removed. The overlay is shown only to players with active `/jul`.
+
+To start a new selection, left-click another first corner. Use `/jul admin prop list` to inspect registered props. `/jul admin prop remove` still removes one prop at a time by looking directly at it; area-wide removal is not part of this release.
+
+**Important:** props remain visual scenery only. They do not provide server-side collision for NPCs/mobs, inventories, block-entity behavior, working redstone, or functional doors. Do not register functional floors or mechanisms.
