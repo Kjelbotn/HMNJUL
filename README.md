@@ -2,8 +2,12 @@
 
 **Versjon 1.0.03** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
+### 1.0.03
+- Physical mystery props can now use ordinary full-collision block states, including walls and standard bookshelves. Their original state is stored, removed from the shared world and shown only to players in `/jul`.
+- Collected evidence books are recreated from the personal case file whenever a player re-enters `/jul`, so clue documents survive leaving and reopening the investigation.
+
 ### 1.0.02
-- Collected written evidence books can now be opened and read while /jul is active.
+- Collected written evidence books can now be opened and read while `/jul` is active.
 - NPC interview questions unlock only after the player has discovered the relevant evidence; late-story details such as the package, NORDLYS-17 connection and rocket attack remain hidden until their story beats.
 
 Et julekrim-mysterium for FTB: HMN. Spillerne undersøker det tilsynelatende drapet på HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
