@@ -76,32 +76,31 @@ Ikke registrer slike blokker som skjulte props. De skal være en del av verden.
 
 ### B. Skjulte blokkprops
 
-En blokk kan registreres med `/jul admin prop add` bare dersom den:
+En blokk kan registreres med `/jul admin prop add` dersom den:
 
 1. ikke er luft,
 2. ikke har en block entity,
-3. har tom collision shape – spilleren skal kunne gå gjennom den.
+3. ikke er en væskeblokk.
 
-Gode vanilla-blokker å prøve:
+**Vanlige blokker med kollisjon er nå tillatt.** Du kan for eksempel bruke stein, murstein, treplanker, bokhyller, glass, trapper og dekorative veggblokker. Blokkens state-egenskaper – som retning og form – lagres og gjenopprettes når prop-en fjernes.
 
 | Minecraft-blokk | Bruksområde |
 |---|---|
-| Redstone Dust | ledningsspor, små tekniske detaljer |
-| Torch | små lysmarkører |
-| Redstone Torch | teknisk eller mistenkelig lys |
-| Soul Torch | kaldt/blålig lys i kjeller eller laboratorium |
-| Glow Lichen | svakt lys på vegger |
-| Vine | vegetasjon og skjuling |
-| Short Grass | små detaljer utendørs |
-| Fern | vegetasjon |
-| Dead Bush | tørr eller forlatt dekor |
-| Små blomster | hage og vintermiljø |
+| Stone Bricks / Deepslate Bricks | vegger, søyler og bygningsdetaljer |
+| Oak Planks / Dark Oak Planks | vegger, gulv-look og panel |
+| Bookshelf / Chiseled Bookshelf | bokhyller og arkiv |
+| Glass / Tinted Glass | vinduer og glassvegger |
+| Stairs / Slabs / Walls | møbler, kanter og rominndeling |
+| Lantern / Candle | lys og stemning |
+| Redstone Dust / Torch / Repeater | teknisk scenografi |
 
-Blokkene må fortsatt bestå moddens kontroll av kollisjon og block entity. Kommandoen gir feilmelding dersom blokken ikke kan brukes.
+**Block entities støttes ikke.** Ikke bruk chest, barrel, furnace, sign, banner, lectern eller andre blokker som trenger en block entity. Væskeblokker støttes heller ikke. Enkle blokkmodeller uten block entity fungerer best.
 
-**Ikke prøv å skjule** chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fences, stairs eller andre blokker med kollisjon/block entity. De kan stå permanent i byggverket, men kan ikke brukes som skjulte blokkprops.
+En fysisk prop er scenografi, ikke en funksjonell verdensblokk: den har ingen server-side block entity, inventar, redstone-funksjon eller kollisjon for serverstyrte mobs/NPC-er. Spilleren ser blokkmodellen og får lokal kollisjon i klienten når `/jul` er aktivt. Ikke bruk props som gulv, plattformer, trapper spillerne må gå på, fungerende dører eller nødvendige redstone-mekanismer.
 
-En **bell-item** kan brukes som utstyrsrekvisitt på en Easy NPC. Det er den plasserte bell-blokken som ikke kan registreres som skjult blokkprop.
+Når du registrerer en blokk, lagrer modden original blokk/state og fjerner selve blokken fra den delte serververdenen. Spillere uten aktiv `/jul` ser luft på stedet; spillere i mysteriet får en personlig blokk-overlay. Når prop-en fjernes, gjenopprettes den opprinnelige blokken.
+
+En **bell-item** kan brukes som utstyrsrekvisitt på en Easy NPC. Den plasserte bell-blokken kan også brukes som visuell prop dersom den ikke har block entity og ikke er en væskeblokk.
 
 ### C. Easy NPC-rekvisitter
 
@@ -198,7 +197,7 @@ For å fjerne registreringen: se på blokken mens du er i `/jul`, og bruk:
 /jul admin prop list
 ```
 
-Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den ekte blokktilstanden til spillere i mysteriet. Synligheten synkroniseres på nytt ved chunkoppdatering.
+Når en prop registreres, lagres original blokk og alle state-egenskaper før den virkelige blokken fjernes fra den delte verdenen. Modden sender deretter en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den lagrede blokkmodellen til spillere i mysteriet. Ved fjerning gjenopprettes originalblokken. Synligheten synkroniseres på nytt ved chunkoppdatering.
 
 ## 8. Plasser de 10 obligatoriske hovedbevisene
 
