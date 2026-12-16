@@ -88,7 +88,7 @@ En blokk kan registreres med `/jul admin prop add` dersom den:
 |---|---|
 | Stone Bricks / Deepslate Bricks | vegger, søyler og bygningsdetaljer |
 | Oak Planks / Dark Oak Planks | vegger, gulv-look og panel |
-| Bookshelf / Chiseled Bookshelf | bokhyller og arkiv |
+| Bookshelf | bokhyller og arkiv |
 | Glass / Tinted Glass | vinduer og glassvegger |
 | Stairs / Slabs / Walls | møbler, kanter og rominndeling |
 | Lantern / Candle | lys og stemning |
