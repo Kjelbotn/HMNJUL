@@ -151,8 +151,8 @@ public final class MysterySavedData extends SavedData {
     }
 
     /**
-     * Legacy-compatible progress mirror. Chapters are evidence-driven and may all be
-     * completed in one session; the finale date is enforced separately by MysteryService.
+     * Legacy-compatible progress mirror. Chapters are evidence-driven and can all be
+     * completed in one session. There is no calendar-date gate for the finale.
      */
 
 
