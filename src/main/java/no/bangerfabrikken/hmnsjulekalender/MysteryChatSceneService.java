@@ -139,9 +139,14 @@ public final class MysteryChatSceneService {
         }
         List<String> lines = switch (npcId + ":" + topicIndex) {
             case "proximozz:0" -> List.of(
-                "§8[PROXMIOZZ] §fKlagen fra celle to? Jeg fikk en muntlig beskjed.",
-                "§8[PROXMIOZZ] §fIngen signerte returen. Jeg visste HMS gikk for langt.",
-                "§8[PROXMIOZZ] §fJeg lot klagen dø. Det var korrupsjon.");
+                "§8[PROXMIOZZ] §fKlagen fra celle to? Jeg fikk en muntlig beskjed om å lukke den.",
+                "§8[PROXMIOZZ] §fIkke spør hvem som ga beskjeden. Jeg vet hvordan det høres ut.",
+                "§8[PROXMIOZZ] §fNerdOmega hadde dokumentert teleporteringer og inspeksjoner uten samtykke.",
+                "§8[PROXMIOZZ] §fJeg sendte ikke noen for å kontrollere loggene. Jeg lot saken ligge.",
+                "§8[PROXMIOZZ] §fHMS var nyttig for administrasjonen. Det var slik jeg forsvarte det.",
+                "§8[PROXMIOZZ] §fJeg visste at han gikk for langt, men jeg likte å ha ham på min side.",
+                "§8[PROXMIOZZ] §fDet var ikke en misforståelse. Jeg begravde klagen.",
+                "§8[PROXMIOZZ] §fMen jeg var ikke i stand til å gjøre noe med åstedet. Sjekk tidslinjen.");
             case "proximozz:1" -> List.of(
                 "§8[PROXMIOZZ] §fRakettene? Ja, jeg skjøt mot HMS HQ.",
                 "§8[PROXMIOZZ] §fJeg kalte det en demo etter inspeksjonen.",
@@ -152,8 +157,13 @@ public final class MysteryChatSceneService {
                 "§8[PROXMIOZZ] §fVi vet ikke hvem som bar nøkkelen.");
             case "nerdomega:0" -> List.of(
                 "§8[NERDOMEGA] §fFakta først. Klagen, loggen og pakken er ekte.",
-                "§8[NERDOMEGA] §fResten er teorier.",
-                "§8[NERDOMEGA] §fJeg har tatt feil før. Ikke gjør et spor om til en dom.");
+                "§8[NERDOMEGA] §fJeg har brukt altfor lang tid på å bli kalt paranoid.",
+                "§8[NERDOMEGA] §fNoen ganger hadde jeg rett. Andre ganger koblet jeg sammen ting som ikke hang sammen.",
+                "§8[NERDOMEGA] §fHMS åpnet kistene mine og teleporterte meg til inspeksjoner uten forklaring.",
+                "§8[NERDOMEGA] §fJeg klagde. Proxmiozz lukket saken. Det kan vi bevise.",
+                "§8[NERDOMEGA] §fDet betyr ikke at Proxmiozz var på kontoret da HMS forsvant.",
+                "§8[NERDOMEGA] §fIkke gjør samme feilen som de gjorde med meg: bestem deg før du har sett alt.",
+                "§8[NERDOMEGA] §fVi trenger tidslinjen, ikke bare en skurk.");
             case "nerdomega:1" -> List.of(
                 "§8[NERDOMEGA] §fHMS teleporterte meg inn og åpnet kistene uten grunn.",
                 "§8[NERDOMEGA] §fJeg klaget. Saken forsvant.",
@@ -163,24 +173,40 @@ public final class MysteryChatSceneService {
                 "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn.",
                 "§8[NERDOMEGA] §fDet er ingen tilståelse.");
             case "lfpsas:0" -> List.of(
-                "§8[LFPSAS] §fJeg så lys ved servicegangen.",
-                "§8[LFPSAS] §fEt klikk. En skikkelse i snøen.",
-                "§8[LFPSAS] §fJeg så ikke ansiktet. Det kan ha vært en person – eller en figur.");
+                "§8[LFPSAS] §fJeg var på vei hjem fra drivhuset da lyset kom fra servicegangen.",
+                "§8[LFPSAS] §fDet var blåhvitt, nesten som en lampe som prøvde å starte.",
+                "§8[LFPSAS] §fSå hørte jeg et lite metallisk klikk. Jeg stoppet opp.",
+                "§8[LFPSAS] §fEn skikkelse sto ved døra. Jeg kunne ikke se ansiktet gjennom snøen.",
+                "§8[LFPSAS] §fJeg vil ikke gjette på hvem det var. Det ville ikke være rettferdig.",
+                "§8[LFPSAS] §fDet rare var at skyggen ikke beveget seg da lyset blinket.",
+                "§8[LFPSAS] §fKanskje jeg så feil. Kanskje det var en figur.",
+                "§8[LFPSAS] §fMen klikket var ekte. Sjekk låsen og tidsnotatet.");
             case "lfpsas:1" -> List.of(
                 "§8[LFPSAS] §fJeg er ikke sikker på tidspunktet.",
                 "§8[LFPSAS] §fKlokken viste feil etter et strømblink.",
                 "§8[LFPSAS] §fJeg husker lyset bedre enn tiden. Notatet er ingen fasit.");
             case "xapham:0" -> List.of(
-                "§8[XAPHAM] §fJeg stolte på den interne kontoen.",
-                "§8[XAPHAM] §fJeg flyttet pakken. Jeg åpnet den ikke.",
-                "§8[XAPHAM] §fJeg burde kontrollert avsenderen.");
+                "§8[XAPHAM] §fJeg stolte på den interne kontoen. Den hadde riktig tilgangsnivå.",
+                "§8[XAPHAM] §fMeldingen ba meg flytte en forseglet pakke gjennom servicegangen.",
+                "§8[XAPHAM] §fJeg kontrollerte vekten og kvitterte. Jeg åpnet aldri pakken.",
+                "§8[XAPHAM] §fDet var en rutinejobb. Jeg hadde gjort lignende leveranser før.",
+                "§8[XAPHAM] §fMen avsenderfeltet var tomt da jeg så på kopien i ettertid.",
+                "§8[XAPHAM] §fJeg burde ha stoppet alt og varslet noen.",
+                "§8[XAPHAM] §fJeg var redd for å miste jobben hvis jeg innrømmet at jeg hadde gjort en feil.",
+                "§8[XAPHAM] §fNå vil jeg heller fortelle sannheten. Sammenlign kvitteringen med manifestet.");
             case "xapham:1" -> List.of(
                 "§8[XAPHAM] §fDen røde ruta ble lagt til etter originalskissen.",
                 "§8[XAPHAM] §fJeg kan vise forskjellen.",
                 "§8[XAPHAM] §fFilhistorikken avslører ikke hvem som endret den.");
             case "hms:0" -> List.of(
-                "§8[ROCKTHATCLOCK] §fInspeksjonene var nødvendige. Reglene måtte håndheves.",
-                "§8[ROCKTHATCLOCK] §fHMS var hard. Serveren trengte kontroll.");
+                "§8[ROCKTHATCLOCK] §fDu vil vite hvorfor HMS håndhevet reglene så hardt.",
+                "§8[ROCKTHATCLOCK] §fServeren hadde hundrevis av spillere og ingen tålmodighet for kaos.",
+                "§8[ROCKTHATCLOCK] §fInspeksjonene var nødvendige. Rettigheter må bety noe.",
+                "§8[ROCKTHATCLOCK] §fNerdOmega kalte det maktmisbruk. Han likte aldri å bli kontrollert.",
+                "§8[ROCKTHATCLOCK] §fDet fantes klager, ja. Det fantes også folk som brøt reglene.",
+                "§8[ROCKTHATCLOCK] §fJeg mener fortsatt at systemet trengte tydelig ledelse.",
+                "§8[ROCKTHATCLOCK] §fDu kan kalle det kaldt. Jeg kaller det ansvar.",
+                "§8[ROCKTHATCLOCK] §fMen ikke forveksle en dårlig leder med en morder.");
             case "hms:1" -> List.of(
                 "§8[ROCKTHATCLOCK] §fGamle nøkler kan overleve en profiloverføring.",
                 "§8[ROCKTHATCLOCK] §fDet beviser ikke hvem som brukte nøkkelen.",
