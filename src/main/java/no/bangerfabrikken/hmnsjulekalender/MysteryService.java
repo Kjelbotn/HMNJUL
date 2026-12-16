@@ -1,5 +1,6 @@
 package no.bangerfabrikken.hmnsjulekalender;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Comparator;
 import java.util.Locale;
@@ -20,21 +21,25 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Player-facing mystery commands and administrator tools. */
 public final class MysteryService {
     private static final String CANONICAL_SOLUTION = "RockThatClock";
     private static final String DEFAULT_FINALE_TEXT =
-        "RockThatClock drepte HMS. Det var ikke en metafor, en profiloverføring eller et administrativt triks: HMS døde den natten. "
-            + "RockThatClock var mannen bak HMS-identiteten, og han tok livet av den personen som kunne avsløre hva han hadde gjort. "
-            + "I årevis hadde HMS brukt administratorrettighetene som privat politi og personlig hevn. Han teleporterte spillere inn til inspeksjoner uten gyldig grunnlag, gikk gjennom baser og inventar, truet med å stenge tilganger og brukte uklare regler som våpen mot dem han mislikte. "
-            + "NerdOmega ble utsatt for gjentatte ugyldige inspeksjoner. Han ble kalt paranoid fordi han dokumenterte dem, men kjernen i anklagene hans var sann. HMS hadde også presset LFPSAS, brukt Xaphams tekniske arbeid uten ordentlig godkjenning og sørget for at klager forsvant i systemet. "
-            + "Da en uavhengig gjennomgang av gamle admin- og inspeksjonslogger nærmet seg, skjønte HMS at han kunne miste makten og bli avslørt. RockThatClock valgte å løse problemet ved å drepe HMS – og deretter skjule sin egen forbindelse til ham. "
-            + "Han arrangerte åstedet, brukte stedfortrederfiguren til å skape et falskt inntrykk av dødsfallet og manipulerte tidslinjen med den stoppede veggklokken. NORDLYS-17-forsendelsen flyttet bort gjenstander og dokumenter som kunne knytte ham til HMS. Xapham ble brukt som uvitende mellomledd. "
-            + "Nøkkel 04-17, R.K.-merkingen og operatørprotokollen viser forbindelsen mellom HMS-systemet og den nye identiteten. De beviser ikke drapet hver for seg; det er helheten, tidslinjen og RockThatClocks egne motsigelser som feller ham. "
-            + "Proxmiozz visste at HMS misbrukte makten, men lot det fortsette fordi det var enklere – og fordi han selv brukte politimakten til å true, dekke over og rydde opp etter egne handlinger. Rakettene mot HMS HQ var ikke en uskyldig inspeksjon. "
-            + "NerdOmega hadde rett om korrupsjonen, men ikke alle teoriene hans var riktige. LFPSAS sin observasjon hjalp med å avgrense hendelsesforløpet uten at hun kunne identifisere noen. Xapham leverte den tekniske forbindelsen han først ikke våget å stå for. "
-            + "I den siste konfrontasjonen innrømmer RockThatClock at han drepte HMS. Han ber ikke om tilgivelse. Han mener HMS måtte stoppes, men mener fortsatt at måten HMS styrte serveren på var nødvendig. Han drepte mannen – ikke ideologien. Og han forsøkte å beholde begge deler: makten og retten til å bestemme hvem som fortjente den.";
+        "RockThatClock var HMS. Det fantes ikke en annen person som hadde vært den virkelige HMS; navnet, rettighetene og kontrollsystemet tilhørte RockThatClock. "
+            + "Kroppen spillerne fant på kontoret var en stedfortrederfigur, plassert for å få det til å se ut som om HMS var blitt drept av en ukjent gjerningsperson. "
+            + "Da RockThatClock avsluttet HMS-identiteten og tok i bruk navnet sitt, iscenesatte han et drap som skulle skjule at han selv hadde vært mannen bak systemet. "
+            + "I årevis misbrukte han administratorrettighetene: han teleporterte spillere inn til inspeksjoner uten gyldig grunnlag, åpnet baser og inventar, truet med å fjerne tilganger og brukte uklare regler selektivt. Klager ble begravd. "
+            + "NerdOmega ble utsatt for reelle, ugyldige inspeksjoner. Kjernen i anklagene hans var sann, selv om flere av teoriene hans gikk lenger enn bevisene. "
+            + "Proxmiozz visste at HMS misbrukte makten, men lot det fortsette. Han lukket klager og skjulte egne handlinger, inkludert rakettangrepet mot HMS HQ. Det gjør ham korrupt, men ikke til morderen. "
+            + "LFPSAS så lys og en skikkelse, men ikke et ansikt. Hun kunne ikke identifisere noen; observasjonen hennes hjalp spillerne med å forstå at åstedet og tidspunktet ikke stemte. "
+            + "Xapham flyttet en forseglet pakke etter en beskjed uten å kjenne innholdet. Vekten, den blå tauenden, manifestet og NORDLYS-17 viser at pakken ble brukt til å flytte HMS-navneplaten og den gamle operatørnøkkelen. "
+            + "Casinoets delbetalinger viser at transporten ble holdt utenfor vanlig protokoll. R.K. er ikke et navn alene. Klokkekretsen forklarer hvordan veggklokken kunne stanses mens serverloggen fortsatte. "
+            + "Operatørprotokollen binder HMS-profilen, nøkkel 04-17 og R.K.-merkingen til samme tilgangshistorikk. Profiloverføringen skjedde før den varslede gjennomgangen av gamle inspeksjoner var signert. "
+            + "RockThatClock iscenesatte den falske døden for å få spillerne til å lete etter en fremmed morder, mens han selv beholdt kontrollen og skjulte sporene etter HMS-identiteten. "
+            + "I finalen innrømmer han: «Jeg drepte HMS.» Han mener at han måtte drepe identiteten han selv hadde bygget for å beskytte makten den ga ham. Han angrer ikke og forsvarer fortsatt autoritær kontroll. "
+            + "HMS er borte som navn. Men systemet og ideologien han bygde, forsøkte RockThatClock å ta med seg videre.";
 
     private record EvidenceLink(
         String id, String first, String second, String title, String question,
@@ -93,7 +98,7 @@ public final class MysteryService {
             VirtualEvidenceService.sync(player, true);
             source.sendSuccess(() -> Component.literal(
                 "§c§lJULEMYSTERIET: HVEM DREPTE HMS?\n"
-                    + "§fHMS er funnet død på kontoret sitt. Finn ut hva som skjedde.\n"
+                    + "§fHMS ser ut til å være funnet død på kontoret. Finn ut hva som skjedde.\n"
                     + "§eStart ved åstedet i fjerde etasje på HMS HQ.\n"
                     + "§7Skriv /jul luke for oppgaven eller /jul hjelp for kommandoer."),
                 false);
@@ -338,8 +343,8 @@ public final class MysteryService {
 
         BlockPos pos = placement.displayPosition();
         String method = placement.isBuried()
-            ? "Grav opp akkurat denne dekkblokken med en spade. En personlig cache vises i hullet."
-            : "Se etter den midlertidige kisten over ankerblokken. Den vises bare i /jul; høyreklikk den.";
+            ? "Grav opp akkurat denne dekkblokken med en spade. En personlig beviskasse vises i hullet."
+            : "Se etter den midlertidige beviskassen over ankerblokken. Den vises bare i /jul; høyreklikk den.";
         source.sendSuccess(() -> Component.literal(
             "§6§lNESTE SØKEPUNKT §8» §f" + evidence.title()
                 + "\n§7Sted: §f" + evidence.location()
@@ -477,9 +482,9 @@ public final class MysteryService {
         }
         source.sendSuccess(() -> Component.literal(
             "§7For §fsurface§7: se på en solid støtteblokk med luft rett over og bruk §f/jul admin evidence place <id> surface§7. "
-                + "En midlertidig kiste vises over støtten for spillere som har låst opp sporet. "
+                + "En midlertidig beviskasse vises over støtten for spillere som har låst opp sporet. "
                 + "For §fburied§7: se på en egnet jord-/sand-/snøblokk og bruk §f/jul admin evidence place <id> buried§7. "
-                + "Spilleren graver opp akkurat denne blokken med spade; en personlig kiste vises i hullet. Ingen permanent beviskiste eller item frame plasseres."),
+                + "Spilleren graver opp akkurat denne blokken med spade; en personlig beviskasse vises i hullet. Ingen permanent beviskasse eller item frame plasseres."),
             false);
         return 1;
     }
@@ -534,8 +539,32 @@ public final class MysteryService {
     }
 
     /** Audits missing and invalid clue placements before a player reaches them. */
+    private static int pruneInvalidDoorRegistrations(MysterySavedData data,
+        net.minecraft.server.MinecraftServer server) {
+        int removed = 0;
+        for (ServerLevel level : server.getAllLevels()) {
+            String dimension = level.dimension().location().toString();
+            for (BlockPos pos : data.mysteryDoorsIn(dimension)) {
+                // Only inspect loaded chunks. An unloaded door must not be mistaken for air.
+                if (!level.hasChunkAt(pos)) continue;
+                BlockState state = level.getBlockState(pos);
+                if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS)
+                    || state.is(BlockTags.FENCE_GATES))) {
+                    if (data.removeMysteryDoor(dimension, pos)) removed++;
+                }
+            }
+        }
+        return removed;
+    }
+
     public static int adminSetupCheck(CommandSourceStack source) {
         MysterySavedData data = MysterySavedData.get(source.getLevel());
+        int staleDoorRegistrations = pruneInvalidDoorRegistrations(data, source.getServer());
+        if (staleDoorRegistrations > 0) {
+            final int cleaned = staleDoorRegistrations;
+            source.sendSuccess(() -> Component.literal(
+                "§eRyddet " + cleaned + " gamle dørregistreringer som ikke lenger peker på dører."), false);
+        }
         List<EvidenceCatalog.Evidence> mainEvidence = EvidenceCatalog.storyEvidence();
         int valid = 0;
         int invalid = 0;
@@ -580,6 +609,10 @@ public final class MysteryService {
         final int boundNpcCount = boundCount;
         source.sendSuccess(() -> Component.literal("§6NPC-er bundet: §f" + boundNpcCount + "§7/§f5"), false);
 
+        boolean hmsBodyBound = EasyNpcIntegration.hasBoundHmsBody(source.getServer().getAllLevels());
+        source.sendSuccess(() -> Component.literal((hmsBodyBound ? "§a[OK] " : "§c[MANGLER] ")
+            + "§fHMS-stedfortrederfigur" + (hmsBodyBound ? " §8– bundet" : " §8– bind en Easy NPC med navnet HMS")), false);
+
         String[] routeScenes = {
             "proxmiozz_office", "nerdomega_bunker", "lfpsas_garden",
             "xapham_serverroom", "rockthatclock_fourth_floor"
@@ -605,14 +638,15 @@ public final class MysteryService {
         source.sendSuccess(() -> Component.literal("§6Registrerte dører/porter: §f" + data.mysteryDoorCount()
             + " §8| §7VIKTIG: Spillere i /jul kan bare åpne registrerte dører/falluker/porter. Registrer alle som trengs i historien med §f/jul admin door add§7, også uten NPC-ruter."), false);
         source.sendSuccess(() -> Component.literal("§7Bruk §f/jul admin evidence list §7for alle funn og §f/jul admin guide §7for full oppsettsrekkefølge."), false);
-        return validCount == mainEvidence.size() && invalidCount == 0 && boundNpcCount == requiredNpcs.size() ? 1 : 0;
+        return validCount == mainEvidence.size() && invalidCount == 0
+            && boundNpcCount == requiredNpcs.size() && hmsBodyBound ? 1 : 0;
     }
 
     /** Prints the recommended administrator setup sequence and route IDs. */
     public static int adminSetupGuide(CommandSourceStack source) {
         source.sendSuccess(() -> Component.literal("§6§lENKEL OPPSKRIFT – HVEM DREPTE HMS?\n"
             + "§eOBLIGATORISK – 4 STEG\n"
-            + "§e1. §fOpprett og bind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f.\n"
+            + "§e1. §fBind de fem samtale-NPC-ene med §7/jul admin npc bind-nearest§f. Bind også HMS-stedfortrederfiguren med §7/jul admin npc bind <targets>§f.\n"
             + "§e2. §fPlasser de ti obligatoriske kjernebevisene som virtuelle funn. Se på en støtteblokk og bruk §7/jul admin evidence place <id> surface§f, eller velg en egnet jord-/sandblokk for §7buried§f. Ingen permanente item frames eller beviskister skal brukes.\n"
             + "§e3. §fBygg scenedekor av gjennomtrengelige Minecraft-blokker og registrer dem med §7/jul admin prop add§f. Bind stille Easy NPC-modeller med §7/jul admin npc bind-prop <targets>§f.\n"
             + "§e4. §fKjør §7/jul admin setup§f og test hele historien med en vanlig spillerkonto før arrangementet.\n\n"
@@ -622,7 +656,7 @@ public final class MysteryService {
             + "§6FASITEN\n"
             + "§7Løsningen er konfigurert privat. §f/jul admin fasit§7 viser status. §f/jul admin fasit reveal§7 publiserer fasiten når etterforskningen er ferdig.\n"
             + "§8Scene-ID-er for NPC-ruter: proxmiozz_office, nerdomega_bunker, lfpsas_garden, xapham_serverroom, rockthatclock_fourth_floor\n"
-            + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke kister. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
+            + "§8Viktig: bevis vises som midlertidige, spiller-spesifikke beviskasser. Props skjules for alle som ikke er i /jul. Registrer bare props uten kollisjon og uten block entity."), false);
         source.sendSuccess(() -> Component.literal("§6§lDE TI OBLIGATORISKE KJERNEBEVISENE"), false);
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             source.sendSuccess(() -> Component.literal("§f" + evidence.id() + " §8– §7" + evidence.title()
@@ -639,7 +673,7 @@ public final class MysteryService {
 
     /**
      * Registers a clue anchor. Both surface and buried clues use temporary, player-specific
-     * chest block overlays; no permanent item frame or chest is placed in the world.
+     * barrel-model evidence overlays; no permanent item frame or block is placed in the world.
      */
     public static int adminPlaceEvidence(CommandSourceStack source, String id, String requestedMode) {
         String mode = requestedMode == null ? "surface" : requestedMode.toLowerCase(Locale.ROOT);
@@ -676,7 +710,7 @@ public final class MysteryService {
                 || !level.getBlockState(marker).isAir()) {
                 source.sendFailure(Component.literal(
                     "§cFor surface: se på en eksisterende støtteblokk med luft rett over. "
-                        + "Den virtuelle funnkisten vises i luftblokken over støtten."));
+                        + "Den virtuelle beviskassen vises i luftblokken over støtten."));
                 return 0;
             }
         } else {
@@ -715,8 +749,8 @@ public final class MysteryService {
         VirtualEvidenceService.refreshAll(source.getServer().getPlayerList().getPlayers());
 
         String description = mode.equals("buried")
-            ? "Spilleren må grave opp akkurat denne dekkblokken med spade. En virtuell kiste vises i hullet bare for den spilleren."
-            : "En virtuell kiste vises i luftblokken over støtten når sporet er låst opp. Den finnes bare for spillere i /jul.";
+            ? "Spilleren må grave opp akkurat denne dekkblokken med spade. En virtuell beviskasse vises i hullet bare for den spilleren."
+            : "En virtuell beviskasse vises i luftblokken over støtten når sporet er låst opp. Den finnes bare for spillere i /jul.";
         source.sendSuccess(() -> Component.literal(
             "§aPlasserte §f" + evidence.title() + " §7(" + id + ") ved §f"
                 + anchor.getX() + " " + anchor.getY() + " " + anchor.getZ()
@@ -820,9 +854,13 @@ public final class MysteryService {
         }
         report.append("\n§e§lHVA MANGLER?\n");
         if (EasyNpcIntegration.isInvestigationComplete(player)) {
-            report.append("§aKjernebevisene og de fem sentrale sammenhengene er på plass.\n")
-                .append("§fDu kan nå levere en begrunnet teori med §e/jul teori RockThatClock <begrunnelse>§f. ")
-                .append("Fasiten blir ikke avslørt før finalen.");
+            report.append("§aKjernebevisene og de fem sentrale sammenhengene er på plass.\n");
+            if (d.isFinaleRevealed()) {
+                report.append("§fFasiten er allerede avslørt. Lever teorien din med §e/jul teori <mistenkt> <begrunnelse>§f for å få den vurdert.");
+            } else {
+                report.append("§fLever din egen teori med §e/jul teori <mistenkt> <begrunnelse>§f. ")
+                    .append("Velg selv hvem du tror står bak. Fasiten kommer først i finalen.");
+            }
         } else {
             report.append("§7Neste konkrete handling: §f").append(EasyNpcIntegration.objectiveFor(player));
             report.append("\n§7Bruk §f/jul koordinater §7for neste søkepunkt.");
@@ -834,8 +872,13 @@ public final class MysteryService {
 
     private static void appendEvidenceState(StringBuilder report, MysterySavedData data,
         ServerPlayer player, String id, String description) {
-        report.append(data.hasEvidence(player,id) ? "§a✓ " : "§8○ ")
-            .append("§f").append(id).append(" §8– §7").append(description).append("\n");
+        String title = EvidenceCatalog.get(id).map(EvidenceCatalog.Evidence::title).orElse(id);
+        if (data.hasEvidence(player, id)) {
+            report.append("§a✓ §f").append(title).append(" §8– §7").append(description).append("\n");
+        } else {
+            // Keep unrecovered clue details out of the case file so it does not spoil later chapters.
+            report.append("§8○ §f").append(title).append(" §8– §7Ikke funnet ennå.\n");
+        }
     }
 
     public static int showTheory(CommandSourceStack source) {
@@ -995,8 +1038,20 @@ public final class MysteryService {
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         String dimension = player.serverLevel().dimension().location().toString();
+        List<BlockPos> doorPositions = new ArrayList<>();
+        doorPositions.add(pos);
+        // A vanilla door is two blocks tall. Register/remove only its matching half,
+        // never the air block above or the floor below. Trapdoors and gates use one block.
+        if (state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) {
+            if (player.serverLevel().getBlockState(pos.above()).getBlock() == state.getBlock()) {
+                doorPositions.add(pos.above());
+            }
+            if (player.serverLevel().getBlockState(pos.below()).getBlock() == state.getBlock()) {
+                doorPositions.add(pos.below());
+            }
+        }
         boolean changed = false;
-        for (BlockPos candidate : List.of(pos, pos.above(), pos.below())) {
+        for (BlockPos candidate : doorPositions) {
             if (add) changed |= data.addMysteryDoor(dimension, candidate);
             else changed |= data.removeMysteryDoor(dimension, candidate);
         }

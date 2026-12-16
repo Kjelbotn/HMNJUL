@@ -94,12 +94,14 @@ public final class NPCSceneService {
 
     public static int setStop(net.minecraft.commands.CommandSourceStack source, String sceneId, int index, String instruction) {
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
-        if (instruction.length() > 180) return fail(source, "Instruksjonen kan maks være 180 tegn.");
+        instruction = instruction == null ? "" : instruction.replaceAll("\\s+", " ").strip();
+        final String stopInstruction = instruction;
+        if (instruction.length() > 80) return fail(source, "Instruksjonen kan maks være 80 tegn.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         String storageId = pathStorageId(data, sceneId);
         boolean changed = data.setScenePathInstruction(storageId, index, instruction);
         if (!changed) return fail(source, "Fant ikke punktet. Bruk /jul admin npc path list " + sceneId + ".");
-        source.sendSuccess(() -> Component.literal("§aPunkt " + index + " stopper nå NPC-en. Instruksjon: §f" + instruction), false);
+        source.sendSuccess(() -> Component.literal("§aPunkt " + index + " stopper nå NPC-en. Instruksjon: §f" + stopInstruction), false);
         return 1;
     }
 
@@ -153,12 +155,16 @@ public final class NPCSceneService {
         }
         if (targetLevel == null) return "dimensjonen mangler";
         BlockPos pos = node.blockPos();
-        if (!targetLevel.hasChunkAt(pos) || !targetLevel.hasChunkAt(pos.above())) {
+        if (!targetLevel.hasChunkAt(pos) || !targetLevel.hasChunkAt(pos.above())
+            || !targetLevel.hasChunkAt(pos.below())) {
             return "chunk ikke lastet – reis dit og kjør path list igjen";
         }
         if (!targetLevel.getBlockState(pos).getCollisionShape(targetLevel, pos).isEmpty()
             || !targetLevel.getBlockState(pos.above()).getCollisionShape(targetLevel, pos.above()).isEmpty()) {
             return "blokkert ståplass eller takhøyde";
+        }
+        if (targetLevel.getBlockState(pos.below()).getCollisionShape(targetLevel, pos.below()).isEmpty()) {
+            return "mangler gulv under ståpunktet";
         }
         return null;
     }
@@ -337,11 +343,16 @@ public final class NPCSceneService {
 
         if (npc.blockPosition().distSqr(current.blockPos()) <= ARRIVAL_DISTANCE_SQR) {
             npc.getNavigation().stop();
-            if (!current.instruction().isBlank() && scene.nodeIndex() + 1 < path.size()) {
+            if (!current.instruction().isBlank()) {
                 showBubble(npc, current.instruction());
-                player.displayClientMessage(Component.literal("§e§l" + current.instruction()
-                    + " §7(NPC-en venter til du kommer til neste punkt.)"), false);
-                ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(scene.nodeIndex(), true));
+                if (scene.nodeIndex() + 1 < path.size()) {
+                    player.displayClientMessage(Component.literal("§e§l" + current.instruction()
+                        + " §7(NPC-en venter ved neste punkt.)"), false);
+                    ACTIVE_BY_PLAYER.put(player.getUUID(), scene.advance(scene.nodeIndex(), true));
+                    return;
+                }
+                finish(player, scene, "§6" + npc.getName().getString()
+                    + " §8» §f" + current.instruction());
                 return;
             }
             int nextIndex = scene.nodeIndex() + 1;

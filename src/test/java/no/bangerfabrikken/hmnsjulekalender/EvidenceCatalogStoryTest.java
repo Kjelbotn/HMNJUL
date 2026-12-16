@@ -36,6 +36,56 @@ final class EvidenceCatalogStoryTest {
     }
 
     @Test
+    void onlyTheFinaleCanRevealTheSolution() {
+        assertFalse(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION.revealsSolutionOnCompletion());
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION.revealsSolutionOnCompletion());
+        assertTrue(MysteryChatSceneService.SceneKind.FINALE.revealsSolutionOnCompletion());
+    }
+
+    @Test
+    void onlyCompletedQuestionScenesAreEligibleToRecordAnInterview() {
+        assertFalse(MysteryChatSceneService.SceneKind.EVIDENCE_REACTION
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
+        assertTrue(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion(""));
+        assertFalse(MysteryChatSceneService.SceneKind.QUESTION
+            .recordsInterviewOnCompletion(null));
+        assertFalse(MysteryChatSceneService.SceneKind.FINALE
+            .recordsInterviewOnCompletion("nerdomega_topic_0"));
+    }
+
+    @Test
+    void objectiveHudTextStaysShortAndSingleLine() {
+        String longObjective = "Finn den svært lange og detaljerte forklaringen\n"
+            + "i arkivrommet bak politistasjonen";
+        String fitted = ObjectiveText.fit(longObjective);
+
+        assertTrue(fitted.length() <= 32);
+        assertFalse(fitted.contains("\n"));
+        assertEquals("Finn loggen · HMS HQ, 4. etg.",
+            ObjectiveText.fit("Finn loggen · HMS HQ, 4. etg."));
+        assertEquals("", ObjectiveText.fit(null));
+        assertEquals("", ObjectiveText.fit("   "));
+    }
+
+    @Test
+    void everyRequiredDocumentHasOneCanonicalNpcRecipient() {
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("hms_logg").orElseThrow());
+        assertEquals("proximozz", EvidenceCatalog.recipientNpcId("cell_report").orElseThrow());
+        assertEquals("lfpsas", EvidenceCatalog.recipientNpcId("vitne_notat").orElseThrow());
+        assertEquals("xapham", EvidenceCatalog.recipientNpcId("skisse").orElseThrow());
+        assertEquals("xapham", EvidenceCatalog.recipientNpcId("leveranse").orElseThrow());
+        assertEquals("proximozz", EvidenceCatalog.recipientNpcId("sjopiratskip_manifest").orElseThrow());
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("casino_regnskap").orElseThrow());
+        assertEquals("nerdomega", EvidenceCatalog.recipientNpcId("clockwork_note").orElseThrow());
+        assertEquals("hms", EvidenceCatalog.recipientNpcId("operator_ledger").orElseThrow());
+        assertEquals("hms", EvidenceCatalog.recipientNpcId("melding").orElseThrow());
+        assertTrue(EvidenceCatalog.recipientNpcId("unknown").isEmpty());
+    }
+
+    @Test
     void everyRequiredClueHasPlayerFacingInvestigationGuidance() {
         for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
             assertFalse(evidence.title().isBlank(), evidence.id() + " has no title");

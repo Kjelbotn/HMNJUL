@@ -1,9 +1,9 @@
 # Administratorhandbok – Hvem drepte HMS?
 
-**HMNs Julekalender 1.1.0**  
+**HMNs Julekalender 1.0.01**  
 Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21 · Easy NPC Core 7.22.2
 
-Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg.
+Denne håndboken tar deg fra en ren serverinstallasjon til en ferdig plassert og kontrollert spillverden. Den beskriver de faktiske kommandoene som er registrert i modden. Bygg, NPC-modeller, utstyr og rekvisitter må plasseres manuelt i Minecraft; modden bygger ikke hus eller scenografi for deg. Historien har sju dramatiske akter, men spillet viser seks progresjonskapitler. Se den kanoniske historien for koblingen mellom dem.
 
 > **Viktig:** Ta backup av verden før du setter opp bevis, props eller NPC-er. Gjør først hele oppsettet i en kopi av produksjonsverdenen.
 
@@ -32,7 +32,7 @@ Installer følgende på både server og klienter:
 | Easy NPC Core | 7.22.2 |
 | Easy NPC Config UI | 7.22.2 anbefales |
 | FTB Chunks | Valgfritt |
-| HMNs Julekalender | 1.1.0 eller nyere bygg fra prosjektgrenen |
+| HMNs Julekalender | 1.0.01 eller nyere bygg fra prosjektgrenen |
 
 Start serveren én gang etter installasjon. Kontroller at modden og Easy NPC lastes uten feil før du begynner å plassere innhold.
 
@@ -46,7 +46,7 @@ Her skal spillerne møte det som ser ut som åstedet.
 
 - Plasser HMS-kroppen i HMS sitt kontor, gjerne på gulvet ved skrivebordet.
 - Bruk en papirlapp eller en bok som ren scenografi ved kroppen eller på skrivebordet.
-- Plasser **hms_logg** like ved skrivebordet/åstedet. Dette er et ekte hovedbevis i spillets beviskjede, og skal derfor registreres som en virtuell beviskiste.
+- Plasser **hms_logg** like ved skrivebordet/åstedet. Dette er et ekte hovedbevis i spillets beviskjede, og skal derfor registreres som en virtuell beviskasse.
 - Det låste tekniske rommet med **operator_ledger** kan fortsatt ligge ved fjerde etasje.
 
 ### Kjelleren: klokkemekanismen
@@ -76,32 +76,31 @@ Ikke registrer slike blokker som skjulte props. De skal være en del av verden.
 
 ### B. Skjulte blokkprops
 
-En blokk kan registreres med `/jul admin prop add` bare dersom den:
+En blokk kan registreres med `/jul admin prop add` dersom den:
 
 1. ikke er luft,
 2. ikke har en block entity,
-3. har tom collision shape – spilleren skal kunne gå gjennom den.
+3. ikke er en væskeblokk.
 
-Gode vanilla-blokker å prøve:
+**Vanlige blokker med kollisjon er nå tillatt.** Du kan for eksempel bruke stein, murstein, treplanker, bokhyller, glass, trapper og dekorative veggblokker. Blokkens state-egenskaper – som retning og form – lagres og gjenopprettes når prop-en fjernes.
 
 | Minecraft-blokk | Bruksområde |
 |---|---|
-| Redstone Dust | ledningsspor, små tekniske detaljer |
-| Torch | små lysmarkører |
-| Redstone Torch | teknisk eller mistenkelig lys |
-| Soul Torch | kaldt/blålig lys i kjeller eller laboratorium |
-| Glow Lichen | svakt lys på vegger |
-| Vine | vegetasjon og skjuling |
-| Short Grass | små detaljer utendørs |
-| Fern | vegetasjon |
-| Dead Bush | tørr eller forlatt dekor |
-| Små blomster | hage og vintermiljø |
+| Stone Bricks / Deepslate Bricks | vegger, søyler og bygningsdetaljer |
+| Oak Planks / Dark Oak Planks | vegger, gulv-look og panel |
+| Bookshelf | bokhyller og arkiv |
+| Glass / Tinted Glass | vinduer og glassvegger |
+| Stairs / Slabs / Walls | møbler, kanter og rominndeling |
+| Lantern / Candle | lys og stemning |
+| Redstone Dust / Torch / Repeater | teknisk scenografi |
 
-Blokkene må fortsatt bestå moddens kontroll av kollisjon og block entity. Kommandoen gir feilmelding dersom blokken ikke kan brukes.
+**Block entities støttes ikke.** Ikke bruk chest, barrel, furnace, sign, banner, lectern eller andre blokker som trenger en block entity. Væskeblokker støttes heller ikke. Enkle blokkmodeller uten block entity fungerer best.
 
-**Ikke prøv å skjule** chest, barrel, lectern, furnace, lantern, candle, bell-blokk, iron bars, glass, fences, stairs eller andre blokker med kollisjon/block entity. De kan stå permanent i byggverket, men kan ikke brukes som skjulte blokkprops.
+En fysisk prop er scenografi, ikke en funksjonell verdensblokk: den har ingen server-side block entity, inventar, redstone-funksjon eller kollisjon for serverstyrte mobs/NPC-er. Spilleren ser blokkmodellen og får lokal kollisjon i klienten når `/jul` er aktivt. Ikke bruk props som gulv, plattformer, trapper spillerne må gå på, fungerende dører eller nødvendige redstone-mekanismer.
 
-En **bell-item** kan brukes som utstyrsrekvisitt på en Easy NPC. Det er den plasserte bell-blokken som ikke kan registreres som skjult blokkprop.
+Når du registrerer en blokk, lagrer modden original blokk/state og fjerner selve blokken fra den delte serververdenen. Spillere uten aktiv `/jul` ser luft på stedet; spillere i mysteriet får en personlig blokk-overlay. Når prop-en fjernes, gjenopprettes den opprinnelige blokken.
+
+En **bell-item** kan brukes som utstyrsrekvisitt på en Easy NPC. Den plasserte bell-blokken kan også brukes som visuell prop dersom den ikke har block entity og ikke er en væskeblokk.
 
 ### C. Easy NPC-rekvisitter
 
@@ -158,7 +157,7 @@ Ekstra NPC-kopier er ikke nødvendige. Hvis du vil redusere løping, kan du plas
 3. Gi den gjerne paper eller written_book som synlig rekvisitt, eller legg en papirlapp på skrivebordet.
 4. Bind den med `/jul admin npc bind <targets>`.
 
-Når en Easy NPC med navnet HMS bindes, setter modden automatisk sovende/liggende pose, slår av AI, gjør figuren taus og skjuler den for spillere uten aktiv mysterimodus. HMS-kroppen er **ikke** en samtale-NPC. Ikke bind kroppen som RockThatClock.
+Når en Easy NPC med navnet HMS bindes, setter modden automatisk sovende/liggende pose, slår av AI, gjør figuren taus og skjuler den for spillere uten aktiv mysterimodus. Dette er en **stedfortrederfigur** som skal se ut som åstedets kropp. Den er ikke en separat drept HMS-person: i fasiten avsløres det at RockThatClock var HMS, og at han iscenesatte identitetens død. HMS-figuren er **ikke** en samtale-NPC. Ikke bind den som RockThatClock.
 
 Det virkelige hovedbeviset ved åstedet er den virtuelle bevismarkøren for **hms_logg**. En fysisk papirrekvisitt er bare visuell scenografi og skal ikke erstatte bevismarkøren.
 
@@ -198,31 +197,33 @@ For å fjerne registreringen: se på blokken mens du er i `/jul`, og bruk:
 /jul admin prop list
 ```
 
-Modden endrer ikke den permanente blokken i verden. Den sender en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den ekte blokktilstanden til spillere i mysteriet. Synligheten synkroniseres på nytt ved chunkoppdatering.
+Når en prop registreres, lagres original blokk og alle state-egenskaper før den virkelige blokken fjernes fra den delte verdenen. Modden sender deretter en spiller-spesifikk blokktilstand: luft til spillere uten aktiv `/jul`, og den lagrede blokkmodellen til spillere i mysteriet. Ved fjerning gjenopprettes originalblokken. Synligheten synkroniseres på nytt ved chunkoppdatering.
 
 ## 8. Plasser de 10 obligatoriske hovedbevisene
 
-Den omarbeidede historien bruker **ti obligatoriske hovedbevis**. Eldre bevis-ID-er finnes fortsatt i katalogen av hensyn til bakoverkompatibilitet, men de er valgfrie ekstraspor og skal ikke kreves for å fullføre saken.
+Den omarbeidede historien bruker **nøyaktig ti bevis-ID-er totalt**. Den gamle beviskatalogen og de gamle samleoppdragene er fjernet fra den aktive modden. Det finnes ingen valgfrie ekstraspor eller ekstra bevis-ID-er i denne historien. Bruk bare de ti ID-ene i tabellen nedenfor.
 
-Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige kistemarkører. De vises bare for spillere som har låst opp det aktuelle sporet.
+Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hovedbevis er virtuelle, personlige beviskasser med tønneutseende. De vises bare for spillere som har låst opp det aktuelle sporet.
 
 ### Surface – synlig markør
 
 1. Stå ved funnstedet.
 2. Se på en solid støtteblokk med luft rett over.
 3. Kjør `/jul admin evidence place <id> surface`.
-4. Når spilleren låser opp sporet og kommer nær nok, vises en virtuell kiste i luftblokken over støtten.
+4. Når spilleren låser opp sporet og kommer nær nok, vises en virtuell beviskasse i luftblokken over støtten.
 
 ### Buried – nedgravd markør
 
 1. Se på en egnet dekkblokk.
 2. Kjør `/jul admin evidence place <id> buried`.
 3. Spilleren må grave opp akkurat denne blokken med en spade.
-4. En virtuell kiste vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
+4. En virtuell beviskasse vises på stedet bare for spilleren. Den delte verdensblokken brytes ikke, så andre spillere ser ikke et hull.
 
-### Åpne en personlig beviskiste
+### Åpne en personlig beviskasse
 
 Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book). Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
+
+**Dokumenter og `/jul leave`:** Når spilleren avslutter mysteriet, gjenopprettes inventaret fra før etterforskningen startet. Dokumentbøkene fjernes da fra den midlertidige mysteriebeholdningen, men funnene er lagret i spillerens saksmappe. Neste gang spilleren skriver `/jul`, opprettes alle allerede funnede dokumentbøker på nytt i inventaret. Spilleren trenger ikke finne bevisene om igjen.
 
 Støttede dekkblokker: grass block, dirt, coarse dirt, rooted dirt, podzol, mycelium, sand, red sand, gravel, snow og snow block. Det må være luft rett over dekkblokken. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
 
@@ -338,6 +339,17 @@ Spilleren må starte mysteriet først. Deretter kan spilleren bruke:
 
 Test `/bp` på en vanlig spillerkonto før arrangementet. BlockParty-reiser er ikke en del av hovedmysteriets beviskjede og skal ikke være nødvendige for å fullføre historien.
 
+Setup-kontrollen regner ikke verdenen som klar før alle ti bevisplasseringer, fem samtale-NPC-er og HMS-stedfortrederfiguren er registrert. Besøk områdene med alle NPC-ene før kontrollen; bare innlastede NPC-er kan telles. NPC-ruter og dørregistreringer vises separat fordi de må kontrolleres i den faktiske bygningen.
+
+## Objective-feltet over hotbaren
+
+Når spilleren er i `/jul`, vises én kort **OBJECTIVE**-linje over hotbaren. Den er personlig for hver spiller og oppdateres ved nye bevis, dokumentleveringer og løste beviskoblinger. Den skjules mens en tidsstyrt NPC-scene spiller.
+
+- Hold målet kort: én handling om gangen.
+- Bruk `/jul luke` for full forklaring.
+- Bruk `/jul koordinater` for nøyaktig søkepunkt.
+- Ikke legg lange fortellingsavsnitt i HUD-en.
+
 ## 12. Admin- og spillerkommandoer
 
 ### Spillerkommandoer
@@ -444,10 +456,10 @@ Fremdrift og bevis er lagret per spiller, og markører er designet for å være 
 
 | Problem | Kontroller |
 |---|---|
-| Beviskisten vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
+| Beviskassen vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
 | Buried-bevis kan ikke graves opp | Bruk spade på nøyaktig dekkblokk. Kontroller at blokken er en av de støttede cover-blokkene og at beviset er tilgjengelig for spilleren. |
 | Beviset er synlig for feil spiller | Ikke bruk permanente kister/item frames. Bruk bare bevisplassering via `/jul admin evidence place`. |
-| Blokkprop vises ikke | Kontroller at den er registrert, at blokken har tom kollisjonsform og ingen block entity, og at spilleren har startet `/jul`. |
+| Blokkprop vises ikke | Kontroller at den er registrert, at den ikke har block entity eller væske, at chunken er lastet og at spilleren har startet `/jul`. Husk at props ikke har server-side kollisjon eller redstone-funksjon. |
 | Prop kan ikke fjernes | Start `/jul`, se direkte på prop-blokken og kjør `/jul admin prop remove`. |
 | NPC mangler | Kontroller nøyaktig navn og binding. Last chunken og kjør `/jul admin setup` på nytt. |
 | NPC-dialog mangler | Bind Easy NPC-en på nytt og kontroller at NPC-en ikke har en egen dialog som erstatter moddens startdialog. |
@@ -459,3 +471,19 @@ Fremdrift og bevis er lagret per spiller, og markører er designet for å være 
 ---
 
 **Releaseforbehold:** Et grønt GitHub Actions-bygg bekrefter kompilering og pakking av JAR-filen. Det bekrefter ikke en faktisk Minecraft-server-/klienttest, en komplett spillrunde eller samtidighet med flere spillere.
+
+
+## Prop-wand areas (1.0.04)
+
+Administrators can register an entire cuboid of scenery blocks with a wooden hoe:
+
+1. Hold a **Wooden Hoe**.
+2. Left-click the first corner block (corner 1).
+3. Right-click the opposite corner block (corner 2).
+4. Run `/jul admin prop add`.
+
+The command registers every eligible non-air block in the inclusive cuboid. The current safety limit is 8,192 blocks per operation. Air, existing props, evidence anchor/display blocks, blocks with block entities, and fluid-bearing blocks are skipped. The original block states are journaled before the shared-world blocks are removed. The overlay is shown only to players with active `/jul`.
+
+To start a new selection, left-click another first corner. Use `/jul admin prop list` to inspect registered props. `/jul admin prop remove` still removes one prop at a time by looking directly at it; area-wide removal is not part of this release.
+
+**Important:** props remain visual scenery only. They do not provide server-side collision for NPCs/mobs, inventories, block-entity behavior, working redstone, or functional doors. Do not register functional floors or mechanisms.

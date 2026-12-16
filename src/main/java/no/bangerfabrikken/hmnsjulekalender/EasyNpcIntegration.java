@@ -49,28 +49,16 @@ public final class EasyNpcIntegration {
     public static final String PROP_TAG = "hmns_julekalender_prop";
     private static final ResourceLocation JUL_ACTIVE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "jul_active");
-    private static final ResourceLocation EVIDENCE_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_evidence");
-    private static final ResourceLocation INTERVIEW_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_interview");
-    private static final ResourceLocation UNASKED_INTERVIEW_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "has_not_asked_interview");
     private static final ResourceLocation CHAPTER_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "chapter_unlocked");
+    private static final ResourceLocation QUESTION_TOPIC_CONDITION =
+        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "question_topic_unlocked");
     private static final ResourceLocation PRESENTABLE_EVIDENCE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_can_be_presented");
     private static final ResourceLocation PRESENTED_EVIDENCE_CONDITION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_already_presented");
-    private static final ResourceLocation EVIDENCE_CONNECTION_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_connection_recorded");
-    private static final ResourceLocation COORDINATE_HINT_CONDITION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "evidence_coordinates_available");
-    private static final ResourceLocation RECORD_INTERVIEW_ACTION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_interview");
     private static final ResourceLocation RECORD_EVIDENCE_DELIVERY_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "record_evidence_delivery");
-    private static final ResourceLocation SEND_CLUE_COORDINATES_ACTION =
-        ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "send_clue_coordinates");
     private static final ResourceLocation START_SCENE_ACTION =
         ResourceLocation.fromNamespaceAndPath(HMNsJulekalender.MOD_ID, "start_scene");
     private static final ResourceLocation SCENE_WAYPOINT_CONDITION =
@@ -91,47 +79,35 @@ public final class EasyNpcIntegration {
             (condition, player, npcContext) -> player != null && isInvestigationComplete(player));
         ConditionRegistry.register(JUL_ACTIVE_CONDITION,
             (condition, player, npcContext) -> JulModeService.isActive(player));
-        ConditionRegistry.register(EVIDENCE_CONDITION, (condition, player, npcContext) ->
-            player != null && condition.hasCustomData()
-                && MysterySavedData.get(player.serverLevel()).hasEvidence(player, condition.customData()));
-        ConditionRegistry.register(INTERVIEW_CONDITION, (condition, player, npcContext) ->
-            player != null && condition.hasCustomData()
-                && MysterySavedData.get(player.serverLevel()).hasInterview(player, condition.customData()));
-        ConditionRegistry.register(UNASKED_INTERVIEW_CONDITION, (condition, player, npcContext) ->
-            player != null && condition.hasCustomData()
-                && !MysterySavedData.get(player.serverLevel()).hasInterview(player, condition.customData()));
         ConditionRegistry.register(CHAPTER_CONDITION, (condition, player, npcContext) ->
             player != null && condition.hasCustomData()
                 && isNpcUnlocked(player, condition.customData()));
+        ConditionRegistry.register(QUESTION_TOPIC_CONDITION, (condition, player, npcContext) -> {
+            if (player == null || !condition.hasCustomData()) return false;
+            String[] topic = condition.customData().split(":", 2);
+            if (topic.length != 2) return false;
+            try {
+                return isQuestionUnlocked(player, topic[0], Integer.parseInt(topic[1]));
+            } catch (NumberFormatException ignored) {
+                return false;
+            }
+        });
         ConditionRegistry.register(PRESENTABLE_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
             String[] pair = condition.customData().split(":", 2);
             if (pair.length != 2) return false;
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            return data.hasEvidence(player, pair[1])
+            return JulModeService.isActive(player)
+                && isNpcUnlocked(player, pair[0])
+                && data.hasEvidence(player, pair[1])
                 && !data.hasEvidenceDelivery(player, pair[0], pair[1]);
         });
         ConditionRegistry.register(PRESENTED_EVIDENCE_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
             String[] pair = condition.customData().split(":", 2);
-            return pair.length == 2
+            return JulModeService.isActive(player) && pair.length == 2
+                && isNpcUnlocked(player, pair[0])
                 && MysterySavedData.get(player.serverLevel()).hasEvidenceDelivery(player, pair[0], pair[1]);
-        });
-        ConditionRegistry.register(EVIDENCE_CONNECTION_CONDITION, (condition, player, npcContext) -> {
-            if (player == null || !condition.hasCustomData()) return false;
-            String[] parts = condition.customData().split(":", 4);
-            if (parts.length != 4) return false;
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            return data.hasEvidenceDelivery(player, parts[0], parts[1])
-                && data.hasEvidenceConnection(player, parts[2], parts[3]);
-        });
-        ConditionRegistry.register(COORDINATE_HINT_CONDITION, (condition, player, npcContext) -> {
-            if (player == null || !condition.hasCustomData() || !JulModeService.isActive(player)) return false;
-            String evidenceId = condition.customData();
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            return !data.hasEvidence(player, evidenceId)
-                && data.evidencePlacement(evidenceId) != null
-                && VirtualEvidenceService.isAvailableFor(player, evidenceId);
         });
         ConditionRegistry.register(SCENE_WAYPOINT_CONDITION, (condition, player, npcContext) -> {
             if (player == null || !condition.hasCustomData()) return false;
@@ -158,75 +134,57 @@ public final class EasyNpcIntegration {
             } catch (NumberFormatException ignored) {
                 return;
             }
-            if (MysteryChatSceneService.startQuestion(player, npcId, topicIndex)) {
-                MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(2));
-            }
+            MysteryChatSceneService.startQuestion(player, npcId, topicIndex, arguments.get(2));
         });
         ActionRegistry.register(REPLAY_EVIDENCE_CHAT_ACTION, (entry, easyNPC, player, arguments) -> {
             if (player != null && arguments.size() >= 2) {
                 MysteryChatSceneService.startEvidenceReaction(player, arguments.get(0), arguments.get(1));
             }
         });
-        ActionRegistry.register(SEND_CLUE_COORDINATES_ACTION, (entry, easyNPC, player, arguments) -> {
-            if (player == null || arguments.isEmpty() || !JulModeService.isActive(player)) return;
-            String evidenceId = arguments.get(0);
-            MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
-            if (data.hasEvidence(player, evidenceId)
-                || placement == null
-                || !VirtualEvidenceService.isAvailableFor(player, evidenceId)) {
+        ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
+            if (player == null || arguments.size() < 2) return;
+            if (!JulModeService.isActive(player)) {
                 player.displayClientMessage(Component.literal(
-                    "§7Det sporet er ikke tilgjengelig for deg akkurat nå."), false);
+                    "§7Start etterforskningen med /jul før du leverer dokumenter."), true);
                 return;
             }
-
-            net.minecraft.core.BlockPos coordinates = placement.isBuried()
-                ? placement.anchor() : placement.displayPosition();
-            String title = EvidenceCatalog.get(evidenceId)
-                .map(EvidenceCatalog.Evidence::title).orElse("sporet");
-            String location = EvidenceCatalog.get(evidenceId)
-                .map(EvidenceCatalog.Evidence::location).orElse("området");
-            String searchNote = placement.isBuried()
-                ? "§7Dette er den nøyaktige dekkblokken. Grav den opp med en spade for å avdekke kisten."
-                : "§7Se etter den midlertidige kisten ved koordinatene. Den vises bare i /jul.";
-            player.displayClientMessage(Component.literal(
-                "§6§lKOORDINATER §8» §f" + title + " – " + location + "\n"
-                    + "§eX: " + coordinates.getX() + "  Y: " + coordinates.getY()
-                    + "  Z: " + coordinates.getZ() + "\n"
-                    + "§7Dimensjon: " + placement.dimension() + "\n"
-                    + searchNote), false);
-        });
-        ActionRegistry.register(RECORD_EVIDENCE_DELIVERY_ACTION, (entry, easyNPC, player, arguments) -> {
-            if (player == null || arguments.size() < 3) return;
             String npcId = arguments.get(0);
             String evidenceId = arguments.get(1);
-            String interviewId = arguments.get(2);
             MysterySavedData data = MysterySavedData.get(player.serverLevel());
-            if (!data.hasEvidence(player, evidenceId)) return;
+            String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
+            if (expectedRecipient == null || !expectedRecipient.equals(npcId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Dette dokumentet hører ikke hjemme hos denne personen."), true);
+                return;
+            }
+            if (!isNpcUnlocked(player, npcId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Denne personen er ikke en del av etterforskningen ennå."), true);
+                return;
+            }
+            if (!data.hasEvidence(player, evidenceId)) {
+                player.displayClientMessage(Component.literal(
+                    "§7Du har ikke dette dokumentet i etterforskningsmappen din."), true);
+                return;
+            }
             int previousChapter = chapterFor(player);
             boolean firstPresentation = data.recordEvidenceDelivery(player, npcId, evidenceId);
-            data.recordInterview(player, interviewId);
-            // The Easy NPC dialogue already contains the full reaction. Avoid posting
-            // the same paragraph a second time in chat when the evidence is presented.
+            if (!firstPresentation) {
+                player.displayClientMessage(Component.literal(
+                    "§7Dokumentet er allerede levert. Åpne dokumentlisten for å spille av reaksjonen igjen."), true);
+                ObjectiveHudService.showNow(player);
+                return;
+            }
+            // Close the menu and deliver the full NPC reaction as timed chat messages.
             notifyChapterAdvance(player, previousChapter);
             VirtualEvidenceService.sync(player, true);
-            if (firstPresentation) {
-                MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
-            }
+            MysteryChatSceneService.startEvidenceReaction(player, npcId, evidenceId);
         });
-        ActionRegistry.register(RECORD_INTERVIEW_ACTION, (entry, easyNPC, player, arguments) -> {
-            if (player != null && !arguments.isEmpty()) {
-                int previousChapter = chapterFor(player);
-                MysterySavedData.get(player.serverLevel()).recordInterview(player, arguments.get(0));
-                notifyChapterAdvance(player, previousChapter);
-                VirtualEvidenceService.sync(player, true);
-            }
-        });
-
         EasyNPCEventRegistry.registerEntityLifecycleListener(new EntityLifecycleListener() {
             @Override
             public void onNPCSpawned(EasyNPC<?> easyNPC) {
-                if (easyNPC.getEntity().getTags().contains(NPC_TAG)) {
+                if (easyNPC.getEntity().getTags().contains(NPC_TAG)
+                    || easyNPC.getEntity().getTags().contains(PROP_TAG)) {
                     configure(easyNPC);
                 }
             }
@@ -268,7 +226,7 @@ public final class EasyNpcIntegration {
         if (configured > 0) {
             source.sendSuccess(() -> Component.literal(
                 "§aKoblet " + configured + " Easy NPC-karakter(er) til Julemysteriet. "
-                    + "De er nå skjult for spillere uten aktiv /jul-modus, og har fått en startdialog dersom de manglet dialog."), false);
+                    + "Gamle mysteriedialoger er erstattet med den aktive historien. Figurene er skjult uten aktiv /jul-modus."), false);
         }
         if (ignored > 0 || configured == 0) {
             source.sendFailure(Component.literal(
@@ -332,6 +290,14 @@ public final class EasyNpcIntegration {
     }
 
     private static void configure(EasyNPC<?> easyNPC) {
+        boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
+        boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
+        if (easyNPC.getEntity() instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(sceneryProp);
+        easyNPC.getEntity().setSilent(sceneryProp);
+        easyNPC.getEntity().setCustomNameVisible(true);
+        if (sceneryCorpse) {
+            ModelPoseAPI.setVanillaPose(easyNPC, net.minecraft.world.entity.Pose.SLEEPING);
+        }
         // These characters must never damage, attack, or physically shove normal players.
         EasyNPCAttributeHandler.setCombatAttribute(
             easyNPC, CombatAttributeType.IS_INVULNERABLE, true);
@@ -357,21 +323,15 @@ public final class EasyNpcIntegration {
 
             VisibilityConditionSet current = displayData.getVisibilityConditionSet();
             List<ConditionDataEntry> conditions = new ArrayList<>(current.conditions());
-            boolean sceneryCorpse = easyNPC.getEntity().getTags().contains("hmns_jul_dead_hms");
-            boolean sceneryProp = easyNPC.getEntity().getTags().contains(PROP_TAG) || sceneryCorpse;
-            if (sceneryProp) {
-                // All scene props, including the HMS body, are strictly session-visible.
-                conditions.removeIf(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId())
-                    || CHAPTER_CONDITION.equals(entry.customConditionId()));
-                conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
-            } else {
-                boolean alreadyAdded = conditions.stream()
-                    .anyMatch(entry -> JUL_ACTIVE_CONDITION.equals(entry.customConditionId()));
-                if (!alreadyAdded) conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
+            // Remove conditions owned by older versions of this mod before rebuilding the
+            // canonical visibility rules. This prevents retired mystery branches from hiding
+            // an NPC or prop after an upgrade.
+            conditions.removeIf(entry -> entry.customConditionId() != null
+                && HMNsJulekalender.MOD_ID.equals(entry.customConditionId().getNamespace()));
+            conditions.add(new ConditionDataEntry(JUL_ACTIVE_CONDITION));
+            if (!sceneryProp) {
                 String npcKey = npcKey(easyNPC.getEntity().getName().getString());
-                if (npcKey != null && conditions.stream().noneMatch(entry ->
-                    CHAPTER_CONDITION.equals(entry.customConditionId())
-                        && entry.hasCustomData() && npcKey.equals(entry.customData()))) {
+                if (npcKey != null) {
                     conditions.add(new ConditionDataEntry(CHAPTER_CONDITION).withCustomData(npcKey));
                 }
             }
@@ -419,39 +379,23 @@ public final class EasyNpcIntegration {
         return 6;
     }
 
-    private static boolean hasChoice(ServerPlayer player, String branchId) {
-        if (player == null) return false;
-        String prefix = "choice_" + branchId + "_";
-        return MysterySavedData.get(player.serverLevel()).interviewsFor(player).stream()
-            .anyMatch(id -> id.startsWith(prefix));
-    }
-
     /** Retained for compatibility; story chapters are no longer calendar-gated. */
     public static boolean waitingForNextEpisode(ServerPlayer player) {
         return false;
     }
 
     public static String episodeTitle(int episode) {
+        // These six progress chapters mirror storyChapterFor(): chapter 1 includes
+        // both the crime-scene log and the buried complaint; the dramatic story has
+        // seven acts, but the game deliberately groups acts 1–2 into one checkpoint.
         return switch (episode) {
-            case 1 -> "Et åsted som ikke stemmer";
-            case 2 -> "Klagen som ble begravd";
-            case 3 -> "Vitnet i snøen";
-            case 4 -> "Pakken ingen ville eie";
-            case 5 -> "Pengene og rakettene";
-            case 6 -> "Klokken og den gamle nøkkelen";
+            case 1 -> "Åstedet og den begravde klagen";
+            case 2 -> "Vitnet i snøen";
+            case 3 -> "Den røde ruten og pakken";
+            case 4 -> "Manifestet fra sjørøverskipet";
+            case 5 -> "Pengene og den falske tiden";
+            case 6 -> "Den gamle nøkkelen og konfrontasjonen";
             default -> "Den siste forklaringen";
-        };
-    }
-
-    private static String episodeCliffhanger(int episode) {
-        return switch (episode) {
-            case 1 -> "HMS-loggen viser aktivitet i fjerde etasje. En klage ble lukket uten signert kontroll.";
-            case 2 -> "LFPSAS så lys ved servicegangen, men hun så ikke ansiktet. Xapham kjenner ruten.";
-            case 3 -> "En forseglet pakke på 17,4 kilo ble flyttet uten vanlig mottakskontroll.";
-            case 4 -> "Manifestet og regnskapet viser en skjult forsendelse. R.K. er fremdeles bare en kode.";
-            case 5 -> "En mekanisme kunne stoppe veggklokken. Den gamle operatørnøkkelen peker mot en ny identitet.";
-            case 6 -> "RockThatClock forsvarer HMS. Nå må spilleren legge fram tidslinjen og kreve et svar.";
-            default -> "Den siste forklaringen venter.";
         };
     }
 
@@ -488,14 +432,14 @@ public final class EasyNpcIntegration {
         MysterySavedData.EvidencePlacement placement = data.evidencePlacement(evidenceId);
         if (placement == null) return surfaceObjective;
         if (!placement.isBuried()) {
-            return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig kiste over funnstedet. "
-                + "Den er bare synlig i /jul. Høyreklikk kisten for å hente dokumentet.";
+            return surfaceObjective + " §6Når du er nær riktig punkt, vises en midlertidig beviskasse over funnstedet. "
+                + "Den er bare synlig i /jul. Høyreklikk beviskassen for å hente dokumentet.";
         }
         String location = EvidenceCatalog.get(evidenceId)
             .map(EvidenceCatalog.Evidence::location).orElse("området");
         return surfaceObjective + " §6Beviset er gravd ned ved " + location
             + ". Finn dekkblokken og grav akkurat denne blokken opp med spade. "
-            + "En kiste vises i hullet bare for deg. Høyreklikk den for å hente dokumentet.";
+            + "En beviskasse vises i hullet bare for deg. Høyreklikk den for å hente dokumentet.";
     }
 
     /** A single concrete next step for the player's own investigation. */
@@ -558,6 +502,44 @@ public final class EasyNpcIntegration {
             : "Åpne /jul sak og kontroller hvilke koblinger som mangler.";
     }
 
+    /**
+     * Short, single-line objective for Minecraft's action bar above the hotbar.
+     * Detailed directions remain available through /jul luke and /jul koordinater.
+     */
+    public static String objectiveHudFor(ServerPlayer player) {
+        if (player == null || !JulModeService.isActive(player)) return "";
+        MysterySavedData d = MysterySavedData.get(player.serverLevel());
+        if (isInvestigationComplete(player) && d.isFinaleRevealed())
+            return "Les saken · /jul sak";
+        if (!d.hasEvidence(player, "hms_logg")) return "Finn loggen · HMS HQ, 4. etg.";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return "Vis loggen · NerdOmega, basen";
+        if (!d.hasEvidence(player, "cell_report")) return "Finn klagen · Proxmiozz, celle 2";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Vis klage · Proxmiozz, stasjon";
+        if (!d.hasEvidence(player, "vitne_notat")) return "Finn notatet · LFPSAS, snøstien";
+        if (!d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) return "Vis notatet · LFPSAS, huset";
+        if (!d.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) return "Sammenlign · NerdOmega, basen";
+        if (!d.hasEvidence(player, "skisse")) return "Finn skissen · Xapham, basen";
+        if (!d.hasEvidenceDelivery(player, "xapham", "skisse")) return "Vis skissen · Xapham, basen";
+        if (!d.hasEvidence(player, "leveranse")) return "Finn kvittering · HMS HQ, mottak";
+        if (!d.hasEvidenceDelivery(player, "xapham", "leveranse")) return "Vis kvittering · Xapham, basen";
+        if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifest · Proxmiozz, skip";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, HQ";
+        if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) return "Sammenlign · Xapham, basen";
+        if (!d.hasEvidence(player, "casino_regnskap")) return "Regnskap · NerdOmega, casino";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) return "Vis regnskap · NerdOmega, basen";
+        if (!d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) return "Sammenlign · NerdOmega, basen";
+        if (!d.hasEvidence(player, "clockwork_note")) return "Finn lappen · HMS HQ, kjelleren";
+        if (!d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")) return "Vis lappen · NerdOmega, basen";
+        if (!d.hasEvidenceConnection(player, "hms_logg", "clockwork_note")) return "Sammenlign · NerdOmega, basen";
+        if (!d.hasEvidence(player, "operator_ledger")) return "Finn protokoll · RTC, tech-rom";
+        if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger")) return "Møt RockThatClock · tech-rommet";
+        if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return "Sammenlign · RockThatClock, HQ";
+        if (!d.hasEvidence(player, "melding")) return "Finn melding · Proxmiozz, arkiv";
+        if (!d.hasEvidenceDelivery(player, "hms", "melding")) return "Vis melding · RockThatClock, HQ";
+        if (isInvestigationComplete(player)) return "Møt RockThatClock · HMS HQ";
+        return "Sjekk spor · NerdOmega, basen";
+    }
+
     /** Returns the optional interrogation outcomes recorded by this player's own case file. */
     
 
@@ -568,13 +550,30 @@ public final class EasyNpcIntegration {
         Set<String> found = new HashSet<>();
         for (net.minecraft.server.level.ServerLevel level : levels) {
             for (Entity entity : level.getAllEntities()) {
-                if (!(entity instanceof EasyNPC<?>) || !entity.getTags().contains(NPC_TAG)
+                if (!(entity instanceof EasyNPC<?> easyNPC) || !entity.getTags().contains(NPC_TAG)
                     || entity.getTags().contains("hmns_jul_dead_hms")) continue;
+                // A bound conversation NPC must support both the dialog tree and visibility rules.
+                if (easyNPC.getEasyNPCDialogData() == null
+                    || easyNPC.getEasyNPCDisplayAttributeData() == null) continue;
                 String key = npcKey(entity.getName().getString());
                 if (key != null) found.add(key);
             }
         }
         return Set.copyOf(found);
+    }
+
+    /** Returns true when the required HMS decoy figure has been bound in a loaded world. */
+    public static boolean hasBoundHmsBody(Iterable<net.minecraft.server.level.ServerLevel> levels) {
+        for (net.minecraft.server.level.ServerLevel level : levels) {
+            for (Entity entity : level.getAllEntities()) {
+                if (entity instanceof EasyNPC<?> easyNPC
+                    && entity.getTags().contains("hmns_jul_dead_hms")
+                    && easyNPC.getEasyNPCDisplayAttributeData() != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static String displayNameForCommand(String npcId) {
@@ -602,17 +601,55 @@ public final class EasyNpcIntegration {
         return null;
     }
 
-    private static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
+    public static boolean isNpcUnlocked(ServerPlayer player, String npcId) {
+        if (player == null || !JulModeService.isActive(player)) return false;
         int chapter = chapterFor(player);
         // chapterFor() returns the chapter whose requirements are still in progress.
-        // NPCs must therefore unlock at the START of the chapter that needs them,
-        // not after that chapter has already been completed.
+        // NPCs therefore unlock at the START of the chapter that needs them.
         return switch (npcId) {
             case "proximozz", "nerdomega" -> chapter >= 1;
             case "lfpsas" -> chapter >= 2;
             case "xapham" -> chapter >= 3;
             case "hms" -> chapter >= 6;
-            default -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * Question topics are gated by the discoveries that make them meaningful.
+     * A chapter unlock alone must never expose explanations for clues the player
+     * has not found yet. Keep these rules in one place for both menu visibility
+     * and the server-side action guard.
+     */
+    public static boolean isQuestionUnlocked(ServerPlayer player, String npcId, int topicIndex) {
+        if (player == null || !JulModeService.isActive(player) || !isNpcUnlocked(player, npcId)) return false;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        return switch (npcId + ":" + topicIndex) {
+            case "proximozz:0", "proximozz:2" ->
+                data.hasEvidence(player, "cell_report");
+            case "proximozz:1" ->
+                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap");
+            case "nerdomega:0" ->
+                data.hasEvidence(player, "hms_logg")
+                    && data.hasEvidence(player, "cell_report")
+                    && data.hasEvidence(player, "sjopiratskip_manifest");
+            case "nerdomega:1" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+            case "nerdomega:2" ->
+                data.hasEvidence(player, "sjopiratskip_manifest")
+                    && data.hasEvidence(player, "casino_regnskap")
+                    && data.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap");
+            case "lfpsas:0", "lfpsas:1" ->
+                data.hasEvidence(player, "vitne_notat");
+            case "xapham:0" ->
+                data.hasEvidence(player, "leveranse");
+            case "xapham:1" ->
+                data.hasEvidence(player, "skisse");
+            case "hms:0" ->
+                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+            case "hms:1" ->
+                data.hasEvidence(player, "operator_ledger");
+            default -> false;
         };
     }
 
@@ -639,8 +676,9 @@ public final class EasyNpcIntegration {
     public static void notifyNextObjective(ServerPlayer player) {
         if (player == null || !JulModeService.isActive(player)) return;
         player.displayClientMessage(Component.literal(
-            "§6JULEMYSTERIET §8» §fNeste oppgave: §e/jul luke §8| §fSøkepunkt: §e/jul koordinater"),
+            "§6JULEMYSTERIET §8» §fDetaljer: §e/jul luke §8| §fSøkepunkt: §e/jul koordinater"),
             false);
+        ObjectiveHudService.showNow(player);
     }
 
     /** Chapter changes are announced in one short line; detailed guidance is on demand. */
@@ -666,49 +704,50 @@ public final class EasyNpcIntegration {
     }
 
     /**
-     * Creates a small, genuinely clickable conversation tree using Easy NPC's native
-     * named-dialog actions. Existing administrator-authored dialog trees are never replaced.
+     * Creates the canonical conversation tree for one of the five story NPCs.
+     * Binding a story NPC deliberately replaces its previous dialog tree so no retired
+     * mystery branches or old finale text can survive a story update.
      */
     private static DialogDataSet createConversation(String displayName) {
         String normalized = displayName.replaceAll("§.", "").toLowerCase(Locale.ROOT);
         String npcId;
-        String[][] topics;
+        String[] topics;
 
         if (normalized.contains("proxmiozz")) {
             npcId = "proximozz";
-            topics = new String[][] {
-                {"Hvorfor ble klagen fra celle to lukket?", "Fordi jeg godtok en muntlig beskjed i stedet for å kreve en signert vurdering. Klagen beskrev en inspeksjon uten dokumentert grunnlag. Jeg visste at HMS gikk for langt, men lot saken dø. Det var korrupsjon forkledd som effektiv saksbehandling."},
-                {"Hva skjedde med rakettene?", "Jeg skjøt dem mot ytterveggen på HMS HQ etter en av inspeksjonene. Jeg ville skremme ham og markere at folk var lei. Jeg rapporterte det ikke, og jeg ryddet opp etterpå. Det er mitt ansvar. Men rakettene beviser ikke at jeg var i fjerde etasje da HMS døde."},
-                {"Hva vet du om nøkkel 04-17?", "Jeg har sett nummeret i den gamle adgangssaken. Returen ble registrert uten signatur. Jeg lot det passere. Det betyr at vi ikke kan stole på at nøkkelen faktisk var levert tilbake – men det forteller oss ikke hvem som bar den."}
+            topics = new String[] {
+                "Hvorfor ble klagen fra celle to lukket?",
+                "Hva skjedde med rakettene?",
+                "Hva vet du om nøkkel 04-17?"
             };
         } else if (normalized.contains("nerdomega")) {
             npcId = "nerdomega";
-            topics = new String[][] {
-                {"Hva er fakta, og hva er teoriene dine?", "Fakta er det som står i kilder vi kan kontrollere: klagen min, registreringene i loggen, pakken og betalingene. Teorien min er hvem som sto bak. Jeg har tatt feil før. Ikke la meg – eller noen andre – hoppe fra et spor til en dom."},
-                {"Hvorfor stolte du ikke på HMS?", "Fordi han teleporterte meg inn til inspeksjoner, åpnet kistene mine og gikk gjennom inventaret uten å vise til et konkret regelbrudd. Jeg klaget. Saken forsvant. Det var ikke paranoia. Men det betyr ikke at alle mistankene mine om hvem som sto bak, er riktige."},
-                {"Hva betyr NORDLYS-17?", "Det går igjen i loggen, manifestet og regnskapet. Det er en dokumentert forbindelse mellom transporten og betalingen. R.K. står i regnskapet, men det er en kode – ikke et navn. Vi trenger nøkkelprotokollen før vi peker på noen."}
+            topics = new String[] {
+                "Hva er fakta, og hva er teoriene dine?",
+                "Hvorfor stolte du ikke på HMS?",
+                "Hva betyr NORDLYS-17?"
             };
         } else if (normalized.contains("lfpsas")) {
             npcId = "lfpsas";
-            topics = new String[][] {
-                {"Hva så du den kvelden?", "Jeg så et varmt lys i fjerde etasje, hørte et kort metallisk klikk og så en skikkelse ved servicegangen. Den sto helt stille da lyset blinket. Jeg kunne ikke se ansiktet, og jeg vet ikke om det var en person eller en figur. Jeg vil ikke at notatet mitt skal brukes til å late som jeg identifiserte noen."},
-                {"Hvor sikker er du på tidspunktet?", "Ikke særlig. Gangklokken viste noe som ikke stemte etter et strømblink. Jeg husker lyset og lyden av metall mot metall bedre enn klokkeslettet. Jeg skrev ned det jeg så, ikke en fasit på når det skjedde."}
+            topics = new String[] {
+                "Hva så du den kvelden?",
+                "Hvor sikker er du på tidspunktet?"
             };
         } else if (normalized.contains("xapham")) {
             npcId = "xapham";
-            topics = new String[][] {
-                {"Hvorfor flyttet du pakken?", "Beskjeden så ut til å komme fra en intern konto jeg stolte på. Jeg flyttet pakken fra varemottaket og satte den fra meg der instruksen sa. Jeg åpnet den aldri. Det var uansvarlig å ikke kontrollere avsenderen, men jeg visste ikke hva jeg fraktet."},
-                {"Hvem endret skissen?", "Den røde ruta er ikke i originalfila. Jeg kan vise forskjellen mellom versjonene, men filhistorikken identifiserer ikke sikkert personen som gjorde endringen. Skissen viser en mulig rute – ikke et ansikt."}
+            topics = new String[] {
+                "Hvorfor flyttet du pakken?",
+                "Hvem endret skissen?"
             };
         } else if (normalized.contains("rockthatclock") || normalized.equals("hms")) {
             npcId = "hms";
-            topics = new String[][] {
-                {"Hvorfor forsvarer du HMS sine inspeksjoner?", "Fordi serveren trengte kontroll. Folk liker å kalle det maktmisbruk når noen undersøker dem. HMS kunne være hard, men han mente at reglene måtte håndheves. Jeg mener fortsatt at serveren trengte den styringen."},
-                {"Hva vet du om nøkkel 04-17?", "Gamle nøkler og profiler ble flyttet under systemendringer. En nøkkel kan overleve en profil. Det betyr ikke at den samme personen brukte den. Du bør være sikker på hva protokollen faktisk viser før du trekker konklusjoner."}
+            topics = new String[] {
+                "Hvorfor forsvarer du HMS sine inspeksjoner?",
+                "Hva vet du om nøkkel 04-17?"
             };
         } else {
             npcId = "vitne";
-            topics = new String[][] {{"Hva vet du?", "Vi må undersøke dokumentene og snakke med dem som var der."}};
+            topics = new String[] {"Hva vet du?"};
         }
 
         String sceneId = switch (npcId) {
@@ -719,24 +758,22 @@ public final class EasyNpcIntegration {
             case "hms" -> "rockthatclock_fourth_floor";
             default -> null;
         };
-        String openingText = "Velg et spørsmål, eller legg fram et dokument for " + displayName + ".";
+        String openingText = "Still et spørsmål eller legg fram et dokument.";
         DialogDataSet dialogs = new DialogDataSet();
         DialogDataEntry main = createDialogEntry("default", displayName, openingText);
         DialogDataEntry evidenceMenu = createDialogEntry(
             "jul_evidence", displayName,
-            "Hvilket av hoveddokumentene vil du legge fram? Hver levering registreres i din egen saksmappe.");
+            "Velg dokumentet du vil legge fram.");
 
-        main.setDialogButton(openDialogButton(
-            "Jeg vil stille et spørsmål", "jul_questions_1", null, null));
-        main.setDialogButton(openDialogButton(
-            "Jeg har et dokument eller et nytt spor", "jul_evidence", null, null));
+        main.setDialogButton(openDialogButton("Jeg vil stille et spørsmål", "jul_questions_1"));
+        main.setDialogButton(openDialogButton("Jeg har et dokument eller et nytt spor", "jul_evidence"));
 
         if (sceneId != null) {
             ActionDataSet followActions = new ActionDataSet();
             followActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_SCENE_ACTION + " " + sceneId));
             followActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
             DialogButtonEntry followButton = new DialogButtonEntry(
-                "Følg meg langs den oppsatte ruten", "jul_follow_scene_" + sceneId, followActions);
+                "Følg meg", "jul_follow_scene_" + sceneId, followActions);
             followButton = followButton.withConditions(Set.of(
                 new ConditionDataEntry(SCENE_WAYPOINT_CONDITION).withCustomData(sceneId)));
             main.setDialogButton(followButton);
@@ -746,71 +783,50 @@ public final class EasyNpcIntegration {
             finaleActions.add(new ActionDataEntry(ActionDataType.CUSTOM, START_FINALE_CHAT_ACTION.toString()));
             finaleActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
             DialogButtonEntry finaleButton = new DialogButtonEntry(
-                "Konfronter RockThatClock – krev den siste forklaringen",
+                "Konfronter RockThatClock",
                 "jul_start_finale", finaleActions);
             finaleButton = finaleButton.withConditions(Set.of(
                 new ConditionDataEntry(INVESTIGATION_COMPLETE_CONDITION)));
             main.setDialogButton(finaleButton);
         }
-        main.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-        evidenceMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
-        evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        main.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
+        evidenceMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default"));
+        evidenceMenu.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
 
         switch (npcId) {
             case "proximozz" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "cell_report",
-                    "Jeg fant klagen fra celle to.",
-                    "Proxmiozz leser dokumentet og mister det selvsikre uttrykket. «Jeg lukket saken etter muntlig beskjed. Ingen signerte returen av 04-17. Det var ikke godt politiarbeid. Jeg lot HMS slippe unna fordi det var enklere.»",
-                    "cell_report");
+                    "Jeg fant klagen fra celle to.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "sjopiratskip_manifest",
-                    "Jeg fant manifestet fra sjørøverskipet.",
-                    "«17,4 kilo og den blå tauenden. Det passer med kvitteringen. Jeg kan ikke forklare hvem som bestilte lasten. Ta regnskapet til NerdOmega – men ikke gjør R.K. om til et navn ennå.»",
-                    "sjopiratskip_manifest");
+                    "Jeg fant manifestet fra sjørøverskipet.");
             }
             case "nerdomega" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "hms_logg",
-                    "Jeg fant vedlikeholdsloggen.",
-                    "NerdOmega leser linjene. «Der er NORDLYS-17 og den administrative overføringen. Loggen viser registrert aktivitet, ikke et ansikt. Vi trenger uavhengige kilder før vi bestemmer hva som skjedde.»",
-                    "hms_logg");
+                    "Jeg fant vedlikeholdsloggen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "casino_regnskap",
-                    "Jeg fant regnskapssiden fra casinoet.",
-                    "«To delbetalinger, samme referanse. Det knytter pengene til transporten. R.K. kan være en kode. Jeg nekter å late som initialer er en tilståelse.»",
-                    "casino_regnskap");
+                    "Jeg fant regnskapssiden fra casinoet.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "clockwork_note",
-                    "Jeg fant kalibreringslappen bak veggklokken.",
-                    "«Kretsen kunne stoppe veggklokken mens serverloggen fortsatte. Det forklarer hvordan tidsbildet kunne manipuleres. Men hvem som gjorde det, må vi finne i de andre sporene.»",
-                    "clockwork_note");
+                    "Jeg fant kalibreringslappen bak veggklokken.");
             }
             case "lfpsas" -> addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "vitne_notat",
-                "Jeg fant vitnenotatet ditt.",
-                "LFPSAS kjenner igjen håndskriften. «Det er mitt. Jeg så lyset og en skikkelse, men ikke ansiktet. Ikke skriv at jeg identifiserte noen. Jeg vil bare at dere skal finne ut hva som faktisk skjedde.»",
-                "vitne_notat");
+                "Jeg fant vitnenotatet ditt.");
             case "xapham" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "skisse",
-                    "Jeg fant skissen av servicegangen.",
-                    "Xapham sammenligner linjene. «Den røde ruta ble lagt til etter at jeg lagret originalen. Den viser en mulig rute, men ikke hvem som gikk der.»",
-                    "skisse");
+                    "Jeg fant skissen av servicegangen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "leveranse",
-                    "Jeg fant leveringskvitteringen.",
-                    "«Det er pakken jeg flyttet. Vekten er 17,4 kilo. Jeg åpnet den ikke, og jeg visste ikke hva den inneholdt. Jeg burde ha krevd en signatur.»",
-                    "leveranse");
+                    "Jeg fant leveringskvitteringen.");
             }
             case "hms" -> {
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "operator_ledger",
-                    "Jeg fant operatørprotokollen.",
-                    "RockThatClock studerer nøkkelnummeret. «04-17 har vært gjennom flere systemendringer. En gammel nøkkel kan dukke opp i en ny protokoll uten at det betyr at en person har skiftet identitet.» Han lukker boka litt for raskt.",
-                    "operator_ledger");
+                    "Jeg fant operatørprotokollen.");
                 addEvidenceTopic(dialogs, evidenceMenu, displayName, npcId, "melding",
-                    "Jeg fant den avbrutte meldingen.",
-                    "Han leser den i stillhet. «En advarsel er ikke et bevis på hvem som gjorde noe. Men jeg forstår hvorfor du vil kontrollere tidslinjen.»",
-                    "melding");
+                    "Jeg fant den avbrutte meldingen.");
             }
             default -> { }
         }
 
-        final int questionsPerPage = 4;
         DialogDataEntry questionMenu = createDialogEntry(
-            "jul_questions_1", displayName, "Velg et spørsmål. Du kan lese svaret på nytt senere.");
+            "jul_questions_1", displayName, "Velg et spørsmål. Svaret kommer i chat.");
         for (int i = 0; i < topics.length; i++) {
             String interviewId = "mystery_v2_" + npcId + "_topic_" + i;
             ActionDataSet questionActions = new ActionDataSet();
@@ -818,11 +834,14 @@ public final class EasyNpcIntegration {
                 ActionDataType.CUSTOM,
                 START_QUESTION_CHAT_ACTION + " " + npcId + " " + i + " " + interviewId));
             questionActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
-            questionMenu.setDialogButton(new DialogButtonEntry(
-                topics[i][0], "jul_ask_" + npcId + "_" + i, questionActions));
+            DialogButtonEntry questionButton = new DialogButtonEntry(
+                topics[i], "jul_ask_" + npcId + "_" + i, questionActions);
+            questionButton = questionButton.withConditions(Set.of(
+                new ConditionDataEntry(QUESTION_TOPIC_CONDITION).withCustomData(npcId + ":" + i)));
+            questionMenu.setDialogButton(questionButton);
         }
-        questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
-        questionMenu.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
+        questionMenu.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default"));
+        questionMenu.setDialogButton(new DialogButtonEntry("Avslutt", DialogButtonType.CLOSE));
         dialogs.addDialog(questionMenu);
         dialogs.addDialog(evidenceMenu);
         dialogs.addDialog(main);
@@ -840,44 +859,32 @@ public final class EasyNpcIntegration {
 
     private static void addEvidenceTopic(
         DialogDataSet dialogs, DialogDataEntry evidenceMenu, String npcName, String npcId,
-        String evidenceId, String question, String answerText, String interviewSuffix) {
-        String label = "jul_evidence_" + evidenceId;
+        String evidenceId, String question) {
         String repeatLabel = "jul_evidence_repeat_" + evidenceId;
-
-        String guidedAnswer = "<gold><bold>DOKUMENTET ER REGISTRERT</bold></gold>\n<dark_gray>"
-            + "Se chatten. " + npcName + " svarer i flere meldinger, med litt tid mellom hver. "
-            + "Reaksjonen blir lagret i saksjournalen. Bruk /jul luke hvis du trenger neste steg.";
-        DialogDataEntry answer = createDialogEntry(label, npcName, guidedAnswer);
-        answer.setDialogButton(openDialogButton(
-            "Tilbake til listen over funn og dokumenter", "jul_evidence", null, null));
-        answer.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(answer);
 
         DialogDataEntry repeat = createDialogEntry(
             repeatLabel, npcName,
-            "Dette dokumentet er allerede registrert. Du kan spille av NPC-ens reaksjon på nytt; replikkene kommer i chat med 4,5 sekunder mellom hver melding.");
+            "Dokumentet er registrert. Spill av reaksjonen på nytt om du vil.");
         ActionDataSet replayActions = new ActionDataSet();
         replayActions.add(new ActionDataEntry(
             ActionDataType.CUSTOM, REPLAY_EVIDENCE_CHAT_ACTION + " " + npcId + " " + evidenceId));
         replayActions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
         repeat.setDialogButton(new DialogButtonEntry(
             "Spill av reaksjonen på nytt", "jul_replay_" + evidenceId, replayActions));
-        repeat.setDialogButton(openDialogButton(
-            "Tilbake til bevislisten", "jul_evidence", null, null));
+        repeat.setDialogButton(openDialogButton("Tilbake", "jul_evidence"));
         repeat.setDialogButton(new DialogButtonEntry(
-            "Avslutt samtalen", DialogButtonType.CLOSE));
+            "Avslutt", DialogButtonType.CLOSE));
         dialogs.addDialog(repeat);
 
         String pair = npcId + ":" + evidenceId;
         ActionDataSet actions = new ActionDataSet();
         actions.add(new ActionDataEntry(
             ActionDataType.CUSTOM,
-            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId + " "
-                + npcId + "_" + interviewSuffix));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, label));
+            RECORD_EVIDENCE_DELIVERY_ACTION + " " + npcId + " " + evidenceId));
+        // Close the menu immediately so the timed NPC response is readable in chat.
+        actions.add(new ActionDataEntry(ActionDataType.CLOSE_DIALOG, ""));
         DialogButtonEntry deliver = new DialogButtonEntry(
-            "Legg fram dokument: " + question.replace("Jeg fant ", ""),
+            "Legg fram: " + question.replace("Jeg fant ", ""),
             "jul_present_" + evidenceId, actions);
         deliver = deliver.withConditions(Set.of(
             new ConditionDataEntry(PRESENTABLE_EVIDENCE_CONDITION).withCustomData(pair)));
@@ -887,148 +894,17 @@ public final class EasyNpcIntegration {
         repeatActions.add(new ActionDataEntry(
             ActionDataType.OPEN_NAMED_DIALOG, repeatLabel));
         DialogButtonEntry revisit = new DialogButtonEntry(
-            "Snakk videre om: " + question.replace("Jeg fant ", ""),
+            "Gjenta: " + question.replace("Jeg fant ", ""),
             "jul_repeat_" + evidenceId, repeatActions);
         revisit = revisit.withConditions(Set.of(
             new ConditionDataEntry(PRESENTED_EVIDENCE_CONDITION).withCustomData(pair)));
         evidenceMenu.setDialogButton(revisit);
     }
 
-    /**
-     * Adds a one-time branch to an NPC conversation. The branch is unlocked only after
-     * the player has presented the relevant clue. Both options share a choice key, so
-     * selecting either one permanently hides the alternative for that player's case file.
-     */
-    /**
-     * Adds a persistent, player-specific follow-up to an interrogation choice.
-     * The NPC's later response is visible only to the player who made that choice.
-     */
-    private static void addChoiceAftermath(
-        DialogDataSet dialogs,
-        DialogDataEntry main,
-        String npcName,
-        String npcId,
-        String branchId,
-        String firstLabel,
-        String firstResponse,
-        String secondLabel,
-        String secondResponse) {
-        addChoiceAftermathOption(dialogs, main, npcName, npcId, branchId, "a", firstLabel, firstResponse);
-        addChoiceAftermathOption(dialogs, main, npcName, npcId, branchId, "b", secondLabel, secondResponse);
-    }
-
-    private static void addChoiceAftermathOption(
-        DialogDataSet dialogs,
-        DialogDataEntry main,
-        String npcName,
-        String npcId,
-        String branchId,
-        String optionId,
-        String label,
-        String responseText) {
-        String interviewId = "choice_" + npcId + "_" + branchId + "_" + optionId;
-        String dialogId = "jul_aftermath_" + npcId + "_" + branchId + "_" + optionId;
-        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\n\n<dark_gray>Du merker at samtalen sist har endret hva personen er villig til å dele.</dark_gray>");
-        response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
-        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(response);
-
+    private static DialogButtonEntry openDialogButton(String buttonText, String targetLabel) {
         ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
-        DialogButtonEntry followUp = new DialogButtonEntry(
-            "Følg opp det vi snakket om: " + label,
-            dialogId + "_button", actions);
-        main.setDialogButton(followUp.withConditions(Set.of(
-            new ConditionDataEntry(INTERVIEW_CONDITION).withCustomData(interviewId))));
-    }
-
-    /**
-     * Unlocks a one-time NPC response after the player has personally solved a specific
-     * evidence connection and presented the relevant document to that NPC.
-     */
-    private static void addDeductionReaction(
-        DialogDataSet dialogs,
-        DialogDataEntry main,
-        String npcName,
-        String npcId,
-        String reactionId,
-        String presentedEvidence,
-        String firstEvidence,
-        String secondEvidence,
-        String buttonText,
-        String responseText) {
-        String interviewId = "deduction_reaction_" + npcId + "_" + reactionId;
-        String dialogId = "jul_deduction_reaction_" + npcId + "_" + reactionId;
-        DialogDataEntry response = createDialogEntry(dialogId, npcName, responseText
-            + "\n\n<dark_gray>Du har ikke bare funnet dokumentene – du har vist at de hører sammen.</dark_gray>");
-        response.setDialogButton(openDialogButton("Tilbake til hovedmenyen", "default", null, null));
-        response.setDialogButton(new DialogButtonEntry("Avslutt samtalen", DialogButtonType.CLOSE));
-        dialogs.addDialog(response);
-
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(
-            ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, dialogId));
-        DialogButtonEntry followUp = new DialogButtonEntry(
-            buttonText, dialogId + "_button", actions);
-        followUp = followUp.withConditions(Set.of(
-            new ConditionDataEntry(EVIDENCE_CONNECTION_CONDITION)
-                .withCustomData(npcId + ":" + presentedEvidence + ":" + firstEvidence + ":" + secondEvidence),
-            new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId)));
-        main.setDialogButton(followUp);
-    }
-
-    
-
-    
-
-    private static DialogButtonEntry openCoordinateHintDialogButton(
-        String buttonText, String targetLabel, String interviewId, String evidenceId) {
-        ActionDataSet actions = new ActionDataSet();
-        if (interviewId != null) {
-            actions.add(new ActionDataEntry(ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
-        }
         actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(
-            buttonText, targetLabel + "_button", actions);
-        return button.withConditions(Set.of(
-            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId),
-            new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId)));
-    }
-
-    private static void addCoordinateRequestButton(
-        DialogDataEntry answer, String targetLabel, String evidenceId) {
-        ActionDataSet actions = new ActionDataSet();
-        actions.add(new ActionDataEntry(
-            ActionDataType.CUSTOM, SEND_CLUE_COORDINATES_ACTION + " " + evidenceId));
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(
-            "Send meg koordinatene i chatten", "jul_coordinates_" + evidenceId, actions);
-        answer.setDialogButton(button.withConditions(Set.of(
-            new ConditionDataEntry(COORDINATE_HINT_CONDITION).withCustomData(evidenceId))));
-    }
-
-    private static DialogButtonEntry openDialogButton(
-        String buttonText, String targetLabel, String interviewId, String requiredEvidence) {
-        ActionDataSet actions = new ActionDataSet();
-        if (interviewId != null) {
-            actions.add(new ActionDataEntry(
-                ActionDataType.CUSTOM, RECORD_INTERVIEW_ACTION + " " + interviewId));
-        }
-        actions.add(new ActionDataEntry(ActionDataType.OPEN_NAMED_DIALOG, targetLabel));
-        DialogButtonEntry button = new DialogButtonEntry(buttonText, targetLabel + "_button", actions);
-        if (interviewId != null || requiredEvidence != null) {
-            Set<ConditionDataEntry> conditions = new java.util.HashSet<>();
-            if (interviewId != null) {
-                conditions.add(new ConditionDataEntry(UNASKED_INTERVIEW_CONDITION).withCustomData(interviewId));
-            }
-            if (requiredEvidence != null) {
-                conditions.add(new ConditionDataEntry(EVIDENCE_CONDITION).withCustomData(requiredEvidence));
-            }
-            button = button.withConditions(conditions);
-        }
-        return button;
+        return new DialogButtonEntry(buttonText, targetLabel + "_button", actions);
     }
 
 }

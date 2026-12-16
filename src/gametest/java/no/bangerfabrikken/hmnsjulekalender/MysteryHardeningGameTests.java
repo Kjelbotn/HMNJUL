@@ -26,6 +26,40 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MysteryHardeningGameTests {
     private MysteryHardeningGameTests() {}
 
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "evidence_marker_render")
+    public static void virtualEvidenceMarkerUsesAStaticRenderedBlockModel(GameTestHelper helper) {
+        BlockState marker = VirtualEvidenceService.markerBlockState();
+        if (marker.getBlock() != Blocks.BARREL) {
+            throw new AssertionError("The virtual evidence marker must use the barrel block.");
+        }
+        if (marker.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) {
+            throw new AssertionError("The virtual evidence marker must use a static model, not a block-entity renderer.");
+        }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "door_allowlist")
+    public static void eitherHalfOfRegisteredVanillaDoorCanBeOpened(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        BlockPos lower = helper.absolutePos(new BlockPos(2, 1, 2));
+        String dimension = helper.getLevel().dimension().location().toString();
+        MysterySavedData.get(helper.getLevel()).addMysteryDoor(dimension, lower);
+        BlockState doorState = Blocks.OAK_DOOR.defaultBlockState();
+
+        if (!ClaimAccessService.isAllowedMysteryDoor(player, lower, doorState)) {
+            throw new AssertionError("The registered lower door half was not allowed.");
+        }
+        if (!ClaimAccessService.isAllowedMysteryDoor(player, lower.above(), doorState)) {
+            throw new AssertionError("The upper half of a registered door was not allowed.");
+        }
+        if (ClaimAccessService.isAllowedMysteryDoor(
+            player, lower.above(2), Blocks.AIR.defaultBlockState())) {
+            throw new AssertionError("A block above the door was incorrectly allow-listed.");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100, batch = "rollback_restore")
     public static void restoresTemporaryTrapdoorState(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -92,6 +126,31 @@ public final class MysteryHardeningGameTests {
         if (restored == null || !restored.wasOpen()
             || !restored.blockId().equals("minecraft:oak_trapdoor")) {
             throw new AssertionError("Temporary door state did not survive SavedData serialization.");
+        }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("removal")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "ftb_bypass_recovery")
+    public static void temporaryFtbBypassRecoverySurvivesSavedDataRoundTrip(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        MysterySavedData data = MysterySavedData.get(helper.getLevel());
+        if (!data.markFtbBypassRestorePending(player)) {
+            throw new AssertionError("Could not mark the temporary FTB bypass for recovery.");
+        }
+
+        CompoundTag serialized = data.save(new CompoundTag(), helper.getLevel().registryAccess());
+        MysterySavedData reloaded = MysterySavedData.load(serialized, helper.getLevel().registryAccess());
+        if (!reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("Pending FTB bypass recovery did not survive SavedData serialization.");
+        }
+        reloaded.resetPlayerProgress(player);
+        if (!reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("A progress reset erased pending FTB bypass recovery.");
+        }
+        reloaded.clearFtbBypassRestorePending(player);
+        if (reloaded.hasFtbBypassRestorePending(player)) {
+            throw new AssertionError("Pending FTB bypass recovery was not cleared.");
         }
         helper.succeed();
     }

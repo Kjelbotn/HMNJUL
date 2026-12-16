@@ -48,6 +48,26 @@ public final class JulModeService {
         ItemStack shovel = new ItemStack(Items.IRON_SHOVEL);
         shovel.set(DataComponents.CUSTOM_NAME, Component.literal("§6Etterforskerens spade"));
         player.getInventory().add(shovel);
+
+        // Evidence progress is durable, but the temporary investigation inventory is
+        // intentionally discarded on /jul leave. Re-create every collected document
+        // from the saved case file whenever the player starts a new session.
+        int restoredDocuments = 0;
+        for (EvidenceCatalog.Evidence evidence : EvidenceCatalog.storyEvidence()) {
+            if (!data.hasEvidence(player, evidence.id())) continue;
+            ItemStack document = EvidenceBookService.createBook(evidence.id());
+            if (document.isEmpty()) continue;
+            if (!player.getInventory().add(document)) player.drop(document, false);
+            restoredDocuments++;
+        }
+        if (restoredDocuments > 0) {
+            final int documentCount = restoredDocuments;
+            player.displayClientMessage(Component.literal(
+                "§6§lSAKSMAPPEN §8» §f" + documentCount
+                    + " tidligere funnet(e) dokument(er) er lagt tilbake i inventaret ditt."),
+                false);
+        }
+
         MysteryPropService.sync(player, true);
         return true;
     }
@@ -60,6 +80,7 @@ public final class JulModeService {
         ClaimAccessService.leave(player);
         restoreInventory(player);
         MysteryPropService.sync(player, true);
+        ObjectiveHudService.clear(player);
 
         // Mystery doors are the only registered world objects whose real block state
         // changes during play. Restore their original open/closed state after the last

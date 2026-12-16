@@ -4,6 +4,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -12,7 +13,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class EvidenceEvents {
     private EvidenceEvents() {}
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onRightClickEvidence(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
@@ -22,7 +23,7 @@ public final class EvidenceEvents {
         String markerId = data.findEvidenceAtMarker(
             level.dimension().location().toString(), event.getPos());
 
-        // A revealed virtual chest marker is collected with a normal right-click.
+        // A revealed virtual evidence marker is collected with a normal right-click.
         if (markerId != null) {
             // Surface markers replace air. A revealed buried marker may temporarily replace
             // the cover block in this player's client only; the shared world block remains intact.

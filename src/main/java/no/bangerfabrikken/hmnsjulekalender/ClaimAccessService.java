@@ -5,12 +5,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Items;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -73,11 +73,27 @@ public final class ClaimAccessService {
     }
 
     private static void temporarilyEnableFtbBypass(ServerPlayer player) {
-        Boolean original = getFtbBypass(player);
-        if (original == null) return;
-        // Preserve the first value when multiple handlers touch the same action.
-        EVENT_BYPASS.putIfAbsent(player.getUUID(), original);
-        BYPASS_EXPIRY_TICK.put(player.getUUID(), player.tickCount + 40);
+        UUID playerId = player.getUUID();
+        if (!EVENT_BYPASS.containsKey(playerId)) {
+            // Recover an interrupted previous action before reading the original value.
+            recoverTemporaryBypass(player);
+            Boolean original = getFtbBypass(player);
+            if (original == null) return;
+            if (!original) {
+                MysterySavedData data = MysterySavedData.get(player.serverLevel());
+                data.markFtbBypassRestorePending(player);
+                try {
+                    // Persist before changing FTB's team-level property.
+                    player.getServer().overworld().getDataStorage().save();
+                } catch (RuntimeException exception) {
+                    HMNsJulekalender.LOGGER.error(
+                        "Could not persist temporary FTB bypass recovery for {}", player.getGameProfile().getName(), exception);
+                    return;
+                }
+            }
+            EVENT_BYPASS.put(playerId, original);
+        }
+        BYPASS_EXPIRY_TICK.put(playerId, player.tickCount + 10);
         setFtbBypass(player, true);
     }
 
@@ -95,9 +111,29 @@ public final class ClaimAccessService {
     }
 
     private static void restoreTemporaryBypass(ServerPlayer player) {
-        BYPASS_EXPIRY_TICK.remove(player.getUUID());
-        Boolean original = EVENT_BYPASS.remove(player.getUUID());
-        if (original != null) setFtbBypass(player, original);
+        UUID playerId = player.getUUID();
+        BYPASS_EXPIRY_TICK.remove(playerId);
+        Boolean original = EVENT_BYPASS.remove(playerId);
+        if (original != null) {
+            setFtbBypass(player, original);
+            if (!original && Boolean.FALSE.equals(getFtbBypass(player))) {
+                MysterySavedData.get(player.serverLevel()).clearFtbBypassRestorePending(player);
+            }
+        }
+    }
+
+    /**
+     * FTB stores this bypass on the player's team. Recover it after a crash, when the
+     * in-memory original-value map no longer exists.
+     */
+    public static void recoverTemporaryBypass(ServerPlayer player) {
+        if (player == null || EVENT_BYPASS.containsKey(player.getUUID())) return;
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (!data.hasFtbBypassRestorePending(player)) return;
+        setFtbBypass(player, false);
+        if (Boolean.FALSE.equals(getFtbBypass(player))) {
+            data.clearFtbBypassRestorePending(player);
+        }
     }
 
     /** Called by the evidence handler after it consumes a right-click event. */
@@ -161,25 +197,40 @@ public final class ClaimAccessService {
             || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK);
     }
 
-    private static boolean isAllowedMysteryDoor(ServerPlayer player, BlockPos pos, BlockState state) {
+    static boolean isAllowedMysteryDoor(ServerPlayer player, BlockPos pos, BlockState state) {
         if (!(state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.FENCE_GATES))) {
             return false;
         }
-        return MysterySavedData.get(player.serverLevel()).isMysteryDoor(
-            player.serverLevel().dimension().location().toString(), pos);
+        String dimension = player.serverLevel().dimension().location().toString();
+        MysterySavedData data = MysterySavedData.get(player.serverLevel());
+        if (state.getBlock() instanceof DoorBlock) {
+            // Minecraft doors occupy two blocks. Registering either half must allow
+            // interaction with both halves, regardless of which half the player clicks.
+            return data.isMysteryDoor(dimension, pos)
+                || data.isMysteryDoor(dimension, pos.above())
+                || data.isMysteryDoor(dimension, pos.below());
+        }
+        return data.isMysteryDoor(dimension, pos);
     }
 
     private static boolean isBuriedSearchBlock(ServerPlayer player, BlockPos pos) {
         return VirtualEvidenceService.findBuriedEvidenceNear(player, pos) != null;
     }
 
-    /** Prevent buckets, flint-and-steel, food and other held-item actions while investigating. */
+    /**
+     * Prevent buckets, flint-and-steel, food and other held-item actions while investigating.
+     * Written evidence books are explicitly allowed so players can read documents they collect.
+     */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-        if (event.getEntity() instanceof ServerPlayer player && JulModeService.isActive(player)) {
-            event.setCanceled(true);
-            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
-        }
+        if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
+
+        // Evidence is delivered as a normal Written Book. Cancelling RightClickItem for
+        // every item also cancels Minecraft's book-open action, making collected clues unreadable.
+        if (player.getItemInHand(event.getHand()).is(Items.WRITTEN_BOOK)) return;
+
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
     }
 
     private static boolean isBoundMysteryNpc(Entity entity) {
@@ -210,12 +261,16 @@ public final class ClaimAccessService {
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onMysteryNpcInteractEnd(PlayerInteractEvent.EntityInteract event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (event.getEntity() instanceof ServerPlayer player && isBoundMysteryNpc(event.getTarget())) {
+            restoreTemporaryBypass(player);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onMysteryNpcInteractSpecificEnd(PlayerInteractEvent.EntityInteractSpecific event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (event.getEntity() instanceof ServerPlayer player && isBoundMysteryNpc(event.getTarget())) {
+            restoreTemporaryBypass(player);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
@@ -253,7 +308,7 @@ public final class ClaimAccessService {
                 level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, !state.getValue(FenceGateBlock.OPEN)), 3);
                 return;
             }
-            temporarilyEnableFtbBypass(player);
+            // Non-vanilla tagged doors are allowed through at LOWEST priority below.
             return;
         }
 
@@ -263,44 +318,40 @@ public final class ClaimAccessService {
         boolean revealedBuried = placement != null && placement.isBuried()
             && data.isBuriedCacheRevealed(player, marker);
         if (marker != null && (state.isAir() || revealedBuried)) {
-            temporarilyEnableFtbBypass(player);
+            // EvidenceEvents handles this marker at LOWEST priority, even if FTB canceled first.
             event.setCanceled(false);
             return;
         }
 
-        if (isShovel(player) && event.getFace() == Direction.UP
-            && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
-            && isBuriedSearchBlock(player, pos)) {
-            temporarilyEnableFtbBypass(player);
-            event.setCanceled(false);
-            return;
-        }
+        // Right-clicking dirt with a shovel can turn it into a path block. Do not allow
+        // that here: buried evidence is revealed by left-click mining, then BreakEvent is canceled.
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
     }
 
     /**
-     * FTB checks block-breaking protection when mining starts as well as when the
-     * block-break callback runs. Keep the narrowly-scoped bypass alive until the
-     * virtual evidence handler consumes the break event, or expire it after 40 ticks.
+     * Allow the mining attempt for a registered clue cover after claim protection runs.
+     * The later BreakEvent is canceled, so the shared world block is never removed.
      */
-    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onLeftClickBuriedEvidence(PlayerInteractEvent.LeftClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !JulModeService.isActive(player)) return;
         BlockPos pos = event.getPos();
         BlockState state = player.serverLevel().getBlockState(pos);
         if (!isShovel(player) || !isSupportedBuriedCover(state)
             || !isBuriedSearchBlock(player, pos)) return;
-        temporarilyEnableFtbBypass(player);
+        // Run after claim protection and allow the mining attempt to reach BreakEvent.
+        // BreakEvent is canceled below, so the shared cover block is never changed.
         event.setCanceled(false);
     }
 
     @SubscribeEvent
-    public static void expireAbandonedBreakBypass(PlayerTickEvent.Post event) {
+    public static void expireAbandonedBypass(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Integer expiresAt = BYPASS_EXPIRY_TICK.get(player.getUUID());
         if (expiresAt != null && player.tickCount >= expiresAt) restoreTemporaryBypass(player);
+        if (player.tickCount % 40 == 0) recoverTemporaryBypass(player);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -321,9 +372,8 @@ public final class ClaimAccessService {
             return;
         }
 
-        // The short-lived bypass was enabled when the player began mining. FTB's
-        // protection listener has therefore already accepted this specific action.
-        // We still cancel the real block break below: the world cover is never removed.
+        // The left-click event was allowed after claim protection. Cancel the actual
+        // break here so the shared world cover remains intact for every player.
 
         MysterySavedData data = MysterySavedData.get(player.serverLevel());
         if (!data.revealBuriedCache(player, evidenceId)) {
@@ -334,22 +384,39 @@ public final class ClaimAccessService {
         }
 
         // Do not break the shared world block. VirtualEvidenceService replaces it with
-        // a chest packet for this player only; everyone else keeps seeing the original cover.
+        // a client-only evidence marker; everyone else keeps seeing the original cover.
         event.setCanceled(true);
         player.displayClientMessage(Component.literal(
-            "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig kiste kommer til syne bare for deg. "
-                + "Høyreklikk kisten for å undersøke innholdet."), false);
+            "§6§lDU FANT NOE! §fDu børster bort snøen/jorda. En personlig beviskasse kommer til syne bare for deg. "
+                + "Høyreklikk beviskassen for å undersøke innholdet."), false);
         VirtualEvidenceService.sync(player, true);
         VirtualEvidenceService.requestRefresh(player);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void onRightClickBlockEnd(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getEntity() instanceof ServerPlayer player) restoreTemporaryBypass(player);
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-    public static void onBreakBlockEnd(BlockEvent.BreakEvent event) {
-        if (event.getPlayer() instanceof ServerPlayer player) restoreTemporaryBypass(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        BlockState state = player.serverLevel().getBlockState(event.getPos());
+        if (JulModeService.isActive(player) && isAllowedMysteryDoor(player, event.getPos(), state)
+            && !(state.getBlock() instanceof DoorBlock)
+            && !(state.getBlock() instanceof TrapDoorBlock)
+            && !(state.getBlock() instanceof FenceGateBlock)) {
+            // Only allow modded doors with the standard OPEN property so their original
+            // state can be journaled and restored when the mystery session ends.
+            if (!state.hasProperty(BlockStateProperties.OPEN)) {
+                event.setCanceled(true);
+                return;
+            }
+            MysterySavedData data = MysterySavedData.get(player.serverLevel());
+            String dimension = player.serverLevel().dimension().location().toString();
+            for (BlockPos candidate : new BlockPos[] {
+                event.getPos(), event.getPos().above(), event.getPos().below()
+            }) {
+                if (data.isMysteryDoor(dimension, candidate)) {
+                    rememberTemporaryOpenState(player, candidate, player.serverLevel().getBlockState(candidate));
+                }
+            }
+            event.setCanceled(false);
+        }
     }
 }

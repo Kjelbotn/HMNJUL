@@ -1,8 +1,16 @@
 # HMNs Julekalender – Hvem drepte HMS?
 
-**Versjon 1.1.0** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
+**Versjon 1.0.03** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
-Et julekrim-mysterium for FTB: HMN. Spillerne undersøker dødsfallet til HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
+### 1.0.03
+- Physical mystery props can now use ordinary full-collision block states, including walls and standard bookshelves. Their original state is stored, removed from the shared world and shown only to players in `/jul`.
+- Collected evidence books are recreated from the personal case file whenever a player re-enters `/jul`, so clue documents survive leaving and reopening the investigation.
+
+### 1.0.02
+- Collected written evidence books can now be opened and read while `/jul` is active.
+- NPC interview questions unlock only after the player has discovered the relevant evidence; late-story details such as the package, NORDLYS-17 connection and rocket attack remain hidden until their story beats.
+
+Et julekrim-mysterium for FTB: HMN. Spillerne undersøker det tilsynelatende drapet på HMS gjennom én sammenhengende etterforskning med ti hovedbevis, ti dokumentleveringer og fem beviskoblinger. Hele historien kan spilles samme dag; det finnes ingen kalender- eller datolås.
 
 Den gamle clue-katalogen, de gamle samleoppdragene og de tidligere avhørsgrenene er fjernet. Det finnes bare én aktiv historie.
 
@@ -63,7 +71,11 @@ Alle karakterreplikker vises som separate chatmeldinger. NPC-spørsmål, reaksjo
 - Easy NPC Config UI 7.22.2 anbefales
 - FTB Chunks er valgfritt
 
-Byggfil: `hmns_julekalender-1.1.0.jar`.
+Byggfil: `hmns_julekalender-1.0.03.jar`.
+
+## Objective HUD
+
+Når `/jul` er aktiv, vises én kort, personlig **OBJECTIVE**-linje over hotbaren. Den oppdateres når spilleren finner bevis, leverer dokumenter eller løser en kobling. Lange forklaringer ligger i `/jul luke`, og nøyaktige søkepunkter i `/jul koordinater`. HUD-en pauses mens en tidsstyrt NPC-scene spiller.
 
 ## Spillerkommandoer
 
@@ -83,7 +95,7 @@ Byggfil: `hmns_julekalender-1.1.0.jar`.
 
 ## Administratoroppsett
 
-Ta backup av verden først. Opprett de fem samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Opprett HMS-kroppen separat i kontoret i fjerde etasje.
+Ta backup av verden først. Opprett de fem samtale-NPC-ene: Proxmiozz, NerdOmega, LFPSAS, Xapham og RockThatClock. Opprett sceneskikkelsen HMS separat i kontoret i fjerde etasje.
 
 Plasser nøyaktig de ti bevisene i tabellen over med:
 
@@ -92,7 +104,7 @@ Plasser nøyaktig de ti bevisene i tabellen over med:
 
 Bind NPC-er med `/jul admin npc bind-nearest`. Registrer dører spillerne må åpne med `/jul admin door add`. Kjør `/jul admin setup`; kontrollen skal vise 10/10 bevis og 5/5 samtale-NPC-er.
 
-Blokkprops må være gjennomtrengelige, uten kollisjon og uten block entity. Bygg dem mens `/jul` er av, start mysteriet og registrer dem med `/jul admin prop add`.
+Blokkprops kan være vanlige fysiske blokker som vegger, bokhyller, glass, trapper og dekorblokker. De må ikke ha block entity eller være væskeblokker. Bygg mens `/jul` er av, start mysteriet og se på blokken før du kjører `/jul admin prop add`. Den virkelige blokken fjernes fra den delte verdenen og vises som en personlig blokk-overlay bare for spillere med aktiv `/jul`. Props er scenografi uten server-side kollisjon, redstone eller block entity; ikke bruk dem som gulv eller nødvendige mekanismer.
 
 Se [administratorhåndboken](docs/ADMIN_HANDBOOK.md) for nøyaktig romfordeling, alle kommandoer, NPC-ruter og testrekkefølge.
 
@@ -112,3 +124,9 @@ Etter migreringen må administratoren plassere de ti nye bevisene på nytt og ev
 ## Testing
 
 GitHub Actions kontrollerer kompilering, enhetstester, ressursseparasjon og NeoForge GameTests. Et grønt bygg bekrefter ikke en full spillerøkt. Før arrangementet må en testkonto gjennomføre hele historien fra ny progresjon, inkludert bevisplasseringer, NPC-leveringer, de fem koblingene, avbrutte chat-scener og finaletilståelsen.
+
+
+### Version 1.0.04 — prop wand and expanded conversations
+
+- Administrators can select prop cuboids with a wooden hoe and register eligible blocks with `/jul admin prop add` (maximum 8,192 blocks per selection).
+- NPC interviews and evidence debriefs have been expanded into longer, character-led chat scenes, retaining the 4.5-second pacing and the existing spoiler gates.

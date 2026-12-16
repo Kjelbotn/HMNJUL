@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 /**
  * Opens an ephemeral, player-owned evidence chest.
  *
- * <p>The visible chest block is a client-only overlay. Its contents live in this
+ * <p>The visible barrel-model marker is a client-only overlay. Its contents live in this
  * per-open server container, never in a shared world block entity. Taking the
  * document records the clue for that player only.
  */

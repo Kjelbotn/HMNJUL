@@ -41,6 +41,7 @@ public final class MysterySavedData extends SavedData {
         private String theory = "";
         private String theoryExplanation = "";
         private boolean finalRewardClaimed;
+        private boolean ftbBypassRestorePending;
         private ListTag originalInventory;
         private int originalSelectedSlot = -1;
     }
@@ -48,7 +49,10 @@ public final class MysterySavedData extends SavedData {
     private final Map<String, EvidencePlacement> placements = new HashMap<>();
     private final Map<String, UUID> evidenceFrames = new HashMap<>();
     private final Set<String> mysteryDoorPositions = new LinkedHashSet<>();
+    // Legacy props keep their original world block and use the old air/real-state overlay.
     private final Set<String> mysteryPropPositions = new LinkedHashSet<>();
+    // New props store their complete block state and remove the real block from the shared world.
+    private final Map<String, StoredMysteryProp> physicalMysteryProps = new HashMap<>();
     private final Map<String, SceneWaypoint> sceneWaypoints = new HashMap<>();
     private final Map<String, List<ScenePathNode>> scenePaths = new HashMap<>();
     private final Map<String, TemporaryDoorState> temporaryDoorStates = new HashMap<>();
@@ -65,31 +69,79 @@ public final class MysterySavedData extends SavedData {
         public BlockPos blockPos() { return BlockPos.of(position); }
     }
 
-    /** Registers a non-colliding, player-scoped decorative block prop. */
-    public boolean addMysteryProp(String dimension, BlockPos position) {
-        boolean changed = mysteryPropPositions.add(dimension + "|" + position.asLong());
-        if (changed) setDirty();
-        return changed;
+    /** A complete saved block state for a physical-looking, player-scoped prop. */
+    public record StoredMysteryProp(String blockId, Map<String, String> properties, boolean restoring) {
+        public StoredMysteryProp {
+            properties = Map.copyOf(properties);
+        }
+        public StoredMysteryProp withRestoring(boolean value) {
+            return new StoredMysteryProp(blockId, properties, value);
+        }
+    }
+
+    private static String mysteryPropKey(String dimension, BlockPos position) {
+        return dimension + "|" + position.asLong();
+    }
+
+    /** Registers a physical-looking prop while retaining its exact block state for restoration. */
+    public boolean addMysteryProp(
+        String dimension, BlockPos position, String blockId, Map<String, String> properties) {
+        String key = mysteryPropKey(dimension, position);
+        if (mysteryPropPositions.contains(key) || physicalMysteryProps.containsKey(key)
+            || blockId == null || blockId.isBlank()) return false;
+        physicalMysteryProps.put(key, new StoredMysteryProp(blockId, properties, false));
+        setDirty();
+        return true;
+    }
+
+    public StoredMysteryProp mysteryPropState(String dimension, BlockPos position) {
+        return physicalMysteryProps.get(mysteryPropKey(dimension, position));
+    }
+
+    public Map<BlockPos, StoredMysteryProp> mysteryPropStatesIn(String dimension) {
+        Map<BlockPos, StoredMysteryProp> result = new HashMap<>();
+        String prefix = dimension + "|";
+        physicalMysteryProps.forEach((key, value) -> {
+            if (!key.startsWith(prefix)) return;
+            try { result.put(BlockPos.of(Long.parseLong(key.substring(prefix.length()))), value); }
+            catch (NumberFormatException ignored) { }
+        });
+        return Map.copyOf(result);
+    }
+
+    public boolean setMysteryPropRestoring(String dimension, BlockPos position, boolean restoring) {
+        String key = mysteryPropKey(dimension, position);
+        StoredMysteryProp current = physicalMysteryProps.get(key);
+        if (current == null || current.restoring() == restoring) return false;
+        physicalMysteryProps.put(key, current.withRestoring(restoring));
+        setDirty();
+        return true;
     }
 
     public boolean removeMysteryProp(String dimension, BlockPos position) {
-        boolean changed = mysteryPropPositions.remove(dimension + "|" + position.asLong());
+        String key = mysteryPropKey(dimension, position);
+        boolean changed = mysteryPropPositions.remove(key) | (physicalMysteryProps.remove(key) != null);
         if (changed) setDirty();
         return changed;
     }
 
     public Set<BlockPos> mysteryPropsIn(String dimension) {
         Set<BlockPos> result = new LinkedHashSet<>();
+        String prefix = dimension + "|";
         for (String key : mysteryPropPositions) {
-            int split = key.lastIndexOf("|");
-            if (split <= 0 || !key.substring(0, split).equals(dimension)) continue;
-            try { result.add(BlockPos.of(Long.parseLong(key.substring(split + 1)))); }
+            if (!key.startsWith(prefix)) continue;
+            try { result.add(BlockPos.of(Long.parseLong(key.substring(prefix.length())))); }
             catch (NumberFormatException ignored) { }
         }
+        physicalMysteryProps.keySet().forEach(key -> {
+            if (!key.startsWith(prefix)) return;
+            try { result.add(BlockPos.of(Long.parseLong(key.substring(prefix.length())))); }
+            catch (NumberFormatException ignored) { }
+        });
         return Set.copyOf(result);
     }
 
-    public int mysteryPropCount() { return mysteryPropPositions.size(); }
+    public int mysteryPropCount() { return mysteryPropPositions.size() + physicalMysteryProps.size(); }
 
     public boolean clearScenePath(String sceneId) {
         boolean changed = scenePaths.remove(sceneId) != null;
@@ -150,8 +202,8 @@ public final class MysterySavedData extends SavedData {
     }
 
     /**
-     * Legacy-compatible progress mirror. Chapters are evidence-driven and may all be
-     * completed in one session; the finale date is enforced separately by MysteryService.
+     * Legacy-compatible progress mirror. Chapters are evidence-driven and can all be
+     * completed in one session. There is no calendar-date gate for the finale.
      */
 
 
@@ -261,10 +313,7 @@ public final class MysterySavedData extends SavedData {
     public int mysteryDoorCount() { return mysteryDoorPositions.size(); }
 
     public boolean removeMysteryDoor(String dimension, BlockPos position) {
-        boolean changed = false;
-        for (BlockPos candidate : List.of(position, position.above(), position.below())) {
-            changed |= mysteryDoorPositions.remove(dimension + "|" + candidate.asLong());
-        }
+        boolean changed = mysteryDoorPositions.remove(dimension + "|" + position.asLong());
         if (changed) setDirty();
         return changed;
     }
@@ -454,7 +503,9 @@ public final class MysterySavedData extends SavedData {
      * story NPC. A clue remains in the player's investigation file after presentation.
      */
     public boolean recordEvidenceDelivery(ServerPlayer player, String npcId, String evidenceId) {
-        if (!isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        if (player == null || !isKnownNpc(npcId) || EvidenceCatalog.get(evidenceId).isEmpty()) return false;
+        String expectedRecipient = EvidenceCatalog.recipientNpcId(evidenceId).orElse(null);
+        if (!npcId.equals(expectedRecipient)) return false;
         boolean added = file(player.getUUID()).evidenceDeliveries.add(deliveryKey(npcId, evidenceId));
         if (added) setDirty();
         return added;
@@ -490,10 +541,12 @@ public final class MysterySavedData extends SavedData {
         PlayerFile existing = players.get(player.getUUID());
         if (existing == null) return;
         boolean rewardClaimed = existing.finalRewardClaimed;
+        boolean ftbBypassRestorePending = existing.ftbBypassRestorePending;
         ListTag originalInventory = existing.originalInventory == null ? null : existing.originalInventory.copy();
         int originalSelectedSlot = existing.originalSelectedSlot;
         PlayerFile reset = new PlayerFile();
         reset.finalRewardClaimed = rewardClaimed;
+        reset.ftbBypassRestorePending = ftbBypassRestorePending;
         // An investigation reset must never erase an unfinished inventory-recovery backup.
         reset.originalInventory = originalInventory;
         reset.originalSelectedSlot = originalSelectedSlot;
@@ -527,6 +580,29 @@ public final class MysterySavedData extends SavedData {
         if (playerFile.originalInventory != null || playerFile.originalSelectedSlot != -1) {
             playerFile.originalInventory = null;
             playerFile.originalSelectedSlot = -1;
+            setDirty();
+        }
+    }
+
+    /** Persist that FTB's team-level bypass flag must be restored to false after a crash. */
+    public boolean markFtbBypassRestorePending(ServerPlayer player) {
+        if (player == null) return false;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.ftbBypassRestorePending) return false;
+        playerFile.ftbBypassRestorePending = true;
+        setDirty();
+        return true;
+    }
+
+    public boolean hasFtbBypassRestorePending(ServerPlayer player) {
+        return player != null && file(player.getUUID()).ftbBypassRestorePending;
+    }
+
+    public void clearFtbBypassRestorePending(ServerPlayer player) {
+        if (player == null) return;
+        PlayerFile playerFile = file(player.getUUID());
+        if (playerFile.ftbBypassRestorePending) {
+            playerFile.ftbBypassRestorePending = false;
             setDirty();
         }
     }
@@ -670,6 +746,22 @@ public final class MysterySavedData extends SavedData {
             data.mysteryPropPositions.add(entry.getString("Dimension") + "|" + entry.getLong("Position"));
         }
 
+        ListTag physicalProps = tag.getList("MysteryPropBlocks", Tag.TAG_COMPOUND);
+        for (int i = 0; i < physicalProps.size(); i++) {
+            CompoundTag entry = physicalProps.getCompound(i);
+            String dimension = entry.getString("Dimension");
+            String blockId = entry.getString("Block");
+            if (dimension.isBlank() || blockId.isBlank()) continue;
+            Map<String, String> properties = new HashMap<>();
+            CompoundTag propertyTag = entry.getCompound("Properties");
+            for (String property : propertyTag.getAllKeys()) {
+                properties.put(property, propertyTag.getString(property));
+            }
+            String key = dimension + "|" + entry.getLong("Position");
+            data.physicalMysteryProps.put(key,
+                new StoredMysteryProp(blockId, properties, entry.getBoolean("Restoring")));
+        }
+
         data.finaleRevealed = !migrateStory && tag.getBoolean("FinaleRevealed");
         data.solutionName = migrateStory ? "" : tag.getString("SolutionName");
         data.finaleText = migrateStory ? "" : tag.getString("FinaleText");
@@ -719,6 +811,7 @@ public final class MysterySavedData extends SavedData {
                 file.theory = entry.getString("Theory");
                 file.theoryExplanation = entry.getString("TheoryExplanation");
                 file.finalRewardClaimed = entry.getBoolean("FinalRewardClaimed");
+                file.ftbBypassRestorePending = entry.getBoolean("FtbBypassRestorePending");
                 if (entry.contains("OriginalInventory", Tag.TAG_LIST)) {
                     file.originalInventory = entry.getList("OriginalInventory", Tag.TAG_COMPOUND).copy();
                     if (entry.contains("OriginalSelectedSlot", Tag.TAG_INT)) {
@@ -805,6 +898,22 @@ public final class MysterySavedData extends SavedData {
         }
         tag.put("MysteryProps", mysteryPropList);
 
+        ListTag physicalPropList = new ListTag();
+        physicalMysteryProps.forEach((key, prop) -> {
+            int split = key.lastIndexOf("|");
+            if (split <= 0) return;
+            CompoundTag entry = new CompoundTag();
+            entry.putString("Dimension", key.substring(0, split));
+            entry.putLong("Position", Long.parseLong(key.substring(split + 1)));
+            entry.putString("Block", prop.blockId());
+            entry.putBoolean("Restoring", prop.restoring());
+            CompoundTag propertyTag = new CompoundTag();
+            prop.properties().forEach(propertyTag::putString);
+            entry.put("Properties", propertyTag);
+            physicalPropList.add(entry);
+        });
+        tag.put("MysteryPropBlocks", physicalPropList);
+
         ListTag evidenceFrameList = new ListTag();
         evidenceFrames.forEach((id, frameId) -> {
             CompoundTag entry = new CompoundTag();
@@ -867,6 +976,7 @@ public final class MysterySavedData extends SavedData {
             if (!file.theory.isBlank()) entry.putString("Theory", file.theory);
             if (!file.theoryExplanation.isBlank()) entry.putString("TheoryExplanation", file.theoryExplanation);
             if (file.finalRewardClaimed) entry.putBoolean("FinalRewardClaimed", true);
+            if (file.ftbBypassRestorePending) entry.putBoolean("FtbBypassRestorePending", true);
             if (file.originalInventory != null) {
                 entry.put("OriginalInventory", file.originalInventory.copy());
                 if (file.originalSelectedSlot >= 0 && file.originalSelectedSlot < 9) {
