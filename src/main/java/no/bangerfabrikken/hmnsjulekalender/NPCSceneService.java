@@ -95,12 +95,13 @@ public final class NPCSceneService {
     public static int setStop(net.minecraft.commands.CommandSourceStack source, String sceneId, int index, String instruction) {
         if (!isSceneId(sceneId)) return fail(source, "Ugyldig scene-ID.");
         instruction = instruction == null ? "" : instruction.replaceAll("\\s+", " ").strip();
+        final String stopInstruction = instruction;
         if (instruction.length() > 80) return fail(source, "Instruksjonen kan maks være 80 tegn.");
         MysterySavedData data = MysterySavedData.get(source.getLevel());
         String storageId = pathStorageId(data, sceneId);
         boolean changed = data.setScenePathInstruction(storageId, index, instruction);
         if (!changed) return fail(source, "Fant ikke punktet. Bruk /jul admin npc path list " + sceneId + ".");
-        source.sendSuccess(() -> Component.literal("§aPunkt " + index + " stopper nå NPC-en. Instruksjon: §f" + instruction), false);
+        source.sendSuccess(() -> Component.literal("§aPunkt " + index + " stopper nå NPC-en. Instruksjon: §f" + stopInstruction), false);
         return 1;
     }
 
