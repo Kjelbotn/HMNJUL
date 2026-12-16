@@ -124,3 +124,9 @@ Etter migreringen må administratoren plassere de ti nye bevisene på nytt og ev
 ## Testing
 
 GitHub Actions kontrollerer kompilering, enhetstester, ressursseparasjon og NeoForge GameTests. Et grønt bygg bekrefter ikke en full spillerøkt. Før arrangementet må en testkonto gjennomføre hele historien fra ny progresjon, inkludert bevisplasseringer, NPC-leveringer, de fem koblingene, avbrutte chat-scener og finaletilståelsen.
+
+
+### Version 1.0.04 — prop wand and expanded conversations
+
+- Administrators can select prop cuboids with a wooden hoe and register eligible blocks with `/jul admin prop add` (maximum 8,192 blocks per selection).
+- NPC interviews and evidence debriefs have been expanded into longer, character-led chat scenes, retaining the 4.5-second pacing and the existing spoiler gates.
