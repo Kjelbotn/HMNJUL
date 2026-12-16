@@ -1,6 +1,6 @@
 # HMNs Julekalender – Hvem drepte HMS?
 
-**Versjon 1.0.02** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
+**Versjon 1.0.03** · Minecraft 1.21.1 · NeoForge 21.1.265 · Java 21
 
 ### 1.0.02
 - Collected written evidence books can now be opened and read while /jul is active.
@@ -67,7 +67,7 @@ Alle karakterreplikker vises som separate chatmeldinger. NPC-spørsmål, reaksjo
 - Easy NPC Config UI 7.22.2 anbefales
 - FTB Chunks er valgfritt
 
-Byggfil: `hmns_julekalender-1.0.02.jar`.
+Byggfil: `hmns_julekalender-1.0.03.jar`.
 
 ## Objective HUD
 
@@ -100,7 +100,7 @@ Plasser nøyaktig de ti bevisene i tabellen over med:
 
 Bind NPC-er med `/jul admin npc bind-nearest`. Registrer dører spillerne må åpne med `/jul admin door add`. Kjør `/jul admin setup`; kontrollen skal vise 10/10 bevis og 5/5 samtale-NPC-er.
 
-Blokkprops må være gjennomtrengelige, uten kollisjon og uten block entity. Bygg dem mens `/jul` er av, start mysteriet og registrer dem med `/jul admin prop add`.
+Blokkprops kan være vanlige fysiske blokker som vegger, bokhyller, glass, trapper og dekorblokker. De må ikke ha block entity eller være væskeblokker. Bygg mens `/jul` er av, start mysteriet og se på blokken før du kjører `/jul admin prop add`. Den virkelige blokken fjernes fra den delte verdenen og vises som en personlig blokk-overlay bare for spillere med aktiv `/jul`. Props er scenografi uten server-side kollisjon, redstone eller block entity; ikke bruk dem som gulv eller nødvendige mekanismer.
 
 Se [administratorhåndboken](docs/ADMIN_HANDBOOK.md) for nøyaktig romfordeling, alle kommandoer, NPC-ruter og testrekkefølge.
 
