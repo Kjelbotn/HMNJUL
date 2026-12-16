@@ -60,14 +60,14 @@ final class EvidenceCatalogStoryTest {
     void objectiveHudTextStaysShortAndSingleLine() {
         String longObjective = "Finn den svært lange og detaljerte forklaringen\n"
             + "i arkivrommet bak politistasjonen";
-        String fitted = ObjectiveHudService.fit(longObjective);
+        String fitted = ObjectiveText.fit(longObjective);
 
         assertTrue(fitted.length() <= 32);
         assertFalse(fitted.contains("\n"));
         assertEquals("Finn loggen · HMS HQ, 4. etg.",
-            ObjectiveHudService.fit("Finn loggen · HMS HQ, 4. etg."));
-        assertEquals("", ObjectiveHudService.fit(null));
-        assertEquals("", ObjectiveHudService.fit("   "));
+            ObjectiveText.fit("Finn loggen · HMS HQ, 4. etg."));
+        assertEquals("", ObjectiveText.fit(null));
+        assertEquals("", ObjectiveText.fit("   "));
     }
 
     @Test
