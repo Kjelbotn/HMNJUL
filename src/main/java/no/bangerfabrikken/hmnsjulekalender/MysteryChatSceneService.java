@@ -127,6 +127,11 @@ public final class MysteryChatSceneService {
                 "§7Du har ikke låst opp denne personen ennå."), true);
             return false;
         }
+        if (!EasyNpcIntegration.isQuestionUnlocked(player, npcId, topicIndex)) {
+            player.displayClientMessage(Component.literal(
+                "§7Dette spørsmålet blir først relevant når du har funnet de tilhørende sporene."), true);
+            return false;
+        }
         if (ACTIVE.containsKey(player.getUUID())) {
             player.displayClientMessage(Component.literal(
                 "§7En annen samtale pågår. Vent før du spør igjen."), false);
