@@ -223,6 +223,8 @@ Ingen permanente kister eller item frames skal brukes som hovedbevis. Alle hoved
 
 Høyreklikk den synlige markøren. Modden åpner en privat kistevisning med saksdokumentet (Written Book). Spilleren må ta gjenstanden ut for at beviset skal registreres i sin egen fremdrift. Hvis visningen lukkes uten at noe tas ut, kan markøren åpnes igjen. Containeren opprettes kun for denne spilleren og øyeblikket; det finnes ingen delt kiste eller block entity i verden som kan tømmes av andre.
 
+**Dokumenter og `/jul leave`:** Når spilleren avslutter mysteriet, gjenopprettes inventaret fra før etterforskningen startet. Dokumentbøkene fjernes da fra den midlertidige mysteriebeholdningen, men funnene er lagret i spillerens saksmappe. Neste gang spilleren skriver `/jul`, opprettes alle allerede funnede dokumentbøker på nytt i inventaret. Spilleren trenger ikke finne bevisene om igjen.
+
 Støttede dekkblokker: grass block, dirt, coarse dirt, rooted dirt, podzol, mycelium, sand, red sand, gravel, snow og snow block. Det må være luft rett over dekkblokken. Ikke la nedgravde søkeområder overlappe; hold minst sju blokker mellom dem.
 
 ### Plasseringsliste – obligatoriske bevis
@@ -457,7 +459,7 @@ Fremdrift og bevis er lagret per spiller, og markører er designet for å være 
 | Beviskassen vises ikke | Sjekk at spilleren har aktiv `/jul`, at sporet er låst opp, at riktig dimensjon/anker er brukt, og at surface-markøren har luft over støtteblokken. |
 | Buried-bevis kan ikke graves opp | Bruk spade på nøyaktig dekkblokk. Kontroller at blokken er en av de støttede cover-blokkene og at beviset er tilgjengelig for spilleren. |
 | Beviset er synlig for feil spiller | Ikke bruk permanente kister/item frames. Bruk bare bevisplassering via `/jul admin evidence place`. |
-| Blokkprop vises ikke | Kontroller at den er registrert, at blokken har tom kollisjonsform og ingen block entity, og at spilleren har startet `/jul`. |
+| Blokkprop vises ikke | Kontroller at den er registrert, at den ikke har block entity eller væske, at chunken er lastet og at spilleren har startet `/jul`. Husk at props ikke har server-side kollisjon eller redstone-funksjon. |
 | Prop kan ikke fjernes | Start `/jul`, se direkte på prop-blokken og kjør `/jul admin prop remove`. |
 | NPC mangler | Kontroller nøyaktig navn og binding. Last chunken og kjør `/jul admin setup` på nytt. |
 | NPC-dialog mangler | Bind Easy NPC-en på nytt og kontroller at NPC-en ikke har en egen dialog som erstatter moddens startdialog. |
