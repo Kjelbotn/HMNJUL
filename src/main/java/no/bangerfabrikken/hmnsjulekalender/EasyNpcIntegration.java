@@ -511,7 +511,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidence(player, "leveranse")) return "Finn kvittering · HMS HQ, mottak";
         if (!d.hasEvidenceDelivery(player, "xapham", "leveranse")) return "Vis kvittering · Xapham, basen";
         if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifest · Proxmiozz, skip";
-        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, stasjon";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, HQ";
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) return "Sammenlign · Xapham, basen";
         if (!d.hasEvidence(player, "casino_regnskap")) return "Finn regnskap · NerdOmega, casino";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) return "Vis regnskap · NerdOmega, basen";
