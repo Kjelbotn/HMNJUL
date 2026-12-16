@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @Mod(HMNsJulekalender.MOD_ID)
 public final class HMNsJulekalender {
     public static final String MOD_ID = "hmns_julekalender";
+    public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public HMNsJulekalender(IEventBus modBus) {
         EasyNpcIntegration.register();
