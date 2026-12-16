@@ -50,10 +50,6 @@ public final class MysteryPropService {
             return addRegion(source, player, selection[0], selection[1]);
         }
 
-            source.sendFailure(Component.literal("Stå i spillet og se direkte på blokken du vil bruke som prop."));
-            return 0;
-        }
-
         var hit = player.pick(8.0D, 0.0F, false);
         if (!(hit instanceof net.minecraft.world.phys.BlockHitResult blockHit)
             || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
