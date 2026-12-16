@@ -502,7 +502,7 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidence(player, "hms_logg")) return "Finn loggen · HMS HQ, 4. etg.";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "hms_logg")) return "Vis loggen · NerdOmega, basen";
         if (!d.hasEvidence(player, "cell_report")) return "Finn klagen · Proxmiozz, celle 2";
-        if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Vis klagen · Proxmiozz, stasjonen";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "cell_report")) return "Vis klage · Proxmiozz, stasjon";
         if (!d.hasEvidence(player, "vitne_notat")) return "Finn notatet · LFPSAS, snøstien";
         if (!d.hasEvidenceDelivery(player, "lfpsas", "vitne_notat")) return "Vis notatet · LFPSAS, huset";
         if (!d.hasEvidenceConnection(player, "hms_logg", "vitne_notat")) return "Sammenlign · NerdOmega, basen";
@@ -510,21 +510,21 @@ public final class EasyNpcIntegration {
         if (!d.hasEvidenceDelivery(player, "xapham", "skisse")) return "Vis skissen · Xapham, basen";
         if (!d.hasEvidence(player, "leveranse")) return "Finn kvittering · HMS HQ, mottak";
         if (!d.hasEvidenceDelivery(player, "xapham", "leveranse")) return "Vis kvittering · Xapham, basen";
-        if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifest · Proxmiozz, skipet";
-        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, stasjonen";
+        if (!d.hasEvidence(player, "sjopiratskip_manifest")) return "Finn manifest · Proxmiozz, skip";
+        if (!d.hasEvidenceDelivery(player, "proximozz", "sjopiratskip_manifest")) return "Vis manifest · Proxmiozz, stasjon";
         if (!d.hasEvidenceConnection(player, "leveranse", "sjopiratskip_manifest")) return "Sammenlign · Xapham, basen";
-        if (!d.hasEvidence(player, "casino_regnskap")) return "Finn regnskap · NerdOmega, casinoet";
+        if (!d.hasEvidence(player, "casino_regnskap")) return "Finn regnskap · NerdOmega, casino";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap")) return "Vis regnskap · NerdOmega, basen";
         if (!d.hasEvidenceConnection(player, "sjopiratskip_manifest", "casino_regnskap")) return "Sammenlign · NerdOmega, basen";
         if (!d.hasEvidence(player, "clockwork_note")) return "Finn lappen · HMS HQ, kjelleren";
         if (!d.hasEvidenceDelivery(player, "nerdomega", "clockwork_note")) return "Vis lappen · NerdOmega, basen";
         if (!d.hasEvidenceConnection(player, "hms_logg", "clockwork_note")) return "Sammenlign · NerdOmega, basen";
-        if (!d.hasEvidence(player, "operator_ledger")) return "Finn protokoll · RockThatClock, tech";
+        if (!d.hasEvidence(player, "operator_ledger")) return "Finn protokoll · RTC, tech-rom";
         if (!d.hasEvidenceDelivery(player, "hms", "operator_ledger")) return "Møt RockThatClock · tech-rommet";
         if (!d.hasEvidenceConnection(player, "clockwork_note", "operator_ledger")) return "Sammenlign · RockThatClock, HQ";
-        if (!d.hasEvidence(player, "melding")) return "Finn melding · Proxmiozz, arkivet";
+        if (!d.hasEvidence(player, "melding")) return "Finn melding · Proxmiozz, arkiv";
         if (!d.hasEvidenceDelivery(player, "hms", "melding")) return "Vis melding · RockThatClock, HQ";
-        if (isInvestigationComplete(player)) return "Konfronter RockThatClock · HMS HQ";
+        if (isInvestigationComplete(player)) return "Møt RockThatClock · HMS HQ";
         return "Sjekk spor · NerdOmega, basen";
     }
 
