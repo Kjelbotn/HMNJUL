@@ -628,9 +628,11 @@ public final class EasyNpcIntegration {
             case "proximozz:0", "proximozz:2" ->
                 data.hasEvidence(player, "cell_report");
             case "proximozz:1" ->
-                data.hasEvidenceDelivery(player, "proximozz", "cell_report");
+                data.hasEvidenceDelivery(player, "nerdomega", "casino_regnskap");
             case "nerdomega:0" ->
-                data.hasEvidence(player, "hms_logg");
+                data.hasEvidence(player, "hms_logg")
+                    && data.hasEvidence(player, "cell_report")
+                    && data.hasEvidence(player, "sjopiratskip_manifest");
             case "nerdomega:1" ->
                 data.hasEvidenceDelivery(player, "proximozz", "cell_report");
             case "nerdomega:2" ->
