@@ -69,36 +69,71 @@ public final class MysteryChatSceneService {
         List<String> lines = switch (npcId + ":" + evidenceId) {
             case "nerdomega:hms_logg" -> List.of(
                 "§8[NERDOMEGA] §fDer er den. Den jævla logglinja jeg har mast om.",
+                "§8[NERDOMEGA] §fSe på feltet for privilegert tilgang. Det er ikke vanlig spilleraktivitet.",
+                "§8[NERDOMEGA] §fNORDLYS-17 dukker opp rett før overføringen. Jeg har sett den koden før.",
+                "§8[NERDOMEGA] §fHMS sa alltid at loggene var hellige. Morsomt hvor fort de ble uleselige da jeg klagde.",
                 "§8[NERDOMEGA] §fSystemtid viser når serveren logget – ikke hvor folk sto.",
-                "§8[NERDOMEGA] §fTa klagen fra celle to. Da ser du hva politiet valgte å begrave.");
+                "§8[NERDOMEGA] §fJeg trodde først dette beviste at noen teleporterte inn på kontoret.",
+                "§8[NERDOMEGA] §fDet beviser bare at en privilegert handling skjedde. Ikke hvem som gjorde den.",
+                "§8[NERDOMEGA] §fTa klagen fra celle to. Proxmiozz må forklare hvorfor den forsvant.");
             case "proximozz:cell_report" -> List.of(
-                "§8[PROXMIOZZ] §fFaen. Jeg lukket saken på muntlig beskjed. Ingen signerte.",
-                "§8[PROXMIOZZ] §fJeg kalte det snarvei. Det var en jævla unnlatelse.",
-                "§8[PROXMIOZZ] §fFinn vitnet i snøen. Sjekk om loggens tid stemmer.");
+                "§8[PROXMIOZZ] §fFaen. Jeg håpet den mappa hadde blitt borte for godt.",
+                "§8[PROXMIOZZ] §fJeg lukket saken på muntlig beskjed. Ingen signerte returen.",
+                "§8[PROXMIOZZ] §fNerdOmega kom med klager om teleportering, kister og inspeksjoner.",
+                "§8[PROXMIOZZ] §fJeg kalte det intern uro. Det var enklere enn å skrive rapport.",
+                "§8[PROXMIOZZ] §fHMS hadde makt. Jeg hadde uniformen. Vi lot som det var det samme som lov.",
+                "§8[PROXMIOZZ] §fJeg visste at han gikk for langt. Jeg valgte å ikke lage bråk.",
+                "§8[PROXMIOZZ] §fDet er korrupsjon, om du vil ha det ordet. Skriv det gjerne.",
+                "§8[PROXMIOZZ] §fMen ikke bland min feighet med et drap. Finn vitnet i snøen.");
             case "lfpsas:vitne_notat" -> List.of(
-                "§8[LFPSAS] §fDet er mitt notat. Jeg så lys, et klikk og en skikkelse.",
-                "§8[LFPSAS] §fJeg så ikke ansiktet. Ikke skriv at jeg gjorde det.",
-                "§8[LFPSAS] §fXapham kjenner servicegangen. Han kan forklare den røde ruta.");
+                "§8[LFPSAS] §fDet er mitt notat. Jeg skrev det ned fordi jeg var redd for å glemme lydene.",
+                "§8[LFPSAS] §fFørst kom et kaldt, blåhvitt lys fra servicegangen.",
+                "§8[LFPSAS] §fSå hørte jeg et lite metallisk klikk. Ikke et smell. Mer som en lås.",
+                "§8[LFPSAS] §fJeg så en skikkelse ved døra, men snøen blåste rett mot meg.",
+                "§8[LFPSAS] §fJeg så ikke ansiktet. Ikke spør meg om å gjette.",
+                "§8[LFPSAS] §fKlokka ved inngangen viste et annet tidspunkt enn den lille klokka på lageret.",
+                "§8[LFPSAS] §fJeg vet ikke hvilken som gikk riktig. Jeg vet bare at de ikke var enige.",
+                "§8[LFPSAS] §fXapham kjenner servicegangen. Spør ham hvorfor ruta ble tegnet om.");
             case "xapham:skisse" -> List.of(
                 "§8[XAPHAM] §fDen røde ruta finnes ikke i originalfilen. Den kom senere.",
                 "§8[XAPHAM] §fJeg burde ha spurt hvem som ba meg flytte den pakken.",
                 "§8[XAPHAM] §fFinn kvitteringen. Jeg kan sammenligne vekten med manifestet.");
             case "xapham:leveranse" -> List.of(
-                "§8[XAPHAM] §fJeg flyttet pakken. Forseglingen var hel. Jeg åpnet den ikke.",
-                "§8[XAPHAM] §f17,4 kilo. Den blå tauenden hang fast i tralla.",
-                "§8[XAPHAM] §fManifestet har samme vekt og tau. Sjekk om det er samme kasse.");
+                "§8[XAPHAM] §fJa. Det var den pakken. Jeg husker den fordi tralla dro mot venstre.",
+                "§8[XAPHAM] §f17,4 kilo, ifølge kvitteringen. Forseglingen var hel da jeg tok imot den.",
+                "§8[XAPHAM] §fJeg åpnet den ikke. Jeg vet ikke hva som lå inni, og jeg vil ikke late som.",
+                "§8[XAPHAM] §fEn blå tauende hang fast i håndtaket. Jeg klippet den løs og la den i avfallsposen.",
+                "§8[XAPHAM] §fDet var en feil. Jeg skulle ha tatt vare på alt.",
+                "§8[XAPHAM] §fJeg fikk beskjed om å flytte den gjennom servicegangen, ikke hovedinngangen.",
+                "§8[XAPHAM] §fManifestet fra skipet har samme vekt og samme tau.",
+                "§8[XAPHAM] §fDet knytter kassene sammen. Det forteller fortsatt ikke hvem som bestilte den.");
             case "proximozz:sjopiratskip_manifest" -> List.of(
-                "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Sannsynligvis samme kasse.",
-                "§8[PROXMIOZZ] §fMottakeren er fjernet. NORDLYS-17 ble skjult.",
-                "§8[PROXMIOZZ] §fRegnskapet på casinoet kan vise hvem som betalte for å skjule transporten.");
+                "§8[PROXMIOZZ] §f17,4 kilo. Samme blå tau. Det er neppe tilfeldig.",
+                "§8[PROXMIOZZ] §fMottakerfeltet er skrapt bort, men NORDLYS-17 står igjen i margen.",
+                "§8[PROXMIOZZ] §fDet var ikke en vanlig vareleveranse. Den gikk utenom mottaksloggen.",
+                "§8[PROXMIOZZ] §fJeg kjente til transporten. Jeg fikk beskjed om å ikke stille spørsmål.",
+                "§8[PROXMIOZZ] §fJeg stilte heller ingen. Uniformen min var visst mest til pynt.",
+                "§8[PROXMIOZZ] §fJeg skjulte transporten, men jeg sier ikke at jeg drepte HMS.",
+                "§8[PROXMIOZZ] §fRegnskapet på casinoet viser to delbetalinger med samme referanse.",
+                "§8[PROXMIOZZ] §fFinn det. Kanskje pengene forteller hvem som ville holde lasten usynlig.");
             case "nerdomega:casino_regnskap" -> List.of(
-                "§8[NERDOMEGA] §fTo delbetalinger, én referanse. Noen skjulte lasten.",
-                "§8[NERDOMEGA] §fR.K. er en kode, ikke et navn. Det er ingen tilståelse.",
-                "§8[NERDOMEGA] §fHMS skrev NORDLYS-17 i loggen. Han må ha begynt å undersøke dette.");
+                "§8[NERDOMEGA] §fTo delbetalinger. Samme referanse. Begge bokført som vedlikehold.",
+                "§8[NERDOMEGA] §fVedlikehold av hva? En kasse på 17,4 kilo?",
+                "§8[NERDOMEGA] §fR.K. står ved godkjenningen. Jeg vet hva du tenker – ikke gjør det.",
+                "§8[NERDOMEGA] §fDet er en kode, ikke et navn. Det kan være en konto, et prosjekt eller en person.",
+                "§8[NERDOMEGA] §fJeg har brukt halve livet på å se mønstre. Noen ganger ser jeg dem der de ikke finnes.",
+                "§8[NERDOMEGA] §fMen manifestet og kvitteringen matcher. Det er faktisk dokumentert.",
+                "§8[NERDOMEGA] §fHMS skrev NORDLYS-17 i loggen. Han må ha begynt å undersøke dette selv.",
+                "§8[NERDOMEGA] §fVi trenger å forstå klokka før vi kan plassere noen i tidslinjen.");
             case "nerdomega:clockwork_note" -> List.of(
-                "§8[NERDOMEGA] §fTre streker. Samme merke som i loggen. Klokken kan stoppes.",
-                "§8[NERDOMEGA] §fDet forklarer tidsavviket, men ikke hvem som sto bak.",
-                "§8[NERDOMEGA] §fFinn operatørprotokollen. Den gamle nøkkelen viser hvem som hadde tilgang.");
+                "§8[NERDOMEGA] §fTre streker. Samme merke som i loggen. Jeg kjente det igjen.",
+                "§8[NERDOMEGA] §fDette er ikke en klokke som bare går feil. Kretsen kan stoppe viseren.",
+                "§8[NERDOMEGA] §fServerloggen fortsatte mens veggklokka sto stille.",
+                "§8[NERDOMEGA] §fDet betyr at vitnets klokkeslett kan være riktig selv om veggklokka viser noe annet.",
+                "§8[NERDOMEGA] §fEller motsatt. Vi må sammenligne alle tidene, ikke velge den som passer teorien.",
+                "§8[NERDOMEGA] §fJeg trodde dette var bevis på at Proxmiozz var der. Det var det ikke.",
+                "§8[NERDOMEGA] §fDet forklarer metoden, men ikke hvem som brukte den.",
+                "§8[NERDOMEGA] §fFinn operatørprotokollen. Den gamle nøkkelen kan gi oss tilgangssporet.");
             case "hms:operator_ledger" -> List.of(
                 "§8[ROCKTHATCLOCK] §f04-17 var en overgangsnøkkel. Ikke et menneske.",
                 "§8[ROCKTHATCLOCK] §fOverføringen kom før kontrollen. Det beviser ikke drap.",
