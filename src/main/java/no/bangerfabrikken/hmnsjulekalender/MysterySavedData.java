@@ -109,11 +109,11 @@ public final class MysterySavedData extends SavedData {
         return Map.copyOf(result);
     }
 
-    public boolean markMysteryPropRestoring(String dimension, BlockPos position) {
+    public boolean setMysteryPropRestoring(String dimension, BlockPos position, boolean restoring) {
         String key = mysteryPropKey(dimension, position);
         StoredMysteryProp current = physicalMysteryProps.get(key);
-        if (current == null || current.restoring()) return false;
-        physicalMysteryProps.put(key, current.withRestoring(true));
+        if (current == null || current.restoring() == restoring) return false;
+        physicalMysteryProps.put(key, current.withRestoring(restoring));
         setDirty();
         return true;
     }
