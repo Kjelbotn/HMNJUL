@@ -48,6 +48,6 @@ class ObjectiveGraphTest {
         var graph = graph();
         assertFalse(graph.restoreCompleted(Set.of("phase1.safe")));
         assertTrue(graph.restoreCompleted(Set.of("phase1.inspect", "phase1.safe")));
-        assertEquals(Set.of("phase1.power"), graph.availableIds().stream().map(id -> id.replace("phase2", "phase1")).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(Set.of("phase2.power"), graph.availableIds());
     }
 }
